@@ -10,7 +10,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== VER) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('ek-') && k !== VER) await caches.delete(k);
     await self.clients.claim();
   })());
 });
