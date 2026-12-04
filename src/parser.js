@@ -292,6 +292,21 @@
     return items;
   }
 
+  /* ---------- شناسه پایدار سؤال (افزایشی؛ شناسه legacy حفظ می‌شود) ---------- */
+  function stableHash(text) {
+    // FNV-1a 32-bit؛ قطعی و مستقل از WebCrypto/محیط اجرا
+    let h = 0x811c9dc5;
+    for (let i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return (h >>> 0).toString(36);
+  }
+  function stableQuestionId(day, question, occurrence) {
+    const source = norm([question.q || '', ...(question.opts || [])].join('|'));
+    return 'qv1-' + String(day).padStart(3, '0') + '-' + stableHash(source) + (occurrence > 1 ? '-' + occurrence : '');
+  }
+
   /* ---------- تحلیل کامل یک روز ---------- */
   function parseDay(md, day) {
     const lines = md.replace(/\r\n/g, '\n').split('\n');
@@ -315,7 +330,16 @@
       });
       if (!kset) issues.push(`برای مجموعهٔ تست ${si + 1} کلید پیدا نشد`);
     });
-    const dup = new Set(); tests.forEach(t => { if (dup.has(t.id)) issues.push('شمارهٔ تکراری ' + t.id); dup.add(t.id); });
+    const dup = new Set(); const stableOccurrences = new Map();
+    tests.forEach(t => {
+      if (dup.has(t.id)) issues.push('شمارهٔ تکراری ' + t.id);
+      dup.add(t.id);
+      const base = stableHash(norm([t.q || '', ...(t.opts || [])].join('|')));
+      const occurrence = (stableOccurrences.get(base) || 0) + 1;
+      stableOccurrences.set(base, occurrence);
+      t.legacyId = t.id;
+      t.stableId = stableQuestionId(day, t, occurrence);
+    });
     const cards = parseCards(lines, headings);
     const golds = parseGolds(lines, headings);
     const written = parseWritten(lines, headings, day);
@@ -345,5 +369,5 @@
     return t || String(heading || '');
   }
 
-  return { digits, norm, stripMd, getHeadings, parseDay, dayFromName, dayFromText, shortTitle, splitOptions };
+  return { digits, norm, stripMd, getHeadings, parseDay, dayFromName, dayFromText, shortTitle, splitOptions, stableQuestionId };
 });
