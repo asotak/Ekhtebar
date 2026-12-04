@@ -1,0 +1,288 @@
+/* main.js — مسیریابی، خانه، کتابخانه، جست‌وجو، تنظیمات و ورود فایل */
+(function () {
+  'use strict';
+  const { h, $, $$, fa } = App;
+  const view = () => $('#view');
+  let curCleanup = null;
+
+  /* ---------- مسیریاب ---------- */
+  function parseHash() {
+    const raw = (location.hash || '#/').slice(1);
+    const [p, q] = raw.split('?');
+    const parts = p.split('/').filter(Boolean);
+    return { name: parts[0] || 'home', params: Object.assign(parts.slice(1), { q: q || '' }) };
+  }
+  App.route = async function (keepScroll) {
+    const el = view(); const { name, params } = parseHash();
+    const y = scrollY;
+    if (curCleanup) { try { curCleanup(); } catch (e) { } curCleanup = null; }
+    if (App.cleanup) { try { App.cleanup(); } catch (e) { } App.cleanup = null; }
+    App.closeSheet && App.closeSheet();
+    el.innerHTML = '';
+    document.body.dataset.page = name;
+    $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.n === navOf(name)));
+    try {
+      let r;
+      if (name === 'home') r = await home(el);
+      else if (name === 'lib') r = await library(el, params);
+      else if (name === 'day') r = await App.view.day(el, params);
+      else if (name === 'quiz') r = await App.view.quizDay(el, params.slice(1));
+      else if (name === 'tests') r = await App.view.tests(el);
+      else if (name === 'review') r = await App.view.review(el);
+      else if (name === 'write') r = await App.view.write(el, params);
+      else if (name === 'stats') r = await App.view.stats(el);
+      else if (name === 'final') r = await App.view.final(el);
+      else if (name === 'notes') r = await App.view.notes(el, params);
+      else if (name === 'search') r = await search(el, params);
+      else if (name === 'more') r = await more(el);
+      else if (name === 'settings') r = await settings(el);
+      else el.append(h('div', { class: 'empty' }, 'صفحه پیدا نشد.', h('a', { href: '#/' }, ' خانه')));
+      if (typeof r === 'function') curCleanup = r;
+    } catch (e) {
+      console.error(e);
+      el.append(h('div', { class: 'empty' }, 'خطا در نمایش این صفحه: ' + (e && e.message), h('br'), h('a', { href: '#/' }, 'بازگشت به خانه')));
+    }
+    if (name !== 'day') scrollTo(0, keepScroll ? y : 0);
+    updBadge();
+  };
+  function navOf(n) { return ({ home: 'home', lib: 'lib', day: 'lib', review: 'review', tests: 'tests', quiz: 'tests' })[n] || 'more'; }
+  function updBadge() {
+    const n = App.dueCount(); const b = $('#nav a[data-n=review] .nb');
+    if (b) { b.textContent = n ? fa(n > 99 ? '99+' : n) : ''; b.style.display = n ? '' : 'none'; }
+  }
+  App.updBadge = updBadge;
+
+  /* ---------- خانه ---------- */
+  async function home(el) {
+    const days = App.days(); const S = App.S;
+    const readN = days.filter(d => S.read[d]).length;
+    el.append(h('div', { class: 'hero' }, h('div', { class: 'hd' }, App.jal(App.today(), true)), h('h1', null, 'اختبار من')));
+    // ادامه
+    let next = null;
+    if (S.last && App.metaOf(S.last.day)) next = { day: S.last.day, why: S.read[S.last.day] ? 'آخرین روز باز شده' : 'ادامهٔ مطالعه' };
+    const firstUnread = days.find(d => !S.read[d]);
+    if (next && S.read[next.day] && firstUnread) next = { day: firstUnread, why: 'روز بعدی برای مطالعه' };
+    if (!next && firstUnread) next = { day: firstUnread, why: 'شروع مطالعه' };
+    if (next) {
+      const m = App.metaOf(next.day); const c = App.course(App.courseOf(next.day));
+      el.append(h('a', { class: 'card cont', href: '#/day/' + next.day }, h('span', { class: 'tag' }, next.why), h('b', { class: 'big' }, 'روز ' + fa(next.day) + ' · ' + m.title), h('span', { class: 'mut' }, c.name + ' · ادامه ←')));
+    }
+    const due = App.dueCount();
+    let n = 0, ok = 0; Object.values(S.att).forEach(A => Object.values(A).forEach(r => { n++; if (r.f.c) ok++; }));
+    const left = App.diffDays(App.today(), S.settings.goal);
+    el.append(h('div', { class: 'tiles' },
+      h('a', { class: 'tile' + (due ? ' hot' : ''), href: '#/review' }, h('b', null, fa(due)), h('span', null, 'مرور امروز')),
+      h('a', { class: 'tile', href: '#/lib' }, h('b', null, fa(readN) + '/' + fa(days.length)), h('span', null, 'روز خوانده‌شده')),
+      h('a', { class: 'tile', href: '#/stats' }, h('b', null, n ? fa(Math.round(ok / n * 100)) + '٪' : '—'), h('span', null, 'درستی تست‌ها، بار اول')),
+      h('a', { class: 'tile', href: '#/settings' }, h('b', null, left >= 0 ? fa(left) : '—'), h('span', null, left >= 0 ? 'روز تا هدف' : 'هدف گذشته'))));
+    // سرعت
+    const act14 = []; for (let i = 0; i < 14; i++) act14.push((S.act[App.addDays(App.today(), -i)] || {}).r || 0);
+    const rd14 = act14.reduce((a, b) => a + b, 0); const unread = days.length - readN;
+    el.append(h('div', { class: 'card' }, h('div', { class: 'rowline' }, h('b', null, 'هدف: ' + App.jal(S.settings.goal, true)), h('span', { class: 'mut' }, fa(left) + ' روز مانده')),
+      h('p', { class: 'mut' }, 'در ۱۴ روز اخیر ' + fa(rd14) + ' روز مطالعه علامت زده‌ای (میانگین ' + fa((rd14 / 14).toFixed(1)) + ' در روز). روزهای موجود مطالعه‌نشده: ' + fa(unread) + '.' + (rd14 > 0 && unread > 0 ? ' با همین سرعت حدود ' + fa(Math.ceil(unread / (rd14 / 14))) + ' روز لازم است.' : ''))));
+    // پیشرفت دروس
+    el.append(h('h2', { class: 'gh' }, 'پیشرفت دروس'));
+    App.COURSES.forEach(c => {
+      const ds = days.filter(d => App.courseOf(d) === c.id); if (!ds.length) return;
+      const r = ds.filter(d => S.read[d]).length;
+      el.append(h('a', { class: 'cp', href: '#/lib/' + c.id }, h('div', { class: 'rowline' }, h('span', null, h('span', { class: 'dot', style: 'background:' + c.c }), c.name), h('span', { class: 'mut' }, fa(r) + ' از ' + fa(ds.length))), h('div', { class: 'progress' }, h('i', { style: 'width:' + Math.round(r / ds.length * 100) + '%;background:' + c.c }))));
+    });
+    el.append(h('h2', { class: 'gh' }, 'میان‌بُر'), h('div', { class: 'quick' },
+      h('a', { class: 'btn', href: '#/search' }, 'جست‌وجو در همهٔ روزها'), h('a', { class: 'btn', href: '#/write' }, 'تمرین نوشتن'), h('a', { class: 'btn', href: '#/final' }, 'مرور نهایی'), h('a', { class: 'btn', href: '#/notes' }, 'یادداشت‌ها')));
+  }
+
+  /* ---------- کتابخانه ---------- */
+  async function library(el, params) {
+    const cid = params[0]; const days = App.days();
+    el.append(h('h1', { class: 'ph' }, 'درس‌ها'));
+    const chips = h('div', { class: 'chips' }, h('a', { class: 'chip' + (!cid ? ' on' : ''), href: '#/lib' }, 'همه'));
+    App.COURSES.forEach(c => { if (days.some(d => App.courseOf(d) === c.id)) chips.append(h('a', { class: 'chip' + (cid === c.id ? ' on' : ''), href: '#/lib/' + c.id }, c.name)); });
+    el.append(chips);
+    const flt = h('input', { type: 'search', placeholder: 'فیلتر عنوان یا شمارهٔ روز…', class: 'flt' });
+    el.append(flt);
+    const box = h('div'); el.append(box);
+    const S = App.S;
+    function draw() {
+      box.innerHTML = ''; const q = window.Parser.norm(flt.value);
+      App.COURSES.forEach(c => {
+        if (cid && cid !== c.id) return;
+        const ds = days.filter(d => App.courseOf(d) === c.id && (!q || window.Parser.norm((App.metaOf(d).title || '') + ' ' + d).includes(q)));
+        if (!ds.length) return;
+        const r = ds.filter(d => S.read[d]).length;
+        box.append(h('h2', { class: 'gh' }, h('span', { class: 'dot', style: 'background:' + c.c }), c.name, h('span', { class: 'mut' }, ' · ' + fa(r) + ' از ' + fa(ds.length))));
+        ds.forEach(d => {
+          const m = App.metaOf(d); const a = App.accOf(d); const mk = (S.marks[d] || []).length; const nn = S.ann.filter(x => x.day === d).length;
+          box.append(h('a', { class: 'day' + (S.read[d] ? ' rd' : ''), href: '#/day/' + d },
+            h('span', { class: 'dnum', style: S.read[d] ? 'background:' + c.c + ';color:#fff' : 'border-color:' + c.c + ';color:' + c.c }, S.read[d] ? '✓' : fa(d)),
+            h('span', { class: 'dt' }, h('b', null, (S.read[d] ? 'روز ' + fa(d) + ' · ' : '') + (m.title || '')), h('small', null, [m.counts && m.counts.tests ? fa(m.counts.tests) + ' تست' : '', (m.counts && (m.counts.cards + m.counts.golds)) ? fa(m.counts.cards + m.counts.golds) + ' کارت' : '', m.written && m.written.length ? fa(m.written.length) + ' تمرین نوشتن' : ''].filter(Boolean).join(' · '))),
+            h('span', { class: 'dbadges' }, a ? h('span', { class: 'badge ' + (a.pct < 50 ? 'bad' : a.pct < 75 ? 'mid' : 'ok') }, fa(a.pct) + '٪') : null, mk ? h('span', { class: 'badge' }, '★' + fa(mk)) : null, nn ? h('span', { class: 'badge' }, '✎' + fa(nn)) : null)));
+        });
+      });
+      if (!box.children.length) box.append(h('div', { class: 'empty' }, 'موردی پیدا نشد.'));
+    }
+    flt.addEventListener('input', draw); draw();
+  }
+
+  /* ---------- جست‌وجو ---------- */
+  async function search(el, params) {
+    const q0 = new URLSearchParams(params.q || '');
+    el.append(h('h1', { class: 'ph' }, 'جست‌وجو'));
+    const inp = h('input', { type: 'search', class: 'flt', placeholder: 'مثلاً: ماده ۱۹، تعدد، اعسار، ۴۱۲…', value: q0.get('q') || '' });
+    const cs = h('select', null, h('option', { value: '' }, 'همهٔ دروس'), App.COURSES.filter(c => App.days().some(d => App.courseOf(d) === c.id)).map(c => h('option', { value: c.id, selected: q0.get('c') === c.id ? true : null }, c.name)));
+    const out = h('div'); const st = h('p', { class: 'mut' });
+    el.append(h('div', { class: 'two' }, inp, cs), st, out);
+    if (!App.search) { st.textContent = 'در حال ساخت فهرست جست‌وجو…'; await App.buildSearch((i, n) => { st.textContent = 'در حال ساخت فهرست جست‌وجو… ' + fa(i) + ' از ' + fa(n); }); st.textContent = ''; }
+    let t = null;
+    function go() {
+      out.innerHTML = ''; const q = inp.value.trim(); if (q.length < 2) { st.textContent = 'دست‌کم دو حرف بنویس.'; return; }
+      const res = App.runSearch(q, { course: cs.value }); st.textContent = fa(res.length) + ' نتیجه' + (res.length > 80 ? ' (۸۰ مورد اول)' : '');
+      const words = window.Parser.norm(q).split(' ').filter(Boolean);
+      let cur = null;
+      res.slice(0, 80).forEach(b => {
+        if (b.day !== cur) { cur = b.day; const m = App.metaOf(b.day) || {}; out.append(h('h3', { class: 'gh2' }, 'روز ' + fa(b.day) + ' · ' + (m.title || '') + ' · ' + App.course(App.courseOf(b.day)).name)); }
+        let txt = b.text; if (txt.length > 230) { const pos = Math.max(0, txt.indexOf(q.split(' ')[0]) - 60); txt = (pos > 0 ? '…' : '') + txt.slice(pos, pos + 230) + '…'; }
+        out.append(h('a', { class: 'li res', href: '#/day/' + b.day + '?j=' + encodeURIComponent(b.text.slice(0, 80)) }, h('span', { class: 'lt' }, b.h ? h('b', null, txt) : txt), b.warn ? h('span', { class: 'badge mid' }, 'تأییدنشده') : null));
+      });
+    }
+    inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(go, 220); }); cs.addEventListener('change', go);
+    if (inp.value) go(); else inp.focus();
+  }
+
+  /* ---------- بیشتر ---------- */
+  async function more(el) {
+    el.append(h('h1', { class: 'ph' }, 'بیشتر'));
+    const it = (href, t, d) => h('a', { class: 'li big', href }, h('span', { class: 'lt' }, h('b', null, t), h('small', null, d)));
+    el.append(it('#/write', 'تمرین نوشتن', 'پرونده‌ها و سؤال‌های واقعی، با ساعت‌شمار و پاسخ نمونه'),
+      it('#/stats', 'آمار', 'درصد درستی، ضعیف‌ترین روزها و مواد'),
+      it('#/final', 'مرور نهایی', 'اشتباه‌ها، مطالب تأییدنشده و بخش‌های علامت‌خورده'),
+      it('#/notes', 'یادداشت‌ها', 'همهٔ هایلایت‌ها و یادداشت‌ها'),
+      it('#/search', 'جست‌وجو', 'در متن همهٔ روزها'),
+      it('#/settings', 'تنظیمات و پشتیبان', 'ظاهر، هدف، سقف مرور، افزودن روز، پشتیبان‌گیری'));
+  }
+
+  /* ---------- تنظیمات ---------- */
+  let deferredInstall = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
+
+  async function settings(el) {
+    const S = App.S; const st = S.settings;
+    el.append(h('h1', { class: 'ph' }, 'تنظیمات'));
+    const seg = h('div', { class: 'seg' });
+    [['auto', 'خودکار'], ['light', 'روشن'], ['dark', 'تیره']].forEach(([v, l]) => seg.append(h('button', { class: 'segb' + (st.theme === v ? ' on' : ''), onclick: ev => { st.theme = v; document.documentElement.dataset.theme = v; $$('.segb', seg).forEach(b => b.classList.remove('on')); ev.currentTarget.classList.add('on'); App.save(); } }, l)));
+    const fs = h('input', { type: 'range', min: 13, max: 26, value: st.fs, oninput: () => { st.fs = +fs.value; document.documentElement.style.setProperty('--fs', st.fs + 'px'); App.save(); } });
+    const goal = h('input', { type: 'date', value: st.goal, onchange: () => { if (goal.value) { st.goal = goal.value; App.save(); gl.textContent = App.jal(st.goal, true); } } });
+    const gl = h('span', { class: 'mut' }, App.jal(st.goal, true));
+    const cap = h('input', { type: 'number', min: 5, max: 300, value: st.cap, onchange: () => { st.cap = Math.max(5, +cap.value || 40); App.save(); } });
+    const ac = h('input', { type: 'checkbox', checked: st.autoCards ? true : null, onchange: () => { st.autoCards = ac.checked; App.save(); } });
+    el.append(h('div', { class: 'card' },
+      h('label', { class: 'fld' }, 'ظاهر', seg),
+      h('label', { class: 'fld' }, 'اندازهٔ متن درس', fs),
+      h('label', { class: 'fld' }, 'تاریخ هدف (میلادی در ورودی)', goal, gl),
+      h('label', { class: 'fld' }, 'سقف مرور روزانه', cap),
+      h('label', { class: 'chk' }, ac, ' با «خوانده شد» زدن یک روز، فلش‌کارت‌ها و نکات طلایی آن روز خودکار به صف مرور بروند'),
+      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { App.setHoliday(!S.holiday); App.toast(S.holiday ? 'حالت تعطیلی روشن شد' : 'حالت تعطیلی خاموش شد'); App.route(true); } }, S.holiday ? 'پایان حالت تعطیلی' : 'روشن کردن حالت تعطیلی'))));
+
+    // افزودن روز
+    const file = h('input', { type: 'file', multiple: true, accept: '.md,.txt,.zip,text/markdown,text/plain,application/zip', style: 'display:none', onchange: ev => importFiles(Array.from(ev.target.files)) });
+    el.append(h('div', { class: 'card' }, h('b', null, 'افزودن یا به‌روزرسانی روز'), h('p', { class: 'mut' }, 'فایل‌های .md (یا یک ZIP از آن‌ها) را انتخاب کن. شمارهٔ روز از نام فایل یا تیتر خوانده می‌شود. اگر روزی از قبل وجود داشته باشد، نسخهٔ جدید جایگزین می‌شود و پیشرفت و یادداشت‌هایت می‌ماند.'),
+      h('button', { class: 'btn pri', onclick: () => file.click() }, 'انتخاب فایل'), file));
+
+    // پشتیبان
+    const bfile = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', onchange: ev => importBackup(ev.target.files[0]) });
+    el.append(h('div', { class: 'card' }, h('b', null, 'پشتیبان‌گیری'), h('p', { class: 'mut' }, 'همهٔ پیشرفت، یادداشت، مرور و روزهای واردشده فقط روی همین دستگاه ذخیره است. برای اطمینان گهگاه پشتیبان بگیر، و برای انتقال به دستگاه دیگر هم از همین استفاده کن.'),
+      h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: exportBackup }, 'دریافت فایل پشتیبان'), h('button', { class: 'btn', onclick: () => bfile.click() }, 'بازیابی از فایل'), bfile)));
+
+    if (deferredInstall) el.append(h('div', { class: 'card' }, h('b', null, 'نصب روی صفحهٔ اصلی'), h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: async () => { deferredInstall.prompt(); deferredInstall = null; } }, 'نصب برنامه'))));
+    else el.append(h('p', { class: 'mut' }, 'برای نصب: در Chrome گزینهٔ «افزودن به صفحهٔ اصلی» و در Safari گزینهٔ Share ← «Add to Home Screen».'));
+
+    el.append(h('div', { class: 'card' }, h('b', null, 'پاک‌کردن'), h('p', { class: 'mut' }, 'پاک‌کردن پیشرفت، یادداشت و مرور (روزهای واردشده باقی می‌ماند).'), h('button', { class: 'btn bad', onclick: async () => { if (confirm('همهٔ پیشرفت و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.') && confirm('مطمئنی؟ بهتر است اول پشتیبان بگیری.')) { const ex = App.S.extra; App.S = Object.assign({}, App.S, { read: {}, att: {}, rev: {}, ann: [], wr: {}, marks: {}, act: {}, last: null, final: {}, holiday: null }); App.S.extra = ex; await App.flush(); location.hash = '#/'; location.reload(); } } }, 'پاک‌کردن پیشرفت')));
+    const tot = App.idx.reduce((s, m) => s + ((m.counts && m.counts.tests) || 0), 0);
+    el.append(h('p', { class: 'mut c' }, 'نسخهٔ ۱ · ' + fa(App.idx.length) + ' روز · ' + fa(tot) + ' تست'));
+  }
+
+  function download(name, blob) {
+    const a = h('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
+  async function exportBackup() {
+    await App.flush();
+    const keys = (await App.idb.keys()).filter(k => String(k).startsWith('x:')); const extra = {};
+    for (const k of keys) extra[k] = await App.idb.get(k);
+    const blob = new Blob([JSON.stringify({ app: 'ekhtebar', v: 1, at: Date.now(), state: App.S, extra })], { type: 'application/json' });
+    download('ekhtebar-backup-' + App.today() + '.json', blob); App.toast('فایل پشتیبان ساخته شد');
+  }
+  async function importBackup(f) {
+    if (!f) return;
+    try {
+      const j = JSON.parse(await f.text());
+      if (j.app !== 'ekhtebar' || !j.state) throw new Error('فایل پشتیبان معتبر نیست');
+      if (!confirm('اطلاعات فعلی با این پشتیبان جایگزین شود؟')) return;
+      for (const k in (j.extra || {})) await App.idb.set(k, j.extra[k]);
+      await App.idb.set('state', j.state); location.reload();
+    } catch (e) { alert('بازیابی انجام نشد: ' + e.message); }
+  }
+
+  /* ---------- ورود فایل ---------- */
+  function guessCourse(d) { for (const c of App.COURSES) if (c.from && d >= c.from && d <= c.to) return c.id; return 'other'; }
+  async function importFiles(files) {
+    if (!files.length) return;
+    const items = [];
+    for (const f of files) {
+      if (/\.zip$/i.test(f.name)) {
+        try {
+          const z = await JSZip.loadAsync(f);
+          for (const name of Object.keys(z.files)) { const e = z.files[name]; if (e.dir || !/\.(md|txt)$/i.test(name) || /__MACOSX|\/\./.test(name)) continue; items.push({ name: name.split('/').pop(), text: await e.async('string') }); }
+        } catch (e) { App.toast('ZIP خوانده نشد: ' + f.name); }
+      } else items.push({ name: f.name, text: await f.text() });
+    }
+    const rows = items.map(it => {
+      const d = window.Parser.dayFromName(it.name) || window.Parser.dayFromText(it.text) || '';
+      return Object.assign(it, { day: d, course: d ? guessCourse(+d) : 'other', on: true });
+    });
+    if (!rows.length) { App.toast('فایل مناسبی پیدا نشد'); return; }
+    const tb = h('div', { class: 'imp' });
+    rows.forEach(r => {
+      const din = h('input', { type: 'number', min: 1, value: r.day, placeholder: 'روز', oninput: () => { r.day = +din.value || ''; if (r.day) { r.course = guessCourse(r.day); cs.value = r.course; } } });
+      const cs = h('select', { onchange: () => { r.course = cs.value; } }, App.COURSES.map(c => h('option', { value: c.id, selected: c.id === r.course ? true : null }, c.name)));
+      const ck = h('input', { type: 'checkbox', checked: true, onchange: () => { r.on = ck.checked; } });
+      tb.append(h('div', { class: 'imp-r' }, ck, h('span', { class: 'fn' }, r.name), din, cs));
+    });
+    const go = h('button', { class: 'btn pri lg', onclick: async () => {
+      go.disabled = true; const rep = [];
+      for (const r of rows) {
+        if (!r.on) continue; const d = +r.day; if (!d) { rep.push(r.name + ': شمارهٔ روز نامشخص، رد شد'); continue; }
+        const p = window.Parser.parseDay(r.text, d); const old = App.metaOf(d);
+        const meta = { day: d, title: window.Parser.shortTitle(p.title, r.name) || ('روز ' + d), subtitle: p.subtitle, size: r.text.length, counts: p.counts, warn: p.warn, issues: p.issues, course: r.course, written: p.written.map(w => ({ id: w.id, kind: w.kind, title: w.title, a: !!w.answer })), imported: true };
+        await App.idb.set('x:' + d, { md: r.text });
+        App.S.extra[d] = meta; App.invalidate(d);
+        rep.push('روز ' + fa(d) + ' ' + (old ? '(جایگزین شد)' : '(جدید)') + ': ' + fa(p.counts.tests) + ' تست، ' + fa(p.counts.cards + p.counts.golds) + ' کارت، ' + fa(p.written.length) + ' تمرین نوشتن' + (p.issues.length ? ' — هشدار: ' + p.issues.join('؛ ') : ''));
+      }
+      await App.flush(); await App.loadIndex();
+      App.closeSheet(); App.sheet('گزارش ورود', h('div', null, rep.map(t => h('p', null, t)), h('button', { class: 'btn pri', onclick: () => { App.closeSheet(); App.route(); } }, 'بستن')));
+    } }, 'وارد کن');
+    App.sheet('تأیید ورود فایل‌ها', h('div', null, h('p', { class: 'mut' }, 'شمارهٔ روز و درس هر فایل را بررسی کن.'), tb, go));
+  }
+
+  /* ---------- راه‌اندازی ---------- */
+  async function start() {
+    await App.boot();
+    $('#nav').append(
+      navItem('home', '#/', 'خانه', 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'),
+      navItem('lib', '#/lib', 'درس‌ها', 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7M8 11h7'),
+      navItem('review', '#/review', 'مرور', 'M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2', true),
+      navItem('tests', '#/tests', 'آزمون', 'M9 11l3 3 8-8M5 5h9M5 10h2M5 15h9M5 20h14'),
+      navItem('more', '#/more', 'بیشتر', 'M5 12h.01M12 12h.01M19 12h.01'));
+    $('#sbtn').addEventListener('click', () => { location.hash = '#/search'; });
+    addEventListener('hashchange', () => App.route());
+    addEventListener('pagehide', () => App.flush());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) App.flush(); });
+    await App.route();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
+  }
+  function navItem(n, href, label, path, badge) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width', '24'); svg.setAttribute('height', '24');
+    const p = document.createElementNS(ns, 'path'); p.setAttribute('d', path); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', '1.8'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); svg.append(p);
+    return h('a', { href, 'data-n': n }, svg, h('span', null, label), badge ? h('i', { class: 'nb', style: 'display:none' }) : null);
+  }
+  start();
+})();
