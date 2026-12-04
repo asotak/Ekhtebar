@@ -28,7 +28,7 @@
       else if (name === 'topics') r = await topics(el, params);
       else if (name === 'day') r = await App.view.day(el, params);
       else if (name === 'quiz') r = await App.view.quizDay(el, params.slice(1));
-      else if (name === 'tests') r = await App.view.tests(el);
+      else if (name === 'tests') r = await App.view.tests(el, params);
       else if (name === 'review') r = await App.view.review(el);
       else if (name === 'write') r = await App.view.write(el, params);
       else if (name === 'stats') r = await App.view.stats(el);
