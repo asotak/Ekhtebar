@@ -1,0 +1,271 @@
+/* reader.js — نمایش درس، فهرست مطالب، هایلایت و یادداشت */
+(function () {
+  'use strict';
+  const { h, $, $$, fa } = App;
+
+  function sanitize(html) {
+    const t = document.createElement('template'); t.innerHTML = html;
+    t.content.querySelectorAll('script,iframe,object,embed,link,style,form').forEach(n => n.remove());
+    t.content.querySelectorAll('*').forEach(n => {
+      Array.from(n.attributes).forEach(a => {
+        if (/^on/i.test(a.name) || (/^(href|src)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) n.removeAttribute(a.name);
+      });
+    });
+    t.content.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    return t.innerHTML;
+  }
+  App.mdToHtml = md => sanitize(window.marked.parse(md, { gfm: true, breaks: false }));
+
+  /* ---------- برچسب‌های اطمینان ---------- */
+  const TAG = /\[(اجتهادی|تأییدنشده|تأییدشده|نص)([^\]]*)\]/g;
+  function decorateTags(root) {
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (n.nodeValue.includes('[') && !n.parentNode.closest('code,pre,button,.hact')) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+    });
+    const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+    nodes.forEach(n => {
+      const s = n.nodeValue; TAG.lastIndex = 0;
+      if (!TAG.test(s)) return;
+      TAG.lastIndex = 0;
+      const frag = document.createDocumentFragment(); let last = 0, m;
+      while ((m = TAG.exec(s))) {
+        if (m.index > last) frag.append(s.slice(last, m.index));
+        const warn = m[1] === 'اجتهادی' || m[1] === 'تأییدنشده';
+        frag.append(h('span', { class: 'tg ' + (warn ? 'warn' : 'ok'), title: warn ? 'تأییدنشده یا اجتهادی؛ در مرور نهایی دوباره بررسی شود' : 'تأییدشده از متن منبع' }, m[0]));
+        last = m.index + m[0].length;
+      }
+      if (last < s.length) frag.append(s.slice(last));
+      n.replaceWith(frag);
+    });
+  }
+
+  /* ---------- هایلایت ---------- */
+  function wrapQuote(root, quote, ann) {
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => n.parentNode.closest('mark.hl,.hact,button,script') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+    });
+    const nodes = []; let full = ''; const starts = [];
+    while (tw.nextNode()) { nodes.push(tw.currentNode); starts.push(full.length); full += tw.currentNode.nodeValue; }
+    let idx = full.indexOf(quote);
+    if (idx < 0) { const q2 = quote.replace(/\s+/g, ' '); idx = full.replace(/\s+/g, ' ').indexOf(q2); if (idx < 0) return false; quote = q2; if (full.replace(/\s+/g, ' ') !== full) return false; }
+    const end = idx + quote.length;
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const ns = starts[i], ne = ns + nodes[i].nodeValue.length;
+      if (ne <= idx || ns >= end) continue;
+      const r = document.createRange();
+      r.setStart(nodes[i], Math.max(idx, ns) - ns); r.setEnd(nodes[i], Math.min(end, ne) - ns);
+      const mk = h('mark', { class: 'hl' + (ann.hl === false ? ' nt' : '') + (ann.note ? ' hasnote' : ''), dataset: { ann: ann.id } });
+      try { r.surroundContents(mk); } catch (e) { return false; }
+    }
+    return true;
+  }
+  function applyAnnotations(body, day) {
+    const list = App.S.ann.filter(a => a.day === day);
+    const els = $$('p,li,td,th,h1,h2,h3,h4,blockquote', body);
+    list.forEach(a => {
+      const el = els.find(e => e.textContent.includes(a.quote)) || els.find(e => e.textContent.replace(/\s+/g, ' ').includes(a.quote.replace(/\s+/g, ' ')));
+      a._ok = el ? wrapQuote(el, a.quote, a) : false;
+    });
+  }
+
+  /* ---------- برگهٔ پایین (sheet) ---------- */
+  App.sheet = function (title, content, onClose) {
+    closeSheet();
+    const wrap = h('div', { class: 'sheet-wrap', id: 'sheet' },
+      h('div', { class: 'sheet-bg', onclick: closeSheet }),
+      h('div', { class: 'sheet' },
+        h('div', { class: 'sheet-h' }, h('b', null, title), h('button', { class: 'x', onclick: closeSheet, 'aria-label': 'بستن' }, '×')),
+        h('div', { class: 'sheet-b' }, content)));
+    document.body.append(wrap); wrap._close = onClose;
+    return wrap;
+  };
+  function closeSheet() { const s = $('#sheet'); if (s) { if (s._close) s._close(); s.remove(); } }
+  App.closeSheet = closeSheet;
+
+  function editNote(ann, body, day, afterSave) {
+    const ta = h('textarea', { rows: 5, placeholder: 'یادداشت…' }, ann.note || '');
+    const sh = App.sheet(ann.hl === false ? 'یادداشت' : 'هایلایت / یادداشت', h('div', null,
+      h('blockquote', { class: 'q' }, ann.quote.length > 160 ? ann.quote.slice(0, 160) + '…' : ann.quote),
+      ta,
+      h('div', { class: 'row' },
+        h('button', { class: 'btn pri', onclick: () => { ann.note = ta.value.trim(); if (!ann.note && ann.hl === false) { delAnn(ann.id); } App.save(); closeSheet(); afterSave && afterSave(); } }, 'ذخیره'),
+        h('button', { class: 'btn', onclick: () => { delAnn(ann.id); closeSheet(); afterSave && afterSave(); } }, 'حذف'))));
+    setTimeout(() => ta.focus(), 80);
+  }
+  function delAnn(id) { App.S.ann = App.S.ann.filter(a => a.id !== id); App.save(); }
+  App.delAnn = delAnn;
+
+  /* ---------- نمای روز ---------- */
+  App.view.day = async function (el, params) {
+    const day = +params[0]; const q = new URLSearchParams(params.q || '');
+    const meta = App.metaOf(day);
+    if (!meta) { el.append(h('div', { class: 'empty' }, 'این روز پیدا نشد.', h('a', { href: '#/lib' }, ' بازگشت به کتابخانه'))); return; }
+    el.append(h('div', { class: 'loading' }, 'در حال بارگذاری…'));
+    const md = await App.getMd(day); const parsed = await App.getParsed(day);
+    el.innerHTML = '';
+    const course = App.course(App.courseOf(day));
+    const isRead = () => !!App.S.read[day];
+    const readBtn = h('button', { class: 'btn pri sm', onclick: toggleRead }, '');
+    const upd = () => { readBtn.textContent = isRead() ? '✓ خوانده شد' : 'علامت «خوانده شد»'; readBtn.classList.toggle('done', isRead()); };
+    function toggleRead() {
+      if (isRead()) { delete App.S.read[day]; }
+      else {
+        App.S.read[day] = Date.now(); App.bump('r');
+        if (App.S.settings.autoCards && App.addDayCards) { const n = App.addDayCards(day, parsed); if (n) App.toast(fa(n) + ' مورد به صف مرور اضافه شد'); }
+      }
+      App.save(); upd();
+    }
+    upd();
+    const tocBtn = h('button', { class: 'icon', 'aria-label': 'فهرست مطالب', onclick: () => toggleToc() }, '☰');
+    const menuBtn = h('button', { class: 'icon', 'aria-label': 'ابزارها', onclick: openMenu }, '⋯');
+    const bar = h('div', { class: 'rbar' },
+      h('a', { class: 'icon', href: '#/lib/' + course.id, 'aria-label': 'بازگشت' }, '›'),
+      h('div', { class: 'rtitle' }, h('span', { class: 'dn', style: 'background:' + course.c }, 'روز ' + fa(day)), h('span', { class: 't' }, meta.title || '')),
+      tocBtn, menuBtn);
+    const prog = h('div', { class: 'rprog' }, h('i'));
+    const body = h('article', { class: 'md' });
+    body.innerHTML = App.mdToHtml(md);
+
+    // سرتیترها: شناسه و دکمه‌ها
+    const heads = $$('h1,h2,h3,h4', body);
+    heads.forEach((hd, i) => {
+      hd.id = 'h' + i;
+      if (hd.tagName === 'H1') return;
+      const txt = hd.textContent.trim();
+      const starred = (App.S.marks[day] || []).includes(txt);
+      const act = h('span', { class: 'hact' },
+        h('button', { class: 'ha' + (starred ? ' on' : ''), title: 'افزودن به مرور', dataset: { a: 'star' } }, starred ? '★' : '☆'),
+        h('button', { class: 'ha', title: 'یادداشت', dataset: { a: 'note' } }, '✎'));
+      hd.append(act);
+    });
+    $$('table', body).forEach(t => { const w = h('div', { class: 'tw' }); t.replaceWith(w); w.append(t); });
+    decorateTags(body);
+    applyAnnotations(body, day);
+
+    body.addEventListener('click', ev => {
+      const b = ev.target.closest('button.ha');
+      if (b) {
+        const hd = b.closest('h1,h2,h3,h4'); const txt = hd.firstChild ? hd.textContent.replace(/[☆★✎]/g, '').trim() : '';
+        if (b.dataset.a === 'star') {
+          const arr = App.S.marks[day] || (App.S.marks[day] = []); const key = 's:' + day + ':' + txt;
+          const i = arr.indexOf(txt);
+          if (i >= 0) { arr.splice(i, 1); delete App.S.rev[key]; b.classList.remove('on'); b.textContent = '☆'; }
+          else { arr.push(txt); App.S.rev[key] = { t: 's', day, ref: txt, due: App.today(), step: -1, lapses: 0 }; b.classList.add('on'); b.textContent = '★'; App.toast('به صف مرور اضافه شد'); }
+          App.save();
+        } else {
+          const ann = { id: App.uid(), day, quote: txt, note: '', hl: false, ts: Date.now() };
+          App.S.ann.push(ann);
+          editNote(ann, body, day, () => App.view.day.refresh && App.view.day.refresh());
+        }
+        return;
+      }
+      const mk = ev.target.closest('mark.hl');
+      if (mk) { const a = App.S.ann.find(x => x.id === mk.dataset.ann); if (a) editNote(a, body, day, () => App.view.day.refresh && App.view.day.refresh()); }
+    });
+
+    // فهرست مطالب
+    const tocList = h('div', { class: 'toc-list' });
+    heads.filter(x => x.tagName !== 'H1').forEach(hd => {
+      const lvl = +hd.tagName[1];
+      if (lvl > 3) return;
+      const t = hd.textContent.replace(/[☆★✎]/g, '').trim();
+      tocList.append(h('a', { class: 'toc-i l' + lvl, href: 'javascript:void 0', onclick: () => { closeToc(); hd.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, t));
+    });
+    const toc = h('aside', { class: 'toc', id: 'toc' }, h('div', { class: 'toc-h' }, h('b', null, 'فهرست مطالب'), h('button', { class: 'x', onclick: closeToc }, '×')), tocList);
+    const tocBg = h('div', { class: 'toc-bg', onclick: closeToc });
+    function toggleToc() { toc.classList.toggle('on'); tocBg.classList.toggle('on'); }
+    function closeToc() { toc.classList.remove('on'); tocBg.classList.remove('on'); }
+
+    // پایین صفحه
+    const prev = App.days().filter(d => d < day).pop(), next = App.days().find(d => d > day);
+    const nt = parsed.counts.tests;
+    const foot = h('div', { class: 'rfoot' },
+      h('div', { class: 'row c' }, readBtn,
+        nt ? h('a', { class: 'btn', href: '#/quiz/day/' + day }, 'آزمون این روز · ' + fa(nt) + ' تست') : null,
+        parsed.written.length ? h('a', { class: 'btn', href: '#/write?day=' + day }, 'تمرین نوشتن · ' + fa(parsed.written.length)) : null),
+      h('div', { class: 'row sb' },
+        prev ? h('a', { class: 'btn ghost', href: '#/day/' + prev }, '→ روز ' + fa(prev)) : h('span'),
+        next ? h('a', { class: 'btn ghost', href: '#/day/' + next }, 'روز ' + fa(next) + ' ←') : h('span')));
+
+    function openMenu() {
+      const it = (txt, fn) => h('button', { class: 'menu-i', onclick: () => { closeSheet(); fn(); } }, txt);
+      const items = [
+        it('یادداشت‌ها و هایلایت‌های این روز (' + fa(App.S.ann.filter(a => a.day === day).length) + ')', () => { location.hash = '#/notes?day=' + day; }),
+        parsed.cards.length + parsed.golds.length ? it('افزودن فلش‌کارت‌ها و نکات این روز به مرور (' + fa(parsed.cards.length + parsed.golds.length) + ')', () => { const n = App.addDayCards(day, parsed, true); App.toast(n ? fa(n) + ' مورد اضافه شد' : 'همه قبلاً اضافه شده بود'); }) : null,
+        it('بزرگ‌تر کردن متن', () => { setFs(+1); }),
+        it('کوچک‌تر کردن متن', () => { setFs(-1); }),
+      ].filter(Boolean);
+      App.sheet('ابزارهای این روز', h('div', { class: 'menu' }, items));
+    }
+    function setFs(d) { const s = App.S.settings; s.fs = Math.max(13, Math.min(26, s.fs + d)); document.documentElement.style.setProperty('--fs', s.fs + 'px'); App.save(); }
+
+    // نوار انتخاب متن
+    const selBar = h('div', { class: 'selbar' },
+      h('button', { class: 'btn pri sm', onclick: () => addFromSel(false) }, 'هایلایت'),
+      h('button', { class: 'btn sm', onclick: () => addFromSel(true) }, 'یادداشت'));
+    function curSel() {
+      const s = window.getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return null;
+      const r = s.getRangeAt(0); if (!body.contains(r.commonAncestorContainer)) return null;
+      const t = s.toString().trim(); if (t.length < 2 || t.length > 400 || /\n/.test(t)) return null;
+      return t;
+    }
+    function onSel() { selBar.classList.toggle('on', !!curSel()); }
+    document.addEventListener('selectionchange', onSel);
+    function addFromSel(withNote) {
+      const t = curSel(); if (!t) { App.toast('فقط داخل یک پاراگراف انتخاب کن'); return; }
+      const ann = { id: App.uid(), day, quote: t, note: '', hl: true, ts: Date.now() };
+      const el2 = $$('p,li,td,th,h2,h3,h4,blockquote', body).find(e => e.textContent.includes(t));
+      if (!el2 || !wrapQuote(el2, t, ann)) { App.toast('این بخش قابل هایلایت نیست؛ داخل یک پاراگراف انتخاب کن'); return; }
+      App.S.ann.push(ann); App.save(); window.getSelection().removeAllRanges(); selBar.classList.remove('on');
+      if (withNote) editNote(ann, body, day, () => App.view.day.refresh && App.view.day.refresh());
+    }
+
+    // پیمایش ذخیره
+    let st = null;
+    function onScroll() {
+      const sc = document.documentElement; const max = sc.scrollHeight - innerHeight;
+      prog.firstChild.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
+      clearTimeout(st); st = setTimeout(() => { App.S.last = { day, y: Math.round(scrollY) }; App.save(); }, 600);
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+
+    el.append(bar, prog, tocBg, toc, body, foot, selBar);
+    App.view.day.refresh = () => { App.route(true); };
+
+    // رفتن به بخش یا جمله
+    const jump = q.get('j');
+    requestAnimationFrame(() => {
+      if (jump) {
+        const nj = window.Parser.norm(jump);
+        const cands = $$('p,li,td,th,h1,h2,h3,h4,blockquote', body);
+        const hit = cands.find(c => window.Parser.norm(c.textContent).includes(nj.slice(0, 60)));
+        if (hit) { hit.scrollIntoView({ block: 'center' }); hit.classList.add('flash'); setTimeout(() => hit.classList.remove('flash'), 2600); }
+      } else if (App.S.last && App.S.last.day === day && !q.get('top')) {
+        scrollTo(0, App.S.last.y || 0);
+      } else scrollTo(0, 0);
+      onScroll();
+    });
+    App.S.last = App.S.last && App.S.last.day === day ? App.S.last : { day, y: 0 };
+    return () => { removeEventListener('scroll', onScroll); document.removeEventListener('selectionchange', onSel); clearTimeout(st); };
+  };
+
+  /* ---------- فهرست یادداشت‌ها ---------- */
+  App.view.notes = async function (el, params) {
+    const q = new URLSearchParams(params.q || ''); const only = q.get('day') ? +q.get('day') : null;
+    const list = App.S.ann.filter(a => !only || a.day === only).sort((a, b) => a.day - b.day || a.ts - b.ts);
+    el.append(h('h1', { class: 'ph' }, 'یادداشت‌ها و هایلایت‌ها' + (only ? ' · روز ' + fa(only) : '')));
+    if (only) el.append(h('p', null, h('a', { href: '#/notes' }, 'نمایش همهٔ روزها')));
+    if (!list.length) { el.append(h('div', { class: 'empty' }, 'هنوز یادداشت یا هایلایتی نداری. هنگام خواندن، متن را انتخاب کن یا روی ✎ کنار تیتر بزن.')); return; }
+    let cur = null;
+    list.forEach(a => {
+      if (a.day !== cur) { cur = a.day; const m = App.metaOf(a.day) || {}; el.append(h('h3', { class: 'gh' }, h('a', { href: '#/day/' + a.day }, 'روز ' + fa(a.day) + ' · ' + (m.title || '')))); }
+      el.append(h('div', { class: 'card note' },
+        h('blockquote', { class: 'q' }, a.quote.length > 220 ? a.quote.slice(0, 220) + '…' : a.quote),
+        a.note ? h('p', { class: 'nt' }, a.note) : null,
+        h('div', { class: 'row' },
+          h('a', { class: 'btn sm', href: '#/day/' + a.day + '?j=' + encodeURIComponent(a.quote.slice(0, 80)) }, 'رفتن به متن'),
+          h('button', { class: 'btn sm', onclick: () => { const t = prompt('یادداشت', a.note || ''); if (t !== null) { a.note = t.trim(); App.save(); App.route(true); } } }, 'ویرایش'),
+          h('button', { class: 'btn sm', onclick: () => { if (confirm('حذف شود؟')) { delAnn(a.id); App.route(true); } } }, 'حذف'))));
+    });
+  };
+})();
