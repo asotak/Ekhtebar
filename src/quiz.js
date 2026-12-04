@@ -1,0 +1,310 @@
+/* quiz.js — آزمون تستی، دفتر اشتباهات و مرور فاصله‌دار */
+(function () {
+  'use strict';
+  const { h, $, $$, fa } = App;
+  const LETTER = ['الف', 'ب', 'ج', 'د'];
+  const STEPS = [1, 3, 7, 30, 60, 120];
+  App.STEPS = STEPS;
+
+  /* ================= مرور فاصله‌دار ================= */
+  App.addReview = function (key, item, due) {
+    if (App.S.rev[key]) return false;
+    App.S.rev[key] = Object.assign({ due: due || App.addDays(App.today(), 1), step: -1, lapses: 0 }, item);
+    return true;
+  };
+  App.addDayCards = function (day, parsed, now) {
+    let n = 0; const due = now ? App.today() : App.addDays(App.today(), 1);
+    parsed.cards.forEach((c, i) => { if (App.addReview('c:' + day + ':' + i, { t: 'c', day, ref: i }, due)) n++; });
+    parsed.golds.forEach((c, i) => { if (App.addReview('n:' + day + ':' + i, { t: 'n', day, ref: i }, due)) n++; });
+    if (n) App.save();
+    return n;
+  };
+  function rate(key, g) {
+    const it = App.S.rev[key]; if (!it) return;
+    const t = App.today();
+    if (g === 'again') { it.lapses = (it.lapses || 0) + 1; it.step = -1; it.relearn = true; it.due = t; }
+    else {
+      if (it.relearn) { it.relearn = false; it.step = 0; }
+      else it.step = Math.min(STEPS.length - 1, (it.step < 0 ? -1 : it.step) + (g === 'easy' ? 2 : 1));
+      if (it.step < 0) it.step = 0;
+      it.due = App.addDays(t, STEPS[it.step]);
+    }
+    App.bump('v'); App.save();
+  }
+  App.rateReview = rate;
+  function reviewedToday() { const a = App.S.act[App.today()]; return a ? (a.v || 0) : 0; }
+  App.dueList = function () {
+    if (App.S.holiday) return [];
+    const t = App.today();
+    return Object.keys(App.S.rev).filter(k => App.S.rev[k].due <= t).sort((a, b) => App.S.rev[a].due.localeCompare(App.S.rev[b].due));
+  };
+  App.dueCount = function () { return Math.min(App.dueList().length, Math.max(0, App.S.settings.cap - reviewedToday())); };
+  App.setHoliday = function (on) {
+    if (on && !App.S.holiday) { App.S.holiday = { start: App.today() }; }
+    else if (!on && App.S.holiday) {
+      const sh = Math.max(0, App.diffDays(App.S.holiday.start, App.today()));
+      if (sh) Object.values(App.S.rev).forEach(it => { it.due = App.addDays(it.due, sh); });
+      App.S.holiday = null;
+    }
+    App.save();
+  };
+
+  App.view.review = async function (el) {
+    const all = Object.keys(App.S.rev).length; const due = App.dueList(); const cap = App.S.settings.cap;
+    const avail = Math.max(0, cap - reviewedToday());
+    const n = Math.min(due.length, avail);
+    el.append(h('h1', { class: 'ph' }, 'مرور'));
+    const hol = App.S.holiday;
+    el.append(h('div', { class: 'card big' },
+      hol ? h('div', null, h('b', null, 'حالت تعطیلی روشن است'), h('p', { class: 'mut' }, 'از ' + App.jal(hol.start, true) + '. هنگام خاموش کردن، موعد همهٔ موارد به‌اندازهٔ روزهای تعطیلی جلو می‌رود تا چیزی انباشته نشود.'),
+        h('button', { class: 'btn pri', onclick: () => { App.setHoliday(false); App.route(true); } }, 'پایان تعطیلی'))
+        : h('div', null,
+          h('div', { class: 'stat' }, h('b', null, fa(n)), h('span', null, 'مورد برای امروز')),
+          h('p', { class: 'mut' }, 'سقف روزانه ' + fa(cap) + ' · امروز مرور شده ' + fa(reviewedToday()) + ' · موعدگذشتهٔ کل ' + fa(due.length) + ' · کل صف ' + fa(all)),
+          n ? h('button', { class: 'btn pri lg', onclick: () => runReview(el, due.slice(0, n)) }, 'شروع مرور') : h('p', null, all ? 'برای امروز کاری نمانده است.' : 'صف مرور خالی است. با علامت‌گذاری «خوانده شد» یا پاسخ غلط به تست‌ها، موارد خودکار اضافه می‌شوند.'),
+          h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: () => { App.setHoliday(true); App.route(true); } }, 'حالت تعطیلی')))));
+    // پیش‌بینی ۷ روز آینده
+    const fc = []; for (let i = 0; i < 7; i++) { const d = App.addDays(App.today(), i); fc.push(Object.values(App.S.rev).filter(x => i === 0 ? x.due <= d : x.due === d).length); }
+    const mx = Math.max(1, ...fc);
+    el.append(h('div', { class: 'card' }, h('b', null, 'بار مرور هفتهٔ آینده'),
+      h('div', { class: 'bars' }, fc.map((v, i) => h('div', { class: 'bar' }, h('i', { style: 'height:' + Math.round(v / mx * 70) + 'px' }), h('span', null, fa(v)), h('small', null, i === 0 ? 'امروز' : i === 1 ? 'فردا' : fa(i)))))));
+    const types = { c: 'فلش‌کارت', n: 'نکتهٔ طلایی', q: 'تست اشتباه', s: 'بخش علامت‌خورده', w: 'نوشتن' };
+    const cnt = {}; Object.values(App.S.rev).forEach(x => cnt[x.t] = (cnt[x.t] || 0) + 1);
+    if (all) el.append(h('p', { class: 'mut' }, 'ترکیب صف: ' + Object.keys(cnt).map(k => types[k] + ' ' + fa(cnt[k])).join(' · ')));
+  };
+
+  async function runReview(el, keys) {
+    let queue = keys.slice(); const again = {}; let done = 0; const total = keys.length;
+    const root = $('#view');
+    async function step() {
+      root.innerHTML = '';
+      if (!queue.length) {
+        root.append(h('div', { class: 'card big c' }, h('div', { class: 'stat' }, h('b', null, '✓'), h('span', null, 'مرور امروز تمام شد')), h('p', { class: 'mut' }, fa(done) + ' مورد مرور شد.'), h('a', { class: 'btn pri', href: '#/' }, 'خانه')));
+        return;
+      }
+      const key = queue[0]; const it = App.S.rev[key];
+      if (!it) { queue.shift(); return step(); }
+      const head = h('div', { class: 'rv-h' }, h('span', null, fa(done + 1) + ' از ' + fa(total)), h('a', { href: '#/review', class: 'x' }, 'خروج'));
+      const card = h('div', { class: 'card rv' });
+      root.append(head, h('div', { class: 'progress' }, h('i', { style: 'width:' + Math.round(done / total * 100) + '%' })), card);
+      const m = App.metaOf(it.day) || {};
+      const src = h('div', { class: 'src' }, h('a', { href: '#/day/' + it.day }, 'روز ' + fa(it.day) + ' · ' + (m.title || '')));
+      const btns = (extra) => h('div', { class: 'row rate' },
+        h('button', { class: 'btn bad', onclick: () => grade('again') }, 'دوباره'),
+        h('button', { class: 'btn pri', onclick: () => grade('good') }, 'خوب'),
+        h('button', { class: 'btn good', onclick: () => grade('easy') }, 'آسان'));
+      function grade(g) {
+        rate(key, g);
+        queue.shift();
+        if (g === 'again') { again[key] = (again[key] || 0) + 1; if (again[key] <= 2) queue.push(key); }
+        else done++;
+        if (g === 'again' && again[key] > 2) done++;
+        step();
+      }
+      if (it.t === 'c' || it.t === 'n') {
+        const p = await App.getParsed(it.day);
+        const c = it.t === 'c' ? p.cards[it.ref] : { front: p.golds[it.ref], back: '' };
+        if (!c) { delete App.S.rev[key]; queue.shift(); return step(); }
+        if (it.t === 'n') {
+          card.append(h('div', { class: 'tag' }, 'نکتهٔ طلایی'), h('div', { class: 'front' }, c.front), src, h('p', { class: 'mut' }, 'آیا این نکته را کامل می‌دانی؟'), btns());
+        } else {
+          const back = h('div', { class: 'back' });
+          const show = h('button', { class: 'btn pri lg', onclick: () => { show.replaceWith(back); back.append(c.back ? h('div', null, c.back) : h('p', { class: 'mut' }, 'برای این کارت پاسخ نوشته نشده است. پاسخ را در ذهنت بگو و برای بررسی، متن همین روز را باز کن.'), src, btns()); } }, 'نمایش پاسخ');
+          card.append(h('div', { class: 'tag' }, 'فلش‌کارت'), h('div', { class: 'front' }, c.front), show);
+        }
+      } else if (it.t === 'q') {
+        const p = await App.getParsed(it.day); const t = p.tests.find(x => x.id === it.ref);
+        if (!t) { delete App.S.rev[key]; queue.shift(); return step(); }
+        card.append(h('div', { class: 'tag' }, 'تست اشتباه'), h('div', { class: 'front' }, t.q));
+        let answered = false; const box = h('div', { class: 'opts' });
+        t.opts.forEach((o, i) => box.append(h('button', { class: 'opt', onclick: ev => {
+          if (answered) return; answered = true;
+          $$('.opt', box).forEach((b, j) => { b.disabled = true; if (j + 1 === t.ans) b.classList.add('ok'); });
+          if (i + 1 !== t.ans) ev.currentTarget.classList.add('no');
+          card.append(t.expl ? h('p', { class: 'expl' }, t.expl) : null, src, btns());
+          const rr = recordAttempt(it.day, t, i + 1, false, true);
+        } }, h('b', null, LETTER[i]), h('span', null, o))));
+        card.append(box);
+      } else {
+        const lnk = it.t === 'w' ? '#/write/item/' + encodeURIComponent(it.ref) : '#/day/' + it.day + '?j=' + encodeURIComponent(it.ref);
+        card.append(h('div', { class: 'tag' }, it.t === 'w' ? 'تمرین نوشتن' : 'بخش علامت‌خورده'), h('div', { class: 'front' }, it.t === 'w' ? ((await writtenTitle(it.ref)) || it.ref) : it.ref), src,
+          h('p', { class: 'mut' }, 'اول از حفظ بگو یا بنویس، بعد متن را ببین.'), h('a', { class: 'btn', href: lnk, target: '_blank' }, 'باز کردن'), btns());
+      }
+    }
+    step();
+  }
+  async function writtenTitle(id) { const day = +id.split(':')[0]; const p = await App.getParsed(day); const w = p.written.find(x => x.id === id); return w ? w.title : ''; }
+
+  /* ================= ثبت پاسخ ================= */
+  function refsOf(t) {
+    const s = window.Parser.digits(t.q + ' ' + (t.expl || '')); const set = new Set(); let m;
+    const re = /ماده\s*(\d{1,4})/g; while ((m = re.exec(s))) set.add(m[1]);
+    const e = window.Parser.digits(t.expl || '');
+    if (/^[\d\s و،\-–]+$/.test(e)) (e.match(/\d{1,4}/g) || []).forEach(x => set.add(x));
+    return Array.from(set).slice(0, 4);
+  }
+  function recordAttempt(day, t, chosen, hes, fromReview) {
+    const A = App.S.att[day] || (App.S.att[day] = {});
+    const ok = chosen === t.ans; let r = A[t.id];
+    if (!r) r = A[t.id] = { f: { c: ok ? 1 : 0, ts: Date.now(), h: hes ? 1 : 0 }, n: 0, w: 0, s: 0, refs: refsOf(t) };
+    r.n++; if (ok) r.s++; else { r.w++; r.s = 0; }
+    if (!fromReview) App.bump('q');
+    const key = 'q:' + day + ':' + t.id;
+    if (!ok) { const it = App.S.rev[key]; if (it) { it.step = -1; it.relearn = true; it.due = App.addDays(App.today(), 1); it.lapses = (it.lapses || 0) + 1; } else App.addReview(key, { t: 'q', day, ref: t.id }); }
+    else if (hes) App.addReview(key, { t: 'q', day, ref: t.id, step: 0 }, App.addDays(App.today(), 3));
+    App.save(); return ok;
+  }
+  App.recordAttempt = recordAttempt;
+
+  /* ================= جمع‌آوری سؤال‌ها ================= */
+  async function questionsOf(day) {
+    const p = await App.getParsed(day);
+    return p.tests.filter(t => t.ans).map(t => Object.assign({ day }, t));
+  }
+  const accOf = day => {
+    const A = App.S.att[day] || {}; const ids = Object.keys(A);
+    if (!ids.length) return null; const ok = ids.filter(i => A[i].f.c).length;
+    return { n: ids.length, ok, pct: Math.round(ok / ids.length * 100) };
+  };
+  App.accOf = accOf;
+
+  /* ================= آزمون یک روز ================= */
+  App.view.quizDay = async function (el, params) {
+    const day = +params[0]; const qs = await questionsOf(day); const m = App.metaOf(day) || {};
+    el.append(h('h1', { class: 'ph' }, 'آزمون روز ' + fa(day)), h('p', { class: 'mut' }, m.title || ''));
+    if (!qs.length) { el.append(h('div', { class: 'empty' }, 'برای این روز تستی شناسایی نشد.', h('a', { href: '#/day/' + day }, ' بازگشت به درس'))); return; }
+    const a = accOf(day);
+    configPanel(el, { qs, title: 'روز ' + fa(day), minutes: Math.max(5, Math.round(qs.length * 1.25)), info: a ? 'دفعهٔ اول: ' + fa(a.ok) + ' درست از ' + fa(a.n) + ' · ' + fa(a.pct) + '٪' : 'هنوز به این آزمون پاسخ نداده‌ای.' });
+  };
+  function configPanel(el, cfg) {
+    let mode = 'practice'; let min = cfg.minutes; let shuffle = false;
+    const mBox = h('div', { class: 'seg' });
+    const mk = (id, lab) => h('button', { class: 'segb' + (mode === id ? ' on' : ''), onclick: ev => { mode = id; $$('.segb', mBox).forEach(b => b.classList.remove('on')); ev.currentTarget.classList.add('on'); timeRow.style.display = id === 'exam' ? '' : 'none'; } }, lab);
+    mBox.append(mk('practice', 'تمرین با پاسخ فوری'), mk('exam', 'آزمون زمان‌دار'));
+    const mi = h('input', { type: 'number', min: 1, max: 180, value: min, oninput: () => { min = +mi.value || 1; } });
+    const timeRow = h('label', { class: 'fld', style: 'display:none' }, 'مدت (دقیقه)', mi);
+    const sh = h('label', { class: 'chk' }, h('input', { type: 'checkbox', onchange: ev => { shuffle = ev.target.checked; } }), ' ترتیب سؤال‌ها تصادفی');
+    el.append(h('div', { class: 'card' }, h('p', null, h('b', null, fa(cfg.qs.length) + ' سؤال'), ' · ', cfg.info || ''), mBox, timeRow, sh,
+      h('button', { class: 'btn pri lg', onclick: () => { let q = cfg.qs.slice(); if (shuffle) q.sort(() => Math.random() - 0.5); el.innerHTML = ''; runQuiz(el, q, { mode, minutes: min, title: cfg.title }); } }, 'شروع')));
+  }
+
+  /* ================= آزمون ترکیبی ================= */
+  App.view.tests = async function (el) {
+    el.append(h('h1', { class: 'ph' }, 'آزمون‌ها'));
+    const days = App.days();
+    const wrongN = wrongList().length;
+    const cSel = h('select', null, h('option', { value: '' }, 'همهٔ دروس'), App.COURSES.filter(c => days.some(d => App.courseOf(d) === c.id)).map(c => h('option', { value: c.id }, c.name)));
+    const from = h('input', { type: 'number', min: 1, value: days[0] }), to = h('input', { type: 'number', min: 1, value: days[days.length - 1] });
+    const src = h('select', null, h('option', { value: 'all' }, 'همهٔ تست‌ها'), h('option', { value: 'new' }, 'فقط پاسخ‌نداده‌ها'), h('option', { value: 'wrong' }, 'فقط اشتباه‌ها (' + fa(wrongN) + ')'));
+    const cnt = h('input', { type: 'number', min: 5, max: 200, value: 30 });
+    const mode = h('select', null, h('option', { value: 'practice' }, 'تمرین با پاسخ فوری'), h('option', { value: 'exam' }, 'آزمون زمان‌دار'));
+    const mins = h('input', { type: 'number', min: 1, max: 240, value: 40 });
+    cnt.oninput = () => { mins.value = Math.max(5, Math.round((+cnt.value || 0) * 1.25)); };
+    el.append(h('div', { class: 'card' },
+      h('label', { class: 'fld' }, 'درس', cSel),
+      h('div', { class: 'two' }, h('label', { class: 'fld' }, 'از روز', from), h('label', { class: 'fld' }, 'تا روز', to)),
+      h('label', { class: 'fld' }, 'منبع', src),
+      h('label', { class: 'fld' }, 'تعداد سؤال', cnt),
+      h('label', { class: 'fld' }, 'نوع', mode),
+      h('label', { class: 'fld' }, 'مدت برای آزمون زمان‌دار (دقیقه)', mins),
+      h('button', { class: 'btn pri lg', onclick: async () => {
+        const ds = days.filter(d => d >= +from.value && d <= +to.value && (!cSel.value || App.courseOf(d) === cSel.value));
+        if (!ds.length) { App.toast('روزی در این بازه نیست'); return; }
+        const lo = h('div', { class: 'loading' }, 'در حال آماده‌سازی…'); el.append(lo);
+        let qs = []; for (const d of ds) qs = qs.concat(await questionsOf(d));
+        if (src.value === 'new') qs = qs.filter(q => !(App.S.att[q.day] && App.S.att[q.day][q.id]));
+        if (src.value === 'wrong') qs = qs.filter(q => { const r = App.S.att[q.day] && App.S.att[q.day][q.id]; return r && r.w > 0 && r.s < 2; });
+        qs.sort(() => Math.random() - 0.5); qs = qs.slice(0, Math.max(1, +cnt.value || 30));
+        if (!qs.length) { lo.remove(); App.toast('سؤالی با این شرایط پیدا نشد'); return; }
+        el.innerHTML = ''; runQuiz(el, qs, { mode: mode.value, minutes: +mins.value || 30, title: 'آزمون ترکیبی' });
+      } }, 'شروع')));
+    // دفتر اشتباهات
+    const wl = wrongList();
+    el.append(h('h2', { class: 'gh' }, 'دفتر اشتباهات'));
+    if (!wl.length) el.append(h('p', { class: 'mut' }, 'اشتباه فعالی نداری. تستی که غلط بزنی تا دو بار پشت‌سرهم درست نزنی در این دفتر می‌ماند.'));
+    else {
+      el.append(h('button', { class: 'btn', onclick: async () => { const qs = []; for (const w of wl) { const p = await App.getParsed(w.day); const t = p.tests.find(x => x.id === w.id); if (t) qs.push(Object.assign({ day: w.day }, t)); } el.innerHTML = ''; runQuiz(el, qs.sort(() => Math.random() - 0.5), { mode: 'practice', title: 'دفتر اشتباهات' }); } }, 'حل همهٔ اشتباه‌ها · ' + fa(wl.length)));
+      const byDay = {}; wl.forEach(w => (byDay[w.day] = byDay[w.day] || []).push(w));
+      Object.keys(byDay).sort((a, b) => a - b).forEach(d => {
+        const m = App.metaOf(+d) || {};
+        el.append(h('div', { class: 'card sm' }, h('div', { class: 'rowline' }, h('a', { href: '#/day/' + d }, 'روز ' + fa(d) + ' · ' + (m.title || '')), h('span', { class: 'badge bad' }, fa(byDay[d].length) + ' اشتباه')),
+          h('div', { class: 'mut' }, 'تست‌های ' + byDay[d].map(w => fa(w.id.replace('x', '·'))).join('، ')),
+          h('a', { class: 'btn sm', href: '#/quiz/day/' + d }, 'آزمون این روز')));
+      });
+    }
+  };
+  function wrongList() {
+    const out = [];
+    Object.keys(App.S.att).forEach(d => { const A = App.S.att[d]; Object.keys(A).forEach(id => { const r = A[id]; if (r.w > 0 && r.s < 2) out.push({ day: +d, id, r }); }); });
+    return out;
+  }
+  App.wrongList = wrongList;
+
+  /* ================= اجرای آزمون ================= */
+  function runQuiz(el, qs, cfg) {
+    const exam = cfg.mode === 'exam';
+    let i = 0; const ans = new Array(qs.length).fill(0); const hes = new Array(qs.length).fill(false); const locked = new Array(qs.length).fill(false);
+    let left = (cfg.minutes || 30) * 60; let tm = null; let finished = false;
+    const timer = h('span', { class: 'timer' });
+    const fmt = s => fa(String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'));
+    if (exam) { timer.textContent = fmt(left); tm = setInterval(() => { left--; timer.textContent = fmt(left); if (left <= 0) finish(); }, 1000); App.cleanup = () => clearInterval(tm); }
+    const top = h('div', { class: 'qtop' }, h('b', null, cfg.title || 'آزمون'), exam ? timer : null, h('button', { class: 'btn sm', onclick: () => { if (!exam || confirm('آزمون همین‌جا تمام شود؟')) finish(); } }, exam ? 'پایان آزمون' : 'پایان'));
+    const bar = h('div', { class: 'progress' }, h('i'));
+    const area = h('div');
+    el.append(top, bar, area);
+    function draw() {
+      area.innerHTML = ''; const q = qs[i];
+      bar.firstChild.style.width = Math.round((i + 1) / qs.length * 100) + '%';
+      const card = h('div', { class: 'card q' });
+      const m = App.metaOf(q.day) || {};
+      card.append(h('div', { class: 'qn' }, 'سؤال ' + fa(i + 1) + ' از ' + fa(qs.length), h('span', { class: 'mut' }, ' · روز ' + fa(q.day))), h('div', { class: 'front' }, q.q));
+      const hesChk = h('label', { class: 'chk hes' }, h('input', { type: 'checkbox', checked: hes[i] ? true : null, disabled: locked[i] ? true : null, onchange: ev => { hes[i] = ev.target.checked; } }), ' مطمئن نیستم');
+      card.append(hesChk);
+      const box = h('div', { class: 'opts' });
+      q.opts.forEach((o, k) => {
+        const b = h('button', { class: 'opt' + (ans[i] === k + 1 ? ' sel' : ''), onclick: () => choose(k + 1) }, h('b', null, LETTER[k]), h('span', null, o));
+        box.append(b);
+      });
+      card.append(box);
+      if (!exam && locked[i]) {
+        $$('.opt', box).forEach((b, k) => { b.disabled = true; b.classList.remove('sel'); if (k + 1 === q.ans) b.classList.add('ok'); else if (k + 1 === ans[i]) b.classList.add('no'); });
+        card.append(h('div', { class: 'fb ' + (ans[i] === q.ans ? 'ok' : 'no') }, ans[i] === q.ans ? 'درست ✓' : 'نادرست؛ پاسخ درست: ' + LETTER[q.ans - 1]), q.expl ? h('p', { class: 'expl' }, q.expl) : null,
+          h('a', { class: 'mut', href: '#/day/' + q.day, target: '_blank' }, 'باز کردن درس روز ' + fa(q.day) + (m.title ? ' · ' + m.title : '')));
+      }
+      const nav = h('div', { class: 'row sb' },
+        h('button', { class: 'btn ghost', disabled: i === 0 ? true : null, onclick: () => { i--; draw(); } }, '→ قبلی'),
+        i === qs.length - 1 ? h('button', { class: 'btn pri', onclick: () => { if (!exam && locked[i]) finish(); else if (exam) finish(true); else App.toast('اول پاسخ بده'); } }, 'پایان') : h('button', { class: 'btn pri', onclick: () => { if (!exam && !locked[i]) { App.toast('اول پاسخ بده'); return; } i++; draw(); } }, 'بعدی ←'));
+      area.append(card, nav);
+      if (exam) {
+        const pal = h('div', { class: 'pal' }); qs.forEach((_, k) => pal.append(h('button', { class: 'pb' + (ans[k] ? ' dn' : '') + (k === i ? ' cur' : ''), onclick: () => { i = k; draw(); } }, fa(k + 1))));
+        area.append(pal);
+      }
+    }
+    function choose(k) {
+      if (locked[i] || finished) return;
+      ans[i] = k;
+      if (!exam) { locked[i] = true; recordAttempt(qs[i].day, qs[i], k, hes[i]); }
+      draw();
+    }
+    function finish(ask) {
+      if (finished) return;
+      if (ask && exam) { const un = ans.filter(a => !a).length; if (un && !confirm(fa(un) + ' سؤال بی‌پاسخ مانده. تمام شود؟')) return; }
+      finished = true; clearInterval(tm); App.cleanup = null;
+      if (exam) qs.forEach((q, k) => { if (ans[k]) recordAttempt(q.day, q, ans[k], hes[k]); });
+      const answered = ans.filter(Boolean).length; const ok = qs.filter((q, k) => ans[k] === q.ans).length;
+      const wrong = qs.map((q, k) => ({ q, k })).filter(x => ans[x.k] !== x.q.ans);
+      el.innerHTML = '';
+      el.append(h('h1', { class: 'ph' }, 'نتیجه'), h('div', { class: 'card big c' }, h('div', { class: 'stat' }, h('b', null, fa(ok) + ' / ' + fa(qs.length)), h('span', null, fa(qs.length ? Math.round(ok / qs.length * 100) : 0) + '٪ درست')),
+        h('p', { class: 'mut' }, 'پاسخ‌داده‌شده ' + fa(answered) + (exam ? ' · زمان مصرف‌شده ' + fmt((cfg.minutes || 30) * 60 - Math.max(0, left)) : ''))),
+        h('div', { class: 'row c' }, wrong.length ? h('button', { class: 'btn pri', onclick: () => { el.innerHTML = ''; runQuiz(el, wrong.map(x => x.q), { mode: 'practice', title: 'مرور اشتباه‌های همین آزمون' }); } }, 'حل دوبارهٔ اشتباه‌ها · ' + fa(wrong.length)) : null, h('a', { class: 'btn', href: '#/tests' }, 'آزمون‌ها'), h('a', { class: 'btn', href: '#/' }, 'خانه')));
+      if (wrong.length) {
+        el.append(h('h2', { class: 'gh' }, 'اشتباه‌ها و بی‌پاسخ‌ها'));
+        wrong.forEach(({ q, k }) => el.append(h('div', { class: 'card sm' }, h('div', { class: 'front' }, q.q),
+          h('p', null, ans[k] ? 'پاسخ تو: ' + LETTER[ans[k] - 1] + ') ' + q.opts[ans[k] - 1] : 'بی‌پاسخ'), h('p', { class: 'okt' }, 'پاسخ درست: ' + LETTER[q.ans - 1] + ') ' + q.opts[q.ans - 1]),
+          q.expl ? h('p', { class: 'expl' }, q.expl) : null, h('a', { class: 'mut', href: '#/day/' + q.day }, 'روز ' + fa(q.day)))));
+      }
+    }
+    draw();
+  }
+  App.runQuiz = runQuiz;
+})();
