@@ -145,7 +145,6 @@
           h('p', { class: 'mut' }, 'محدودهٔ پیش‌بینی‌شده: روز ' + fa(c.from) + ' تا ' + fa(c.to) + '. هنوز محتوایی برای این درس وارد نشده است؛ روزهای جدید پس از ورود، به‌صورت خودکار در همین درس قرار می‌گیرند.')));
         return;
       }
-      const total = ds.reduce((n, d) => n + ((App.metaOf(d) || {}).counts || {}).tests || 0, 0);
       const read = ds.filter(d => App.S.read[d]).length;
       box.append(h('div', { class: 'row sb' },
         h('h2', { class: 'gh' }, h('span', { class: 'dot', style: 'background:' + c.c }), c.name,
