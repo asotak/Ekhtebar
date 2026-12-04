@@ -25,6 +25,7 @@
       let r;
       if (name === 'home') r = await home(el);
       else if (name === 'lib') r = await library(el, params);
+      else if (name === 'topics') r = await topics(el, params);
       else if (name === 'day') r = await App.view.day(el, params);
       else if (name === 'quiz') r = await App.view.quizDay(el, params.slice(1));
       else if (name === 'tests') r = await App.view.tests(el);
@@ -45,7 +46,7 @@
     if (name !== 'day') scrollTo(0, keepScroll ? y : 0);
     updBadge();
   };
-  function navOf(n) { return ({ home: 'home', lib: 'lib', day: 'lib', review: 'review', tests: 'tests', quiz: 'tests' })[n] || 'more'; }
+  function navOf(n) { return ({ home: 'home', lib: 'lib', topics: 'lib', day: 'lib', review: 'review', tests: 'tests', quiz: 'tests' })[n] || 'more'; }
   function updBadge() {
     const n = App.dueCount(); const b = $('#nav a[data-n=review] .nb');
     if (b) { b.textContent = n ? fa(n > 99 ? '99+' : n) : ''; b.style.display = n ? '' : 'none'; }
@@ -123,6 +124,50 @@
     flt.addEventListener('input', draw); draw();
   }
 
+  /* ---------- مطالعهٔ موضوعی ---------- */
+  async function topics(el, params) {
+    const cid = params[0]; const days = App.days();
+    const courses = App.COURSES.filter(c => days.some(d => App.courseOf(d) === c.id) || c.from > 0);
+    el.append(h('h1', { class: 'ph' }, 'مطالعهٔ موضوعی'),
+      h('p', { class: 'mut' }, 'هر درس را مستقل دنبال کن؛ هر مبحث روزانه هم صفحهٔ مطالعه و آزمون جداگانه دارد.'));
+    const chips = h('div', { class: 'chips' },
+      h('a', { class: 'chip' + (!cid ? ' on' : ''), href: '#/topics' }, 'همهٔ دروس'));
+    courses.forEach(c => chips.append(h('a', {
+      class: 'chip' + (cid === c.id ? ' on' : ''), href: '#/topics/' + c.id
+    }, c.name)));
+    el.append(chips);
+    const box = h('div'); el.append(box);
+    courses.filter(c => !cid || c.id === cid).forEach(c => {
+      const ds = days.filter(d => App.courseOf(d) === c.id);
+      if (!ds.length) {
+        if (c.from > 0) box.append(h('div', { class: 'card' },
+          h('b', null, c.name),
+          h('p', { class: 'mut' }, 'محدودهٔ پیش‌بینی‌شده: روز ' + fa(c.from) + ' تا ' + fa(c.to) + '. هنوز محتوایی برای این درس وارد نشده است؛ روزهای جدید پس از ورود، به‌صورت خودکار در همین درس قرار می‌گیرند.')));
+        return;
+      }
+      const total = ds.reduce((n, d) => n + ((App.metaOf(d) || {}).counts || {}).tests || 0, 0);
+      const read = ds.filter(d => App.S.read[d]).length;
+      box.append(h('div', { class: 'row sb' },
+        h('h2', { class: 'gh' }, h('span', { class: 'dot', style: 'background:' + c.c }), c.name,
+          h('span', { class: 'mut' }, ' · ' + fa(read) + '/' + fa(ds.length))),
+        h('a', { class: 'btn sm', href: '#/tests?course=' + encodeURIComponent(c.id) }, 'آزمون موضوعی')));
+      ds.forEach(d => {
+        const m = App.metaOf(d) || {}; const a = App.accOf(d);
+        const info = [m.counts && m.counts.tests ? fa(m.counts.tests) + ' تست' : 'بدون تست',
+          m.counts && (m.counts.cards + m.counts.golds) ? fa(m.counts.cards + m.counts.golds) + ' کارت' : '',
+          m.written && m.written.length ? fa(m.written.length) + ' تمرین' : ''].filter(Boolean).join(' · ');
+        box.append(h('div', { class: 'li big' },
+          h('a', { class: 'lt', href: '#/day/' + d, style: 'text-decoration:none' },
+            h('b', null, 'روز ' + fa(d) + ' · ' + (m.title || '')),
+            h('small', null, info)),
+          h('span', { class: 'dbadges' },
+            a ? h('span', { class: 'badge ' + (a.pct < 50 ? 'bad' : a.pct < 75 ? 'mid' : 'ok') }, fa(a.pct) + '٪') : null,
+            h('a', { class: 'btn sm', href: '#/quiz/day/' + d }, 'آزمون'))));
+      });
+    });
+    if (!box.children.length) box.append(h('div', { class: 'empty' }, 'برای این درس هنوز مبحثی ثبت نشده است.'));
+  }
+
   /* ---------- جست‌وجو ---------- */
   async function search(el, params) {
     const q0 = new URLSearchParams(params.q || '');
@@ -152,7 +197,8 @@
   async function more(el) {
     el.append(h('h1', { class: 'ph' }, 'بیشتر'));
     const it = (href, t, d) => h('a', { class: 'li big', href }, h('span', { class: 'lt' }, h('b', null, t), h('small', null, d)));
-    el.append(it('#/write', 'تمرین نوشتن', 'پرونده‌ها و سؤال‌های واقعی، با ساعت‌شمار و پاسخ نمونه'),
+    el.append(it('#/topics', 'مطالعه موضوعی', 'مطالعهٔ مستقل هر درس و آزمون هر مبحث'),
+      it('#/write', 'تمرین نوشتن', 'پرونده‌ها و سؤال‌های واقعی، با ساعت‌شمار و پاسخ نمونه'),
       it('#/stats', 'آمار', 'درصد درستی، ضعیف‌ترین روزها و مواد'),
       it('#/final', 'مرور نهایی', 'اشتباه‌ها، مطالب تأییدنشده و بخش‌های علامت‌خورده'),
       it('#/notes', 'یادداشت‌ها', 'همهٔ هایلایت‌ها و یادداشت‌ها'),
