@@ -189,12 +189,22 @@
   }
 
   /* ================= آزمون ترکیبی ================= */
-  App.view.tests = async function (el) {
+  App.view.tests = async function (el, params) {
+    const query = new URLSearchParams((params && params.q) || '');
     el.append(h('h1', { class: 'ph' }, 'آزمون‌ها'));
     const days = App.days();
     const wrongN = wrongList().length;
     const cSel = h('select', null, h('option', { value: '' }, 'همهٔ دروس'), App.COURSES.filter(c => days.some(d => App.courseOf(d) === c.id)).map(c => h('option', { value: c.id }, c.name)));
     const from = h('input', { type: 'number', min: 1, value: days[0] }), to = h('input', { type: 'number', min: 1, value: days[days.length - 1] });
+    if (query.get('course')) {
+      cSel.value = query.get('course');
+      const selectedDays = days.filter(d => App.courseOf(d) === cSel.value);
+      if (selectedDays.length) { from.value = selectedDays[0]; to.value = selectedDays[selectedDays.length - 1]; }
+    }
+    cSel.addEventListener('change', () => {
+      const selectedDays = cSel.value ? days.filter(d => App.courseOf(d) === cSel.value) : days;
+      if (selectedDays.length) { from.value = selectedDays[0]; to.value = selectedDays[selectedDays.length - 1]; }
+    });
     const src = h('select', null, h('option', { value: 'all' }, 'همهٔ تست‌ها'), h('option', { value: 'new' }, 'فقط پاسخ‌نداده‌ها'), h('option', { value: 'wrong' }, 'فقط اشتباه‌ها (' + fa(wrongN) + ')'));
     const cnt = h('input', { type: 'number', min: 5, max: 200, value: 30 });
     const mode = h('select', null, h('option', { value: 'practice' }, 'تمرین با پاسخ فوری'), h('option', { value: 'exam' }, 'آزمون زمان‌دار'));
@@ -216,7 +226,7 @@
         if (src.value === 'wrong') qs = qs.filter(q => { const r = App.S.att[q.day] && App.S.att[q.day][q.id]; return r && r.w > 0 && r.s < 2; });
         qs.sort(() => Math.random() - 0.5); qs = qs.slice(0, Math.max(1, +cnt.value || 30));
         if (!qs.length) { lo.remove(); App.toast('سؤالی با این شرایط پیدا نشد'); return; }
-        el.innerHTML = ''; runQuiz(el, qs, { mode: mode.value, minutes: +mins.value || 30, title: 'آزمون ترکیبی' });
+        el.innerHTML = ''; runQuiz(el, qs, { mode: mode.value, minutes: +mins.value || 30, title: cSel.value ? 'آزمون موضوعی · ' + App.course(cSel.value).name : 'آزمون ترکیبی' });
       } }, 'شروع')));
     // دفتر اشتباهات
     const wl = wrongList();
