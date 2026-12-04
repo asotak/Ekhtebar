@@ -1,0 +1,46 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+global.Parser = require('../src/parser.js');
+require('../src/topics.js');
+
+test('stable question identifiers are deterministic and versioned', () => {
+  const q = { q: 'متن سؤال', opts: ['گزینه الف', 'گزینه ب', 'گزینه ج', 'گزینه د'] };
+  const a = Parser.stableQuestionId(1, q, 1);
+  assert.equal(a, Parser.stableQuestionId(1, q, 1));
+  assert.match(a, /^qv1-001-/);
+  assert.notEqual(a, Parser.stableQuestionId(2, q, 1));
+  assert.notEqual(a, Parser.stableQuestionId(1, { ...q, q: 'متن تغییر یافته' }, 1));
+  assert.notEqual(a, Parser.stableQuestionId(1, q, 2));
+});
+
+test('parseDay keeps legacy IDs and adds stable IDs without replacing them', () => {
+  const md = [
+    '# روز ۱ — آزمون',
+    '**سؤال 1** متن اول؟',
+    'الف) یک', 'ب) دو', 'ج) سه', 'د) چهار',
+    '**سؤال 2** متن دوم؟',
+    'الف) یک', 'ب) دو', 'ج) سه', 'د) چهار',
+    '**سؤال 3** متن سوم؟',
+    'الف) یک', 'ب) دو', 'ج) سه', 'د) چهار',
+    '**سؤال 4** متن چهارم؟',
+    'الف) یک', 'ب) دو', 'ج) سه', 'د) چهار'
+  ].join('\n');
+  const parsed = Parser.parseDay(md, 1);
+  assert.deepEqual(parsed.tests.map(q => q.id), ['1', '2', '3', '4']);
+  assert.ok(parsed.tests.every(q => q.legacyId === q.id && /^qv1-001-/.test(q.stableId)));
+  assert.equal(new Set(parsed.tests.map(q => q.stableId)).size, parsed.tests.length);
+});
+
+test('topic manifest validator and heading resolver reject broken references', () => {
+  const manifest = { schemaVersion: 1, topics: [{
+    id: 'civil.persons.capacity', courseId: 'civil', title: 'اهلیت',
+    sources: [{ day: 1, heading: 'اهلیت' }]
+  }] };
+  const checked = TopicLayer.validate(manifest, { courses: [{ id: 'civil' }], days: [1] });
+  assert.equal(checked.valid, true);
+  const resolved = TopicLayer.resolve(manifest, () => '# روز ۱\n## اهلیت\nمتن');
+  assert.equal(resolved.errors.length, 0);
+  assert.equal(resolved.topics[0].sources[0].text.trim(), 'متن');
+  const broken = TopicLayer.validate({ schemaVersion: 1, topics: [{ ...manifest.topics[0], parentId: 'missing' }] }, { courses: [{ id: 'civil' }], days: [1] });
+  assert.equal(broken.valid, false);
+});
