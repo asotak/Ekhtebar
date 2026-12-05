@@ -89,8 +89,8 @@ for (const day of days) {
 }
 const currentIndexSource = fs.readFileSync(indexPath, 'utf8');
 const currentTopicsSource = fs.readFileSync(topicsPath, 'utf8');
-  nextTopicsSource = "/* topics-manifest.js — generated daily topic nodes; curated topic relationships are preserved. */\n" +
-    "(function (root) {\n  'use strict';\n  root.__EK_TOPICS = " + json + ";\n})(typeof window !== 'undefined' ? window : globalThis);\n";
+let nextTopicsSource = currentTopicsSource;
+if (topicsChanged) {
   const json = JSON.stringify(topics, null, 2).split('\n').map(line => '  ' + line).join('\n');
   nextTopicsSource = "/* topics-manifest.js — generated daily topic nodes; curated topic relationships are preserved. */\n" +
     "(function (root) {\n  'use strict';\n  root.__EK_TOPICS = " + json + ";\n})(typeof window !== 'undefined' ? window : globalThis);\n";
