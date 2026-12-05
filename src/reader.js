@@ -253,7 +253,12 @@
       prog.firstChild.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
       const currentHeading = heads.filter(hd => hd.getBoundingClientRect().top <= 150).pop();
       if (currentHeading) studySession.lastHeading = currentHeading.textContent.replace(/[☆★✎]/g, '').trim();
-      clearTimeout(st); st = setTimeout(() => { App.S.last = { day, y: Math.round(scrollY), heading: studySession.lastHeading }; App.save(); }, 600);
+      clearTimeout(st); st = setTimeout(() => {
+        const pos = { y: Math.round(scrollY), heading: studySession.lastHeading, updatedAt: Date.now() };
+        studyDay.lastPosition = pos;
+        App.S.last = Object.assign({ day }, pos);
+        App.save();
+      }, 600);
     }
     addEventListener('scroll', onScroll, { passive: true });
     function settleStudy() {
@@ -297,8 +302,9 @@
         const cands = $$('p,li,td,th,h1,h2,h3,h4,blockquote', body);
         const hit = cands.find(c => window.Parser.norm(c.textContent).includes(nj.slice(0, 60)));
         if (hit) { hit.scrollIntoView({ block: 'center' }); hit.classList.add('flash'); setTimeout(() => hit.classList.remove('flash'), 2600); }
-      } else if (App.S.last && App.S.last.day === day && !q.get('top')) {
-        scrollTo(0, App.S.last.y || 0);
+      } else if (!q.get('top')) {
+        const savedPosition = App.S.last && App.S.last.day === day ? App.S.last : studyDay.lastPosition;
+        scrollTo(0, savedPosition && savedPosition.y || 0);
       } else scrollTo(0, 0);
       onScroll();
     });
