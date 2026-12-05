@@ -52,11 +52,11 @@
   };
   App.makeWrongVerdict = async function (day, q, chosen) {
     const source = await App.verdictSource(day, [q.q, ...(q.opts || [])].join(' '));
-    const chosenLabel = chosen == null ? 'در سابقه ذخیره نشده' : chosen ? letters[chosen-1] : 'بی‌پاسخ';
     const letters = ['الف','ب','ج','د'];
+    const chosenLabel = chosen == null ? 'در سابقه ذخیره نشده' : chosen ? letters[chosen-1] : 'بی‌پاسخ';
     return 'تو مربی آزمون اختبار وکالت هستی. فقط بر پایهٔ متن مواد و درس زیر پاسخ بده و اگر در متن نبود بگو در متن نیست.\n' +
       'سؤال: ' + q.q + '\nگزینه‌ها: ' + (q.opts || []).map((x,i) => letters[i] + ') ' + x).join('؛ ') +
-      '\nگزینهٔ من: ' + (chosen ? letters[chosen-1] : 'بی‌پاسخ') +
+      '\nگزینهٔ من: ' + chosenLabel +
       '   گزینهٔ درست طبق کلید: ' + (q.ans ? letters[q.ans-1] : 'کلید ندارد') +
       '\nمتن مرتبط روز ' + day + ':\n' + source +
       '\nبخواه: ۱) چرا گزینهٔ من غلط بود ۲) دام سؤال چه بود ۳) قاعدهٔ درست را در سه خط بگو ۴) یک تست مشابه با کلید بساز.';
