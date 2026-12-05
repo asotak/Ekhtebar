@@ -94,6 +94,20 @@
   }
   function delAnn(id) { App.S.ann = App.S.ann.filter(a => a.id !== id); App.save(); }
   App.delAnn = delAnn;
+  App.applyTopicAnnotations = function (body, day) { decorateTags(body); applyAnnotations(body, day); };
+  App.addTopicAnnotation = function (body, day, withNote, afterSave) {
+    const s = window.getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return false;
+    const range = s.getRangeAt(0);
+    if (!body.contains(range.commonAncestorContainer)) return false;
+    const quote = s.toString().trim();
+    if (quote.length < 2 || quote.length > 400 || /\\n/.test(quote)) return false;
+    const ann = { id: App.uid(), day, quote, note: '', hl: !withNote, ts: Date.now() };
+    const target = $('.p,li,td,th,h1,h2,h3,h4,blockquote', body).find(e => e.textContent.includes(quote));
+    if (!target || !wrapQuote(target, quote, ann)) return false;
+    App.S.ann.push(ann); App.save(); s.removeAllRanges();
+    if (withNote) editNote(ann, body, day, afterSave);
+    return true;
+  };
 
   /* ---------- نمای روز ---------- */
   App.view.day = async function (el, params) {
