@@ -32,17 +32,6 @@ const { chromium } = require('playwright');
     const firstTopic = page.locator('#view a[href^="#/topic/"]').first();
     assert.ok(await firstTopic.count(), 'No standalone topics rendered');
     const topicHref = await firstTopic.getAttribute('href');
-    const topicDiagnostic = await page.evaluate(async href => {
-      const id = decodeURIComponent(href.split('/').pop());
-      const day = Number(id.split('.').pop());
-      const md = await App.getMd(day);
-      const parsed = await App.getParsed(day);
-      const headings = Parser.getHeadings(md.split('\n'));
-      const source = TopicLayer.resolveSource(md, day, { heading: headings[0].text });
-      const questions = TopicLayer.collectQuestions({ sources: [source] }, { [day]: parsed });
-      return { id, day, firstHeading: headings[0].text, parsedTests: parsed.tests.length, keyedTests: parsed.counts.keyed, firstQuestionLine: parsed.tests[0] && parsed.tests[0].line, sourceStart: source.lineStart, sourceEnd: source.lineEnd, collectedQuestions: questions.length, issues: parsed.issues };
-    }, topicHref);
-    console.log('FIRST TOPIC DIAGNOSTIC: ' + JSON.stringify(topicDiagnostic));
     await firstTopic.click();
     await page.locator('#view a[href^="#/topic-quiz/"]').waitFor();
     const quizHref = await page.locator('#view a[href^="#/topic-quiz/"]').getAttribute('href');
