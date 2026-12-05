@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { spawnSync } = require('node:child_process');
 const Parser = require('../src/parser.js');
 
 function hash(s) {
@@ -47,4 +48,9 @@ test('days 57 to 61 with no tests remain empty rather than producing blank quest
     assert.equal(p.counts.tests, 0);
     assert.equal(p.tests.length, 0);
   }
+});
+
+test('build-index check confirms generated day index and topic manifest are current', () => {
+  const result = spawnSync(process.execPath, [path.join(__dirname, '../tools/build-index.js'), '--check'], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
 });
