@@ -20,7 +20,7 @@ test('Verdict prompts remain offline and provide clipboard fallback', () => {
   assert.match(main, /document\.execCommand\('copy'\)/);
   assert.match(main, /متن مرتبط روز/);
   assert.match(main, /در متن روز صریحاً موجود نیست/);
-  assert.match(main, /۶۰۰۰/);
+  assert.match(main, /6000/);
   assert.match(main, /S\.wr\[item\.id\]/);
   assert.doesNotMatch(main.slice(main.indexOf('/* ---------- متن‌ساز آفلاین'), main.indexOf('/* ---------- مسیریاب')), /fetch\s*\(/);
 });
