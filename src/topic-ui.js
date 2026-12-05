@@ -48,13 +48,12 @@
           h('span', { class: 'mut' }, ' · ' + fa(read) + '/' + fa(items.length) + ' مطالعه‌شده')),
         h('span', { class: 'badge' }, fa(items.length) + ' مبحث')));
       items.forEach(topic => {
-        const p = progressOf(topic.id), days = topic.sources.map(s => s.day);
-        const tests = days.reduce((n, d) => n + ((((App.metaOf(d) || {}).counts || {}).tests) || 0), 0);
+        const p = progressOf(topic.id), days = [...new Set(topic.sources.map(s => s.day))];
         const accuracy = p.attempts ? Math.round((p.correct || 0) / p.attempts * 100) : null;
         box.append(h('div', { class: 'li big' },
           h('a', { class: 'lt', href: '#/topic/' + encodeURIComponent(topic.id), style: 'text-decoration:none' },
             h('b', null, topic.title),
-            h('small', null, 'روز ' + days.map(fa).join('، ') + ' · ' + fa(tests) + ' تست در منبع')),
+            h('small', null, 'روز ' + days.map(fa).join('، ') + ' · منبع در ' + fa(days.length) + ' روز')),
           h('span', { class: 'dbadges' }, p.readAt ? h('span', { class: 'badge ok' }, 'مطالعه‌شده') : null,
             accuracy == null ? null : h('span', { class: 'badge' }, fa(accuracy) + '٪'))));
       });
