@@ -262,17 +262,12 @@
     if (inp.value) go(); else inp.focus();
   }
 
-  /* ---------- بیشتر ---------- */
+  /* ---------- بیشتر: مسیر سازگار برای پیوندهای قدیمی ---------- */
   async function more(el) {
-    el.append(h('h1', { class: 'ph' }, 'بیشتر'));
-    const it = (href, t, d) => h('a', { class: 'li big', href }, h('span', { class: 'lt' }, h('b', null, t), h('small', null, d)));
-    el.append(it('#/topics', 'مطالعه موضوعی', 'مطالعهٔ مستقل هر درس و آزمون هر مبحث'),
-      it('#/write', 'تمرین نوشتن', 'پرونده‌ها و سؤال‌های واقعی، با ساعت‌شمار و پاسخ نمونه'),
-      it('#/stats', 'آمار', 'درصد درستی، ضعیف‌ترین روزها و مواد'),
-      it('#/final', 'مرور نهایی', 'اشتباه‌ها، مطالب تأییدنشده و بخش‌های علامت‌خورده'),
-      it('#/notes', 'یادداشت‌ها', 'همهٔ هایلایت‌ها و یادداشت‌ها'),
-      it('#/search', 'جست‌وجو', 'در متن همهٔ روزها'),
-      it('#/settings', 'تنظیمات و پشتیبان', 'ظاهر، هدف، سقف مرور، افزودن روز، پشتیبان‌گیری'));
+    el.append(h('h1', { class: 'ph' }, 'دسترسی به امکانات'),
+      h('div', { class: 'card menu-intro' },
+        h('p', null, 'امکانات اختبار در منوی اصلی دسته‌بندی شده‌اند تا سریع‌تر به بخش موردنظر برسی.'),
+        h('button', { class: 'btn pri', type: 'button', onclick: openMenu }, 'باز کردن منوی امکانات')));
   }
 
   /* ---------- تنظیمات ---------- */
@@ -440,6 +435,46 @@
     App.sheet('تأیید ورود فایل‌ها', h('div', null, h('p', { class: 'mut' }, 'شمارهٔ روز و درس هر فایل را بررسی کن.'), tb, go));
   }
 
+  /* ---------- منوی اصلی ---------- */
+  let menuRoot = null;
+  function menuLink(href, label, icon) {
+    return h('a', { class: 'menu-link', href, onclick: closeMenu }, h('span', { class: 'menu-icon', 'aria-hidden': 'true' }, icon), h('span', null, label));
+  }
+  function menuGroup(label, links) {
+    return h('section', { class: 'menu-group' }, h('h2', null, label), ...links.map(x => menuLink(x[0], x[1], x[2])));
+  }
+  function buildMenu() {
+    if (menuRoot) return;
+    menuRoot = h('div', { id: 'app-menu', class: 'menu-backdrop', 'aria-hidden': 'true' },
+      h('aside', { class: 'menu-drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'منوی اصلی', onclick: ev => ev.stopPropagation() },
+        h('div', { class: 'menu-head' }, h('div', null, h('b', null, 'اختبار من'), h('small', null, 'دسترسی سریع به امکانات')), h('button', { class: 'menu-close', type: 'button', 'aria-label': 'بستن منو', onclick: closeMenu }, '×')),
+        h('nav', { class: 'menu-list', 'aria-label': 'امکانات برنامه' },
+          menuGroup('فضای اصلی', [['#/', 'خانه', '⌂'], ['#/lib', 'درس‌ها و منابع', '▤'], ['#/review', 'مرور', '↻'], ['#/tests', 'آزمون', '✓']]),
+          menuGroup('مطالعه و تمرین', [['#/topics', 'مطالعه موضوعی', '▦'], ['#/write', 'تمرین نوشتن', '✎'], ['#/search', 'جست‌وجو در مطالب', '⌕']]),
+          menuGroup('مرور و ارزیابی', [['#/stats', 'آمار عملکرد', '▥'], ['#/final', 'مرور نهایی', '◉'], ['#/notes', 'یادداشت‌ها و نشان‌ها', '☆']]),
+          menuGroup('مدیریت', [['#/settings', 'تنظیمات و پشتیبان‌گیری', '⚙']]))));
+    menuRoot.addEventListener('click', ev => { if (ev.target === menuRoot) closeMenu(); });
+    document.body.append(menuRoot);
+  }
+  function openMenu() {
+    buildMenu();
+    menuRoot.classList.add('is-open');
+    menuRoot.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('menu-open');
+    const toggle = $('#menubtn');
+    if (toggle) toggle.setAttribute('aria-expanded', 'true');
+    const close = menuRoot.querySelector('.menu-close');
+    if (close) close.focus();
+  }
+  function closeMenu() {
+    if (!menuRoot) return;
+    menuRoot.classList.remove('is-open');
+    menuRoot.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('menu-open');
+    const toggle = $('#menubtn');
+    if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); }
+  }
+
   /* ---------- راه‌اندازی ---------- */
   async function start() {
     await App.boot();
@@ -447,10 +482,11 @@
       navItem('home', '#/', 'خانه', 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'),
       navItem('lib', '#/lib', 'درس‌ها', 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7M8 11h7'),
       navItem('review', '#/review', 'مرور', 'M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2', true),
-      navItem('tests', '#/tests', 'آزمون', 'M9 11l3 3 8-8M5 5h9M5 10h2M5 15h9M5 20h14'),
-      navItem('more', '#/more', 'بیشتر', 'M5 12h.01M12 12h.01M19 12h.01'));
+      navItem('tests', '#/tests', 'آزمون', 'M9 11l3 3 8-8M5 5h9M5 10h2M5 15h9M5 20h14'));
+    $('#menubtn').addEventListener('click', openMenu);
     $('#sbtn').addEventListener('click', () => { location.hash = '#/search'; });
-    addEventListener('hashchange', () => App.route());
+    addEventListener('keydown', ev => { if (ev.key === 'Escape') closeMenu(); });
+    addEventListener('hashchange', () => { closeMenu(); App.route(); });
     addEventListener('pagehide', () => App.flush());
     document.addEventListener('visibilitychange', () => { if (document.hidden) App.flush(); });
     await App.route();
