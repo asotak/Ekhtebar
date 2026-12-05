@@ -143,7 +143,7 @@
     if (/^[\d\s و،\-–]+$/.test(e)) (e.match(/\d{1,4}/g) || []).forEach(x => set.add(x));
     return Array.from(set).slice(0, 4);
   }
-  function recordAttempt(day, t, chosen, hes, fromReview) {
+  function recordAttempt(day, t, chosen, hes, fromReview, topicId) {
     const A = App.S.att[day] || (App.S.att[day] = {});
     const ok = chosen === t.ans; let r = A[t.id];
     if (!r) r = A[t.id] = { f: { c: ok ? 1 : 0, ts: Date.now(), h: hes ? 1 : 0 }, n: 0, w: 0, s: 0, refs: refsOf(t) };
@@ -152,6 +152,12 @@
     const key = 'q:' + day + ':' + t.id;
     if (!ok) { const it = App.S.rev[key]; if (it) { it.step = -1; it.relearn = true; it.due = App.addDays(App.today(), 1); it.lapses = (it.lapses || 0) + 1; } else App.addReview(key, { t: 'q', day, ref: t.id }); }
     else if (hes) App.addReview(key, { t: 'q', day, ref: t.id, step: 0 }, App.addDays(App.today(), 3));
+    if (topicId) {
+      const ts = App.topicState || (App.topicState = { schemaVersion: 1, topics: {} });
+      const tp = ts.topics[topicId] || (ts.topics[topicId] = { attempts: 0, correct: 0 });
+      tp.attempts = (tp.attempts || 0) + 1; if (ok) tp.correct = (tp.correct || 0) + 1;
+      tp.lastAttemptAt = Date.now(); App.saveTopicState && App.saveTopicState();
+    }
     App.save(); return ok;
   }
   App.recordAttempt = recordAttempt;
@@ -293,20 +299,20 @@
     function choose(k) {
       if (locked[i] || finished) return;
       ans[i] = k;
-      if (!exam) { locked[i] = true; recordAttempt(qs[i].day, qs[i], k, hes[i]); }
+      if (!exam) { locked[i] = true; recordAttempt(qs[i].day, qs[i], k, hes[i], false, cfg.topicId); }
       draw();
     }
     function finish(ask) {
       if (finished) return;
       if (ask && exam) { const un = ans.filter(a => !a).length; if (un && !confirm(fa(un) + ' سؤال بی‌پاسخ مانده. تمام شود؟')) return; }
       finished = true; clearInterval(tm); App.cleanup = null;
-      if (exam) qs.forEach((q, k) => { if (ans[k]) recordAttempt(q.day, q, ans[k], hes[k]); });
+      if (exam) qs.forEach((q, k) => { if (ans[k]) recordAttempt(q.day, q, ans[k], hes[k], false, cfg.topicId); });
       const answered = ans.filter(Boolean).length; const ok = qs.filter((q, k) => ans[k] === q.ans).length;
       const wrong = qs.map((q, k) => ({ q, k })).filter(x => ans[x.k] !== x.q.ans);
       el.innerHTML = '';
       el.append(h('h1', { class: 'ph' }, 'نتیجه'), h('div', { class: 'card big c' }, h('div', { class: 'stat' }, h('b', null, fa(ok) + ' / ' + fa(qs.length)), h('span', null, fa(qs.length ? Math.round(ok / qs.length * 100) : 0) + '٪ درست')),
         h('p', { class: 'mut' }, 'پاسخ‌داده‌شده ' + fa(answered) + (exam ? ' · زمان مصرف‌شده ' + fmt((cfg.minutes || 30) * 60 - Math.max(0, left)) : ''))),
-        h('div', { class: 'row c' }, wrong.length ? h('button', { class: 'btn pri', onclick: () => { el.innerHTML = ''; runQuiz(el, wrong.map(x => x.q), { mode: 'practice', title: 'مرور اشتباه‌های همین آزمون' }); } }, 'حل دوبارهٔ اشتباه‌ها · ' + fa(wrong.length)) : null, h('a', { class: 'btn', href: '#/tests' }, 'آزمون‌ها'), h('a', { class: 'btn', href: '#/' }, 'خانه')));
+        h('div', { class: 'row c' }, wrong.length ? h('button', { class: 'btn pri', onclick: () => { el.innerHTML = ''; runQuiz(el, wrong.map(x => x.q), { mode: 'practice', title: 'مرور اشتباه‌های همین آزمون', topicId: cfg.topicId }); } }, 'حل دوبارهٔ اشتباه‌ها · ' + fa(wrong.length)) : null, h('a', { class: 'btn', href: '#/tests' }, 'آزمون‌ها'), h('a', { class: 'btn', href: '#/' }, 'خانه')));
       if (wrong.length) {
         el.append(h('h2', { class: 'gh' }, 'اشتباه‌ها و بی‌پاسخ‌ها'));
         wrong.forEach(({ q, k }) => el.append(h('div', { class: 'card sm' }, h('div', { class: 'front' }, q.q),
