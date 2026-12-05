@@ -100,7 +100,7 @@
     const range = s.getRangeAt(0);
     if (!body.contains(range.commonAncestorContainer)) return false;
     const quote = s.toString().trim();
-    if (quote.length < 2 || quote.length > 400 || /\\n/.test(quote)) return false;
+    if (quote.length < 2 || quote.length > 400 || /\n/.test(quote)) return false;
     const ann = { id: App.uid(), day, quote, note: '', hl: !withNote, ts: Date.now() };
     const target = $('.p,li,td,th,h1,h2,h3,h4,blockquote', body).find(e => e.textContent.includes(quote));
     if (!target || !wrapQuote(target, quote, ann)) return false;
