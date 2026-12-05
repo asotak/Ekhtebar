@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/both-topic-mode
+      - audit/topic-mode-completion
   workflow_dispatch:
 
 permissions:

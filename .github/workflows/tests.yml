@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/both-topic-mode
+      - audit/topic-mode-completion
   pull_request:
     branches:
       - main

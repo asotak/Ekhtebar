@@ -299,6 +299,26 @@
       for (const r of rows) {
         if (!r.on) continue; const d = +r.day; if (!d) { rep.push(r.name + ': شمارهٔ روز نامشخص، رد شد'); continue; }
         const p = window.Parser.parseDay(r.text, d); const old = App.metaOf(d);
+        const linked = (window.TopicLayer && window.TopicLayer.manifest.topics || []).filter(topic =>
+          (topic.sources || []).some(source => source.day === d));
+        const broken = [], missingQuestions = [];
+        linked.forEach(topic => {
+          (topic.sources || []).filter(source => source.day === d).forEach(source => {
+            const resolved = window.TopicLayer.resolveSource(r.text, d, source);
+            if (!resolved.valid) broken.push(topic.title + ' (' + source.heading + ')');
+          });
+          (topic.questionRefs || []).filter(ref => ref && ref.day === d).forEach(ref => {
+            const found = p.tests.some(q => [q.id, q.legacyId, q.stableId].some(id => id != null && String(id) === String(ref.id)));
+            if (!found) missingQuestions.push(topic.title + ' (' + ref.id + ')');
+          });
+        });
+        if (old && (broken.length || missingQuestions.length)) {
+          const why = [];
+          if (broken.length) why.push('تیترهای منبع پیدا نشد: ' + broken.join('، '));
+          if (missingQuestions.length) why.push('شناسهٔ تست‌های ارجاع‌شده پیدا نشد: ' + missingQuestions.join('، '));
+          rep.push('روز ' + fa(d) + ': جایگزینی انجام نشد؛ ' + why.join('؛ '));
+          continue;
+        }
         const meta = { day: d, title: window.Parser.shortTitle(p.title, r.name) || ('روز ' + d), subtitle: p.subtitle, size: r.text.length, counts: p.counts, warn: p.warn, issues: p.issues, course: r.course, written: p.written.map(w => ({ id: w.id, kind: w.kind, title: w.title, a: !!w.answer })), imported: true };
         await App.idb.set('x:' + d, { md: r.text });
         App.S.extra[d] = meta; App.invalidate(d);
