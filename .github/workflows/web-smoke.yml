@@ -1,0 +1,34 @@
+name: Web browser smoke test
+
+on:
+  push:
+    branches:
+      - feature/both-topic-mode
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out web app
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright@1.58.2
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run real-browser smoke tests
+        run: node tests/web-smoke.cjs
+      - name: Upload failure screenshot
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-smoke-failure
+          path: artifacts/
+          if-no-files-found: ignore
