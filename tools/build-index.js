@@ -28,10 +28,10 @@ function readIndex() {
   return window.__EK.index || [];
 }
 function readTopics() {
-  const self = {};
-  vm.runInNewContext(fs.readFileSync(topicsPath, 'utf8'), { self }, { filename: 'topics-manifest.js' });
-  if (!self.__EK_TOPICS || !Array.isArray(self.__EK_TOPICS.topics)) throw new Error('Invalid topics manifest');
-  return self.__EK_TOPICS;
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(topicsPath, 'utf8'), { window }, { filename: 'topics-manifest.js' });
+  if (!window.__EK_TOPICS || !Array.isArray(window.__EK_TOPICS.topics)) throw new Error('Invalid topics manifest');
+  return window.__EK_TOPICS;
 }
 function courseFor(day) {
   if (day >= 1 && day <= 34) return 'civil';
