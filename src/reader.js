@@ -217,7 +217,7 @@
     const selBar = h('div', { class: 'selbar' },
       h('button', { class: 'btn pri sm', onclick: () => addFromSel(false) }, 'هایلایت'),
       h('button', { class: 'btn sm', onclick: () => addFromSel(true) }, 'یادداشت'),
-      h('button', { class: 'btn sm', onclick: async () => {
+      h('button', { class: 'btn sm', onmousedown: ev => ev.preventDefault(), onclick: async () => {
         const selected = curSel();
         if (!selected) { App.toast('ابتدا بخشی از متن را انتخاب کن'); return; }
         await App.copyVerdict(App.makeSelectionVerdict(selected));
