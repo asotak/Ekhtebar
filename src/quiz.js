@@ -250,7 +250,7 @@
         for (const w of byDay[d]) {
           const q = p.tests.find(x => x.id === w.id);
           card.append(h('div', { class: 'rowline' }, h('span', null, 'تست ' + fa(w.id.replace('x', '·'))),
-            q ? h('button', { class: 'btn sm', onclick: async () => App.copyVerdict(await App.makeWrongVerdict(+d, q, 0)) }, 'محک') : null));
+            q ? h('button', { class: 'btn sm', onclick: async () => App.copyVerdict(await App.makeWrongVerdict(+d, q, null)) }, 'محک') : null));
         }
         card.append(h('a', { class: 'btn sm', href: '#/quiz/day/' + d }, 'آزمون این روز'));
         el.append(card);
