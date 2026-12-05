@@ -396,8 +396,15 @@
             ' سابقهٔ پاسخ، ' + fa(n.reviews) + ' مرور و ' + fa(n.drafts) + ' پیش‌نویس نوشتنی تحت‌تأثیر؛ قبل از جایگزینی پشتیبان گرفته می‌شود.';
         }).join('\n');
         if (!confirm('گزارش جایگزینی روزهای موجود:\n' + report + '\n\nادامه بدهم؟')) { go.disabled = false; return; }
-        for (const item of replacements) {
-          await App.idb.set('preimport:' + item.d + ':' + Date.now(), item.backup);
+        try {
+          await exportBackup();
+          for (const item of replacements) {
+            await App.idb.set('preimport:' + item.d + ':' + Date.now(), item.backup);
+          }
+        } catch (e) {
+          go.disabled = false;
+          App.toast('پشتیبان‌گیری انجام نشد؛ هیچ روزی جایگزین نشد: ' + e.message);
+          return;
         }
       }
       for (const item of prepared) {
