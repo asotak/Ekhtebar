@@ -58,14 +58,28 @@
     return { valid: true, day, heading: heading.text, lineStart: heading.line + 1, lineEnd: end, text: lines.slice(heading.line + 1, end).join('\n') };
   }
 
-  function collectQuestions(topic, parsedByDay) {
+  function collectQuestions(topic, parsedByDay, data) {
     const out = [], seen = new Set();
+    const sourceManifest = data || manifest;
+    const ownersByDay = new Map();
+    (sourceManifest.topics || []).filter(t => t && t.kind === 'topic').forEach(t => {
+      (t.sources || []).forEach(source => {
+        if (!ownersByDay.has(source.day)) ownersByDay.set(source.day, new Set());
+        ownersByDay.get(source.day).add(t.id);
+      });
+    });
+    const explicitRefs = Array.isArray(topic && topic.questionRefs) ? topic.questionRefs : [];
     (topic && topic.sources || []).forEach(source => {
       const parsed = parsedByDay[source.day];
       if (!parsed || !Array.isArray(parsed.tests)) return;
+      const owners = ownersByDay.get(source.day);
+      const isOnlyTopicForDay = !!(owners && owners.size === 1 && owners.has(topic.id));
       parsed.tests.forEach(question => {
         if (!question.ans || !Number.isInteger(question.line)) return;
-        if (question.line < source.lineStart || question.line >= source.lineEnd) return;
+        const inSourceRange = question.line >= source.lineStart && question.line < source.lineEnd;
+        const explicitlyReferenced = explicitRefs.some(ref => ref && ref.day === source.day &&
+          [question.id, question.legacyId, question.stableId].some(id => id != null && String(id) === String(ref.id)));
+        if (!inSourceRange && !explicitlyReferenced && !isOnlyTopicForDay) return;
         const key = source.day + ':' + question.id;
         if (seen.has(key)) return;
         seen.add(key); out.push(Object.assign({ day: source.day }, question));
