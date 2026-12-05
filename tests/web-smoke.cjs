@@ -100,7 +100,7 @@ const { chromium } = require('playwright');
     assert.equal(imported.exists, true, 'Persian filename day 111 was not imported');
     assert.equal(imported.course, 'cpp', 'Imported day 111 was not assigned to criminal procedure');
     assert.equal(imported.parsed.tests, 24, 'Imported day 111 parser output is incomplete');
-    await page.getByRole('button', { name: 'بستن' }).click();
+    await page.getByRole('button', { name: 'بستن' }).last().click();
 
     await page.goto('http://127.0.0.1:4173/#/topics/cpp', { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'مطالعهٔ موضوعی' }).waitFor();
