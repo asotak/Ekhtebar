@@ -81,6 +81,8 @@
     },
   };
   App.idb = idb;
+  App.topicState = { schemaVersion: 1, topics: {} };
+  App.saveTopicState = function () { return idb.set('topicState', App.topicState); };
 
   function defaults() {
     return {
@@ -211,6 +213,8 @@
     App.S = Object.assign(def, saved || {});
     App.S.settings = Object.assign(def.settings, (saved && saved.settings) || {});
     await App.loadIndex();
+    const topicState = await idb.get('topicState');
+    if (topicState && topicState.schemaVersion === 1 && topicState.topics && typeof topicState.topics === 'object') App.topicState = topicState;
     document.documentElement.dataset.theme = App.S.settings.theme;
     document.documentElement.style.setProperty('--fs', App.S.settings.fs + 'px');
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
