@@ -270,3 +270,13 @@ blockquote.q{margin:6px 0;padding:6px 12px;border-right:3px solid var(--gold);ba
 body.menu-open{overflow:hidden}
 @media(min-width:900px){.menu-drawer{width:360px}}
 @media(prefers-reduced-motion:reduce){.menu-backdrop,.menu-drawer{transition:none}}
+
+
+/* ---------- سابقهٔ مطالعه ---------- */
+.study-history-card { display: grid; gap: 8px; margin: 12px 0; }
+.study-history-card .rowline { align-items: flex-start; gap: 8px; }
+.study-stop { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--soft, rgba(100,110,130,.09)); line-height: 1.8; }
+.study-sessions { border-top: 1px solid var(--line); padding-top: 9px; }
+.study-sessions summary { cursor: pointer; color: var(--muted); font-size: .9em; }
+.study-session-row { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .88em; }
+.study-session-row small { grid-column: 1 / -1; color: var(--muted); line-height: 1.7; }
