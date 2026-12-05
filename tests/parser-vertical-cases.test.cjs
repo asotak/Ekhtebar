@@ -15,7 +15,12 @@ test('day 111 fixture parses vertical answer key and separately numbered case an
   assert.deepEqual(p.tests.map(q => q.ans), [3,3,1,4,4,4,3,1,2,1,1,4,4,2,4,2,3,3,2,2,1,1,3,2]);
   const cases = p.written.filter(w => /پرونده/.test(w.title));
   assert.equal(cases.length, 5);
-  assert.ok(cases.every(w => w.answer && w.answer.includes('پاسخ تشریحی پرونده')));
+  assert.ok(cases.every(w => w.answer));
+  assert.match(cases[0].answer, /خارج از مهلت/);
+  assert.match(cases[1].answer, /مریم بعد از طرح/);
+  assert.match(cases[2].answer, /فوت متهم/);
+  assert.match(cases[3].answer, /ملک غیرمنقول/);
+  assert.match(cases[4].answer, /دادخواست با رعایت/);
   assert.equal(p.written.filter(w => w.kind === 'real').length, 3);
 });
 
