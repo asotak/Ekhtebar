@@ -44,3 +44,18 @@ test('topic manifest validator and heading resolver reject broken references', (
   const broken = TopicLayer.validate({ schemaVersion: 1, topics: [{ ...manifest.topics[0], parentId: 'missing' }] }, { courses: [{ id: 'civil' }], days: [1] });
   assert.equal(broken.valid, false);
 });
+
+
+test('topic question collection filters strictly by resolved source line range', () => {
+  const topic = { id: 'civil.persons', sources: [{ day: 1, lineStart: 5, lineEnd: 20 }] };
+  const parsedByDay = { 1: { tests: [
+    { id: '1', line: 4, ans: 1, q: 'outside before' },
+    { id: '2', line: 5, ans: 2, q: 'inside start' },
+    { id: '3', line: 19, ans: 3, q: 'inside end' },
+    { id: '4', line: 20, ans: 4, q: 'outside end' },
+    { id: '5', line: 10, ans: null, q: 'without key' }
+  ] } };
+  const questions = TopicLayer.collectQuestions(topic, parsedByDay);
+  assert.deepEqual(questions.map(q => q.id), ['2', '3']);
+  assert.ok(questions.every(q => q.day === 1));
+});
