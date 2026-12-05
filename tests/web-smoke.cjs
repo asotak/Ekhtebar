@@ -37,7 +37,7 @@ const { chromium } = require('playwright');
       const day = Number(id.split('.').pop());
       const md = await App.getMd(day);
       const parsed = await App.getParsed(day);
-      const headings = Parser.getHeadings(md.split('\\n'));
+      const headings = Parser.getHeadings(md.split('\n'));
       const source = TopicLayer.resolveSource(md, day, { heading: headings[0].text });
       const questions = TopicLayer.collectQuestions({ sources: [source] }, { [day]: parsed });
       return { id, day, firstHeading: headings[0].text, parsedTests: parsed.tests.length, keyedTests: parsed.counts.keyed, firstQuestionLine: parsed.tests[0] && parsed.tests[0].line, sourceStart: source.lineStart, sourceEnd: source.lineEnd, collectedQuestions: questions.length, issues: parsed.issues };
