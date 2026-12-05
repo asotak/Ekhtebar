@@ -3,7 +3,21 @@
   'use strict';
   const { h, fa } = App;
   const manifest = window.TopicLayer && window.TopicLayer.manifest;
-  function findTopic(id) { return manifest && manifest.topics.find(t => t.id === id && t.kind !== 'course') || null; }
+  async function allTopics() {
+    const topics = (manifest && manifest.topics || []).slice();
+    const coveredDays = new Set();
+    topics.filter(t => t.kind === 'topic').forEach(t => (t.sources || []).forEach(s => coveredDays.add(s.day)));
+    for (const day of App.days()) {
+      if (coveredDays.has(day)) continue;
+      const md = await App.getMd(day);
+      const headings = window.Parser.getHeadings(md.split('\n'));
+      if (!headings.length) continue;
+      const meta = App.metaOf(day) || {};
+      topics.push({ id: 'day.' + App.pad3(day), title: meta.title || headings[0].text, courseId: App.courseOf(day), kind: 'topic', generated: true, sources: [{ day, heading: headings[0].text }] });
+    }
+    return topics;
+  }
+  async function findTopic(id) { return (await allTopics()).find(t => t.id === id && t.kind !== 'course') || null; }
   function progressOf(id) {
     const all = App.topicState || (App.topicState = { schemaVersion: 1, topics: {} });
     return all.topics[id] || (all.topics[id] = { attempts: 0, correct: 0, readAt: 0 });
@@ -25,7 +39,7 @@
   }
   App.view.topicsIndex = async function (el, params) {
     const cid = params[0] || '';
-    const topics = manifest && manifest.topics || [];
+    const topics = await allTopics();
     const checked = window.TopicLayer.validate(manifest, { courses: App.COURSES, days: App.days() });
     el.append(h('h1', { class: 'ph' }, 'مطالعهٔ موضوعی'),
       h('p', { class: 'mut' }, 'هر مبحث صفحهٔ مطالعه، آزمون و سابقهٔ پیشرفت مستقل دارد. مسیر مطالعهٔ روزانه همچنان جداگانه حفظ شده است.'));
@@ -61,7 +75,7 @@
     if (!box.children.length) box.append(h('div', { class: 'empty' }, 'مبحثی برای نمایش وجود ندارد.'));
   };
   App.view.topic = async function (el, params) {
-    const id = decodeURIComponent(params[0] || ''), topic = findTopic(id);
+    const id = decodeURIComponent(params[0] || ''), topic = await findTopic(id);
     if (!topic) { el.append(h('div', { class: 'empty' }, 'این مبحث در فهرست ثبت نشده است.', h('a', { href: '#/topics' }, ' بازگشت به مباحث'))); return; }
     el.append(h('div', { class: 'loading' }, 'در حال آماده‌سازی مبحث…'));
     let resolved;
@@ -84,7 +98,7 @@
     });
   };
   App.view.topicQuiz = async function (el, params) {
-    const id = decodeURIComponent(params[0] || ''), topic = findTopic(id);
+    const id = decodeURIComponent(params[0] || ''), topic = await findTopic(id);
     if (!topic) { el.append(h('div', { class: 'empty' }, 'این مبحث پیدا نشد.', h('a', { href: '#/topics' }, ' بازگشت'))); return; }
     el.append(h('h1', { class: 'ph' }, 'آزمون مبحث · ' + topic.title),
       h('p', { class: 'mut' }, 'فقط تست‌هایی انتخاب می‌شوند که در محدودهٔ منبع همین مبحث قرار دارند.'));
