@@ -84,11 +84,9 @@ const { chromium } = require('playwright');
     // Import a future day using a Persian filename and verify the CPP course/topic surfaces.
     await page.goto('http://127.0.0.1:4173/#/more', { waitUntil: 'networkidle' });
     const day111 = fs.readFileSync(path.join(__dirname, 'fixtures/day-111-fixture.md'), 'utf8');
-    const [dayChooser] = await Promise.all([
-      page.waitForEvent('filechooser'),
-      page.getByRole('button', { name: 'انتخاب فایل' }).click()
-    ]);
-    await dayChooser.setFiles({ name: 'روز ۱۱۱.md', mimeType: 'text/markdown', buffer: Buffer.from(day111, 'utf8') });
+    await page.locator('input[type="file"]').first().setInputFiles({
+      name: 'روز ۱۱۱.md', mimeType: 'text/markdown', buffer: Buffer.from(day111, 'utf8')
+    });
     await page.getByText('تأیید ورود فایل‌ها').waitFor();
     await page.getByRole('button', { name: 'وارد کن' }).click();
     await page.getByText('گزارش ورود').waitFor();
