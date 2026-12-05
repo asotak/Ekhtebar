@@ -6,6 +6,8 @@ on:
       - main
       - feature/both-topic-mode
       - audit/topic-mode-completion
+      - feature/parser-verdict-update-flow
+  workflow_dispatch:
   pull_request:
     branches:
       - main
