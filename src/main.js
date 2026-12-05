@@ -242,7 +242,7 @@
     if (deferredInstall) el.append(h('div', { class: 'card' }, h('b', null, 'نصب روی صفحهٔ اصلی'), h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: async () => { deferredInstall.prompt(); deferredInstall = null; } }, 'نصب برنامه'))));
     else el.append(h('p', { class: 'mut' }, 'برای نصب: در Chrome گزینهٔ «افزودن به صفحهٔ اصلی» و در Safari گزینهٔ Share ← «Add to Home Screen».'));
 
-    el.append(h('div', { class: 'card' }, h('b', null, 'پاک‌کردن'), h('p', { class: 'mut' }, 'پاک‌کردن پیشرفت، یادداشت و مرور (روزهای واردشده باقی می‌ماند).'), h('button', { class: 'btn bad', onclick: async () => { if (confirm('همهٔ پیشرفت و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.') && confirm('مطمئنی؟ بهتر است اول پشتیبان بگیری.')) { const ex = App.S.extra; App.S = Object.assign({}, App.S, { read: {}, att: {}, rev: {}, ann: [], wr: {}, marks: {}, act: {}, last: null, final: {}, holiday: null }); App.S.extra = ex; await App.flush(); location.hash = '#/'; location.reload(); } } }, 'پاک‌کردن پیشرفت')));
+    el.append(h('div', { class: 'card' }, h('b', null, 'پاک‌کردن'), h('p', { class: 'mut' }, 'پاک‌کردن پیشرفت، یادداشت و مرور (روزهای واردشده باقی می‌ماند).'), h('button', { class: 'btn bad', onclick: async () => { if (confirm('همهٔ پیشرفت و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.') && confirm('مطمئنی؟ بهتر است اول پشتیبان بگیری.')) { const ex = App.S.extra; App.S = Object.assign({}, App.S, { read: {}, att: {}, rev: {}, ann: [], wr: {}, marks: {}, act: {}, last: null, final: {}, holiday: null }); App.S.extra = ex; App.topicState = { schemaVersion: 1, topics: {} }; await Promise.all([App.flush(), App.saveTopicState()]); location.hash = '#/'; location.reload(); } } }, 'پاک‌کردن پیشرفت')));
     const tot = App.idx.reduce((s, m) => s + ((m.counts && m.counts.tests) || 0), 0);
     el.append(h('p', { class: 'mut c' }, 'نسخهٔ ۱ · ' + fa(App.idx.length) + ' روز · ' + fa(tot) + ' تست'));
   }
@@ -251,10 +251,10 @@
     const a = h('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
   }
   async function exportBackup() {
-    await App.flush();
+    await Promise.all([App.flush(), App.saveTopicState()]);
     const keys = (await App.idb.keys()).filter(k => String(k).startsWith('x:')); const extra = {};
     for (const k of keys) extra[k] = await App.idb.get(k);
-    const blob = new Blob([JSON.stringify({ app: 'ekhtebar', v: 1, at: Date.now(), state: App.S, extra })], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ app: 'ekhtebar', v: 2, at: Date.now(), state: App.S, topicState: App.topicState, extra })], { type: 'application/json' });
     download('ekhtebar-backup-' + App.today() + '.json', blob); App.toast('فایل پشتیبان ساخته شد');
   }
   async function importBackup(f) {
@@ -264,7 +264,8 @@
       if (j.app !== 'ekhtebar' || !j.state) throw new Error('فایل پشتیبان معتبر نیست');
       if (!confirm('اطلاعات فعلی با این پشتیبان جایگزین شود؟')) return;
       for (const k in (j.extra || {})) await App.idb.set(k, j.extra[k]);
-      await App.idb.set('state', j.state); location.reload();
+      const restoredTopics = j.topicState && j.topicState.schemaVersion === 1 && j.topicState.topics && typeof j.topicState.topics === 'object' ? j.topicState : { schemaVersion: 1, topics: {} };
+      await Promise.all([App.idb.set('state', j.state), App.idb.set('topicState', restoredTopics)]); location.reload();
     } catch (e) { alert('بازیابی انجام نشد: ' + e.message); }
   }
 
