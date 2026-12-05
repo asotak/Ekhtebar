@@ -299,6 +299,17 @@
       for (const r of rows) {
         if (!r.on) continue; const d = +r.day; if (!d) { rep.push(r.name + ': شمارهٔ روز نامشخص، رد شد'); continue; }
         const p = window.Parser.parseDay(r.text, d); const old = App.metaOf(d);
+        const linked = (window.TopicLayer && window.TopicLayer.manifest.topics || []).filter(topic =>
+          (topic.sources || []).some(source => source.day === d));
+        const broken = [];
+        linked.forEach(topic => (topic.sources || []).filter(source => source.day === d).forEach(source => {
+          const resolved = window.TopicLayer.resolveSource(r.text, d, source);
+          if (!resolved.valid) broken.push(topic.title + ' (' + source.heading + ')');
+        }));
+        if (old && broken.length) {
+          rep.push('روز ' + fa(d) + ': جایگزینی انجام نشد؛ تیترهای مورد استفاده در مباحث پیدا نشد: ' + broken.join('، '));
+          continue;
+        }
         const meta = { day: d, title: window.Parser.shortTitle(p.title, r.name) || ('روز ' + d), subtitle: p.subtitle, size: r.text.length, counts: p.counts, warn: p.warn, issues: p.issues, course: r.course, written: p.written.map(w => ({ id: w.id, kind: w.kind, title: w.title, a: !!w.answer })), imported: true };
         await App.idb.set('x:' + d, { md: r.text });
         App.S.extra[d] = meta; App.invalidate(d);
