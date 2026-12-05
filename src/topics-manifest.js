@@ -1461,6 +1461,480 @@
           "heading": "روز ۱۱۰ – حقوق جزا: تعزیرات ۱۰؛ قانون صدور چک، قانون مبارزه با قاچاق انسان ۱۳۸۳ و جرایم قانون بازار اوراق بهادار ۱۳۸۴"
         }
       ]
+    },
+    {
+      "id": "civil.persons-capacity",
+      "title": "اشخاص، اهلیت و حجر",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 1,
+          "heading": "الف) اهلیت تمتع و استیفا"
+        },
+        {
+          "day": 1,
+          "heading": "ب) شرایط اهلیت متعاملین"
+        },
+        {
+          "day": 1,
+          "heading": "ج) حجر و محجورین"
+        }
+      ]
+    },
+    {
+      "id": "civil.domicile-absence",
+      "title": "اقامتگاه و غایب مفقودالاثر",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 2,
+          "heading": "ج) غایب مفقودالاثر (کتاب پنجم، مواد ۱۰۱۱ تا ۱۰۳۰)"
+        },
+        {
+          "day": 2,
+          "heading": "د) مواد مرتبط از قانون امور حسبی مصوب ۱۳۱۹"
+        }
+      ]
+    },
+    {
+      "id": "civil.kinship",
+      "title": "قرابت و موانع نکاح",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 3,
+          "heading": "الف) تعریف و اقسام قرابت"
+        },
+        {
+          "day": 3,
+          "heading": "ب) موانع نکاح ناشی از قرابت (پیوند مستقیم با اثر عملی این مبحث)"
+        }
+      ]
+    },
+    {
+      "id": "civil.marriage-formation",
+      "title": "انعقاد نکاح و انواع آن",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 4,
+          "heading": "الف) ارکان و شرایط صحت ایجاب و قبول"
+        },
+        {
+          "day": 4,
+          "heading": "ب) سن نکاح و اذن ولی"
+        },
+        {
+          "day": 4,
+          "heading": "ج) انواع نکاح: دائم و منقطع (موقت)"
+        }
+      ]
+    },
+    {
+      "id": "civil.marriage-effects",
+      "title": "آثار نکاح، نفقه، تمکین و مهریه",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 5,
+          "heading": "الف) آثار عمومی نکاح"
+        },
+        {
+          "day": 5,
+          "heading": "ب) نفقه"
+        },
+        {
+          "day": 5,
+          "heading": "ج) تمکین"
+        },
+        {
+          "day": 5,
+          "heading": "د) حق حبس (پیوند مستقیم با تمکین و مهریه)"
+        },
+        {
+          "day": 26,
+          "heading": "حقوق مدنی ۱ — مواد ۱۰۷۸ تا ۱۱۰۱ — تکمیل زنجیره خانواده"
+        }
+      ]
+    },
+    {
+      "id": "civil.marriage-dissolution",
+      "title": "فسخ نکاح، طلاق و عده",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 6,
+          "heading": "الف) فسخ نکاح (عیوب موجب فسخ)"
+        },
+        {
+          "day": 6,
+          "heading": "ب) طلاق: ارکان و شرایط"
+        },
+        {
+          "day": 6,
+          "heading": "ج) عسر و حرج (مهم‌ترین مبنای طلاق به درخواست زوجه)"
+        },
+        {
+          "day": 6,
+          "heading": "د) انواع طلاق از حیث امکان رجوع"
+        },
+        {
+          "day": 6,
+          "heading": "ه) طلاق خلع و مبارات (طلاق به درخواست زن با بذل مال)"
+        },
+        {
+          "day": 6,
+          "heading": "و) عده"
+        }
+      ]
+    },
+    {
+      "id": "civil.divorce-effects",
+      "title": "آثار طلاق، حضانت و حقوق مالی",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 7,
+          "heading": "الف) حضانت"
+        },
+        {
+          "day": 7,
+          "heading": "ب) نفقه اولاد"
+        },
+        {
+          "day": 7,
+          "heading": "ج) اجرت‌المثل ایام زوجیت"
+        },
+        {
+          "day": 7,
+          "heading": "د) نحله (در صورت نبود شرایط اجرت‌المثل)"
+        },
+        {
+          "day": 7,
+          "heading": "ه) ماده ۲۹ قانون حمایت خانواده مصوب ۱۳۹۱"
+        }
+      ]
+    },
+    {
+      "id": "civil.inheritance",
+      "title": "ارث، طبقات، سهم‌الارث و موانع",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 8,
+          "heading": "روز ۸ — ارث: طبقات، فرض، حجب، عول و رد"
+        },
+        {
+          "day": 9,
+          "heading": "روز ۹ — موانع ارث: قتل، کفر، لعان، ولدالزنا"
+        }
+      ]
+    },
+    {
+      "id": "civil.sale-options",
+      "title": "بیع و خیارات",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 11,
+          "heading": "بخش ۳: تعریف و ارکان عقد بیع"
+        },
+        {
+          "day": 17,
+          "heading": "روز ۱۷ — خیارات معامله (حق فسخ قرارداد)"
+        }
+      ]
+    },
+    {
+      "id": "civil.contracts-named",
+      "title": "عقود معین: امانی، تضمینی، مشارکتی و نیابتی",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 12,
+          "heading": "بخش ۱: ودیعه"
+        },
+        {
+          "day": 12,
+          "heading": "بخش ۲: عاریه"
+        },
+        {
+          "day": 12,
+          "heading": "بخش ۳: قرض"
+        },
+        {
+          "day": 13,
+          "heading": "بخش ۱: رهن"
+        },
+        {
+          "day": 13,
+          "heading": "بخش ۲: ضمان"
+        },
+        {
+          "day": 14,
+          "heading": "بخش ۱: صلح"
+        },
+        {
+          "day": 14,
+          "heading": "بخش ۲: هبه"
+        },
+        {
+          "day": 14,
+          "heading": "بخش ۳: وکالت"
+        },
+        {
+          "day": 15,
+          "heading": "بخش ۱: مضاربه"
+        },
+        {
+          "day": 15,
+          "heading": "بخش ۲: مزارعه"
+        },
+        {
+          "day": 15,
+          "heading": "بخش ۳: مساقات"
+        },
+        {
+          "day": 18,
+          "heading": "روز ۱۸ — اجاره اعیان و سرقفلی"
+        },
+        {
+          "day": 19,
+          "heading": "بخش ۱: حواله"
+        },
+        {
+          "day": 19,
+          "heading": "بخش ۲: کفالت"
+        },
+        {
+          "day": 20,
+          "heading": "بخش ۱: جعاله"
+        }
+      ]
+    },
+    {
+      "id": "civil.obligations-discharge",
+      "title": "سقوط تعهدات و تبدیل تعهد",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 20,
+          "heading": "بخش ۲: کلیات سقوط تعهدات — وفای به عهد"
+        },
+        {
+          "day": 20,
+          "heading": "بخش ۳: اقاله"
+        },
+        {
+          "day": 21,
+          "heading": "بخش ۲: تبدیل تعهد"
+        },
+        {
+          "day": 22,
+          "heading": "بخش ۱: ابراء"
+        },
+        {
+          "day": 22,
+          "heading": "بخش ۲: تهاتر"
+        },
+        {
+          "day": 22,
+          "heading": "بخش ۳: مالکیت ما‌فی‌الذمه"
+        }
+      ]
+    },
+    {
+      "id": "civil.unauthorized-transaction",
+      "title": "معامله فضولی",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 21,
+          "heading": "بخش ۱: معامله فضولی"
+        }
+      ]
+    },
+    {
+      "id": "civil.property-rights",
+      "title": "حقوق عینی و اموال: شفعه، انتفاع و ارتفاق",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 23,
+          "heading": "بخش ۱: حیازت مباحات"
+        },
+        {
+          "day": 23,
+          "heading": "بخش ۲: حق شفعه"
+        },
+        {
+          "day": 23,
+          "heading": "بخش ۳: حق انتفاع"
+        },
+        {
+          "day": 23,
+          "heading": "بخش ۴: حق ارتفاق"
+        }
+      ]
+    },
+    {
+      "id": "civil.noncontractual-liability",
+      "title": "مسئولیت مدنی خارج از قرارداد",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 24,
+          "heading": "بخش ۱: غصب"
+        },
+        {
+          "day": 24,
+          "heading": "بخش ۲: اتلاف"
+        },
+        {
+          "day": 24,
+          "heading": "بخش ۳: تسبیب"
+        }
+      ]
+    },
+    {
+      "id": "civil.will",
+      "title": "وصیت",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 25,
+          "heading": "روز ۲۵ — وصیت"
+        }
+      ]
+    },
+    {
+      "id": "civil.lineage",
+      "title": "نسب و اثبات آن",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 27,
+          "heading": "روز ۲۷ — نسب و اثبات آن: اماره فراش و نفی ولد"
+        }
+      ]
+    },
+    {
+      "id": "civil.guardianship",
+      "title": "ولایت قهری و سرپرستی محجور",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 28,
+          "heading": "روز ۲۸ — ولایت قهری پدر و جد پدری"
+        }
+      ]
+    },
+    {
+      "id": "civil.endowment",
+      "title": "وقف",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 29,
+          "heading": "روز ۲۹ — وقف"
+        }
+      ]
+    },
+    {
+      "id": "civil.civil-partnership",
+      "title": "شرکت مدنی",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 30,
+          "heading": "روز ۳۰ — شرکت مدنی"
+        }
+      ]
+    },
+    {
+      "id": "civil.contract-conditions",
+      "title": "شروط ضمن عقد و عقد معلق و منجز",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 31,
+          "heading": "روز ۳۱ — شروط ضمن عقد، و عقد معلق/منجز"
+        }
+      ]
+    },
+    {
+      "id": "civil.exchange-performance",
+      "title": "معاوضه و استیفا",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 32,
+          "heading": "بخش ۱: معاوضه"
+        },
+        {
+          "day": 32,
+          "heading": "بخش ۲: استیفا"
+        }
+      ]
+    },
+    {
+      "id": "civil.evidence",
+      "title": "ادله اثبات دعوا",
+      "courseId": "civil",
+      "parentId": "course.civil",
+      "kind": "topic",
+      "sources": [
+        {
+          "day": 33,
+          "heading": "روز ۳۳ — ادله اثبات دعوی: کلیات و اقرار"
+        },
+        {
+          "day": 34,
+          "heading": "روز ۳۴ — اسناد، شهادت، امارات، سوگند"
+        }
+      ]
     }
   ]
 };
