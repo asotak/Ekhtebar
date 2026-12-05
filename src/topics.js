@@ -58,6 +58,22 @@
     return { valid: true, day, heading: heading.text, lineStart: heading.line + 1, lineEnd: end, text: lines.slice(heading.line + 1, end).join('\n') };
   }
 
+  function collectQuestions(topic, parsedByDay) {
+    const out = [], seen = new Set();
+    (topic && topic.sources || []).forEach(source => {
+      const parsed = parsedByDay[source.day];
+      if (!parsed || !Array.isArray(parsed.tests)) return;
+      parsed.tests.forEach(question => {
+        if (!question.ans || !Number.isInteger(question.line)) return;
+        if (question.line < source.lineStart || question.line >= source.lineEnd) return;
+        const key = source.day + ':' + question.id;
+        if (seen.has(key)) return;
+        seen.add(key); out.push(Object.assign({ day: source.day }, question));
+      });
+    });
+    return out;
+  }
+
   function resolve(data, getMarkdown) {
     const output = [], errors = [];
     (data && data.topics || []).forEach(topic => {
@@ -74,5 +90,5 @@
   }
 
   root.__EK_TOPICS = manifest;
-  root.TopicLayer = { schemaVersion: 1, manifest, validate, resolveSource, resolve };
+  root.TopicLayer = { schemaVersion: 1, manifest, validate, resolveSource, resolve, collectQuestions };
 })(typeof window !== 'undefined' ? window : globalThis);
