@@ -301,13 +301,22 @@
         const p = window.Parser.parseDay(r.text, d); const old = App.metaOf(d);
         const linked = (window.TopicLayer && window.TopicLayer.manifest.topics || []).filter(topic =>
           (topic.sources || []).some(source => source.day === d));
-        const broken = [];
-        linked.forEach(topic => (topic.sources || []).filter(source => source.day === d).forEach(source => {
-          const resolved = window.TopicLayer.resolveSource(r.text, d, source);
-          if (!resolved.valid) broken.push(topic.title + ' (' + source.heading + ')');
-        }));
-        if (old && broken.length) {
-          rep.push('روز ' + fa(d) + ': جایگزینی انجام نشد؛ تیترهای مورد استفاده در مباحث پیدا نشد: ' + broken.join('، '));
+        const broken = [], missingQuestions = [];
+        linked.forEach(topic => {
+          (topic.sources || []).filter(source => source.day === d).forEach(source => {
+            const resolved = window.TopicLayer.resolveSource(r.text, d, source);
+            if (!resolved.valid) broken.push(topic.title + ' (' + source.heading + ')');
+          });
+          (topic.questionRefs || []).filter(ref => ref && ref.day === d).forEach(ref => {
+            const found = p.tests.some(q => [q.id, q.legacyId, q.stableId].some(id => id != null && String(id) === String(ref.id)));
+            if (!found) missingQuestions.push(topic.title + ' (' + ref.id + ')');
+          });
+        });
+        if (old && (broken.length || missingQuestions.length)) {
+          const why = [];
+          if (broken.length) why.push('تیترهای منبع پیدا نشد: ' + broken.join('، '));
+          if (missingQuestions.length) why.push('شناسهٔ تست‌های ارجاع‌شده پیدا نشد: ' + missingQuestions.join('، '));
+          rep.push('روز ' + fa(d) + ': جایگزینی انجام نشد؛ ' + why.join('؛ '));
           continue;
         }
         const meta = { day: d, title: window.Parser.shortTitle(p.title, r.name) || ('روز ' + d), subtitle: p.subtitle, size: r.text.length, counts: p.counts, warn: p.warn, issues: p.issues, course: r.course, written: p.written.map(w => ({ id: w.id, kind: w.kind, title: w.title, a: !!w.answer })), imported: true };
