@@ -70,12 +70,14 @@ const { chromium } = require('playwright');
       await App.saveTopicState();
     });
     page.once('dialog', dialog => dialog.accept());
-    await page.locator('input[type="file"][accept=".json,application/json"]').setInputFiles({
-      name: 'ekhtebar-backup.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(backup))
-    });
-    await page.waitForFunction(() => window.App && Object.keys(App.topicState.topics).length > 0);
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'networkidle' }),
+      page.locator('input[type="file"][accept=".json,application/json"]').setInputFiles({
+        name: 'ekhtebar-backup.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(backup))
+      })
+    ]);
     const restoredAttempts = await page.evaluate(() => Object.values(App.topicState.topics)[0].attempts);
     assert.equal(restoredAttempts, 1, 'Backup restore did not restore topic progress');
 
