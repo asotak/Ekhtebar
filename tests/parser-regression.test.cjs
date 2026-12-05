@@ -41,9 +41,11 @@ test('parseDay regression: days 1-110 retain every old field except day 63 writt
 test('days 57 to 61 with no tests remain empty rather than producing blank questions', () => {
   const window = { __EK: { md: {} } };
   const dir = path.join(__dirname, '../src/content');
-  const file = fs.readdirSync(dir).find(x => /^days-051-060\.js$/.test(x));
-  vm.runInNewContext(fs.readFileSync(path.join(dir, file), 'utf8'), { window });
+  for (const file of fs.readdirSync(dir).filter(x => /^days-(051-060|061-070)\.js$/.test(x))) {
+    vm.runInNewContext(fs.readFileSync(path.join(dir, file), 'utf8'), { window });
+  }
   for (let day = 57; day <= 61; day++) {
+    assert.ok(window.__EK.md[String(day).padStart(3, '0')], 'missing content for day ' + day);
     const p = Parser.parseDay(window.__EK.md[String(day).padStart(3, '0')], day);
     assert.equal(p.counts.tests, 0);
     assert.equal(p.tests.length, 0);
