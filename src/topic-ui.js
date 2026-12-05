@@ -30,13 +30,13 @@
     el.append(h('h1', { class: 'ph' }, 'مطالعهٔ موضوعی'),
       h('p', { class: 'mut' }, 'هر مبحث صفحهٔ مطالعه، آزمون و سابقهٔ پیشرفت مستقل دارد. مسیر مطالعهٔ روزانه همچنان جداگانه حفظ شده است.'));
     if (!checked.valid) { el.append(h('div', { class: 'empty' }, 'فهرست مباحث نیاز به اصلاح دارد: ' + checked.errors.join('؛ '))); return; }
-    const courses = App.COURSES.filter(c => topics.some(t => t.courseId === c.id && t.kind !== 'course') || c.from > 0);
+    const courses = App.COURSES.filter(c => topics.some(t => t.courseId === c.id && t.kind === 'topic') || c.from > 0);
     const chips = h('div', { class: 'chips' }, h('a', { class: 'chip' + (!cid ? ' on' : ''), href: '#/topics' }, 'همهٔ دروس'));
     courses.forEach(c => chips.append(h('a', { class: 'chip' + (cid === c.id ? ' on' : ''), href: '#/topics/' + c.id }, c.name)));
     el.append(chips);
     const box = h('div'); el.append(box);
     courses.filter(c => !cid || c.id === cid).forEach(course => {
-      const items = topics.filter(t => t.courseId === course.id && t.kind !== 'course' && t.sources && t.sources.length);
+      const items = topics.filter(t => t.courseId === course.id && t.kind === 'topic' && t.sources && t.sources.length);
       if (!items.length) {
         if (course.from > 0) box.append(h('div', { class: 'card' }, h('b', null, course.name),
           h('p', { class: 'mut' }, 'محتوای این درس هنوز وارد نشده است. با افزودن روزهای جدید، مباحث آن پس از تعریف منبع معتبر در این فهرست ظاهر می‌شوند.')));
