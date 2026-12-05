@@ -81,6 +81,34 @@ const { chromium } = require('playwright');
     const restoredAttempts = await page.evaluate(() => Object.values(App.topicState.topics)[0].attempts);
     assert.equal(restoredAttempts, 1, 'Backup restore did not restore topic progress');
 
+    // Import a future day using a Persian filename and verify the CPP course/topic surfaces.
+    await page.goto('http://127.0.0.1:4173/#/more', { waitUntil: 'networkidle' });
+    await page.getByRole('link', { name: /تنظیمات و پشتیبان/ }).click();
+    await page.getByText('افزودن یا به‌روزرسانی روز').waitFor();
+    const day111 = fs.readFileSync(path.join(__dirname, 'fixtures/day-111-fixture.md'), 'utf8');
+    await page.locator('input[type="file"]').first().setInputFiles({
+      name: 'روز ۱۱۱.md', mimeType: 'text/markdown', buffer: Buffer.from(day111, 'utf8')
+    });
+    await page.getByText('تأیید ورود فایل‌ها').waitFor();
+    await page.getByRole('button', { name: 'وارد کن' }).click();
+    await page.getByText('گزارش ورود').waitFor();
+    const imported = await page.evaluate(async () => ({
+      exists: !!App.metaOf(111),
+      course: App.courseOf(111),
+      parsed: (await App.getParsed(111)).counts
+    }));
+    assert.equal(imported.exists, true, 'Persian filename day 111 was not imported');
+    assert.equal(imported.course, 'cpp', 'Imported day 111 was not assigned to criminal procedure');
+    assert.equal(imported.parsed.tests, 24, 'Imported day 111 parser output is incomplete');
+    await page.getByRole('button', { name: 'بستن' }).last().click();
+
+    await page.goto('http://127.0.0.1:4173/#/topics/cpp', { waitUntil: 'networkidle' });
+    await page.getByRole('heading', { name: 'مطالعهٔ موضوعی' }).waitFor();
+    const dayTopic = page.locator('#view a[href="#/topic/day.111"]');
+    assert.equal(await dayTopic.count(), 1, 'Imported day 111 did not appear in CPP topic list');
+    await dayTopic.click();
+    await page.getByRole('heading', { name: /آیین دادرسی کیفری/ }).waitFor();
+
     assert.deepEqual(pageErrors, [], 'Browser console/page errors: ' + pageErrors.join(' | '));
     console.log('WEB SMOKE PASS: topic list, topic quiz, answer recording, reload persistence, backup export and restore.');
   } catch (error) {

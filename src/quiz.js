@@ -121,7 +121,9 @@
           if (answered) return; answered = true;
           $$('.opt', box).forEach((b, j) => { b.disabled = true; if (j + 1 === t.ans) b.classList.add('ok'); });
           if (i + 1 !== t.ans) ev.currentTarget.classList.add('no');
-          card.append(t.expl ? h('p', { class: 'expl' }, t.expl) : null, src, btns());
+          card.append(t.expl ? h('p', { class: 'expl' }, t.expl) : null,
+            h('button', { class: 'btn sm', onclick: async () => App.copyVerdict(await App.makeWrongVerdict(it.day, t, i + 1)) }, 'محک'),
+            src, btns());
           const rr = recordAttempt(it.day, t, i + 1, false, true);
         } }, h('b', null, LETTER[i]), h('span', null, o))));
         card.append(box);
@@ -241,12 +243,18 @@
     else {
       el.append(h('button', { class: 'btn', onclick: async () => { const qs = []; for (const w of wl) { const p = await App.getParsed(w.day); const t = p.tests.find(x => x.id === w.id); if (t) qs.push(Object.assign({ day: w.day }, t)); } el.innerHTML = ''; runQuiz(el, qs.sort(() => Math.random() - 0.5), { mode: 'practice', title: 'دفتر اشتباهات' }); } }, 'حل همهٔ اشتباه‌ها · ' + fa(wl.length)));
       const byDay = {}; wl.forEach(w => (byDay[w.day] = byDay[w.day] || []).push(w));
-      Object.keys(byDay).sort((a, b) => a - b).forEach(d => {
-        const m = App.metaOf(+d) || {};
-        el.append(h('div', { class: 'card sm' }, h('div', { class: 'rowline' }, h('a', { href: '#/day/' + d }, 'روز ' + fa(d) + ' · ' + (m.title || '')), h('span', { class: 'badge bad' }, fa(byDay[d].length) + ' اشتباه')),
-          h('div', { class: 'mut' }, 'تست‌های ' + byDay[d].map(w => fa(w.id.replace('x', '·'))).join('، ')),
-          h('a', { class: 'btn sm', href: '#/quiz/day/' + d }, 'آزمون این روز')));
-      });
+      for (const d of Object.keys(byDay).sort((a, b) => a - b)) {
+        const m = App.metaOf(+d) || {}, p = await App.getParsed(+d);
+        const card = h('div', { class: 'card sm' },
+          h('div', { class: 'rowline' }, h('a', { href: '#/day/' + d }, 'روز ' + fa(d) + ' · ' + (m.title || '')), h('span', { class: 'badge bad' }, fa(byDay[d].length) + ' اشتباه')));
+        for (const w of byDay[d]) {
+          const q = p.tests.find(x => x.id === w.id);
+          card.append(h('div', { class: 'rowline' }, h('span', null, 'تست ' + fa(w.id.replace('x', '·'))),
+            q ? h('button', { class: 'btn sm', onclick: async () => App.copyVerdict(await App.makeWrongVerdict(+d, q, null)) }, 'محک') : null));
+        }
+        card.append(h('a', { class: 'btn sm', href: '#/quiz/day/' + d }, 'آزمون این روز'));
+        el.append(card);
+      }
     }
   };
   function wrongList() {
@@ -324,7 +332,9 @@
         el.append(h('h2', { class: 'gh' }, 'اشتباه‌ها و بی‌پاسخ‌ها'));
         wrong.forEach(({ q, k }) => el.append(h('div', { class: 'card sm' }, h('div', { class: 'front' }, q.q),
           h('p', null, ans[k] ? 'پاسخ تو: ' + LETTER[ans[k] - 1] + ') ' + q.opts[ans[k] - 1] : 'بی‌پاسخ'), h('p', { class: 'okt' }, 'پاسخ درست: ' + LETTER[q.ans - 1] + ') ' + q.opts[q.ans - 1]),
-          q.expl ? h('p', { class: 'expl' }, q.expl) : null, h('a', { class: 'mut', href: '#/day/' + q.day }, 'روز ' + fa(q.day)))));
+          q.expl ? h('p', { class: 'expl' }, q.expl) : null,
+          h('button', { class: 'btn sm', onclick: async () => App.copyVerdict(await App.makeWrongVerdict(q.day, q, ans[k])) }, 'محک'),
+          h('a', { class: 'mut', href: '#/day/' + q.day }, 'روز ' + fa(q.day)))));
       }
     }
     draw();

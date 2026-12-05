@@ -55,7 +55,9 @@
       ansBox.append(h('div', { class: 'card' }, h('b', null, 'خودارزیابی'), h('div', { class: 'row rate' },
         ['weak', 'part', 'full'].map(g => h('button', { class: 'btn ' + (g === 'weak' ? 'bad' : g === 'full' ? 'good' : ''), onclick: () => grade(g) }, GL[g])))));
     } }, 'نمایش پاسخ نمونه');
-    el.append(reveal);
+    el.append(reveal, h('button', { class: 'btn sm', onclick: async () => {
+      await App.copyVerdict(await App.makeWrittenVerdict(day, it));
+    } }, 'محک پاسخ من'));
     function grade(g) {
       st.hist.push({ ts: Date.now(), g }); const key = 'w:' + id;
       if (g === 'full') { if (App.S.rev[key]) App.rateReview(key, 'good'); }

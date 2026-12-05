@@ -5,6 +5,74 @@
   const view = () => $('#view');
   let curCleanup = null;
 
+  /* ---------- متن‌ساز آفلاین «محک»؛ بدون API و بدون تغییر ساختار ذخیره‌سازی ---------- */
+  App.verdictSource = async function (day, query) {
+    const md = await App.getMd(day);
+    const lines = md.split('\n');
+    const q = window.Parser.norm(query || '');
+    const refs = [...q.matchAll(/ماده\s*(\d{1,4})/g)].map(m => m[1]);
+    let hits = [];
+    if (refs.length) {
+      lines.forEach((line, i) => {
+        const n = window.Parser.digits(line);
+        if (refs.some(ref => new RegExp('ماده\\s*' + ref + '(?!\\d)').test(n))) hits.push(i);
+      });
+    }
+    if (!hits.length) {
+      const stop = new Set(['طبق','برای','اگر','است','شود','باشد','کدام','چه','این','آن','از','به','در','با','را','که','و','یا','بر','می']);
+      const words = q.split(/\s+/).filter(w => w.length > 3 && !stop.has(w)).slice(0, 12);
+      const scored = lines.map((line, i) => ({ i, score: words.reduce((n, w) => n + (window.Parser.norm(line).includes(w) ? 1 : 0), 0) }))
+        .filter(x => x.score >= 2).sort((a, b) => b.score - a.score).slice(0, 12);
+      hits = scored.map(x => x.i);
+    }
+    const selected = new Set();
+    hits.forEach(i => { for (let j = Math.max(0, i - 1); j <= Math.min(lines.length - 1, i + 2); j++) selected.add(j); });
+    const text = [...selected].sort((a, b) => a - b).map(i => lines[i]).join('\n').trim();
+    return text ? text.slice(0, 6000) : 'بخش مرتبط با این سؤال در متن روز پیدا نشد؛ در متن روز صریحاً موجود نیست.';
+  };
+  App.copyVerdict = async function (text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        App.toast('کپی شد، در چت بچسبان');
+        return true;
+      }
+    } catch (e) { /* fallback below */ }
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.append(ta); ta.focus(); ta.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+    ta.remove();
+    if (copied) { App.toast('کپی شد، در چت بچسبان'); return true; }
+    const box = h('div', null, h('p', { class: 'mut' }, 'کپی خودکار ممکن نشد؛ متن را انتخاب و کپی کن.'), h('textarea', { rows: 10, readonly: true }, text));
+    App.sheet('متن آمادهٔ محک', box);
+    const visible = box.querySelector('textarea'); if (visible) { visible.focus(); visible.select(); }
+    return false;
+  };
+  App.makeWrongVerdict = async function (day, q, chosen) {
+    const source = await App.verdictSource(day, [q.q, ...(q.opts || [])].join(' '));
+    const letters = ['الف','ب','ج','د'];
+    const chosenLabel = chosen == null ? 'در سابقه ذخیره نشده' : chosen ? letters[chosen-1] : 'بی‌پاسخ';
+    return 'تو مربی آزمون اختبار وکالت هستی. فقط بر پایهٔ متن مواد و درس زیر پاسخ بده و اگر در متن نبود بگو در متن نیست.\n' +
+      'سؤال: ' + q.q + '\nگزینه‌ها: ' + (q.opts || []).map((x,i) => letters[i] + ') ' + x).join('؛ ') +
+      '\nگزینهٔ من: ' + chosenLabel +
+      '   گزینهٔ درست طبق کلید: ' + (q.ans ? letters[q.ans-1] : 'کلید ندارد') +
+      '\nمتن مرتبط روز ' + day + ':\n' + source +
+      '\nبخواه: ۱) چرا گزینهٔ من غلط بود ۲) دام سؤال چه بود ۳) قاعدهٔ درست را در سه خط بگو ۴) یک تست مشابه با کلید بساز.';
+  };
+  App.makeWrittenVerdict = async function (day, item) {
+    const state = App.S.wr[item.id] || {};
+    const source = await App.verdictSource(day, item.prompt || item.title);
+    return 'تو مصحح آزمون اختبار وکالت هستی. پاسخ کوتاه، حدود ۵ خط، ۹۰ دقیقه برای ۵ سؤال.\n' +
+      'سؤال: ' + item.prompt + '\nپاسخ من: ' + (state.draft || 'پاسخی نوشته نشده است') +
+      '\nپاسخ نمونه: ' + (item.answer || 'در متن روز پاسخ نمونهٔ مستقیمی ثبت نشده است') +
+      '\nمتن مرتبط روز ' + day + ':\n' + source +
+      '\nاز ۲۰ نمره بده، ماده‌ها و نکته‌های جاافتاده را فهرست کن و یک نسخهٔ بهتر در ۵ خط بنویس.';
+  };
+  App.makeSelectionVerdict = selected =>
+    'تو دستیار آموزشی حقوق هستی. فقط بر پایهٔ این متن توضیح بده.\nمتن: ' + selected + '\nسؤال من: ';
+
   /* ---------- مسیریاب ---------- */
   function parseHash() {
     const raw = (location.hash || '#/').slice(1);
@@ -296,9 +364,51 @@
     });
     const go = h('button', { class: 'btn pri lg', onclick: async () => {
       go.disabled = true; const rep = [];
+      const prepared = [];
       for (const r of rows) {
-        if (!r.on) continue; const d = +r.day; if (!d) { rep.push(r.name + ': شمارهٔ روز نامشخص، رد شد'); continue; }
-        const p = window.Parser.parseDay(r.text, d); const old = App.metaOf(d);
+        if (!r.on) continue;
+        const d = +r.day;
+        if (!d) { rep.push({ message: r.name + ': شمارهٔ روز نامشخص، رد شد' }); continue; }
+        const p = window.Parser.parseDay(r.text, d), old = App.metaOf(d);
+        prepared.push({ r, d, p, old });
+      }
+      const replacements = [];
+      for (const item of prepared) if (item.old) {
+        const oldMd = await App.getMd(item.d);
+        const oldParsed = await App.getParsed(item.d);
+        const attempts = Object.keys(App.S.att[item.d] || {}).length;
+        const reviews = Object.values(App.S.rev).filter(x => x && x.day === item.d).length;
+        const drafts = Object.keys(App.S.wr || {}).filter(k => k.startsWith(item.d + ':w') && App.S.wr[k] && App.S.wr[k].draft).length;
+        item.backup = {
+          day: item.d, md: oldMd, meta: item.old,
+          att: App.S.att[item.d] || {},
+          rev: Object.fromEntries(Object.entries(App.S.rev).filter(([,v]) => v && v.day === item.d)),
+          wr: Object.fromEntries(Object.entries(App.S.wr || {}).filter(([k]) => k.startsWith(item.d + ':w'))),
+          ann: (App.S.ann || []).filter(x => x.day === item.d),
+          counts: { tests: oldParsed.counts.tests, attempts, reviews, drafts }
+        };
+        replacements.push(item);
+      }
+      if (replacements.length) {
+        const report = replacements.map(x => {
+          const n = x.backup.counts;
+          return 'روز ' + fa(x.d) + ': ' + fa(n.tests) + ' تست قبلی، ' + fa(n.attempts) +
+            ' سابقهٔ پاسخ، ' + fa(n.reviews) + ' مرور و ' + fa(n.drafts) + ' پیش‌نویس نوشتنی تحت‌تأثیر؛ قبل از جایگزینی پشتیبان گرفته می‌شود.';
+        }).join('\n');
+        if (!confirm('گزارش جایگزینی روزهای موجود:\n' + report + '\n\nادامه بدهم؟')) { go.disabled = false; return; }
+        try {
+          await exportBackup();
+          for (const item of replacements) {
+            await App.idb.set('preimport:' + item.d + ':' + Date.now(), item.backup);
+          }
+        } catch (e) {
+          go.disabled = false;
+          App.toast('پشتیبان‌گیری انجام نشد؛ هیچ روزی جایگزین نشد: ' + e.message);
+          return;
+        }
+      }
+      for (const item of prepared) {
+        const r = item.r, d = item.d, p = item.p, old = item.old;
         const linked = (window.TopicLayer && window.TopicLayer.manifest.topics || []).filter(topic =>
           (topic.sources || []).some(source => source.day === d));
         const broken = [], missingQuestions = [];
@@ -316,16 +426,16 @@
           const why = [];
           if (broken.length) why.push('تیترهای منبع پیدا نشد: ' + broken.join('، '));
           if (missingQuestions.length) why.push('شناسهٔ تست‌های ارجاع‌شده پیدا نشد: ' + missingQuestions.join('، '));
-          rep.push('روز ' + fa(d) + ': جایگزینی انجام نشد؛ ' + why.join('؛ '));
+          rep.push({ message: 'روز ' + fa(d) + ': جایگزینی انجام نشد؛ ' + why.join('؛ ') });
           continue;
         }
         const meta = { day: d, title: window.Parser.shortTitle(p.title, r.name) || ('روز ' + d), subtitle: p.subtitle, size: r.text.length, counts: p.counts, warn: p.warn, issues: p.issues, course: r.course, written: p.written.map(w => ({ id: w.id, kind: w.kind, title: w.title, a: !!w.answer })), imported: true };
         await App.idb.set('x:' + d, { md: r.text });
         App.S.extra[d] = meta; App.invalidate(d);
-        rep.push('روز ' + fa(d) + ' ' + (old ? '(جایگزین شد)' : '(جدید)') + ': ' + fa(p.counts.tests) + ' تست، ' + fa(p.counts.cards + p.counts.golds) + ' کارت، ' + fa(p.written.length) + ' تمرین نوشتن' + (p.issues.length ? ' — هشدار: ' + p.issues.join('؛ ') : ''));
+        rep.push({ message: 'روز ' + fa(d) + ' ' + (old ? '(جایگزین شد؛ پشتیبان ذخیره شد)' : '(جدید)') + ': ' + fa(p.counts.tests) + ' تست، ' + fa(p.counts.cards + p.counts.golds) + ' کارت، ' + fa(p.written.length) + ' تمرین نوشتن' + (p.issues.length ? ' — هشدار: ' + p.issues.join('؛ ') : '') });
       }
       await App.flush(); await App.loadIndex();
-      App.closeSheet(); App.sheet('گزارش ورود', h('div', null, rep.map(t => h('p', null, t)), h('button', { class: 'btn pri', onclick: () => { App.closeSheet(); App.route(); } }, 'بستن')));
+      App.closeSheet(); App.sheet('گزارش ورود', h('div', null, rep.map(t => h('p', null, t.message)), h('button', { class: 'btn pri', onclick: () => { App.closeSheet(); App.route(); } }, 'بستن')));
     } }, 'وارد کن');
     App.sheet('تأیید ورود فایل‌ها', h('div', null, h('p', { class: 'mut' }, 'شمارهٔ روز و درس هر فایل را بررسی کن.'), tb, go));
   }
@@ -344,7 +454,32 @@
     addEventListener('pagehide', () => App.flush());
     document.addEventListener('visibilitychange', () => { if (document.hidden) App.flush(); });
     await App.route();
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        const offerUpdate = () => {
+          if (!reg.waiting || document.getElementById('ek-update-ready')) return;
+          const prompt = h('div', { id: 'ek-update-ready' },
+            h('p', null, 'نسخهٔ جدید آماده است، برای اعمال لمس کن.'),
+            h('button', { class: 'btn pri', onclick: () => {
+              window.__ekReloadAfterUpdate = true;
+              reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+              App.closeSheet && App.closeSheet();
+            } }, 'اعمال نسخهٔ جدید'));
+          App.sheet('به‌روزرسانی برنامه', prompt);
+        };
+        if (reg.waiting) offerUpdate();
+        reg.addEventListener('updatefound', () => {
+          const worker = reg.installing;
+          if (!worker) return;
+          worker.addEventListener('statechange', () => {
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) offerUpdate();
+          });
+        });
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (window.__ekReloadAfterUpdate) location.reload();
+        });
+      }).catch(() => { });
+    }
   }
   function navItem(n, href, label, path, badge) {
     const ns = 'http://www.w3.org/2000/svg';
