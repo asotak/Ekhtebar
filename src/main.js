@@ -53,20 +53,20 @@
   App.makeWrongVerdict = async function (day, q, chosen) {
     const source = await App.verdictSource(day, [q.q, ...(q.opts || [])].join(' '));
     const letters = ['الف','ب','ج','د'];
-    return 'تو مربی آزمون اختبار وکالت هستی. فقط بر پایهٔ متن مواد و درس زیر پاسخ بده و اگر در متن نبود بگو در متن نیست.\\n' +
+    return 'تو مربی آزمون اختبار وکالت هستی. فقط بر پایهٔ متن مواد و درس زیر پاسخ بده و اگر در متن نبود بگو در متن نیست.\n' +
       'سؤال: ' + q.q + '\\nگزینه‌ها: ' + (q.opts || []).map((x,i) => letters[i] + ') ' + x).join('؛ ') +
       '\\nگزینهٔ من: ' + (chosen ? letters[chosen-1] : 'بی‌پاسخ') +
       '   گزینهٔ درست طبق کلید: ' + (q.ans ? letters[q.ans-1] : 'کلید ندارد') +
-      '\\nمتن مرتبط روز ' + day + ':\\n' + source +
+      '\\nمتن مرتبط روز ' + day + ':\n' + source +
       '\\nبخواه: ۱) چرا گزینهٔ من غلط بود ۲) دام سؤال چه بود ۳) قاعدهٔ درست را در سه خط بگو ۴) یک تست مشابه با کلید بساز.';
   };
   App.makeWrittenVerdict = async function (day, item) {
     const state = App.S.wr[item.id] || {};
     const source = await App.verdictSource(day, item.prompt || item.title);
-    return 'تو مصحح آزمون اختبار وکالت هستی. پاسخ کوتاه، حدود ۵ خط، ۹۰ دقیقه برای ۵ سؤال.\\n' +
+    return 'تو مصحح آزمون اختبار وکالت هستی. پاسخ کوتاه، حدود ۵ خط، ۹۰ دقیقه برای ۵ سؤال.\n' +
       'سؤال: ' + item.prompt + '\\nپاسخ من: ' + (state.draft || 'پاسخی نوشته نشده است') +
       '\\nپاسخ نمونه: ' + (item.answer || 'در متن روز پاسخ نمونهٔ مستقیمی ثبت نشده است') +
-      '\\nمتن مرتبط روز ' + day + ':\\n' + source +
+      '\\nمتن مرتبط روز ' + day + ':\n' + source +
       '\\nاز ۲۰ نمره بده، ماده‌ها و نکته‌های جاافتاده را فهرست کن و یک نسخهٔ بهتر در ۵ خط بنویس.';
   };
   App.makeSelectionVerdict = selected =>
@@ -446,7 +446,32 @@
     addEventListener('pagehide', () => App.flush());
     document.addEventListener('visibilitychange', () => { if (document.hidden) App.flush(); });
     await App.route();
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        const offerUpdate = () => {
+          if (!reg.waiting || document.getElementById('ek-update-ready')) return;
+          const prompt = h('div', { id: 'ek-update-ready' },
+            h('p', null, 'نسخهٔ جدید آماده است، برای اعمال لمس کن.'),
+            h('button', { class: 'btn pri', onclick: () => {
+              window.__ekReloadAfterUpdate = true;
+              reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+              App.closeSheet && App.closeSheet();
+            } }, 'اعمال نسخهٔ جدید'));
+          App.sheet('به‌روزرسانی برنامه', prompt);
+        };
+        if (reg.waiting) offerUpdate();
+        reg.addEventListener('updatefound', () => {
+          const worker = reg.installing;
+          if (!worker) return;
+          worker.addEventListener('statechange', () => {
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) offerUpdate();
+          });
+        });
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (window.__ekReloadAfterUpdate) location.reload();
+        });
+      }).catch(() => { });
+    }
   }
   function navItem(n, href, label, path, badge) {
     const ns = 'http://www.w3.org/2000/svg';
