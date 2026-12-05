@@ -12,6 +12,8 @@ test('study history is persisted per day without replacing existing reading stat
   assert.match(reader, /App\.S\.study\[day\]/);
   assert.match(reader, /studySession\.durationMs \+=/);
   assert.match(reader, /studySession\.lastHeading =/);
+  assert.match(reader, /studyDay\.lastPosition = pos/);
+  assert.match(reader, /savedPosition = App\.S\.last[\s\S]*studyDay\.lastPosition/);
   assert.match(reader, /App\.S\.last = \{ day, y: Math\.round\(scrollY\), heading:/);
 });
 
