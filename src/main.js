@@ -52,6 +52,7 @@
   };
   App.makeWrongVerdict = async function (day, q, chosen) {
     const source = await App.verdictSource(day, [q.q, ...(q.opts || [])].join(' '));
+    const chosenLabel = chosen == null ? 'در سابقه ذخیره نشده' : chosen ? letters[chosen-1] : 'بی‌پاسخ';
     const letters = ['الف','ب','ج','د'];
     return 'تو مربی آزمون اختبار وکالت هستی. فقط بر پایهٔ متن مواد و درس زیر پاسخ بده و اگر در متن نبود بگو در متن نیست.\n' +
       'سؤال: ' + q.q + '\nگزینه‌ها: ' + (q.opts || []).map((x,i) => letters[i] + ') ' + x).join('؛ ') +
