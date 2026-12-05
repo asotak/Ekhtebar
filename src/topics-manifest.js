@@ -1669,6 +1669,10 @@
       "courseId": "civil",
       "parentId": "course.civil",
       "kind": "topic",
+      "questionRefs": [
+        { "day": 20, "id": "1" },
+        { "day": 20, "id": "2" }
+      ],
       "sources": [
         {
           "day": 12,
@@ -1738,6 +1742,14 @@
       "courseId": "civil",
       "parentId": "course.civil",
       "kind": "topic",
+      "questionRefs": [
+        { "day": 20, "id": "3" },
+        { "day": 20, "id": "4" },
+        { "day": 20, "id": "5" },
+        { "day": 21, "id": "3" },
+        { "day": 21, "id": "4" },
+        { "day": 21, "id": "5" }
+      ],
       "sources": [
         {
           "day": 20,
@@ -1771,6 +1783,10 @@
       "courseId": "civil",
       "parentId": "course.civil",
       "kind": "topic",
+      "questionRefs": [
+        { "day": 21, "id": "1" },
+        { "day": 21, "id": "2" }
+      ],
       "sources": [
         {
           "day": 21,
