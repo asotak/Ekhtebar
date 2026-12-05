@@ -194,6 +194,31 @@
     return sets;
   }
 
+  /* ---------- کلید عمودی؛ فقط در محدودهٔ سرتیتر پاسخنامه ---------- */
+  function parseKeyColumn(lines, headings) {
+    const sets = [];
+    headings.filter(h => /پاسخ\s*نامه|پاسخ‌نامه/.test(h.text)).forEach(h => {
+      let end = lines.length;
+      for (const next of headings) {
+        if (next.line > h.line && next.level <= h.level) { end = next.line; break; }
+      }
+      let map = {}, count = 0, last = 0;
+      for (let i = h.line + 1; i < end; i++) {
+        const line = digits(lines[i]);
+        const m = /^\s*(?:[-*]\s*)?\**\s*(\d{1,3})\s*[-:.)]\s*\**\s*(الف|ب|ج|د|[1-4])\s*\**\s*(?:[—–-]\s*(.{0,200}))?\s*$/.exec(line);
+        if (!m) continue;
+        const n = +m[1], a = /^\d$/.test(m[2]) ? +m[2] : LET.indexOf(m[2]) + 1;
+        if (n <= last && count) {
+          if (count >= 4) sets.push({ map, first: Math.min(...Object.keys(map).map(Number)) });
+          map = {}; count = 0;
+        }
+        map[n] = { a, e: (m[3] || '').trim() }; last = n; count++;
+      }
+      if (count >= 4) sets.push({ map, first: Math.min(...Object.keys(map).map(Number)) });
+    });
+    return sets;
+  }
+
   /* ---------- فلش‌کارت و نکات ---------- */
   function segments(lines, headings) {
     return headings.map((h, idx) => {
@@ -270,10 +295,29 @@
         subs.forEach((x, idx) => chunks.push({ title: x.h.text, lines: lines.slice(x.h.line + 1, idx + 1 < subs.length ? subs[idx + 1].h.line : s.to) }));
       } else {
         const starts = [];
-        body.forEach((l, i) => { const m = /^\s*\*\*\s*(پرونده|کازوس|سؤال|سوال|مسئله|مساله|نمونه)\s*[0-9۰-۹]*[\.\):]?\s*\*\*/.exec(l); if (m) starts.push(i); });
-        if (starts.length >= 2) starts.forEach((a, idx) => chunks.push({ title: stripMd(body[a]).slice(0, 60), lines: body.slice(a, idx + 1 < starts.length ? starts[idx + 1] : body.length) }));
+        body.forEach((l, i) => {
+          const m = /^\s*\*\*\s*(پرونده|کازوس|سؤال|سوال|مسئله|مساله|نمونه)[\u0647\u0654\u200c]*\s*([0-9۰-۹]+)?\s*(?:[—–-][^*]{0,120})?[\.\):]?\s*\*\*/.exec(l);
+          if (m) starts.push({ i, title: l, number: m[2] ? +digits(m[2]) : null });
+        });
+        if (starts.length >= 2) starts.forEach((a, idx) => chunks.push({
+          title: stripMd(a.title).slice(0, 90), number: a.number,
+          lines: body.slice(a.i, idx + 1 < starts.length ? starts[idx + 1].i : body.length)
+        }));
         else chunks.push({ title: t, lines: body });
       }
+      // پاسخ پرونده‌ها در بخش مستقل «پاسخ پرونده‌ها» با شمارهٔ دقیق جفت می‌شود.
+      const ansMap = {};
+      headings.filter(h => h.line >= s.to && /^پاسخ\s*پرونده/.test(headCore(h.text))).forEach(h => {
+        let end = lines.length;
+        for (const next of headings) if (next.line > h.line && next.level <= h.level) { end = next.line; break; }
+        let current = null;
+        for (let i = h.line + 1; i < end; i++) {
+          const line = lines[i];
+          const m = /^\s*\*\*\s*(?:پرونده|کازوس|سؤال|سوال)[\u0647\u0654\u200c]*\s*([0-9۰-۹]+)\s*[:：.\-—–]*\s*\*\*\s*[:：]?\s*(.*)$/.exec(line);
+          if (m) { current = +digits(m[1]); ansMap[current] = m[2] || ''; }
+          else if (current != null) ansMap[current] += (ansMap[current] ? '\n' : '') + line;
+        }
+      });
       // لنگر پاسخ: نزدیک‌ترین سرتیتر بعدی با «پاسخ/راهنما»
       const ansHead = headings.find(h => h.line >= s.to && ANS_HEAD.test(h.text));
       chunks.forEach((c, ci) => {
@@ -283,6 +327,7 @@
         const ai = c.lines.findIndex(l => ANS_SPLIT.test(l));
         let prompt = txt, answer = '';
         if (ai > 0) { prompt = c.lines.slice(0, ai).join('\n').trim(); answer = c.lines.slice(ai).join('\n').trim(); }
+        if (!answer && c.number && ansMap[c.number] && ansMap[c.number].trim()) answer = '**پاسخ:** ' + ansMap[c.number].trim();
         items.push({
           id: day + ':w' + items.length, day, kind, title: stripMd(c.title).replace(/^[#\s]+/, '').slice(0, 90),
           prompt, answer, answerHead: !answer && ansHead ? ansHead.text : '',
@@ -313,7 +358,7 @@
     const headings = getHeadings(lines);
     const h1 = headings.find(h => h.level === 1);
     const sets = parseQuestionSets(lines).filter(st => st.length >= 4);
-    const keys = parseKeyTables(lines).concat(parseKeyLines(lines));
+    const keys = parseKeyTables(lines).concat(parseKeyLines(lines)).concat(parseKeyColumn(lines, headings));
     const used = new Set(); const tests = []; const issues = [];
     sets.forEach((set, si) => {
       let kset = null;
