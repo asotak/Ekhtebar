@@ -29,9 +29,15 @@ const { chromium } = require('playwright');
     await page.locator('#menubtn').waitFor();
     await page.goto('http://127.0.0.1:4173/#/day/1', { waitUntil: 'networkidle' });
     await page.locator('#view article.md').waitFor();
-    await page.waitForTimeout(150);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(750);
     await page.evaluate(() => App.flush());
-    const studyVisits = await page.evaluate(() => App.S.study[1].sessions.length);
+    const studyState = await page.evaluate(() => ({
+      visits: App.S.study[1].sessions.length,
+      position: App.S.study[1].lastPosition && App.S.study[1].lastPosition.y
+    }));
+    const studyVisits = studyState.visits;
+    assert.ok(studyState.position > 0, 'Reading position was not persisted for the selected day');
     assert.equal(studyVisits, 1, 'Opening a day did not create a study history session');
     await page.locator('#menubtn').click();
     await page.getByRole('link', { name: /سابقه و ادامهٔ مطالعه/ }).click();
@@ -39,6 +45,9 @@ const { chromium } = require('playwright');
     await page.getByText(/۱ نوبت/).waitFor();
     await page.getByRole('link', { name: 'ادامهٔ مطالعه از محل ذخیره‌شده' }).click();
     await page.locator('#view article.md').waitFor();
+    await page.waitForTimeout(150);
+    const resumedY = await page.evaluate(() => window.scrollY);
+    assert.ok(resumedY > 0, 'Resume link did not restore the saved reading position');
     await page.goto('http://127.0.0.1:4173/#/topics', { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'مطالعهٔ موضوعی' }).waitFor();
     const firstTopic = page.locator('#view a[href^="#/topic/"]').first();
