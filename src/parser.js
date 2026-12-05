@@ -300,7 +300,7 @@
           if (m) starts.push({ i, title: l, number: m[2] ? +digits(m[2]) : null });
         });
         if (starts.length >= 2) starts.forEach((a, idx) => chunks.push({
-          title: stripMd(a.title).slice(0, 90), number: a.number,
+          title: stripMd(a.title).slice(0, 60), number: a.number,
           lines: body.slice(a.i, idx + 1 < starts.length ? starts[idx + 1].i : body.length)
         }));
         else chunks.push({ title: t, lines: body });
