@@ -25,7 +25,9 @@
       let r;
       if (name === 'home') r = await home(el);
       else if (name === 'lib') r = await library(el, params);
-      else if (name === 'topics') r = await topics(el, params);
+      else if (name === 'topics') r = await App.view.topicsIndex(el, params);
+      else if (name === 'topic') r = await App.view.topic(el, params);
+      else if (name === 'topic-quiz') r = await App.view.topicQuiz(el, params);
       else if (name === 'day') r = await App.view.day(el, params);
       else if (name === 'quiz') r = await App.view.quizDay(el, params.slice(1));
       else if (name === 'tests') r = await App.view.tests(el, params);
