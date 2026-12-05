@@ -92,7 +92,7 @@
       const sp = splitOptions(blk.join('\n'));
       if (sp) {
         if (!cur || n <= lastN) { cur = []; sets.push(cur); }
-        cur.push({ n, q: sp.stem, opts: sp.opts }); lastN = n;
+        cur.push({ n, q: sp.stem, opts: sp.opts, line: i }); lastN = n;
       }
       i = j > i ? j : i + 1;
     }
@@ -326,7 +326,7 @@
       }
       set.forEach(q => {
         const k = kset && kset.map[q.n];
-        tests.push({ id: si ? si + 'x' + q.n : String(q.n), n: q.n, set: si, q: q.q, opts: q.opts, ans: k ? k.a : null, expl: k ? k.e : '' });
+        tests.push({ id: si ? si + 'x' + q.n : String(q.n), n: q.n, set: si, line: q.line, q: q.q, opts: q.opts, ans: k ? k.a : null, expl: k ? k.e : '' });
       });
       if (!kset) issues.push(`برای مجموعهٔ تست ${si + 1} کلید پیدا نشد`);
     });
