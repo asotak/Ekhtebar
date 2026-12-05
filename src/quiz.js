@@ -296,17 +296,24 @@
         area.append(pal);
       }
     }
-    function choose(k) {
+    async function choose(k) {
       if (locked[i] || finished) return;
       ans[i] = k;
-      if (!exam) { locked[i] = true; recordAttempt(qs[i].day, qs[i], k, hes[i], false, cfg.topicId); }
+      if (!exam) {
+        locked[i] = true;
+        recordAttempt(qs[i].day, qs[i], k, hes[i], false, cfg.topicId);
+        if (cfg.topicId && App.topicSavePromise) await App.topicSavePromise;
+      }
       draw();
     }
-    function finish(ask) {
+    async function finish(ask) {
       if (finished) return;
       if (ask && exam) { const un = ans.filter(a => !a).length; if (un && !confirm(fa(un) + ' سؤال بی‌پاسخ مانده. تمام شود؟')) return; }
       finished = true; clearInterval(tm); App.cleanup = null;
-      if (exam) qs.forEach((q, k) => { if (ans[k]) recordAttempt(q.day, q, ans[k], hes[k], false, cfg.topicId); });
+      if (exam) {
+        qs.forEach((q, k) => { if (ans[k]) recordAttempt(q.day, q, ans[k], hes[k], false, cfg.topicId); });
+        if (cfg.topicId && App.topicSavePromise) await App.topicSavePromise;
+      }
       const answered = ans.filter(Boolean).length; const ok = qs.filter((q, k) => ans[k] === q.ans).length;
       const wrong = qs.map((q, k) => ({ q, k })).filter(x => ans[x.k] !== x.q.ans);
       el.innerHTML = '';
