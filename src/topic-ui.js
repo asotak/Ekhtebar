@@ -90,7 +90,7 @@
       h('div', { class: 'row sb' }, h('b', null, 'پیشرفت این مبحث'), h('span', { class: 'badge' }, p.readAt ? 'مطالعه‌شده' : 'مطالعه‌نشده')),
       h('p', { class: 'mut' }, 'تعداد پاسخ‌ها: ' + fa(p.attempts || 0) + ' · پاسخ درست: ' + fa(p.correct || 0)),
       h('div', { class: 'row' },
-        h('button', { class: 'btn pri', onclick: () => { p.readAt = Date.now(); App.saveTopicState(); App.toast('مطالعهٔ مبحث ثبت شد'); App.route(true); } }, p.readAt ? 'ثبت مطالعهٔ دوباره' : 'علامت‌گذاری به‌عنوان مطالعه‌شده'),
+        h('button', { class: 'btn pri', onclick: async () => { p.readAt = Date.now(); await App.saveTopicState(); App.toast('مطالعهٔ مبحث ثبت شد'); App.route(true); } }, p.readAt ? 'ثبت مطالعهٔ دوباره' : 'علامت‌گذاری به‌عنوان مطالعه‌شده'),
         h('a', { class: 'btn', href: '#/topic-quiz/' + encodeURIComponent(id) }, 'آزمون این مبحث · ' + fa(questions.length)))));
     resolved.sources.forEach(source => {
       el.append(h('div', { class: 'card sm' }, h('a', { class: 'mut', href: '#/day/' + source.day }, 'مشاهدهٔ روز اصلی ' + fa(source.day))));
