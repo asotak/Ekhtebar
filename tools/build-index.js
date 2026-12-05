@@ -92,8 +92,8 @@ const currentTopicsSource = fs.readFileSync(topicsPath, 'utf8');
 let nextTopicsSource = currentTopicsSource;
 if (topicsChanged) {
   const json = JSON.stringify(topics, null, 2).split('\n').map(line => '  ' + line).join('\n');
-  nextTopicsSource = '/* topics-manifest.js — generated daily topic nodes; curated topic relationships are preserved. */\n' +
-    '(function (root) {\n  \\'use strict\\';\n  root.__EK_TOPICS = ' + json + ';\n})(typeof self !== \\'undefined\\' ? self : this);\n';
+  nextTopicsSource = "/* topics-manifest.js — generated daily topic nodes; curated topic relationships are preserved. */\n" +
+    "(function (root) {\n  'use strict';\n  root.__EK_TOPICS = " + json + ";\n})(typeof window !== 'undefined' ? window : globalThis);\n";
 }
 const drift = [];
 if (currentIndexSource !== nextIndexSource) drift.push('src/content/index.js');
