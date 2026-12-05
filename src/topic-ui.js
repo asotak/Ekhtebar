@@ -61,16 +61,26 @@
         h('h2', { class: 'gh' }, h('span', { class: 'dot', style: 'background:' + course.c }), course.name,
           h('span', { class: 'mut' }, ' · ' + fa(read) + '/' + fa(items.length) + ' مطالعه‌شده')),
         h('span', { class: 'badge' }, fa(items.length) + ' مبحث')));
+      const itemIds = new Set(items.map(t => t.id));
+      const children = new Map();
       items.forEach(topic => {
+        const parent = itemIds.has(topic.parentId) ? topic.parentId : '';
+        if (!children.has(parent)) children.set(parent, []);
+        children.get(parent).push(topic);
+      });
+      const renderTopic = (topic, depth) => {
         const p = progressOf(topic.id), days = [...new Set(topic.sources.map(s => s.day))];
         const accuracy = p.attempts ? Math.round((p.correct || 0) / p.attempts * 100) : null;
-        box.append(h('div', { class: 'li big' },
+        const row = h('div', { class: 'li big', style: depth ? 'padding-right:' + Math.min(depth * 18, 54) + 'px;border-right:2px solid var(--line)' : '' },
           h('a', { class: 'lt', href: '#/topic/' + encodeURIComponent(topic.id), style: 'text-decoration:none' },
             h('b', null, topic.title),
             h('small', null, 'روز ' + days.map(fa).join('، ') + ' · منبع در ' + fa(days.length) + ' روز')),
           h('span', { class: 'dbadges' }, p.readAt ? h('span', { class: 'badge ok' }, 'مطالعه‌شده') : null,
-            accuracy == null ? null : h('span', { class: 'badge' }, fa(accuracy) + '٪'))));
-      });
+            accuracy == null ? null : h('span', { class: 'badge' }, fa(accuracy) + '٪')));
+        box.append(row);
+        (children.get(topic.id) || []).forEach(child => renderTopic(child, depth + 1));
+      };
+      (children.get('') || []).forEach(topic => renderTopic(topic, 0));
     });
     if (!box.children.length) box.append(h('div', { class: 'empty' }, 'مبحثی برای نمایش وجود ندارد.'));
   };
@@ -94,7 +104,12 @@
         h('a', { class: 'btn', href: '#/topic-quiz/' + encodeURIComponent(id) }, 'آزمون این مبحث · ' + fa(questions.length)))));
     resolved.sources.forEach(source => {
       el.append(h('div', { class: 'card sm' }, h('a', { class: 'mut', href: '#/day/' + source.day }, 'مشاهدهٔ روز اصلی ' + fa(source.day))));
-      const article = h('article', { class: 'md card' }); article.innerHTML = App.mdToHtml(source.text); el.append(article);
+      const article = h('article', { class: 'md card' }); article.innerHTML = App.mdToHtml(source.text);
+      if (App.applyTopicAnnotations) App.applyTopicAnnotations(article, source.day);
+      const tools = h('div', { class: 'row c' },
+        h('button', { class: 'btn sm', onclick: () => { if (!App.addTopicAnnotation || !App.addTopicAnnotation(article, source.day, false, () => App.route(true))) App.toast('ابتدا بخشی از متن همین مبحث را انتخاب کن'); } }, 'هایلایت متن انتخاب‌شده'),
+        h('button', { class: 'btn sm', onclick: () => { if (!App.addTopicAnnotation || !App.addTopicAnnotation(article, source.day, true, () => App.route(true))) App.toast('ابتدا بخشی از متن همین مبحث را انتخاب کن'); } }, 'یادداشت روی متن انتخاب‌شده'));
+      el.append(article, tools);
     });
   };
   App.view.topicQuiz = async function (el, params) {
