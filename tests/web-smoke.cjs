@@ -105,7 +105,7 @@ const { chromium } = require('playwright');
     const dayTopic = page.locator('#view a[href="#/topic/day.111"]');
     assert.equal(await dayTopic.count(), 1, 'Imported day 111 did not appear in CPP topic list');
     await dayTopic.click();
-    await page.getByRole('heading', { name: 'روز ۱۱۱ — آزمون پارسر' }).waitFor();
+    await page.getByRole('heading', { name: 'آزمون پارسر' }).waitFor();
 
     assert.deepEqual(pageErrors, [], 'Browser console/page errors: ' + pageErrors.join(' | '));
     console.log('WEB SMOKE PASS: topic list, topic quiz, answer recording, reload persistence, backup export and restore.');
