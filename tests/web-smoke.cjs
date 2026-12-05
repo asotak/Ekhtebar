@@ -26,7 +26,19 @@ const { chromium } = require('playwright');
     page.on('console', m => { if (m.type() === 'error') pageErrors.push(m.text()); });
 
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
-    await page.locator('#nav a[data-n="more"]').waitFor();
+    await page.locator('#menubtn').waitFor();
+    await page.goto('http://127.0.0.1:4173/#/day/1', { waitUntil: 'networkidle' });
+    await page.locator('#view article.md').waitFor();
+    await page.waitForTimeout(150);
+    await page.evaluate(() => App.flush());
+    const studyVisits = await page.evaluate(() => App.S.study[1].sessions.length);
+    assert.equal(studyVisits, 1, 'Opening a day did not create a study history session');
+    await page.locator('#menubtn').click();
+    await page.getByRole('link', { name: /سابقه و ادامهٔ مطالعه/ }).click();
+    await page.getByRole('heading', { name: 'سابقه و ادامهٔ مطالعه' }).waitFor();
+    await page.getByText(/۱ نوبت/).waitFor();
+    await page.getByRole('link', { name: 'ادامهٔ مطالعه از محل ذخیره‌شده' }).click();
+    await page.locator('#view article.md').waitFor();
     await page.goto('http://127.0.0.1:4173/#/topics', { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'مطالعهٔ موضوعی' }).waitFor();
     const firstTopic = page.locator('#view a[href^="#/topic/"]').first();
@@ -83,6 +95,7 @@ const { chromium } = require('playwright');
 
     // Import a future day using a Persian filename and verify the CPP course/topic surfaces.
     await page.goto('http://127.0.0.1:4173/#/more', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'باز کردن منوی امکانات' }).click();
     await page.getByRole('link', { name: /تنظیمات و پشتیبان/ }).click();
     await page.getByText('افزودن یا به‌روزرسانی روز').waitFor();
     const day111 = fs.readFileSync(path.join(__dirname, 'fixtures/day-111-fixture.md'), 'utf8');
