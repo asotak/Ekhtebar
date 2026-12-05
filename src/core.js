@@ -82,7 +82,14 @@
   };
   App.idb = idb;
   App.topicState = { schemaVersion: 1, topics: {} };
-  App.saveTopicState = function () { return idb.set('topicState', App.topicState); };
+  let topicSaveQueue = Promise.resolve();
+  App.topicSavePromise = topicSaveQueue;
+  App.saveTopicState = function () {
+    const snapshot = JSON.parse(JSON.stringify(App.topicState || { schemaVersion: 1, topics: {} }));
+    topicSaveQueue = topicSaveQueue.catch(() => {}).then(() => idb.set('topicState', snapshot));
+    App.topicSavePromise = topicSaveQueue;
+    return topicSaveQueue;
+  };
 
   function defaults() {
     return {
@@ -107,7 +114,11 @@
     clearTimeout(saveT);
     saveT = setTimeout(() => idb.set("state", App.S), 120);
   };
-  App.flush = () => { clearTimeout(saveT); return idb.set('state', App.S); };
+  App.flush = async () => {
+    clearTimeout(saveT);
+    await idb.set('state', App.S);
+    await topicSaveQueue;
+  };
   App.bump = function (kind, n) {
     const t = App.today(); const a = App.S.act[t] || (App.S.act[t] = { r: 0, q: 0, v: 0 });
     a[kind] = (a[kind] || 0) + (n || 1);
