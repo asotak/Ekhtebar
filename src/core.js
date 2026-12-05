@@ -97,6 +97,7 @@
       settings: { theme: 'auto', fs: 17, goal: '2027-03-20', cap: 40, autoCards: true },
       holiday: null,        // {start:'YYYY-MM-DD'}
       read: {},             // day → ts
+      study: {},            // day → {sessions:[{id,startedAt,endedAt,durationMs,lastHeading}]}
       att: {},              // day → id → {f:{c,ts,h}, n, w, s, refs}
       rev: {},              // key → {t,day,ref,due,step,lapses,relearn}
       ann: [],              // {id,day,quote,note,hl,ts}
