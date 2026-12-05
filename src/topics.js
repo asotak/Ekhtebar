@@ -25,7 +25,7 @@
       if (topic.courseId && courses.size && !courses.has(topic.courseId)) errors.push(label + ': درس ناشناخته ' + topic.courseId);
       if (topic.parentId && !byId.has(topic.parentId)) errors.push(label + ': والد پیدا نشد ' + topic.parentId);
       if (!Array.isArray(topic.sources)) errors.push(label + ': sources باید آرایه باشد');
-      else if (!topic.sources.length) warnings.push(label + ': هنوز منبعی متصل نشده است');
+      else if (!topic.sources.length && topic.kind !== 'course') warnings.push(label + ': هنوز منبعی متصل نشده است');
       else topic.sources.forEach((source, si) => {
         if (!source || !Number.isInteger(source.day) || source.day < 1) { errors.push(label + '.sources[' + si + ']: شماره روز نامعتبر'); return; }
         if (days.size && !days.has(source.day)) { errors.push(label + '.sources[' + si + ']: روز ' + source.day + ' در دسترس نیست'); return; }
