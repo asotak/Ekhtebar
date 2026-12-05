@@ -82,7 +82,7 @@ for (const day of days) {
   }
   topics.topics.push({
     id, title: Parser.shortTitle(parsed.title, 'day-' + day), courseId,
-    parentId: courseNodeId, kind: 'daily',
+    parentId: courseNodeId, kind: 'topic',
     sources: [{ day, heading: parsed.title || ('روز ' + day) }]
   });
   topicsChanged = true;
