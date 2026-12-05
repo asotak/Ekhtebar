@@ -17,7 +17,7 @@ test('categorized menu exposes existing destinations without changing the primar
     assert.ok(main.includes("'" + route + "'"), 'missing menu route ' + route);
   }
   assert.match(main, /navItem\('tests'/);
-  assert.doesNotMatch(main.slice(main.indexOf('async function start()'), main.indexOf("$('#menubtn')")), /navItem\('more'/);
+  assert.doesNotMatch(main, /navItem\('more'/);
   assert.match(main, /if \(name === 'settings'\) r = await settings\(el\)/);
 });
 
