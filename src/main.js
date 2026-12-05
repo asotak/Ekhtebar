@@ -485,7 +485,17 @@
       navItem('tests', '#/tests', 'آزمون', 'M9 11l3 3 8-8M5 5h9M5 10h2M5 15h9M5 20h14'));
     $('#menubtn').addEventListener('click', openMenu);
     $('#sbtn').addEventListener('click', () => { location.hash = '#/search'; });
-    addEventListener('keydown', ev => { if (ev.key === 'Escape') closeMenu(); });
+    addEventListener('keydown', ev => {
+      if (!menuRoot || !menuRoot.classList.contains('is-open')) return;
+      if (ev.key === 'Escape') { closeMenu(); return; }
+      if (ev.key === 'Tab') {
+        const focusable = Array.from(menuRoot.querySelectorAll('a[href],button:not([disabled])'));
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+      }
+    });
     addEventListener('hashchange', () => { closeMenu(); App.route(); });
     addEventListener('pagehide', () => App.flush());
     document.addEventListener('visibilitychange', () => { if (document.hidden) App.flush(); });
