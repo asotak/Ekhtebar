@@ -59,3 +59,35 @@ test('topic question collection filters strictly by resolved source line range',
   assert.deepEqual(questions.map(q => q.id), ['2', '3']);
   assert.ok(questions.every(q => q.day === 1));
 });
+
+
+test('topic questions include all keyed questions when a day belongs to one topic', () => {
+  const data = { schemaVersion: 1, topics: [{
+    id: 'civil.persons', kind: 'topic', sources: [{ day: 1, heading: 'اشخاص' }]
+  }] };
+  const topic = { id: 'civil.persons', sources: [{ day: 1, lineStart: 5, lineEnd: 10 }] };
+  const parsed = { 1: { tests: [
+    { id: '1', line: 30, ans: 1, q: 'test at end of day' },
+    { id: '2', line: 6, ans: 2, q: 'test in source range' },
+    { id: '3', line: 40, ans: null, q: 'without answer key' }
+  ] } };
+  const questions = TopicLayer.collectQuestions(topic, parsed, data);
+  assert.deepEqual(questions.map(q => q.id), ['1', '2']);
+});
+
+test('shared-day topics include only their explicitly assigned questions outside source ranges', () => {
+  const data = { schemaVersion: 1, topics: [
+    { id: 'civil.contracts', kind: 'topic', sources: [{ day: 20, heading: 'جعاله' }] },
+    { id: 'civil.obligations', kind: 'topic', sources: [{ day: 20, heading: 'سقوط تعهدات' }] }
+  ] };
+  const topic = { id: 'civil.obligations', questionRefs: [{ day: 20, id: '3' }], sources: [
+    { day: 20, lineStart: 20, lineEnd: 40 }
+  ] };
+  const parsed = { 20: { tests: [
+    { id: '1', line: 80, ans: 1, q: 'other topic' },
+    { id: '3', line: 90, ans: 3, q: 'assigned question' },
+    { id: '4', line: 100, ans: 4, q: 'unassigned question' }
+  ] } };
+  const questions = TopicLayer.collectQuestions(topic, parsed, data);
+  assert.deepEqual(questions.map(q => q.id), ['3']);
+});
