@@ -117,6 +117,13 @@
     el.append(h('div', { class: 'loading' }, 'در حال بارگذاری…'));
     const md = await App.getMd(day); const parsed = await App.getParsed(day);
     el.innerHTML = '';
+    const studyDay = App.S.study[day] || (App.S.study[day] = { sessions: [] });
+    if (!Array.isArray(studyDay.sessions)) studyDay.sessions = [];
+    const studySession = { id: App.uid(), startedAt: Date.now(), endedAt: null, durationMs: 0, lastHeading: '' };
+    studyDay.sessions.push(studySession);
+    let studyActiveAt = document.hidden ? 0 : Date.now();
+    let studyClosed = false;
+    App.save();
     const course = App.course(App.courseOf(day));
     const isRead = () => !!App.S.read[day];
     const readBtn = h('button', { class: 'btn pri sm', onclick: toggleRead }, '');
@@ -244,9 +251,40 @@
     function onScroll() {
       const sc = document.documentElement; const max = sc.scrollHeight - innerHeight;
       prog.firstChild.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
-      clearTimeout(st); st = setTimeout(() => { App.S.last = { day, y: Math.round(scrollY) }; App.save(); }, 600);
+      const currentHeading = heads.filter(hd => hd.getBoundingClientRect().top <= 150).pop();
+      if (currentHeading) studySession.lastHeading = currentHeading.textContent.replace(/[☆★✎]/g, '').trim();
+      clearTimeout(st); st = setTimeout(() => { App.S.last = { day, y: Math.round(scrollY), heading: studySession.lastHeading }; App.save(); }, 600);
     }
     addEventListener('scroll', onScroll, { passive: true });
+    function settleStudy() {
+      if (studyClosed) return;
+      if (studyActiveAt) {
+        studySession.durationMs += Math.max(0, Date.now() - studyActiveAt);
+        studyActiveAt = 0;
+      }
+      studySession.endedAt = Date.now();
+      studyClosed = true;
+      App.save();
+    }
+    function onStudyVisibility() {
+      if (document.hidden) {
+        if (studyActiveAt) {
+          studySession.durationMs += Math.max(0, Date.now() - studyActiveAt);
+          studyActiveAt = 0;
+          studySession.endedAt = Date.now();
+          App.save();
+          App.flush();
+        }
+      } else if (!studyClosed && !studyActiveAt) {
+        studyActiveAt = Date.now();
+      }
+    }
+    function onStudyPageHide() {
+      settleStudy();
+      App.flush();
+    }
+    document.addEventListener('visibilitychange', onStudyVisibility);
+    addEventListener('pagehide', onStudyPageHide);
 
     el.append(bar, prog, tocBg, toc, body, foot, selBar);
     App.view.day.refresh = () => { App.route(true); };
@@ -265,7 +303,7 @@
       onScroll();
     });
     App.S.last = App.S.last && App.S.last.day === day ? App.S.last : { day, y: 0 };
-    return () => { removeEventListener('scroll', onScroll); document.removeEventListener('selectionchange', onSel); clearTimeout(st); };
+    return () => { settleStudy(); removeEventListener('scroll', onScroll); removeEventListener('pagehide', onStudyPageHide); document.removeEventListener('visibilitychange', onStudyVisibility); document.removeEventListener('selectionchange', onSel); clearTimeout(st); };
   };
 
   /* ---------- فهرست یادداشت‌ها ---------- */
