@@ -5,7 +5,7 @@ const path = require('node:path');
 
 test('service worker updates wait for explicit user approval and preserve other apps caches', () => {
   const sw = fs.readFileSync(path.join(__dirname, '../sw.js'), 'utf8');
-  assert.match(sw, /const VER = 'ek-v8-/);
+  assert.match(sw, /const VER = 'ek-v9-main-menu'/);
   assert.match(sw, /if \(e\.data && e\.data\.type === 'SKIP_WAITING'\) self\.skipWaiting\(\)/);
   assert.match(sw, /k\.startsWith\('ek-'\) && k !== VER/);
   const install = sw.slice(sw.indexOf("addEventListener('install'"), sw.indexOf("addEventListener('message'"));
