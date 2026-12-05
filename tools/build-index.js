@@ -65,8 +65,8 @@ const nextIndex = days.map(day => {
     written: parsed.written.map(w => ({ id: w.id, kind: w.kind, title: w.title, a: !!w.answer }))
   });
 });
-const nextIndexSource = 'window.__EK = window.__EK || { md: {}, index: [] };\\nwindow.__EK.index = ' +
-  JSON.stringify(nextIndex) + ';\\n';
+const nextIndexSource = 'window.__EK = window.__EK || { md: {}, index: [] };\nwindow.__EK.index = ' +
+  JSON.stringify(nextIndex) + ';\n';
 
 const topics = readTopics();
 let topicsChanged = false;
@@ -91,9 +91,9 @@ const currentIndexSource = fs.readFileSync(indexPath, 'utf8');
 const currentTopicsSource = fs.readFileSync(topicsPath, 'utf8');
 let nextTopicsSource = currentTopicsSource;
 if (topicsChanged) {
-  const json = JSON.stringify(topics, null, 2).split('\\n').map(line => '  ' + line).join('\\n');
-  nextTopicsSource = '/* topics-manifest.js — generated daily topic nodes; curated topic relationships are preserved. */\\n' +
-    '(function (root) {\\n  \\'use strict\\';\\n  root.__EK_TOPICS = ' + json + ';\\n})(typeof self !== \\'undefined\\' ? self : this);\\n';
+  const json = JSON.stringify(topics, null, 2).split('\n').map(line => '  ' + line).join('\n');
+  nextTopicsSource = '/* topics-manifest.js — generated daily topic nodes; curated topic relationships are preserved. */\n' +
+    '(function (root) {\n  \\'use strict\\';\n  root.__EK_TOPICS = ' + json + ';\n})(typeof self !== \\'undefined\\' ? self : this);\n';
 }
 const drift = [];
 if (currentIndexSource !== nextIndexSource) drift.push('src/content/index.js');
