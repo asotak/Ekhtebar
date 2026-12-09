@@ -94,7 +94,7 @@
   function defaults() {
     return {
       v: 1,
-      settings: { theme: 'auto', fs: 17, goal: '2027-03-20', cap: 40, autoCards: true },
+      settings: { theme: 'auto', fs: 17, goal: '2027-04-21', cap: 40, autoCards: true },
       holiday: null,        // {start:'YYYY-MM-DD'}
       read: {},             // day → ts
       study: {},            // day → {sessions:[{id,startedAt,endedAt,durationMs,lastHeading}]}
@@ -224,6 +224,7 @@
     const def = defaults();
     App.S = Object.assign(def, saved || {});
     App.S.settings = Object.assign(def.settings, (saved && saved.settings) || {});
+    if (App.S.settings.goal === '2027-03-20') App.S.settings.goal = def.settings.goal; // هدف پیش‌فرض قدیمی با تاریخ آزمون برنامه یکی شد
     await App.loadIndex();
     const topicState = await idb.get('topicState');
     if (topicState && topicState.schemaVersion === 1 && topicState.topics && typeof topicState.topics === 'object') App.topicState = topicState;

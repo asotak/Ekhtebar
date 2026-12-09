@@ -133,10 +133,10 @@
     const planBox = h('div'); el.append(planBox); App.renderPlanCard(planBox);
     // ادامه
     let next = null;
-    if (S.last && App.metaOf(S.last.day)) next = { day: S.last.day, why: S.read[S.last.day] ? 'آخرین روز باز شده' : 'ادامهٔ مطالعه' };
+    if (S.last && App.metaOf(S.last.day)) next = { day: S.last.day, why: S.read[S.last.day] ? 'مطالعهٔ اختیاری · آخرین روز باز شده' : 'مطالعهٔ اختیاری · ادامهٔ مطالعه' };
     const firstUnread = days.find(d => !S.read[d]);
-    if (next && S.read[next.day] && firstUnread) next = { day: firstUnread, why: 'روز بعدی برای مطالعه' };
-    if (!next && firstUnread) next = { day: firstUnread, why: 'شروع مطالعه' };
+    if (next && S.read[next.day] && firstUnread) next = { day: firstUnread, why: 'مطالعهٔ اختیاری · روز بعدی' };
+    if (!next && firstUnread) next = { day: firstUnread, why: 'مطالعهٔ اختیاری · شروع مطالعه' };
     if (next) {
       const m = App.metaOf(next.day); const c = App.course(App.courseOf(next.day));
       el.append(h('a', { class: 'card cont', href: '#/day/' + next.day }, h('span', { class: 'tag' }, next.why), h('b', { class: 'big' }, 'روز ' + fa(next.day) + ' · ' + m.title), h('span', { class: 'mut' }, c.name + ' · ادامه ←')));
@@ -148,11 +148,11 @@
       h('a', { class: 'tile' + (due ? ' hot' : ''), href: '#/review' }, h('b', null, fa(due)), h('span', null, 'مرور امروز')),
       h('a', { class: 'tile', href: '#/lib' }, h('b', null, fa(readN) + '/' + fa(days.length)), h('span', null, 'روز خوانده‌شده')),
       h('a', { class: 'tile', href: '#/stats' }, h('b', null, n ? fa(Math.round(ok / n * 100)) + '٪' : '—'), h('span', null, 'درستی تست‌ها، بار اول')),
-      h('a', { class: 'tile', href: '#/settings' }, h('b', null, left >= 0 ? fa(left) : '—'), h('span', null, left >= 0 ? 'روز تا هدف' : 'هدف گذشته'))));
+      h('a', { class: 'tile', href: '#/settings' }, h('b', null, left >= 0 ? fa(left) : '—'), h('span', null, left >= 0 ? 'روز تا آزمون تقریبی' : 'آزمون گذشته'))));
     // سرعت
     const act14 = []; for (let i = 0; i < 14; i++) act14.push((S.act[App.addDays(App.today(), -i)] || {}).r || 0);
     const rd14 = act14.reduce((a, b) => a + b, 0); const unread = days.length - readN;
-    el.append(h('div', { class: 'card' }, h('div', { class: 'rowline' }, h('b', null, 'هدف: ' + App.jal(S.settings.goal, true)), h('span', { class: 'mut' }, fa(left) + ' روز مانده')),
+    el.append(h('div', { class: 'card' }, h('div', { class: 'rowline' }, h('b', null, 'آزمون تقریبی اختبار: ' + App.jal(S.settings.goal, true)), h('span', { class: 'mut' }, left >= 0 ? fa(left) + ' روز مانده' : fa(-left) + ' روز گذشته')),
       h('p', { class: 'mut' }, 'در ۱۴ روز اخیر ' + fa(rd14) + ' روز مطالعه علامت زده‌ای (میانگین ' + fa((rd14 / 14).toFixed(1)) + ' در روز). روزهای موجود مطالعه‌نشده: ' + fa(unread) + '.' + (rd14 > 0 && unread > 0 ? ' با همین سرعت حدود ' + fa(Math.ceil(unread / (rd14 / 14))) + ' روز لازم است.' : ''))));
     // پیشرفت دروس
     el.append(h('h2', { class: 'gh' }, 'پیشرفت دروس'));
@@ -325,14 +325,14 @@
     const seg = h('div', { class: 'seg' });
     [['auto', 'خودکار'], ['light', 'روشن'], ['dark', 'تیره']].forEach(([v, l]) => seg.append(h('button', { class: 'segb' + (st.theme === v ? ' on' : ''), onclick: ev => { st.theme = v; document.documentElement.dataset.theme = v; $$('.segb', seg).forEach(b => b.classList.remove('on')); ev.currentTarget.classList.add('on'); App.save(); } }, l)));
     const fs = h('input', { type: 'range', min: 13, max: 26, value: st.fs, oninput: () => { st.fs = +fs.value; document.documentElement.style.setProperty('--fs', st.fs + 'px'); App.save(); } });
-    const goal = h('input', { type: 'date', value: st.goal, onchange: () => { if (goal.value) { st.goal = goal.value; App.save(); gl.textContent = App.jal(st.goal, true); } } });
+    const goal = h('input', { type: 'date', value: st.goal, onchange: async () => { if (goal.value) { st.goal = goal.value; App.save(); gl.textContent = App.jal(st.goal, true); const plan = await App.loadPlan(); plan.exam = goal.value; await App.savePlan(); } } });
     const gl = h('span', { class: 'mut' }, App.jal(st.goal, true));
     const cap = h('input', { type: 'number', min: 5, max: 300, value: st.cap, onchange: () => { st.cap = Math.max(5, +cap.value || 40); App.save(); } });
     const ac = h('input', { type: 'checkbox', checked: st.autoCards ? true : null, onchange: () => { st.autoCards = ac.checked; App.save(); } });
     el.append(h('div', { class: 'card' },
       h('label', { class: 'fld' }, 'ظاهر', seg),
       h('label', { class: 'fld' }, 'اندازهٔ متن درس', fs),
-      h('label', { class: 'fld' }, 'تاریخ هدف (میلادی در ورودی)', goal, gl),
+      h('label', { class: 'fld' }, 'تاریخ تقریبی آزمون اختبار (میلادی در ورودی؛ با برنامه سه‌دوره‌ای یکی است)', goal, gl),
       h('label', { class: 'fld' }, 'سقف مرور روزانه', cap),
       h('label', { class: 'chk' }, ac, ' با «خوانده شد» زدن یک روز، فلش‌کارت‌ها و نکات طلایی آن روز خودکار به صف مرور بروند'),
       h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { App.setHoliday(!S.holiday); App.toast(S.holiday ? 'حالت تعطیلی روشن شد' : 'حالت تعطیلی خاموش شد'); App.route(true); } }, S.holiday ? 'پایان حالت تعطیلی' : 'روشن کردن حالت تعطیلی'))));
