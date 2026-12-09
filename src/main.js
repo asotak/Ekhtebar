@@ -105,6 +105,7 @@
       else if (name === 'final') r = await App.view.final(el);
       else if (name === 'notes') r = await App.view.notes(el, params);
       else if (name === 'study-history') r = await studyHistory(el);
+      else if (name === 'plan') r = await App.view.plan(el);
       else if (name === 'search') r = await search(el, params);
       else if (name === 'more') r = await more(el);
       else if (name === 'settings') r = await settings(el);
@@ -117,7 +118,7 @@
     if (name !== 'day') scrollTo(0, keepScroll ? y : 0);
     updBadge();
   };
-  function navOf(n) { return ({ home: 'home', lib: 'lib', topics: 'lib', day: 'lib', review: 'review', tests: 'tests', quiz: 'tests' })[n] || 'more'; }
+  function navOf(n) { return ({ home: 'home', plan: 'home', lib: 'lib', topics: 'lib', day: 'lib', review: 'review', tests: 'tests', quiz: 'tests' })[n] || 'more'; }
   function updBadge() {
     const n = App.dueCount(); const b = $('#nav a[data-n=review] .nb');
     if (b) { b.textContent = n ? fa(n > 99 ? '99+' : n) : ''; b.style.display = n ? '' : 'none'; }
@@ -129,6 +130,7 @@
     const days = App.days(); const S = App.S;
     const readN = days.filter(d => S.read[d]).length;
     el.append(h('div', { class: 'hero' }, h('div', { class: 'hd' }, App.jal(App.today(), true)), h('h1', null, 'اختبار من')));
+    const planBox = h('div'); el.append(planBox); App.renderPlanCard(planBox);
     // ادامه
     let next = null;
     if (S.last && App.metaOf(S.last.day)) next = { day: S.last.day, why: S.read[S.last.day] ? 'آخرین روز باز شده' : 'ادامهٔ مطالعه' };
@@ -348,7 +350,7 @@
     if (deferredInstall) el.append(h('div', { class: 'card' }, h('b', null, 'نصب روی صفحهٔ اصلی'), h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: async () => { deferredInstall.prompt(); deferredInstall = null; } }, 'نصب برنامه'))));
     else el.append(h('p', { class: 'mut' }, 'برای نصب: در Chrome گزینهٔ «افزودن به صفحهٔ اصلی» و در Safari گزینهٔ Share ← «Add to Home Screen».'));
 
-    el.append(h('div', { class: 'card' }, h('b', null, 'پاک‌کردن'), h('p', { class: 'mut' }, 'پاک‌کردن پیشرفت، یادداشت و مرور (روزهای واردشده باقی می‌ماند).'), h('button', { class: 'btn bad', onclick: async () => { if (confirm('همهٔ پیشرفت و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.') && confirm('مطمئنی؟ بهتر است اول پشتیبان بگیری.')) { const ex = App.S.extra; App.S = Object.assign({}, App.S, { read: {}, study: {}, att: {}, rev: {}, ann: [], wr: {}, marks: {}, act: {}, last: null, final: {}, holiday: null }); App.S.extra = ex; App.topicState = { schemaVersion: 1, topics: {} }; await Promise.all([App.flush(), App.saveTopicState()]); location.hash = '#/'; location.reload(); } } }, 'پاک‌کردن پیشرفت')));
+    el.append(h('div', { class: 'card' }, h('b', null, 'پاک‌کردن'), h('p', { class: 'mut' }, 'پاک‌کردن پیشرفت، یادداشت و مرور (روزهای واردشده باقی می‌ماند).'), h('button', { class: 'btn bad', onclick: async () => { if (confirm('همهٔ پیشرفت و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.') && confirm('مطمئنی؟ بهتر است اول پشتیبان بگیری.')) { const ex = App.S.extra; App.S = Object.assign({}, App.S, { read: {}, study: {}, att: {}, rev: {}, ann: [], wr: {}, marks: {}, act: {}, last: null, final: {}, holiday: null }); App.S.extra = ex; App.topicState = { schemaVersion: 1, topics: {} }; await Promise.all([App.flush(), App.saveTopicState(), App.clearPlan()]); location.hash = '#/'; location.reload(); } } }, 'پاک‌کردن پیشرفت')));
     const tot = App.idx.reduce((s, m) => s + ((m.counts && m.counts.tests) || 0), 0);
     el.append(h('p', { class: 'mut c' }, 'نسخهٔ ۱ · ' + fa(App.idx.length) + ' روز · ' + fa(tot) + ' تست'));
   }
@@ -360,7 +362,7 @@
     await Promise.all([App.flush(), App.saveTopicState()]);
     const keys = (await App.idb.keys()).filter(k => String(k).startsWith('x:')); const extra = {};
     for (const k of keys) extra[k] = await App.idb.get(k);
-    const blob = new Blob([JSON.stringify({ app: 'ekhtebar', v: 2, at: Date.now(), state: App.S, topicState: App.topicState, extra })], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ app: 'ekhtebar', v: 2, at: Date.now(), state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra })], { type: 'application/json' });
     download('ekhtebar-backup-' + App.today() + '.json', blob); App.toast('فایل پشتیبان ساخته شد');
   }
   async function importBackup(f) {
@@ -371,7 +373,7 @@
       if (!confirm('اطلاعات فعلی با این پشتیبان جایگزین شود؟')) return;
       for (const k in (j.extra || {})) await App.idb.set(k, j.extra[k]);
       const restoredTopics = j.topicState && j.topicState.schemaVersion === 1 && j.topicState.topics && typeof j.topicState.topics === 'object' ? j.topicState : { schemaVersion: 1, topics: {} };
-      await Promise.all([App.idb.set('state', j.state), App.idb.set('topicState', restoredTopics)]); location.reload();
+      await Promise.all([App.idb.set('state', j.state), App.idb.set('topicState', restoredTopics)]); await App.restorePlan(j.studyPlan || null); location.reload();
     } catch (e) { alert('بازیابی انجام نشد: ' + e.message); }
   }
 
@@ -492,7 +494,7 @@
       h('aside', { class: 'menu-drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'منوی اصلی', onclick: ev => ev.stopPropagation() },
         h('div', { class: 'menu-head' }, h('div', null, h('b', null, 'اختبار من'), h('small', null, 'دسترسی سریع به امکانات')), h('button', { class: 'menu-close', type: 'button', 'aria-label': 'بستن منو', onclick: closeMenu }, '×')),
         h('nav', { class: 'menu-list', 'aria-label': 'امکانات برنامه' },
-          menuGroup('فضای اصلی', [['#/', 'خانه', '⌂'], ['#/lib', 'درس‌ها و منابع', '▤'], ['#/review', 'مرور', '↻'], ['#/tests', 'آزمون', '✓']]),
+          menuGroup('فضای اصلی', [['#/', 'خانه', '⌂'], ['#/plan', 'برنامهٔ سه‌دوره‌ای', '◷'], ['#/lib', 'درس‌ها و منابع', '▤'], ['#/review', 'مرور', '↻'], ['#/tests', 'آزمون', '✓']]),
           menuGroup('مطالعه و تمرین', [['#/topics', 'مطالعه موضوعی', '▦'], ['#/write', 'تمرین نوشتن', '✎'], ['#/search', 'جست‌وجو در مطالب', '⌕'], ['#/study-history', 'سابقه و ادامهٔ مطالعه', '◷']]),
           menuGroup('مرور و ارزیابی', [['#/stats', 'آمار عملکرد', '▥'], ['#/final', 'مرور نهایی', '◉'], ['#/notes', 'یادداشت‌ها و نشان‌ها', '☆']]),
           menuGroup('مدیریت', [['#/settings', 'تنظیمات و پشتیبان‌گیری', '⚙']]))));
