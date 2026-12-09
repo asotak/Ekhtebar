@@ -107,7 +107,7 @@ test('plan UI is wired, optional study stays free, cache includes new file', () 
   assert.match(ui, /انجام شد/);
   assert.match(read('index.html'), /src\/study-plan\.js/);
   const sw = read('sw.js');
-  assert.match(sw, /const VER = 'ek-v14-study-plan-mixed'/);
+  assert.match(sw, /const VER = 'ek-v15-auto-update'/);
   assert.match(sw, /'src\/study-plan\.js'/);
 });
 
@@ -118,8 +118,14 @@ test('today has mandatory units and untouched old defaults migrate to today', ()
   assert.equal(st.phase, 'active');
   const migrated = P.normalizeState({ start: '2026-12-10', exam: '2027-04-22', done: {}, reviewDone: {}, mockDone: {} });
   assert.equal(migrated.start, '2026-12-09');
+  assert.equal(migrated.exam, '2027-04-21');
+  // حالت ذخیره‌شدهٔ نسخهٔ قدیمی حتی اگر برنامه باز شده و تاریخ هدف قدیمی (۲۹ اسفند) همگام شده باشد
+  const migratedOldGoal = P.normalizeState({ start: '2026-12-10', exam: '2027-03-20', done: {}, reviewDone: {}, mockDone: {} });
+  assert.equal(migratedOldGoal.start, '2026-12-09');
+  assert.equal(migratedOldGoal.exam, '2027-04-21');
   const withProgress = P.normalizeState({ start: '2026-12-10', exam: '2027-04-22', done: { 'c1-u1': 1 } });
   assert.equal(withProgress.start, '2026-12-10'); // پیشرفت موجود جابه‌جا نمی‌شود
+  assert.equal(withProgress.exam, '2027-04-22');
   const before = P.status({ start: '2026-12-20', exam: '2027-05-01' }, '2026-12-09', COURSES);
   assert.equal(before.phase, 'before');
   assert.equal(before.focusDate, '2026-12-20');

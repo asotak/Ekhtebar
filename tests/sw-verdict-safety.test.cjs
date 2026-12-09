@@ -3,13 +3,19 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-test('service worker updates wait for explicit user approval and preserve other apps caches', () => {
+test('service worker updates activate automatically and preserve other apps caches', () => {
   const sw = fs.readFileSync(path.join(__dirname, '../sw.js'), 'utf8');
-  assert.match(sw, /const VER = 'ek-v14-study-plan-mixed'/);
+  assert.match(sw, /const VER = 'ek-v15-auto-update'/);
   assert.match(sw, /if \(e\.data && e\.data\.type === 'SKIP_WAITING'\) self\.skipWaiting\(\)/);
   assert.match(sw, /k\.startsWith\('ek-'\) && k !== VER/);
+  assert.match(sw, /await self\.clients\.claim\(\)/);
   const install = sw.slice(sw.indexOf("addEventListener('install'"), sw.indexOf("addEventListener('message'"));
-  assert.doesNotMatch(install, /skipWaiting/);
+  assert.match(install, /await c\.addAll\(CORE\);\s*await self\.skipWaiting\(\)/);
+  const main = fs.readFileSync(path.join(__dirname, '../src/main.js'), 'utf8');
+  assert.match(main, /register\('sw\.js', \{ updateViaCache: 'none' \}\)/);
+  assert.match(main, /\.then\(reg => reg\.update\(\)\)/);
+  assert.match(main, /const hadController = !!navigator\.serviceWorker\.controller/);
+  assert.match(main, /if \(!hadController \|\| reloadingForUpdate\) return;/);
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../manifest.webmanifest'), 'utf8'));
   assert.equal(manifest.id, './index.html?app=ekhtebar');
 });

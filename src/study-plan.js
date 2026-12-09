@@ -29,7 +29,7 @@
     for (const k of ['done', 'reviewDone', 'mockDone']) if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
     // مهاجرت حالت دست‌نخوردهٔ نسخهٔ قبلی (شروع فردا) به شروع امروز؛ پیشرفت موجود هرگز جابه‌جا نمی‌شود.
     const untouched = !Object.keys(s.done).length && !Object.keys(s.reviewDone).length && !Object.keys(s.mockDone).length;
-    if (untouched && s.start === '2026-12-10' && s.exam === '2027-04-22') { s.start = DEFAULTS.start; s.exam = DEFAULTS.exam; }
+    if (untouched && s.start === '2026-12-10' && (s.exam === '2027-04-22' || s.exam === '2027-03-20')) { s.start = DEFAULTS.start; s.exam = DEFAULTS.exam; }
     if (diffDays(s.start, s.exam) <= 0) s.exam = addDays(s.start, TOTAL_DAYS);
     s.v = 1;
     return s;
