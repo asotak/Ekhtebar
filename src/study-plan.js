@@ -8,9 +8,9 @@
   /* ---------- منطق خالص ---------- */
   const UNITS = 178;
   const CYCLES = [
-    { n: 1, label: 'دور اول · عمیق', days: 60, per: 3, hint: 'متن و جدول‌ها و دام‌ها، بعد تست و یک پروندهٔ فرضی؛ آخر هر واحد ۷ نکتهٔ طلایی را بدون نگاه کردن بازگو کن.' },
-    { n: 2, label: 'دور دوم · تثبیت', days: 45, per: 4, hint: 'اول تست و سؤال واقعی، بعد فقط جاهایی را بخوان که غلط زدی یا شک داشتی؛ علت هر غلط را یادداشت کن.' },
-    { n: 3, label: 'دور سوم · آزمون و مرور', days: 28, per: 7, hint: 'فقط نکته‌های طلایی، فلش‌کارت، غلط‌های قبلی و پاسخ نوشتاری زمان‌دار به سؤال‌های واقعی.' },
+    { n: 1, label: 'دور اول · عمیق', days: 60, per: 3, hint: 'روش ترکیبی: هر روز ۳ درس متفاوت. هر واحد را عمیق بخوان، بعد تست و یک پروندهٔ فرضی؛ آخر هر واحد ۷ نکتهٔ طلایی را بدون نگاه کردن بازگو کن.' },
+    { n: 2, label: 'دور دوم · تثبیت', days: 45, per: 4, hint: 'روش ترکیبی و بازیابی: هر روز ۴ درس متفاوت؛ اول تست و سؤال واقعی، بعد فقط جاهایی را بخوان که غلط زدی یا شک داشتی؛ علت هر غلط را یادداشت کن.' },
+    { n: 3, label: 'دور سوم · آزمون و مرور', days: 28, per: 7, hint: 'روش ترکیبی آزمونی: هر روز ۶ تا ۷ واحد از درس‌های مختلف؛ فقط نکته‌های طلایی، فلش‌کارت، غلط‌های قبلی و پاسخ نوشتاری زمان‌دار به سؤال‌های واقعی.' },
   ];
   const TOTAL_DAYS = CYCLES.reduce((s, c) => s + c.days, 0); // 133
   const DEFAULTS = { v: 1, start: '2026-12-09', exam: '2027-04-21', done: {}, reviewDone: {}, mockDone: {} };
@@ -48,17 +48,48 @@
     return { ok: true, available, durations: raw, compressed: true, buffer: 0 };
   }
 
-  /* توزیع واحدها در روزهای یک دور: سقف روزانهٔ دور رعایت می‌شود و واحدها از اول پر می‌شوند؛
-     در دور سوم (۲۸ روز) توزیع متعادل ۷/۶ است تا هیچ روزی خالی نماند. */
-  function distribute(days, per) {
-    const out = new Array(days).fill(0);
-    if (per >= 7 || days * per < UNITS) { // دور سوم و حالت‌های فشرده: متعادل
-      const base = Math.floor(UNITS / days), rem = UNITS - base * days;
-      for (let i = 0; i < days; i++) out[i] = base + (i >= days - rem ? 1 : 0);
-    } else {
-      let left = UNITS;
-      for (let i = 0; i < days && left > 0; i++) { out[i] = Math.min(per, left); left -= out[i]; }
-    }
+  /* بازهٔ هر درس؛ توزیع روزانه ترکیبی (interleaved) است: هر روز از چند درس متفاوت،
+     با حفظ ترتیب واحدهای هر درس و توزیع وزنی متناسب با حجم درس‌ها تا همهٔ درس‌ها
+     تقریباً هم‌زمان در پایان دور تمام شوند و هیچ روزی تک‌درسی نشود. */
+  const LESSONS = [
+    { from: 1, to: 34 }, { from: 35, to: 61 }, { from: 62, to: 81 }, { from: 82, to: 110 },
+    { from: 111, to: 137 }, { from: 138, to: 162 }, { from: 163, to: 178 },
+  ];
+
+  /* تعداد واحد هر روز: متعادل و بدون روز خالی یا تک‌واحدیِ پایانی
+     (دور اول: ۵۸ روز سه‌واحدی و ۲ روز دوواحدی؛ دور دوم: ۴۳ روز چهارواحدی و ۲ روز سه‌واحدی). */
+  function distribute(days) {
+    return Array.from({ length: days }, (_, i) =>
+      Math.round((i + 1) * UNITS / days) - Math.round(i * UNITS / days));
+  }
+
+  /* ترتیب ترکیبی واحدها در یک دور: هر روز درس‌هایی انتخاب می‌شوند که نسبتِ
+     واحد باقی‌مانده به روزهای باقی‌مانده‌شان بیشتر است (توزیع وزنی)؛ تکرار یک درس
+     در یک روز فقط وقتی مجاز است که واحدهایش از روزهای باقی‌مانده بیشتر باشد
+     (مثل مدنی در دور سوم) یا چارهٔ دیگری نباشد. قطعی و بدون تصادف. */
+  function interleavedUnits(days) {
+    const counts = distribute(days);
+    const assigned = LESSONS.map(() => 0);
+    const next = LESSONS.map(l => l.from);
+    const out = [];
+    counts.forEach((count, di) => {
+      const daysLeft = days - di;
+      const used = new Map();
+      for (let k = 0; k < count; k++) {
+        let best = -1, bestScore = -Infinity;
+        LESSONS.forEach((l, i) => {
+          const rem = (l.to - l.from + 1) - assigned[i];
+          if (rem <= 0) return;
+          const u = used.get(i) || 0;
+          let score = rem / daysLeft - u * 0.2;
+          if (u > 0 && rem <= daysLeft) score -= 10; // تکرار اجتناب‌پذیر در یک روز ممنوع
+          if (score > bestScore) { bestScore = score; best = i; }
+        });
+        used.set(best, (used.get(best) || 0) + 1);
+        assigned[best]++;
+        out.push(next[best]++);
+      }
+    });
     return out;
   }
 
@@ -68,10 +99,12 @@
     let offset = 0;
     CYCLES.forEach((c, ci) => {
       const days = info.durations[ci];
-      const counts = distribute(days, c.per);
-      let unit = 1;
+      const counts = distribute(days);
+      const units = interleavedUnits(days);
+      let pos = 0;
       counts.forEach((count, di) => {
-        for (let k = 0; k < count; k++, unit++) {
+        for (let k = 0; k < count; k++, pos++) {
+          const unit = units[pos];
           items.push({ id: 'c' + c.n + '-u' + unit, cycle: c.n, unit, date: addDays(start, offset + di), dayIndex: offset + di });
         }
       });
@@ -141,7 +174,7 @@
     return s;
   }
 
-  const Pure = { UNITS, CYCLES, TOTAL_DAYS, DEFAULTS, addDays, diffDays, isDate, normalizeState, cycleDurations, distribute, buildSchedule, status, openOptional, toggleDone };
+  const Pure = { UNITS, CYCLES, LESSONS, TOTAL_DAYS, DEFAULTS, addDays, diffDays, isDate, normalizeState, cycleDurations, distribute, interleavedUnits, buildSchedule, status, openOptional, toggleDone };
   if (typeof module !== 'undefined' && module.exports) module.exports = Pure;
   root.StudyPlan = Pure;
 
@@ -181,11 +214,16 @@
   }
 
   function groupedItems(items, st, rerender) {
-    const out = []; let lastCourse = null;
+    const groups = new Map();
     items.forEach(it => {
       const c = courseName(it.unit);
-      if (c !== lastCourse) { out.push(h('h3', { class: 'gh2' }, c)); lastCourse = c; }
-      out.push(itemRow(it, st, rerender));
+      if (!groups.has(c)) groups.set(c, []);
+      groups.get(c).push(it);
+    });
+    const out = [];
+    groups.forEach((list, c) => {
+      out.push(h('h3', { class: 'gh2' }, c));
+      list.forEach(it => out.push(itemRow(it, st, rerender)));
     });
     return out;
   }
@@ -222,7 +260,7 @@
     const rerender = () => App.route(true);
 
     el.append(h('h1', { class: 'ph' }, 'برنامهٔ مطالعهٔ سه‌دوره‌ای'));
-    el.append(h('p', { class: 'mut' }, 'هر هفت درس، سه دور کامل: دور اول عمیق (روزی ۳ واحد)، دور دوم تثبیت (روزی ۴ واحد)، دور سوم آزمون و مرور (روزی ۶ تا ۷ واحد). ' +
+    el.append(h('p', { class: 'mut' }, 'هر هفت درس، سه دور کامل و ترکیبی: دور اول عمیق (روزی ۳ واحد از ۳ درس متفاوت)، دور دوم تثبیت (روزی ۴ واحد از ۴ درس متفاوت)، دور سوم آزمون و مرور (روزی ۶ تا ۷ واحد از درس‌های مختلف). هیچ روزی فقط یک درس نیست. ' +
       'مطالعهٔ اختیاری همهٔ درس‌ها همیشه آزاد است؛ باز کردن اختیاری یک درس، تکلیف اجباری آن روز را انجام‌شده حساب نمی‌کند.'));
 
     // وضعیت کلی
