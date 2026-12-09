@@ -546,30 +546,18 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) App.flush(); });
     await App.route();
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('sw.js').then(reg => {
-        const offerUpdate = () => {
-          if (!reg.waiting || document.getElementById('ek-update-ready')) return;
-          const prompt = h('div', { id: 'ek-update-ready' },
-            h('p', null, 'نسخهٔ جدید آماده است، برای اعمال لمس کن.'),
-            h('button', { class: 'btn pri', onclick: () => {
-              window.__ekReloadAfterUpdate = true;
-              reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-              App.closeSheet && App.closeSheet();
-            } }, 'اعمال نسخهٔ جدید'));
-          App.sheet('به‌روزرسانی برنامه', prompt);
-        };
-        if (reg.waiting) offerUpdate();
-        reg.addEventListener('updatefound', () => {
-          const worker = reg.installing;
-          if (!worker) return;
-          worker.addEventListener('statechange', () => {
-            if (worker.state === 'installed' && navigator.serviceWorker.controller) offerUpdate();
-          });
-        });
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (window.__ekReloadAfterUpdate) location.reload();
-        });
-      }).catch(() => { });
+      // به‌روزرسانی خودکار: نسخهٔ جدید خودش فعال می‌شود و صفحه فقط یک بار بازبارگذاری می‌شود؛
+      // در نصب اول (بدون کنترل‌کنندهٔ قبلی) بازبارگذاری نداریم تا حلقه ساخته نشود.
+      const hadController = !!navigator.serviceWorker.controller;
+      let reloadingForUpdate = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || reloadingForUpdate) return;
+        reloadingForUpdate = true;
+        location.reload();
+      });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+        .then(reg => reg.update())
+        .catch(() => { });
     }
   }
   function navItem(n, href, label, path, badge) {
