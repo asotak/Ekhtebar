@@ -131,9 +131,9 @@
     { id: 'acp', name: 'آیین دادرسی مدنی', from: 35, to: 61, c: '#2f6f6a' },
     { id: 'comm', name: 'حقوق تجارت', from: 62, to: 81, c: '#35517f' },
     { id: 'pen', name: 'حقوق جزا', from: 82, to: 110, c: '#8a3b3b' },
-    { id: 'cpp', name: 'آیین دادرسی کیفری', from: 111, to: 136, c: '#6b4a8a' },
-    { id: 'reg', name: 'ثبت و امور حسبی', from: 0, to: 0, c: '#4d7a3a' },
-    { id: 'bar', name: 'قوانین و مقررات وکالت', from: 0, to: 0, c: '#8a6a2a' },
+    { id: 'cpp', name: 'آیین دادرسی کیفری', from: 111, to: 137, c: '#6b4a8a' },
+    { id: 'reg', name: 'ثبت و امور حسبی', from: 138, to: 162, c: '#4d7a3a' },
+    { id: 'bar', name: 'قوانین و مقررات وکالت', from: 163, to: 178, c: '#8a6a2a' },
     { id: 'other', name: 'سایر', from: 0, to: 0, c: '#666' },
   ];
   App.courseOf = function (day) {
