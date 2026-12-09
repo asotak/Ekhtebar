@@ -38,12 +38,15 @@ function courseFor(day) {
   if (day >= 35 && day <= 61) return 'acp';
   if (day >= 62 && day <= 81) return 'comm';
   if (day >= 82 && day <= 110) return 'pen';
-  if (day >= 111 && day <= 136) return 'cpp';
+  if (day >= 111 && day <= 137) return 'cpp';
+  if (day >= 138 && day <= 162) return 'reg';
+  if (day >= 163 && day <= 178) return 'bar';
   return 'other';
 }
 const courseNames = {
   civil: 'حقوق مدنی', acp: 'آیین دادرسی مدنی', comm: 'حقوق تجارت',
-  pen: 'حقوق جزا', cpp: 'آیین دادرسی کیفری', other: 'سایر'
+  pen: 'حقوق جزا', cpp: 'آیین دادرسی کیفری', reg: 'ثبت و امور حسبی',
+  bar: 'قوانین و مقررات وکالت', other: 'سایر'
 };
 
 const mdByDay = loadDayFiles();

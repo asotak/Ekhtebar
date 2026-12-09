@@ -19,7 +19,7 @@ test('parseDay regression: days 1-110 retain every old field except day 63 writt
   fs.readdirSync(dir).filter(x => /^days-.*\.js$/.test(x)).sort().forEach(file => {
     vm.runInNewContext(fs.readFileSync(path.join(dir, file), 'utf8'), { window }, { filename: file });
   });
-  assert.equal(Object.keys(window.__EK.md).length, 110);
+  assert.equal(Object.keys(window.__EK.md).length, 178);
   for (const old of baseline.days) {
     const md = window.__EK.md[String(old.day).padStart(3, '0')];
     const parsed = Parser.parseDay(md, old.day);
