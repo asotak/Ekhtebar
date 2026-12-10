@@ -130,7 +130,7 @@
     const days = App.days(); const S = App.S;
     const readN = days.filter(d => S.read[d]).length;
     el.append(h('div', { class: 'hero' }, h('div', { class: 'hd' }, App.jal(App.today(), true)), h('h1', null, 'اختبار من')));
-    const planBox = h('div'); el.append(planBox); App.renderPlanCard(planBox);
+    await App.loadPlan(); const planBox = h('div'); el.append(planBox); App.renderPlanCard(planBox);
     // ادامه
     let next = null;
     if (S.last && App.metaOf(S.last.day)) next = { day: S.last.day, why: S.read[S.last.day] ? 'مطالعهٔ اختیاری · آخرین روز باز شده' : 'مطالعهٔ اختیاری · ادامهٔ مطالعه' };
@@ -320,12 +320,12 @@
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
 
   async function settings(el) {
-    const S = App.S; const st = S.settings;
+    await App.loadPlan(); const S = App.S; const st = S.settings;
     el.append(h('h1', { class: 'ph' }, 'تنظیمات'));
     const seg = h('div', { class: 'seg' });
     [['auto', 'خودکار'], ['light', 'روشن'], ['dark', 'تیره']].forEach(([v, l]) => seg.append(h('button', { class: 'segb' + (st.theme === v ? ' on' : ''), onclick: ev => { st.theme = v; document.documentElement.dataset.theme = v; $$('.segb', seg).forEach(b => b.classList.remove('on')); ev.currentTarget.classList.add('on'); App.save(); } }, l)));
     const fs = h('input', { type: 'range', min: 13, max: 26, value: st.fs, oninput: () => { st.fs = +fs.value; document.documentElement.style.setProperty('--fs', st.fs + 'px'); App.save(); } });
-    const goal = h('input', { type: 'date', value: st.goal, onchange: async () => { if (goal.value) { st.goal = goal.value; App.save(); gl.textContent = App.jal(st.goal, true); const plan = await App.loadPlan(); plan.exam = goal.value; await App.savePlan(); } } });
+    const goal = h('input', { type: 'date', value: st.goal, onchange: async () => { const plan = await App.loadPlan(); if (!goal.value || !await App.setPlanDates(plan.start, goal.value)) { goal.value = st.goal; App.toast('تاریخ آزمون باید بعد از شروع برنامه باشد'); return; } gl.textContent = App.jal(st.goal, true); App.toast('تاریخ آزمون و برنامه همگام شد'); } });
     const gl = h('span', { class: 'mut' }, App.jal(st.goal, true));
     const cap = h('input', { type: 'number', min: 5, max: 300, value: st.cap, onchange: () => { st.cap = Math.max(5, +cap.value || 40); App.save(); } });
     const ac = h('input', { type: 'checkbox', checked: st.autoCards ? true : null, onchange: () => { st.autoCards = ac.checked; App.save(); } });

@@ -1,5 +1,5 @@
 /* sw.js — کارکرد آفلاین: ابتدا از حافظه، و در پس‌زمینه به‌روزرسانی */
-const VER = 'ek-v15-auto-update';
+const VER = 'ek-v16-study-plan-audit';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'src/app.css', 'src/vendor/marked.min.js', 'src/vendor/jszip.min.js', 'src/parser.js', 'src/topics-manifest.js', 'src/topics.js', 'src/content/index.js', 'src/content/days-001-010.js', 'src/content/days-011-020.js', 'src/content/days-021-030.js', 'src/content/days-031-040.js', 'src/content/days-041-050.js', 'src/content/days-051-060.js', 'src/content/days-061-070.js', 'src/content/days-071-080.js', 'src/content/days-081-090.js', 'src/content/days-091-100.js', 'src/content/days-101-110.js', 'src/content/days-111-120.js', 'src/content/days-121-130.js', 'src/content/days-131-140.js', 'src/content/days-141-150.js', 'src/content/days-151-160.js', 'src/content/days-161-170.js', 'src/content/days-171-178.js', 'src/core.js', 'src/reader.js', 'src/quiz.js', 'src/topic-ui.js', 'src/study.js', 'src/study-plan.js', 'src/main.js'];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
