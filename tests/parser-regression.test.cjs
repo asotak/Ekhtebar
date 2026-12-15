@@ -38,7 +38,7 @@ test('parseDay regression: days 1-110 retain every old field except day 63 writt
   }
 });
 
-test('days 57 to 61 with no tests remain empty rather than producing blank questions', () => {
+test('days 57 to 61 each have 16 verified keyed tests', () => {
   const window = { __EK: { md: {} } };
   const dir = path.join(__dirname, '../src/content');
   for (const file of fs.readdirSync(dir).filter(x => /^days-(051-060|061-070)\.js$/.test(x))) {
@@ -47,8 +47,10 @@ test('days 57 to 61 with no tests remain empty rather than producing blank quest
   for (let day = 57; day <= 61; day++) {
     assert.ok(window.__EK.md[String(day).padStart(3, '0')], 'missing content for day ' + day);
     const p = Parser.parseDay(window.__EK.md[String(day).padStart(3, '0')], day);
-    assert.equal(p.counts.tests, 0);
-    assert.equal(p.tests.length, 0);
+    assert.equal(p.counts.tests, 16);
+    assert.equal(p.counts.keyed, 16);
+    assert.equal(p.tests.length, 16);
+    assert.ok(p.tests.every(t => t.q && t.opts.length === 4 && t.ans >= 1 && t.ans <= 4));
   }
 });
 

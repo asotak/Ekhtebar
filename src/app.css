@@ -280,3 +280,34 @@ body.menu-open{overflow:hidden}
 .study-sessions summary { cursor: pointer; color: var(--muted); font-size: .9em; }
 .study-session-row { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .88em; }
 .study-session-row small { grid-column: 1 / -1; color: var(--muted); line-height: 1.7; }
+
+/* ---------- تمرین آزمون واقعی ---------- */
+.exam-disclaimer{background:var(--midbg);color:var(--mid);border:1px solid var(--mid);border-radius:10px;padding:7px 12px;font-size:13px;line-height:1.8}
+.exam-warn{border-color:var(--gold)}
+.exam-note{margin-top:10px}
+.exam-note .exam-disclaimer{margin:6px 0 0}
+.exam-rules{background:var(--gold2);border-radius:10px;padding:10px 14px;margin:12px 0;line-height:1.9}
+.exam-rules p{margin:6px 0}
+.exam-rules-strip{background:var(--gold2);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.9}
+.exam-top{position:sticky;top:0;z-index:15;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.exam-top .timer{font-size:19px}
+.exam-cause select{flex:1;min-width:180px;width:auto;margin:0}
+.exam-bad{color:var(--bad)}
+.exam-check{border-bottom:1px solid var(--line);padding:9px 0;margin:0;line-height:1.9}
+.exam-check:last-child{border-bottom:0}
+.exam-parts{margin:8px 0;padding-right:22px;line-height:1.9;font-size:14px}
+body.exam-locked #top,body.exam-locked #nav,body.exam-locked #app-menu{display:none!important}
+body.exam-locked{padding-bottom:24px}
+body.exam-locked #view{padding-top:16px}
+.print-sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:8px;padding:14mm 12mm;margin:14px 0}
+.sheet-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid #111;padding-bottom:6px;font-size:14px}
+.sheet-note{font-size:12px;line-height:1.8;margin:8px 0 12px}
+.sheet-q{margin:0 0 6mm;break-inside:avoid}
+.sheet-q-label{font-weight:700;font-size:13px;margin-bottom:2mm}
+.sheet-box{border:1.6px solid #111;background:#fff}
+@media print{
+  @page{size:A4;margin:10mm}
+  .no-print,#toast{display:none!important}
+  body[data-page=exam] #view{max-width:none;margin:0;padding:0}
+  .print-sheet{border:0;border-radius:0;padding:0;margin:0}
+}

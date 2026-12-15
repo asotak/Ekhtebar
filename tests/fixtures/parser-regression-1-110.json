@@ -676,11 +676,11 @@
     },
     {
       "day": 57,
-      "fullHash": "dp7x3a",
-      "testHash": "w7k42t",
+      "fullHash": "1iqo4x2",
+      "testHash": "1pfmb0y",
       "counts": {
-        "tests": 0,
-        "keyed": 0,
+        "tests": 16,
+        "keyed": 16,
         "cards": 0,
         "golds": 0,
         "written": 0
@@ -688,11 +688,11 @@
     },
     {
       "day": 58,
-      "fullHash": "1m4lbnh",
-      "testHash": "w7k42t",
+      "fullHash": "5wnutm",
+      "testHash": "a8vwpd",
       "counts": {
-        "tests": 0,
-        "keyed": 0,
+        "tests": 16,
+        "keyed": 16,
         "cards": 0,
         "golds": 0,
         "written": 0
@@ -700,11 +700,11 @@
     },
     {
       "day": 59,
-      "fullHash": "1oyddkw",
-      "testHash": "w7k42t",
+      "fullHash": "otgnh6",
+      "testHash": "6jtvft",
       "counts": {
-        "tests": 0,
-        "keyed": 0,
+        "tests": 16,
+        "keyed": 16,
         "cards": 0,
         "golds": 0,
         "written": 0
@@ -712,11 +712,11 @@
     },
     {
       "day": 60,
-      "fullHash": "u5y2a8",
-      "testHash": "w7k42t",
+      "fullHash": "x5zwjx",
+      "testHash": "394n3p",
       "counts": {
-        "tests": 0,
-        "keyed": 0,
+        "tests": 16,
+        "keyed": 16,
         "cards": 0,
         "golds": 0,
         "written": 0
@@ -724,11 +724,11 @@
     },
     {
       "day": 61,
-      "fullHash": "14ettyv",
-      "testHash": "w7k42t",
+      "fullHash": "1p2gx",
+      "testHash": "1ajtn6g",
       "counts": {
-        "tests": 0,
-        "keyed": 0,
+        "tests": 16,
+        "keyed": 16,
         "cards": 0,
         "golds": 0,
         "written": 0
@@ -880,8 +880,8 @@
     },
     {
       "day": 74,
-      "fullHash": "uo3jgd",
-      "testHash": "1u83hcx",
+      "fullHash": "19276u5",
+      "testHash": "flo86",
       "counts": {
         "tests": 24,
         "keyed": 24,
@@ -892,8 +892,8 @@
     },
     {
       "day": 75,
-      "fullHash": "u4led2",
-      "testHash": "7eb450",
+      "fullHash": "101kxpn",
+      "testHash": "xebxyg",
       "counts": {
         "tests": 24,
         "keyed": 24,
@@ -964,8 +964,8 @@
     },
     {
       "day": 81,
-      "fullHash": "1tofxyx",
-      "testHash": "nkedsh",
+      "fullHash": "1xdajax",
+      "testHash": "9d4cfl",
       "counts": {
         "tests": 24,
         "keyed": 24,
@@ -1204,8 +1204,8 @@
     },
     {
       "day": 101,
-      "fullHash": "snw881",
-      "testHash": "raob1i",
+      "fullHash": "1h3vm0i",
+      "testHash": "1qqlkq0",
       "counts": {
         "tests": 24,
         "keyed": 24,

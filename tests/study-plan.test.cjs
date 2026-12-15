@@ -103,13 +103,13 @@ test('plan UI is wired, optional study stays free, cache includes new file', () 
   assert.match(main, /name === 'plan'/);
   assert.match(main, /'#\/plan', 'برنامهٔ سه‌دوره‌ای'/);
   assert.match(main, /studyPlan: await App\.planSnapshot\(\)/);
-  assert.match(main, /App\.restorePlan\(j\.studyPlan \|\| null\)/);
+  assert.match(main, /App\.restorePlan\(data\.studyPlan \|\| null\)/);
   assert.match(ui, /مطالعهٔ اختیاری/);
   assert.match(ui, /href: '#\/lib'/);
   assert.match(ui, /انجام شد/);
   assert.match(read('index.html'), /src\/study-plan\.js/);
   const sw = read('sw.js');
-  assert.match(sw, /const VER = 'ek-v16-study-plan-audit'/);
+  assert.match(sw, /const VER = 'ek-v17-essential-exam-fixes'/);
   assert.match(sw, /'src\/study-plan\.js'/);
 });
 

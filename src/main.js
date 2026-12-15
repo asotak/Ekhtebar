@@ -64,11 +64,11 @@
   App.makeWrittenVerdict = async function (day, item) {
     const state = App.S.wr[item.id] || {};
     const source = await App.verdictSource(day, item.prompt || item.title);
-    return 'تو مصحح آزمون اختبار وکالت هستی. پاسخ کوتاه، حدود ۵ خط، ۹۰ دقیقه برای ۵ سؤال.\n' +
+    return 'تو مصحح تمرین آزمون اختبار وکالت هستی. پاسخ باید کوتاه، مستدل، مشخص و داخل کادر همان سؤال جا شود؛ دستورالعمل کانون تعداد سؤال، مدت جلسه و اندازهٔ کادر را مشخص نکرده است.\n' +
       'سؤال: ' + item.prompt + '\nپاسخ من: ' + (state.draft || 'پاسخی نوشته نشده است') +
-      '\nپاسخ نمونه: ' + (item.answer || 'در متن روز پاسخ نمونهٔ مستقیمی ثبت نشده است') +
+      '\nپاسخ نمونهٔ تحلیلی (کلید یا پاسخ رسمی کانون وکلای دادگستری مرکز نیست): ' + (item.answer || 'در متن روز پاسخ نمونهٔ مستقیمی ثبت نشده است') +
       '\nمتن مرتبط روز ' + day + ':\n' + source +
-      '\nاز ۲۰ نمره بده، ماده‌ها و نکته‌های جاافتاده را فهرست کن و یک نسخهٔ بهتر در ۵ خط بنویس.';
+      '\nاز ۲۰ نمره بده، ماده‌ها و نکته‌های جاافتاده را فهرست کن و یک نسخهٔ بهتر و کوتاهِ جاشونده در کادر بنویس.';
   };
   App.makeSelectionVerdict = selected =>
     'تو دستیار آموزشی حقوق هستی. فقط بر پایهٔ این متن توضیح بده.\nمتن: ' + selected + '\nسؤال من: ';
@@ -81,7 +81,24 @@
     return { name: parts[0] || 'home', params: Object.assign(parts.slice(1), { q: q || '' }) };
   }
   App.route = async function (keepScroll) {
+    // جلسهٔ نوشتاری یا شفاهی در جریان: هیچ مسیر دیگری داخل برنامه باز نمی‌شود تا جلسه تمام یا لغو شود.
+    if (App.examLocked) {
+      if (location.hash !== App.examLockedHash) history.replaceState(null, '', App.examLockedHash);
+      return;
+    }
     const el = view(); const { name, params } = parseHash();
+    // پس از بازبارگذاری هم جلسهٔ تمام‌نشده اول برمی‌گردد تا جست‌وجو و یادداشت وسط جلسه باز نشود.
+    const activeExam = App.S && App.S.exam && App.S.exam.activeWritten;
+    if (activeExam && Date.now() < activeExam.endsAt && !(name === 'exam' && params[0] === 'written') && !(name === 'write' && params[0] === 'exam')) {
+      location.hash = '#/exam/written';
+      return;
+    }
+    const activeOral = App.S && App.S.exam && App.S.exam.activeOral && window.ExamPure
+      ? window.ExamPure.oralStatus(App.S.exam.activeOral, Date.now()) : null;
+    if (activeOral && activeOral.phase !== 'ended' && !(name === 'exam' && params[0] === 'oral')) {
+      location.hash = '#/exam/oral';
+      return;
+    }
     const y = scrollY;
     if (curCleanup) { try { curCleanup(); } catch (e) { } curCleanup = null; }
     if (App.cleanup) { try { App.cleanup(); } catch (e) { } App.cleanup = null; }
@@ -101,6 +118,7 @@
       else if (name === 'tests') r = await App.view.tests(el, params);
       else if (name === 'review') r = await App.view.review(el);
       else if (name === 'write') r = await App.view.write(el, params);
+      else if (name === 'exam') r = await App.view.exam(el, params);
       else if (name === 'stats') r = await App.view.stats(el);
       else if (name === 'final') r = await App.view.final(el);
       else if (name === 'notes') r = await App.view.notes(el, params);
@@ -131,6 +149,7 @@
     const readN = days.filter(d => S.read[d]).length;
     el.append(h('div', { class: 'hero' }, h('div', { class: 'hd' }, App.jal(App.today(), true)), h('h1', null, 'اختبار من')));
     await App.loadPlan(); const planBox = h('div'); el.append(planBox); App.renderPlanCard(planBox);
+    if (App.renderBackupReminder) App.renderBackupReminder(el);
     // ادامه
     let next = null;
     if (S.last && App.metaOf(S.last.day)) next = { day: S.last.day, why: S.read[S.last.day] ? 'مطالعهٔ اختیاری · آخرین روز باز شده' : 'مطالعهٔ اختیاری · ادامهٔ مطالعه' };
@@ -162,7 +181,7 @@
       el.append(h('a', { class: 'cp', href: '#/lib/' + c.id }, h('div', { class: 'rowline' }, h('span', null, h('span', { class: 'dot', style: 'background:' + c.c }), c.name), h('span', { class: 'mut' }, fa(r) + ' از ' + fa(ds.length))), h('div', { class: 'progress' }, h('i', { style: 'width:' + Math.round(r / ds.length * 100) + '%;background:' + c.c }))));
     });
     el.append(h('h2', { class: 'gh' }, 'میان‌بُر'), h('div', { class: 'quick' },
-      h('a', { class: 'btn', href: '#/search' }, 'جست‌وجو در همهٔ روزها'), h('a', { class: 'btn', href: '#/write' }, 'تمرین نوشتن'), h('a', { class: 'btn', href: '#/final' }, 'مرور نهایی'), h('a', { class: 'btn', href: '#/notes' }, 'یادداشت‌ها')));
+      h('a', { class: 'btn', href: '#/search' }, 'جست‌وجو در همهٔ روزها'), h('a', { class: 'btn', href: '#/exam' }, 'تمرین آزمون واقعی'), h('a', { class: 'btn', href: '#/write' }, 'تمرین نوشتن'), h('a', { class: 'btn', href: '#/final' }, 'مرور نهایی'), h('a', { class: 'btn', href: '#/notes' }, 'یادداشت‌ها')));
   }
 
   /* ---------- کتابخانه ---------- */
@@ -344,13 +363,13 @@
 
     // پشتیبان
     const bfile = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', onchange: ev => importBackup(ev.target.files[0]) });
-    el.append(h('div', { class: 'card' }, h('b', null, 'پشتیبان‌گیری'), h('p', { class: 'mut' }, 'همهٔ پیشرفت، یادداشت، مرور و روزهای واردشده فقط روی همین دستگاه ذخیره است. برای اطمینان گهگاه پشتیبان بگیر، و برای انتقال به دستگاه دیگر هم از همین استفاده کن.'),
-      h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: exportBackup }, 'دریافت فایل پشتیبان'), h('button', { class: 'btn', onclick: () => bfile.click() }, 'بازیابی از فایل'), bfile)));
+    el.append(h('div', { class: 'card' }, h('b', null, 'پشتیبان‌گیری'), h('p', { class: 'mut' }, 'همهٔ پیشرفت، یادداشت، مرور، جلسه‌های تمرینی، کارنامه و روزهای واردشده فقط روی همین دستگاه ذخیره است. برنامه هر هفت روز یادآوری می‌کند؛ برای انتقال به دستگاه دیگر هم از همین استفاده کن.' + (App.examState().backup.lastBackupAt ? ' آخرین پشتیبان ثبت‌شده: ' + App.jal(App.dateOfTs(App.examState().backup.lastBackupAt), true) + '.' : ' هنوز پشتیبانی ثبت نشده است.')),
+      h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: async () => { try { await exportBackup(); } catch (e) { App.toast('پشتیبان‌گیری انجام نشد: ' + e.message); } } }, 'دریافت فایل پشتیبان'), h('button', { class: 'btn', onclick: () => bfile.click() }, 'بازیابی از فایل'), bfile)));
 
     if (deferredInstall) el.append(h('div', { class: 'card' }, h('b', null, 'نصب روی صفحهٔ اصلی'), h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: async () => { deferredInstall.prompt(); deferredInstall = null; } }, 'نصب برنامه'))));
     else el.append(h('p', { class: 'mut' }, 'برای نصب: در Chrome گزینهٔ «افزودن به صفحهٔ اصلی» و در Safari گزینهٔ Share ← «Add to Home Screen».'));
 
-    el.append(h('div', { class: 'card' }, h('b', null, 'پاک‌کردن'), h('p', { class: 'mut' }, 'پاک‌کردن پیشرفت، یادداشت و مرور (روزهای واردشده باقی می‌ماند).'), h('button', { class: 'btn bad', onclick: async () => { if (confirm('همهٔ پیشرفت و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.') && confirm('مطمئنی؟ بهتر است اول پشتیبان بگیری.')) { const ex = App.S.extra; App.S = Object.assign({}, App.S, { read: {}, study: {}, att: {}, rev: {}, ann: [], wr: {}, marks: {}, act: {}, last: null, final: {}, holiday: null }); App.S.extra = ex; App.topicState = { schemaVersion: 1, topics: {} }; await Promise.all([App.flush(), App.saveTopicState(), App.clearPlan()]); location.hash = '#/'; location.reload(); } } }, 'پاک‌کردن پیشرفت')));
+    el.append(h('div', { class: 'card' }, h('b', null, 'پاک‌کردن'), h('p', { class: 'mut' }, 'پاک‌کردن پیشرفت، یادداشت و مرور (روزهای واردشده باقی می‌ماند).'), h('button', { class: 'btn bad', onclick: async () => { if (confirm('همهٔ پیشرفت و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.') && confirm('مطمئنی؟ بهتر است اول پشتیبان بگیری.')) { const ex = App.S.extra; App.S = Object.assign({}, App.S, { read: {}, study: {}, att: {}, rev: {}, ann: [], wr: {}, marks: {}, act: {}, last: null, final: {}, holiday: null, exam: window.ExamPure.emptyExam() }); App.S.extra = ex; App.topicState = { schemaVersion: 1, topics: {} }; await Promise.all([App.flush(), App.saveTopicState(), App.clearPlan()]); location.hash = '#/'; location.reload(); } } }, 'پاک‌کردن پیشرفت')));
     const tot = App.idx.reduce((s, m) => s + ((m.counts && m.counts.tests) || 0), 0);
     el.append(h('p', { class: 'mut c' }, 'نسخهٔ ۱ · ' + fa(App.idx.length) + ' روز · ' + fa(tot) + ' تست'));
   }
@@ -359,21 +378,29 @@
     const a = h('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
   }
   async function exportBackup() {
-    await Promise.all([App.flush(), App.saveTopicState()]);
-    const keys = (await App.idb.keys()).filter(k => String(k).startsWith('x:')); const extra = {};
-    for (const k of keys) extra[k] = await App.idb.get(k);
-    const blob = new Blob([JSON.stringify({ app: 'ekhtebar', v: 2, at: Date.now(), state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra })], { type: 'application/json' });
-    download('ekhtebar-backup-' + App.today() + '.json', blob); App.toast('فایل پشتیبان ساخته شد');
+    const exam = App.examState();
+    const previous = exam.backup;
+    try {
+      await Promise.all([App.flush(), App.saveTopicState()]);
+      const keys = (await App.idb.keys()).filter(k => String(k).startsWith('x:')); const extra = {};
+      for (const k of keys) extra[k] = await App.idb.get(k);
+      const payload = window.ExamPure.backupPayload({ state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra });
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      download('ekhtebar-backup-' + App.today() + '.json', blob);
+      // زمان پشتیبان فقط پس از ساخته شدن فایل و شروع دانلود ثبت می‌شود، نه پیش از آن.
+      exam.backup = Object.assign({}, exam.backup, { lastBackupAt: Date.now(), snoozeUntil: null });
+      App.save(); await App.flush();
+    } catch (e) { exam.backup = previous; throw e; }
+    App.toast('فایل پشتیبان ساخته شد');
   }
   async function importBackup(f) {
     if (!f) return;
     try {
-      const j = JSON.parse(await f.text());
-      if (j.app !== 'ekhtebar' || !j.state) throw new Error('فایل پشتیبان معتبر نیست');
+      const data = window.ExamPure.restoreBackupData(JSON.parse(await f.text()));
       if (!confirm('اطلاعات فعلی با این پشتیبان جایگزین شود؟')) return;
-      for (const k in (j.extra || {})) await App.idb.set(k, j.extra[k]);
-      const restoredTopics = j.topicState && j.topicState.schemaVersion === 1 && j.topicState.topics && typeof j.topicState.topics === 'object' ? j.topicState : { schemaVersion: 1, topics: {} };
-      await Promise.all([App.idb.set('state', j.state), App.idb.set('topicState', restoredTopics)]); await App.restorePlan(j.studyPlan || null); location.reload();
+      for (const k in data.extra) await App.idb.set(k, data.extra[k]);
+      const restoredTopics = data.topicState;
+      await Promise.all([App.idb.set('state', data.state), App.idb.set('topicState', restoredTopics)]); await App.restorePlan(data.studyPlan || null); location.reload();
     } catch (e) { alert('بازیابی انجام نشد: ' + e.message); }
   }
 
@@ -495,8 +522,8 @@
         h('div', { class: 'menu-head' }, h('div', null, h('b', null, 'اختبار من'), h('small', null, 'دسترسی سریع به امکانات')), h('button', { class: 'menu-close', type: 'button', 'aria-label': 'بستن منو', onclick: closeMenu }, '×')),
         h('nav', { class: 'menu-list', 'aria-label': 'امکانات برنامه' },
           menuGroup('فضای اصلی', [['#/', 'خانه', '⌂'], ['#/plan', 'برنامهٔ سه‌دوره‌ای', '◷'], ['#/lib', 'درس‌ها و منابع', '▤'], ['#/review', 'مرور', '↻'], ['#/tests', 'آزمون', '✓']]),
-          menuGroup('مطالعه و تمرین', [['#/topics', 'مطالعه موضوعی', '▦'], ['#/write', 'تمرین نوشتن', '✎'], ['#/search', 'جست‌وجو در مطالب', '⌕'], ['#/study-history', 'سابقه و ادامهٔ مطالعه', '◷']]),
-          menuGroup('مرور و ارزیابی', [['#/stats', 'آمار عملکرد', '▥'], ['#/final', 'مرور نهایی', '◉'], ['#/notes', 'یادداشت‌ها و نشان‌ها', '☆']]),
+          menuGroup('مطالعه و تمرین', [['#/topics', 'مطالعه موضوعی', '▦'], ['#/exam', 'تمرین آزمون واقعی', '◷'], ['#/write', 'تمرین نوشتن', '✎'], ['#/search', 'جست‌وجو در مطالب', '⌕'], ['#/study-history', 'سابقه و ادامهٔ مطالعه', '◷']]),
+          menuGroup('مرور و ارزیابی', [['#/exam/report', 'کارنامهٔ تمرینی', '▥'], ['#/exam/errors', 'دفتر خطا', '✎'], ['#/stats', 'آمار عملکرد', '▥'], ['#/final', 'مرور نهایی', '◉'], ['#/notes', 'یادداشت‌ها و نشان‌ها', '☆']]),
           menuGroup('مدیریت', [['#/settings', 'تنظیمات و پشتیبان‌گیری', '⚙']]))));
     menuRoot.addEventListener('click', ev => { if (ev.target === menuRoot) closeMenu(); });
     document.body.append(menuRoot);

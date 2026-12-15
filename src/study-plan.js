@@ -420,10 +420,10 @@
           } }, r.done ? '✓ مرور شد' : 'مرور شد'))));
     });
     st.mocks.forEach(m => el.append(h('div', { class: 'card' },
-      h('b', null, 'آزمون جامع هفتگی ' + fa(m.week) + (m.overdue ? ' · عقب‌افتاده از ' + App.jal(m.date, true) : ' · ' + App.jal(m.date, true))),
-      h('p', { class: 'mut' }, 'شبیه‌سازی نوشتاری ۹۰ دقیقه‌ای از هر هفت درس؛ پاسخ‌ها را زمان‌دار بنویس.'),
+      h('b', null, 'جلسهٔ نوشتاری هفتگی ' + fa(m.week) + (m.overdue ? ' · عقب‌افتاده از ' + App.jal(m.date, true) : ' · ' + App.jal(m.date, true))),
+      h('p', { class: 'mut' }, 'یک جلسهٔ نوشتاری واقعی از یک درس در هر هفته، روی کاغذ و داخل کادر، فقط با مجموعهٔ تمیز کانون؛ درس‌ها را هفته به هفته بچرخان تا هر هفت درس نوبتشان برسد. دستورالعمل کانون تعداد سؤال و مدت جلسه را مشخص نکرده و عددهای برنامه تمرینی‌اند، نه رسمی.'),
       h('div', { class: 'row' },
-        h('a', { class: 'btn pri sm', href: '#/write/exam' }, 'شروع شبیه‌سازی'),
+        h('a', { class: 'btn pri sm', href: '#/exam/written' }, 'شروع جلسهٔ نوشتاری'),
         h('button', { class: 'btn sm' + (m.done ? ' good' : ''), type: 'button', onclick: async () => {
           if (cache.mockDone[m.key] || cache.mockDone[m.legacyKey]) { delete cache.mockDone[m.key]; delete cache.mockDone[m.legacyKey]; }
           else cache.mockDone[m.key] = Date.now();

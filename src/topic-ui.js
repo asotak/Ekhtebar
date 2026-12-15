@@ -104,6 +104,7 @@
         h('a', { class: 'btn', href: '#/topic-quiz/' + encodeURIComponent(id) }, 'آزمون این مبحث · ' + fa(questions.length)))));
     resolved.sources.forEach(source => {
       el.append(h('div', { class: 'card sm' }, h('a', { class: 'mut', href: '#/day/' + source.day }, 'مشاهدهٔ روز اصلی ' + fa(source.day))));
+      if (App.realAnswerDisclaimer && /سؤال.?های واقعی|سوال.?های واقعی|سؤالات واقعی|سوالات واقعی/.test(source.text)) el.append(h('div', { class: 'card sm exam-note' }, App.realAnswerDisclaimer()));
       const article = h('article', { class: 'md card' }); article.innerHTML = App.mdToHtml(source.text);
       if (App.applyTopicAnnotations) App.applyTopicAnnotations(article, source.day);
       const tools = h('div', { class: 'row c' },
