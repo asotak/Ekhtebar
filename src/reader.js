@@ -184,13 +184,56 @@
       if (mk) { const a = App.S.ann.find(x => x.id === mk.dataset.ann); if (a) editNote(a, body, day, () => App.view.day.refresh && App.view.day.refresh()); }
     });
 
+    // هشدار پاسخ تحلیلی و بخش‌بندی نمایشی روز ۱۳۳ (واحد و برنامه‌ریز دست نمی‌خورد)
+    const notices = h('div');
+    let revealAll = null; // روز ۱۳۳: برگرداندن همهٔ بخش‌ها پیش از رفتن به هدف پنهان
+    const isHidden = e => { for (let x = e; x && x !== body; x = x.parentElement) if (x.style && x.style.display === 'none') return true; return false; };
+    if (parsed.written.some(w => w.kind === 'real') || /سؤال.?های واقعی|سوال.?های واقعی|سؤالات واقعی|سوالات واقعی/.test(md)) {
+      notices.append(h('div', { class: 'card sm exam-note' }, h('b', null, 'سؤال‌های واقعی این روز'), App.realAnswerDisclaimer ? App.realAnswerDisclaimer() : h('p', { class: 'exam-disclaimer' }, 'پاسخ نمونهٔ تحلیلی است؛ کلید یا پاسخ رسمی کانون وکلای دادگستری مرکز نیست.')));
+    }
+    if (day === 133 && window.ExamPure) {
+      const parts = window.ExamPure.day133Parts(parsed.headings);
+      if (!parts.length) {
+        notices.append(h('div', { class: 'card sm exam-note' }, h('b', null, 'روز ۱۳۳ روز بلندی است'),
+          h('p', { class: 'mut' }, 'سرتیترهای نشانهٔ بخش‌بندی در متن فعلی پیدا نشد؛ روز را با فهرست مطالب در چند نوبت بخوان. این روز همچنان یک واحد از ۱۷۸ واحد برنامه است.')));
+      } else {
+        const row = h('div', { class: 'row' });
+        const cleanHead = e => window.Parser.norm(e.textContent.replace(/[☆★✎]/g, '').trim());
+        const findHead = t => t ? heads.find(x => cleanHead(x) === window.Parser.norm(t)) : null;
+        function showPart(part, btn, noScroll) {
+          const from = part && findHead(part.fromText), to = part && findHead(part.toText);
+          if (part && ((part.fromText && !from) || (part.toText && !to))) { App.toast('سرتیتر این بخش در متن فعلی پیدا نشد؛ همهٔ روز نمایش داده شد'); part = null; }
+          let on = !part || !from;
+          Array.from(body.children).forEach(ch => {
+            if (part && ch === from) on = true;
+            if (part && ch === to) on = false;
+            ch.style.display = ch.tagName === 'H1' || on ? '' : 'none';
+          });
+          // اگر سرتیتر بخش پیدا نشد و همهٔ روز برگشت، دکمهٔ فعال هم «همهٔ روز» است، نه همان بخش.
+          const activeBtn = part ? btn : allBtn;
+          $$('.btn', row).forEach(b => b.classList.toggle('pri', b === activeBtn));
+          if (!noScroll) notices.scrollIntoView({ block: 'start' });
+        }
+        const allBtn = h('button', { class: 'btn sm pri', type: 'button', onclick: () => showPart(null, allBtn) }, 'همهٔ روز');
+        row.append(allBtn);
+        revealAll = () => showPart(null, allBtn, true);
+        parts.forEach(part => {
+          const b = h('button', { class: 'btn sm', type: 'button', title: part.title, onclick: () => showPart(part, b) }, 'بخش ' + fa(part.n));
+          row.append(b);
+        });
+        notices.append(h('div', { class: 'card sm exam-note' }, h('b', null, 'روز ۱۳۳ در چهار بخش مطالعه و بخش تمرین'),
+          h('p', { class: 'mut' }, 'فقط نمایش بخش‌بندی شده است؛ متن، شمارهٔ روز، ۱۷۸ واحد و برنامهٔ سه‌دوره‌ای هیچ تغییری نکرده‌اند و این روز همچنان یک واحد است.'),
+          h('ol', { class: 'exam-parts' }, parts.map(part => h('li', null, part.title))), row));
+      }
+    }
+
     // فهرست مطالب
     const tocList = h('div', { class: 'toc-list' });
     heads.filter(x => x.tagName !== 'H1').forEach(hd => {
       const lvl = +hd.tagName[1];
       if (lvl > 3) return;
       const t = hd.textContent.replace(/[☆★✎]/g, '').trim();
-      tocList.append(h('a', { class: 'toc-i l' + lvl, href: 'javascript:void 0', onclick: () => { closeToc(); hd.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, t));
+      tocList.append(h('a', { class: 'toc-i l' + lvl, href: 'javascript:void 0', onclick: () => { closeToc(); if (revealAll && isHidden(hd)) revealAll(); hd.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, t));
     });
     const toc = h('aside', { class: 'toc', id: 'toc' }, h('div', { class: 'toc-h' }, h('b', null, 'فهرست مطالب'), h('button', { class: 'x', onclick: closeToc }, '×')), tocList);
     const tocBg = h('div', { class: 'toc-bg', onclick: closeToc });
@@ -291,7 +334,7 @@
     document.addEventListener('visibilitychange', onStudyVisibility);
     addEventListener('pagehide', onStudyPageHide);
 
-    el.append(bar, prog, tocBg, toc, body, foot, selBar);
+    el.append(bar, prog, tocBg, toc, notices, body, foot, selBar);
     App.view.day.refresh = () => { App.route(true); };
 
     // رفتن به بخش یا جمله
@@ -301,7 +344,7 @@
         const nj = window.Parser.norm(jump);
         const cands = $$('p,li,td,th,h1,h2,h3,h4,blockquote', body);
         const hit = cands.find(c => window.Parser.norm(c.textContent).includes(nj.slice(0, 60)));
-        if (hit) { hit.scrollIntoView({ block: 'center' }); hit.classList.add('flash'); setTimeout(() => hit.classList.remove('flash'), 2600); }
+        if (hit) { if (revealAll && isHidden(hit)) revealAll(); hit.scrollIntoView({ block: 'center' }); hit.classList.add('flash'); setTimeout(() => hit.classList.remove('flash'), 2600); }
       } else if (!q.get('top')) {
         const savedPosition = App.S.last && App.S.last.day === day ? App.S.last : studyDay.lastPosition;
         scrollTo(0, savedPosition && savedPosition.y || 0);

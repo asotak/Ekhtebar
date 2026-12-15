@@ -14,6 +14,8 @@ test('replacing an imported day reports impact and persists its backup before wr
 
 test('legacy backup restore remains compatible without topicState', () => {
   const main = fs.readFileSync(path.join(__dirname, '../src/main.js'), 'utf8');
-  assert.match(main, /j\.topicState && j\.topicState\.schemaVersion === 1/);
-  assert.match(main, /\{ schemaVersion: 1, topics: \{\} \}/);
+  const exam = fs.readFileSync(path.join(__dirname, '../src/exam.js'), 'utf8');
+  assert.match(main, /window\.ExamPure\.restoreBackupData/);
+  assert.match(exam, /j\.topicState && j\.topicState\.schemaVersion === 1/);
+  assert.match(exam, /\{ schemaVersion: 1, topics: \{\} \}/);
 });

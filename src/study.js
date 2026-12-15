@@ -17,10 +17,10 @@
     const q = new URLSearchParams(params.q || ''); const onlyDay = q.get('day') ? +q.get('day') : null;
     const sub = params[0];
     if (sub === 'item') return writeItem(el, decodeURIComponent(params[1]));
-    if (sub === 'exam') return writeExam(el);
+    if (sub === 'exam') return App.view.exam(el, ['written']); // مسیر کهنهٔ شبیه‌سازی تایپی، حالا همان جلسهٔ واقعی روی کاغذ
     el.append(h('h1', { class: 'ph' }, 'تمرین نوشتن'));
-    el.append(h('p', { class: 'mut' }, 'در آزمون واقعی باید پاسخ پنج‌خطی بنویسی. اینجا بدون نگاه به پاسخ بنویس، بعد پاسخ نمونه را ببین و خودت نمره بده.'));
-    el.append(h('div', { class: 'card' }, h('b', null, 'شبیه‌سازی آزمون ۹۰ دقیقه‌ای'), h('p', { class: 'mut' }, 'پنج سؤال تصادفی از پرونده‌ها و سؤال‌های واقعی، با یک ساعت‌شمار.'), h('a', { class: 'btn pri', href: '#/write/exam' }, 'شروع شبیه‌سازی')));
+    el.append(h('p', { class: 'mut' }, 'تمرین تایپی تک‌سؤالی برای ساختن پاسخ است؛ جلسهٔ واقعی روی کاغذ و داخل کادر در بخش «تمرین آزمون واقعی» برگزار می‌شود. دستورالعمل کانون تعداد سؤال، مدت جلسه و اندازهٔ کادر را مشخص نکرده است.'));
+    el.append(h('div', { class: 'card' }, h('b', null, 'جلسهٔ نوشتاری واقعی'), h('p', { class: 'mut' }, 'یک درس در هر جلسه، سؤال واقعی اگر باشد، پاسخ دست‌نویس داخل کادر و فقط مجموعهٔ تمیز کانون؛ پاسخ نمونه پس از پایان جلسه. عددهای پیش‌فرض تمرینی‌اند، نه رسمی.'), h('a', { class: 'btn pri', href: '#/exam/written' }, 'شروع جلسهٔ واقعی')));
     let list = allWritten(); if (onlyDay) list = list.filter(x => x.day === onlyDay);
     if (!list.length) { el.append(h('div', { class: 'empty' }, 'تمرین نوشتنی پیدا نشد.')); return; }
     el.append(h('h2', { class: 'gh' }, onlyDay ? 'تمرین‌های روز ' + fa(onlyDay) : 'همهٔ تمرین‌ها'));
@@ -50,8 +50,8 @@
     el.append(ansBox);
     const reveal = h('button', { class: 'btn pri lg', onclick: () => {
       reveal.remove();
-      if (it.answer) ansBox.append(h('div', { class: 'card ans' }, h('b', null, 'پاسخ نمونه'), h('article', { class: 'md', html: App.mdToHtml(it.answer) })));
-      else ansBox.append(h('div', { class: 'card ans' }, h('p', null, 'پاسخ این مورد در بخش دیگری از همین روز است.'), h('a', { class: 'btn', target: '_blank', href: '#/day/' + day + '?j=' + encodeURIComponent(it.answerHead || it.title) }, it.answerHead ? 'رفتن به «' + it.answerHead.slice(0, 40) + '»' : 'باز کردن روز')));
+      if (it.answer) ansBox.append(h('div', { class: 'card ans' }, h('b', null, 'پاسخ نمونهٔ تحلیلی'), App.realAnswerDisclaimer(), h('article', { class: 'md', html: App.mdToHtml(it.answer) })));
+      else ansBox.append(h('div', { class: 'card ans' }, App.realAnswerDisclaimer(), h('p', null, 'پاسخ این مورد در بخش دیگری از همین روز است.'), h('a', { class: 'btn', target: '_blank', href: '#/day/' + day + '?j=' + encodeURIComponent(it.answerHead || it.title) }, it.answerHead ? 'رفتن به «' + it.answerHead.slice(0, 40) + '»' : 'باز کردن روز')));
       ansBox.append(h('div', { class: 'card' }, h('b', null, 'خودارزیابی'), h('div', { class: 'row rate' },
         ['weak', 'part', 'full'].map(g => h('button', { class: 'btn ' + (g === 'weak' ? 'bad' : g === 'full' ? 'good' : ''), onclick: () => grade(g) }, GL[g])))));
     } }, 'نمایش پاسخ نمونه');
@@ -64,53 +64,6 @@
       else if (!App.S.rev[key]) App.addReview(key, { t: 'w', day, ref: id }, App.addDays(App.today(), g === 'weak' ? 1 : 3));
       else { App.S.rev[key].due = App.addDays(App.today(), g === 'weak' ? 1 : 3); }
       App.save(); App.toast(g === 'full' ? 'ثبت شد' : 'به صف مرور اضافه شد'); setTimeout(() => { location.hash = '#/write' + (id ? '?day=' + day : ''); }, 600);
-    }
-  }
-
-  async function writeExam(el) {
-    el.append(h('h1', { class: 'ph' }, 'شبیه‌سازی آزمون ۹۰ دقیقه‌ای'));
-    const pool0 = allWritten().filter(w => w.a && (w.kind === 'real' || w.kind === 'case'));
-    const cs = App.COURSES.filter(c => pool0.some(w => App.courseOf(w.day) === c.id));
-    const cSel = h('select', null, h('option', { value: '' }, 'همهٔ دروس'), cs.map(c => h('option', { value: c.id }, c.name)));
-    const kSel = h('select', null, h('option', { value: 'real' }, 'فقط سؤال‌های واقعی'), h('option', { value: 'both' }, 'سؤال واقعی و پرونده'));
-    el.append(h('div', { class: 'card' }, h('label', { class: 'fld' }, 'درس', cSel), h('label', { class: 'fld' }, 'نوع سؤال', kSel),
-      h('p', { class: 'mut' }, 'پنج سؤال تصادفی. فقط مواردی انتخاب می‌شوند که پاسخ نمونه در خود متن دارند تا بتوانی بعد از آزمون مقایسه کنی.'),
-      h('button', { class: 'btn pri lg', onclick: async () => {
-        let pool = pool0.filter(w => (!cSel.value || App.courseOf(w.day) === cSel.value) && (kSel.value === 'both' || w.kind === 'real'));
-        if (pool.length < 1) { App.toast('سؤالی پیدا نشد'); return; }
-        pool = pool.sort(() => Math.random() - 0.5).slice(0, 5);
-        el.innerHTML = ''; await runExam(el, pool);
-      } }, 'شروع')));
-  }
-
-  async function runExam(el, pool) {
-    let left = 90 * 60, tm = null, over = false;
-    const timer = h('span', { class: 'timer' });
-    const fmt = s => fa(String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'));
-    timer.textContent = fmt(left);
-    tm = setInterval(() => { left--; timer.textContent = fmt(Math.max(0, left)); if (left <= 0) end(); }, 1000);
-    App.cleanup = () => clearInterval(tm);
-    const items = []; for (const w of pool) { const p = await App.getParsed(w.day); const it = p.written.find(x => x.id === w.id); if (it) items.push(it); }
-    el.append(h('div', { class: 'qtop' }, h('b', null, 'آزمون ۹۰ دقیقه‌ای'), timer, h('button', { class: 'btn sm', onclick: () => { if (confirm('آزمون تمام شود و پاسخ‌ها نمایش داده شود؟')) end(); } }, 'پایان')));
-    const box = h('div'); el.append(box);
-    const tas = [];
-    items.forEach((it, k) => {
-      const ta = h('textarea', { rows: 7, placeholder: 'پاسخ ' + fa(k + 1) + '…' }); tas.push(ta);
-      box.append(h('div', { class: 'card' }, h('div', { class: 'qn' }, 'سؤال ' + fa(k + 1) + ' از ' + fa(items.length) + ' · ' + KIND[it.kind]), h('article', { class: 'md', html: App.mdToHtml(it.prompt) }), ta, h('div', { class: 'ansslot' })));
-    });
-    function end() {
-      if (over) return; over = true; clearInterval(tm); App.cleanup = null; timer.textContent = 'پایان';
-      $$('.ansslot', box).forEach((slot, k) => {
-        const it = items[k]; tas[k].readOnly = true;
-        slot.append(h('div', { class: 'ans' }, h('b', null, 'پاسخ نمونه'), h('article', { class: 'md', html: App.mdToHtml(it.answer) }),
-          h('div', { class: 'row rate' }, ['weak', 'part', 'full'].map(g => h('button', { class: 'btn ' + (g === 'weak' ? 'bad' : g === 'full' ? 'good' : ''), onclick: ev => {
-            const st = App.S.wr[it.id] || (App.S.wr[it.id] = { draft: '', hist: [] }); st.hist.push({ ts: Date.now(), g });
-            if (g !== 'full') App.addReview('w:' + it.id, { t: 'w', day: it.day, ref: it.id }, App.addDays(App.today(), g === 'weak' ? 1 : 3));
-            App.save(); $$('.btn', ev.currentTarget.parentNode).forEach(b => b.disabled = true); App.toast('ثبت شد');
-          } }, GL[g])))));
-      });
-      box.append(h('div', { class: 'row c' }, h('a', { class: 'btn pri', href: '#/write' }, 'پایان')));
-      scrollTo(0, 0);
     }
   }
 

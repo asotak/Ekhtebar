@@ -334,7 +334,8 @@
           h('p', null, ans[k] ? 'پاسخ تو: ' + LETTER[ans[k] - 1] + ') ' + q.opts[ans[k] - 1] : 'بی‌پاسخ'), h('p', { class: 'okt' }, 'پاسخ درست: ' + LETTER[q.ans - 1] + ') ' + q.opts[q.ans - 1]),
           q.expl ? h('p', { class: 'expl' }, q.expl) : null,
           h('button', { class: 'btn sm', onclick: async () => App.copyVerdict(await App.makeWrongVerdict(q.day, q, ans[k])) }, 'محک'),
-          h('a', { class: 'mut', href: '#/day/' + q.day }, 'روز ' + fa(q.day)))));
+          h('a', { class: 'mut', href: '#/day/' + q.day }, 'روز ' + fa(q.day)),
+          App.errorCausePicker ? App.errorCausePicker({ source: 'quiz', course: App.courseOf(q.day), day: q.day, ref: q.id, title: q.q }) : null)));
       }
     }
     draw();

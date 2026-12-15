@@ -5,6 +5,7 @@ const path = require('node:path');
 
 const main = fs.readFileSync(path.join(__dirname, '../src/main.js'), 'utf8');
 const topicUi = fs.readFileSync(path.join(__dirname, '../src/topic-ui.js'), 'utf8');
+const exam = fs.readFileSync(path.join(__dirname, '../src/exam.js'), 'utf8');
 
 test('topic progress is flushed and included in exported backups', () => {
   assert.match(main, /Promise\.all\(\[App\.flush\(\), App\.saveTopicState\(\)\]\)/);
@@ -12,8 +13,9 @@ test('topic progress is flushed and included in exported backups', () => {
 });
 
 test('backup restore restores topic progress and safely handles older backups', () => {
-  assert.match(main, /j\.topicState\s*&&\s*j\.topicState\.schemaVersion\s*===\s*1/);
-  assert.match(main, /\{\s*schemaVersion:\s*1,\s*topics:\s*\{\}\s*\}/);
+  assert.match(main, /window\.ExamPure\.restoreBackupData/);
+  assert.match(exam, /j\.topicState\s*&&\s*j\.topicState\.schemaVersion\s*===\s*1/);
+  assert.match(exam, /\{\s*schemaVersion:\s*1,\s*topics:\s*\{\}\s*\}/);
   assert.match(main, /App\.idb\.set\('topicState',\s*restoredTopics\)/);
 });
 

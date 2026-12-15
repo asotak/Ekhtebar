@@ -108,6 +108,7 @@
       extra: {},            // day → meta (روزهای واردشده)
       courses: {},          // day → courseId (بازنویسی)
       final: {},            // key → true (بررسی‌شده در مرور نهایی)
+      exam: { v: 1, sessions: [], oral: [], drills: [], errors: [], scores: {}, backup: {}, checklist: {}, activeWritten: null, activeOral: null }, // تمرین آزمون واقعی؛ افزایشی، بدون دست خوردن به دادهٔ قبلی
     };
   }
   let saveT = null;
