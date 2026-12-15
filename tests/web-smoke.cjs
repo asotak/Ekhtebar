@@ -102,32 +102,66 @@ const { chromium } = require('playwright');
     const restoredAttempts = await page.evaluate(() => Object.values(App.topicState.topics)[0].attempts);
     assert.equal(restoredAttempts, 1, 'Backup restore did not restore topic progress');
 
-    // Import a future day using a Persian filename and verify the CPP course/topic surfaces.
+    // Day 111 has been bundled since days 111-178 shipped, so importing its fixture is a
+    // replacement: the app asks for confirmation and backs the old day up first (Playwright
+    // auto-dismisses unhandled dialogs, which used to abort this import silently). Import the
+    // same fixture as the genuinely new day 179 in the same batch, so the original new-day
+    // coverage (Persian filename, parsing, CPP topic surface) is kept as well.
     await page.goto('http://127.0.0.1:4173/#/more', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'باز کردن منوی امکانات' }).click();
     await page.getByRole('link', { name: /تنظیمات و پشتیبان/ }).click();
     await page.getByText('افزودن یا به‌روزرسانی روز').waitFor();
+    const beforeImport = await page.evaluate(() => ({
+      bundled111: !!App.metaOf(111) && !App.metaOf(111).imported,
+      has179: !!App.metaOf(179)
+    }));
+    assert.equal(beforeImport.bundled111, true, 'Day 111 is expected to be bundled before import');
+    assert.equal(beforeImport.has179, false, 'Day 179 must not exist before import');
     const day111 = fs.readFileSync(path.join(__dirname, 'fixtures/day-111-fixture.md'), 'utf8');
-    await page.locator('input[type="file"]').first().setInputFiles({
-      name: 'روز ۱۱۱.md', mimeType: 'text/markdown', buffer: Buffer.from(day111, 'utf8')
-    });
+    await page.locator('input[type="file"]').first().setInputFiles([
+      { name: 'روز ۱۱۱.md', mimeType: 'text/markdown', buffer: Buffer.from(day111, 'utf8') },
+      { name: 'روز ۱۷۹.md', mimeType: 'text/markdown', buffer: Buffer.from(day111, 'utf8') }
+    ]);
     await page.getByText('تأیید ورود فایل‌ها').waitFor();
+    // 179 is outside every course range, so assign it to criminal procedure in the UI.
+    const newDayRow = page.locator('.imp-r').nth(1);
+    assert.match(await newDayRow.textContent(), /۱۷۹/, 'Second import row is not day 179');
+    await newDayRow.locator('select').selectOption('cpp');
+    let replacementDialog = '';
+    page.once('dialog', dialog => { replacementDialog = dialog.message(); dialog.accept(); });
     await page.getByRole('button', { name: 'وارد کن' }).click();
     await page.getByText('گزارش ورود').waitFor();
-    const imported = await page.evaluate(async () => ({
-      exists: !!App.metaOf(111),
-      course: App.courseOf(111),
-      parsed: (await App.getParsed(111)).counts
-    }));
-    assert.equal(imported.exists, true, 'Persian filename day 111 was not imported');
-    assert.equal(imported.course, 'cpp', 'Imported day 111 was not assigned to criminal procedure');
-    assert.equal(imported.parsed.tests, 24, 'Imported day 111 parser output is incomplete');
+    assert.match(replacementDialog, /گزارش جایگزینی روزهای موجود/, 'Replacing bundled day 111 did not ask for confirmation');
+    const imported = await page.evaluate(async () => {
+      const preimportKeys = (await App.idb.keys()).filter(k => String(k).startsWith('preimport:111:'));
+      const preimport = preimportKeys.length ? await App.idb.get(preimportKeys[0]) : null;
+      return {
+        meta111: App.metaOf(111), course111: App.courseOf(111),
+        parsed111: (await App.getParsed(111)).counts,
+        meta179: App.metaOf(179), course179: App.courseOf(179),
+        parsed179: (await App.getParsed(179)).counts,
+        preimportCount: preimportKeys.length,
+        preimportTests: preimport && preimport.counts.tests,
+        preimportMdLength: preimport && preimport.md.length
+      };
+    });
+    assert.equal(imported.meta111.imported, true, 'Persian filename day 111 did not replace the bundled day');
+    assert.equal(imported.meta111.size, day111.length, 'Replaced day 111 is not the imported fixture');
+    assert.equal(imported.course111, 'cpp', 'Imported day 111 was not assigned to criminal procedure');
+    assert.equal(imported.parsed111.tests, 24, 'Imported day 111 parser output is incomplete');
+    assert.equal(imported.preimportCount, 1, 'Bundled day 111 was not backed up before replacement');
+    assert.equal(imported.preimportTests, 24, 'Pre-import backup does not hold the bundled day 111');
+    assert.notEqual(imported.preimportMdLength, day111.length, 'Pre-import backup is the fixture, not the bundled day');
+    assert.equal(imported.meta179.imported, true, 'Persian filename day 179 was not imported as a new day');
+    assert.equal(imported.course179, 'cpp', 'Imported day 179 was not assigned to criminal procedure');
+    assert.equal(imported.parsed179.tests, 24, 'Imported day 179 parser output is incomplete');
     await page.getByRole('button', { name: 'بستن' }).last().click();
 
     await page.goto('http://127.0.0.1:4173/#/topics/cpp', { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'مطالعهٔ موضوعی' }).waitFor();
-    const dayTopic = page.locator('#view a[href="#/topic/day.111"]');
-    assert.equal(await dayTopic.count(), 1, 'Imported day 111 did not appear in CPP topic list');
+    assert.equal(await page.locator('#view a[href="#/topic/day.111"]').count(), 1, 'Replaced day 111 is missing or duplicated in CPP topic list');
+    const dayTopic = page.locator('#view a[href="#/topic/day.179"]');
+    assert.equal(await dayTopic.count(), 1, 'Imported day 179 did not appear in CPP topic list');
     await dayTopic.click();
     await page.getByRole('heading', { name: /آیین دادرسی کیفری/ }).waitFor();
 
