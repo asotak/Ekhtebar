@@ -98,6 +98,6 @@ test('representative old-format backup round-trips without losing progress recor
     state: { v: 1, read: { 2: 5 }, att: { 2: { 1: { f: { c: true } } } } }
   });
   assert.equal(legacy.state.read[2], 5);
-  assert.deepEqual(legacy.topicState, { schemaVersion: 1, topics: {} });
+  assert.equal(legacy.topicState, null); // نبودن در پشتیبان کهنه یعنی نگه‌داشتن فعلی
   assert.equal(legacy.studyPlan, null);
 });

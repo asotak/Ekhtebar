@@ -68,8 +68,21 @@
       return new Promise(res => { const r = db.transaction('kv').objectStore('kv').get(k); r.onsuccess = () => res(r.result); r.onerror = () => res(); });
     },
     set(k, v) {
-      if (!db) { try { localStorage.setItem('ek:' + k, JSON.stringify(v)); } catch (e) { } return Promise.resolve(); }
-      return new Promise(res => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(); tx.onerror = () => res(); });
+      const fail = () => {
+        App.storageError = Date.now();
+        if (!App._storageToastAt || Date.now() - App._storageToastAt > 60000) {
+          App._storageToastAt = Date.now();
+          if (document.body) App.toast('ذخیره‌سازی روی دستگاه انجام نشد؛ فضای دستگاه را بررسی کن و پشتیبان بگیر', 5000);
+        }
+        return false;
+      };
+      if (!db) { try { localStorage.setItem('ek:' + k, JSON.stringify(v)); return Promise.resolve(true); } catch (e) { return Promise.resolve(fail()); } }
+      return new Promise(res => {
+        try {
+          const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k);
+          tx.oncomplete = () => res(true); tx.onerror = () => res(fail()); tx.onabort = () => res(fail());
+        } catch (e) { res(fail()); }
+      });
     },
     del(k) {
       if (!db) { try { localStorage.removeItem('ek:' + k); } catch (e) { } return Promise.resolve(); }
@@ -94,7 +107,9 @@
   function defaults() {
     return {
       v: 1,
-      settings: { theme: 'auto', fs: 17, goal: '2027-04-21', cap: 40, autoCards: true },
+      settings: { theme: 'auto', fs: 17, goal: '2027-05-10', cap: 40, autoCards: true },
+      historyV: 0,
+      archive: { v: 1, att: {}, rev: {}, wr: {}, topics: {} },
       holiday: null,        // {start:'YYYY-MM-DD'}
       read: {},             // day → ts
       study: {},            // day → {sessions:[{id,startedAt,endedAt,durationMs,lastHeading}]}
@@ -223,12 +238,36 @@
     db = await openDB();
     const saved = await idb.get('state');
     const def = defaults();
-    App.S = Object.assign(def, saved || {});
-    App.S.settings = Object.assign(def.settings, (saved && saved.settings) || {});
-    if (App.S.settings.goal === '2027-03-20') App.S.settings.goal = def.settings.goal; // هدف پیش‌فرض قدیمی با تاریخ آزمون برنامه یکی شد
+    App.S = Object.assign(def, saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {});
+    App.S.settings = Object.assign(def.settings, (saved && saved.settings && typeof saved.settings === 'object') || {});
+    // نرمال‌سازی شکل دادهٔ خراب/کهنه تا نما منفجر نشود؛ مقدار خراب با پیش‌فرض جایگزین می‌شود.
+    for (const k of ['read', 'study', 'att', 'rev', 'wr', 'marks', 'act', 'extra', 'courses', 'final', 'exam', 'archive']) {
+      if (!App.S[k] || typeof App.S[k] !== 'object' || Array.isArray(App.S[k])) App.S[k] = def[k];
+    }
+    if (!Array.isArray(App.S.ann)) App.S.ann = [];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(App.S.settings.goal || '')) App.S.settings.goal = def.settings.goal;
+    if (App.S.settings.goal === '2027-03-20' || App.S.settings.goal === '2027-04-21') App.S.settings.goal = def.settings.goal; // هدف پیش‌فرض قدیمی با تاریخ آزمون برنامه یکی شد
     await App.loadIndex();
+    // مهاجرت یک‌بارهٔ هویت سابقه؛ فقط روزهایی که سابقه دارند parse می‌شوند.
+    if (window.HistoryPure && !(App.S.historyV >= 2)) {
+      try {
+        const days = new Set();
+        Object.keys(App.S.att || {}).forEach(d => days.add(+d));
+        Object.values(App.S.rev || {}).forEach(x => { if (x && x.day) days.add(+x.day); });
+        Object.keys(App.S.wr || {}).forEach(k => { const m = /^(\d+):w/.exec(k); if (m) days.add(+m[1]); });
+        const parsedByDay = {};
+        for (const d of days) if (d >= 1 && d <= 178) parsedByDay[d] = await App.getParsed(d);
+        window.HistoryPure.migrateState(App.S, parsedByDay);
+        await idb.set('state', App.S);
+      } catch (e) { /* مهاجرت ناموفق نباید برنامه را ببندد؛ دفعهٔ بعد دوباره تلاش می‌شود */ }
+    }
     const topicState = await idb.get('topicState');
     if (topicState && topicState.schemaVersion === 1 && topicState.topics && typeof topicState.topics === 'object') App.topicState = topicState;
+    if (window.HistoryPure && !(App.topicState.historyV >= 2)) {
+      window.HistoryPure.migrateTopicState(App.topicState, App.S.archive);
+      await App.saveTopicState();
+      await idb.set('state', App.S);
+    }
     document.documentElement.dataset.theme = App.S.settings.theme;
     document.documentElement.style.setProperty('--fs', App.S.settings.fs + 'px');
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });

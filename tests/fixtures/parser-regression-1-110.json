@@ -1,1326 +1,1326 @@
 {
-  "sourceCommit": "06e3a3236505892e18e730fe29824d3d8e4eb9a1",
-  "parserBlob": "9aae1fafc075a38fd6b3fa11c5dc80f7c85e8aee",
-  "days": [
-    {
-      "day": 1,
-      "fullHash": "3jg5u3",
-      "testHash": "qd04tl",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 2,
-      "fullHash": "1rxbc0p",
-      "testHash": "285mu0",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 3,
-      "fullHash": "1ci3r29",
-      "testHash": "1kwmpu0",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 4,
-      "fullHash": "1k98gai",
-      "testHash": "9wj703",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 5,
-      "fullHash": "tsvdzl",
-      "testHash": "lyc6pv",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 6,
-      "fullHash": "u5ylzq",
-      "testHash": "1gc0njj",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 7,
-      "fullHash": "1jideb0",
-      "testHash": "bklexu",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 8,
-      "fullHash": "17pmut6",
-      "testHash": "1a16u3w",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 9,
-      "fullHash": "1mu4cyh",
-      "testHash": "1ms7npk",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 10,
-      "fullHash": "1s7d3wt",
-      "testHash": "1v5cmp7",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 11,
-      "fullHash": "1e2351u",
-      "testHash": "1j24u06",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 12,
-      "fullHash": "2mfqtt",
-      "testHash": "14cebab",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 13,
-      "fullHash": "8ynqw1",
-      "testHash": "i69m1u",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 14,
-      "fullHash": "cepsve",
-      "testHash": "1dqhlfn",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 15,
-      "fullHash": "qhlda9",
-      "testHash": "1rzmmow",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 16,
-      "fullHash": "dfuvb3",
-      "testHash": "1yav4am",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 17,
-      "fullHash": "1qwol6j",
-      "testHash": "1yxagts",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 18,
-      "fullHash": "17wnffs",
-      "testHash": "1nsdsw1",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 19,
-      "fullHash": "1sxpfut",
-      "testHash": "ons183",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 20,
-      "fullHash": "1ybthp",
-      "testHash": "vnm7ms",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 21,
-      "fullHash": "1v0st80",
-      "testHash": "1b7jx6u",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 22,
-      "fullHash": "h9wh09",
-      "testHash": "13cp9y2",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 23,
-      "fullHash": "ncp5co",
-      "testHash": "p8fqb3",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 24,
-      "fullHash": "4kzn16",
-      "testHash": "1sgnwdk",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 25,
-      "fullHash": "693wx8",
-      "testHash": "lcz8vi",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 26,
-      "fullHash": "iipst",
-      "testHash": "163vk1r",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 27,
-      "fullHash": "xz36y4",
-      "testHash": "birph0",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 28,
-      "fullHash": "1w8447w",
-      "testHash": "1w30ov6",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 29,
-      "fullHash": "by3xnc",
-      "testHash": "t1fmdw",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 30,
-      "fullHash": "7suf0s",
-      "testHash": "xz47er",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 31,
-      "fullHash": "1c16euo",
-      "testHash": "shkkdf",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 32,
-      "fullHash": "1yklsw8",
-      "testHash": "z2gkah",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 33,
-      "fullHash": "197075r",
-      "testHash": "13tir6h",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 34,
-      "fullHash": "12972h9",
-      "testHash": "rzqxy6",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 35,
-      "fullHash": "gjpvpv",
-      "testHash": "1nqv7bf",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 36,
-      "fullHash": "324nff",
-      "testHash": "bri8tl",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 37,
-      "fullHash": "1yqrtwx",
-      "testHash": "1pd29rc",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 38,
-      "fullHash": "16jpzi1",
-      "testHash": "506egt",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 39,
-      "fullHash": "12fzj7y",
-      "testHash": "todnal",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 40,
-      "fullHash": "1xa24i0",
-      "testHash": "dsege2",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 41,
-      "fullHash": "174euib",
-      "testHash": "1iqjixo",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 42,
-      "fullHash": "15xwqze",
-      "testHash": "1m5dyth",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 43,
-      "fullHash": "bqkudg",
-      "testHash": "1teb3u1",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 44,
-      "fullHash": "1asnmjv",
-      "testHash": "cyr749",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 45,
-      "fullHash": "by1uxq",
-      "testHash": "cjsc29",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 46,
-      "fullHash": "avabwy",
-      "testHash": "g8lt9z",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 47,
-      "fullHash": "1gxqn8t",
-      "testHash": "lgu6vv",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 48,
-      "fullHash": "nmbgaf",
-      "testHash": "1se5kzz",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 49,
-      "fullHash": "14vov4p",
-      "testHash": "183ntk6",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 50,
-      "fullHash": "1nq6uc4",
-      "testHash": "1h5t4o3",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 51,
-      "fullHash": "72mtsy",
-      "testHash": "19fd2su",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 52,
-      "fullHash": "4oxomf",
-      "testHash": "1qdapj5",
-      "counts": {
-        "tests": 20,
-        "keyed": 20,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 53,
-      "fullHash": "1t7zeiy",
-      "testHash": "1iy71hn",
-      "counts": {
-        "tests": 20,
-        "keyed": 20,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 54,
-      "fullHash": "7amo4k",
-      "testHash": "gemweo",
-      "counts": {
-        "tests": 20,
-        "keyed": 20,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 55,
-      "fullHash": "ud7vhs",
-      "testHash": "wse6dq",
-      "counts": {
-        "tests": 20,
-        "keyed": 20,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 56,
-      "fullHash": "7tykjt",
-      "testHash": "1pdjray",
-      "counts": {
-        "tests": 20,
-        "keyed": 20,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 57,
-      "fullHash": "1d50n37",
-      "testHash": "1gckoly",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 58,
-      "fullHash": "cez3nb",
-      "testHash": "epv6z2",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 59,
-      "fullHash": "1pfjxkd",
-      "testHash": "1u2wucd",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 60,
-      "fullHash": "1mvlsia",
-      "testHash": "1sdnuc5",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 61,
-      "fullHash": "epeaw0",
-      "testHash": "1tilf5v",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 7,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 62,
-      "fullHash": "165dthh",
-      "testHash": "1akgn8o",
-      "counts": {
-        "tests": 16,
-        "keyed": 16,
-        "cards": 12,
-        "golds": 0,
-        "written": 4
-      }
-    },
-    {
-      "day": 63,
-      "fullHash": "1hn6dya",
-      "testHash": "1sz7s4i",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 19,
-        "golds": 0,
-        "written": 1
-      }
-    },
-    {
-      "day": 64,
-      "fullHash": "104ckqm",
-      "testHash": "rqqn94",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 18,
-        "golds": 0,
-        "written": 5
-      }
-    },
-    {
-      "day": 65,
-      "fullHash": "22267t",
-      "testHash": "9hmv7l",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 25,
-        "golds": 0,
-        "written": 5
-      }
-    },
-    {
-      "day": 66,
-      "fullHash": "2quts3",
-      "testHash": "ryvm0p",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 33,
-        "golds": 0,
-        "written": 5
-      }
-    },
-    {
-      "day": 67,
-      "fullHash": "xum0v4",
-      "testHash": "1v25kvm",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 36,
-        "golds": 0,
-        "written": 11
-      }
-    },
-    {
-      "day": 68,
-      "fullHash": "1h6fv2h",
-      "testHash": "97tw66",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 48,
-        "golds": 0,
-        "written": 14
-      }
-    },
-    {
-      "day": 69,
-      "fullHash": "1lwjvoa",
-      "testHash": "39xc97",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 51,
-        "golds": 0,
-        "written": 14
-      }
-    },
-    {
-      "day": 70,
-      "fullHash": "k6q1ag",
-      "testHash": "gttsis",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 21,
-        "golds": 0,
-        "written": 6
-      }
-    },
-    {
-      "day": 71,
-      "fullHash": "1ylpj1j",
-      "testHash": "4s5lj9",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 22,
-        "golds": 0,
-        "written": 6
-      }
-    },
-    {
-      "day": 72,
-      "fullHash": "1dagbn4",
-      "testHash": "13ak3oo",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 25,
-        "golds": 0,
-        "written": 6
-      }
-    },
-    {
-      "day": 73,
-      "fullHash": "1tr1ts3",
-      "testHash": "tx3q6d",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 23,
-        "golds": 0,
-        "written": 6
-      }
-    },
-    {
-      "day": 74,
-      "fullHash": "19276u5",
-      "testHash": "flo86",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 17,
-        "golds": 0,
-        "written": 7
-      }
-    },
-    {
-      "day": 75,
-      "fullHash": "101kxpn",
-      "testHash": "xebxyg",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 5,
-        "golds": 0,
-        "written": 11
-      }
-    },
-    {
-      "day": 76,
-      "fullHash": "1518fcq",
-      "testHash": "1jy9qxl",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 16,
-        "golds": 0,
-        "written": 6
-      }
-    },
-    {
-      "day": 77,
-      "fullHash": "s1xc5c",
-      "testHash": "1bd5itb",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 16,
-        "golds": 0,
-        "written": 6
-      }
-    },
-    {
-      "day": 78,
-      "fullHash": "bnoge6",
-      "testHash": "3huf8g",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 22,
-        "golds": 0,
-        "written": 6
-      }
-    },
-    {
-      "day": 79,
-      "fullHash": "pq012x",
-      "testHash": "owzd59",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 8,
-        "golds": 0,
-        "written": 10
-      }
-    },
-    {
-      "day": 80,
-      "fullHash": "1xbhrz2",
-      "testHash": "1nbswit",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 12,
-        "golds": 0,
-        "written": 5
-      }
-    },
-    {
-      "day": 81,
-      "fullHash": "1xdajax",
-      "testHash": "9d4cfl",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 12,
-        "golds": 0,
-        "written": 12
-      }
-    },
-    {
-      "day": 82,
-      "fullHash": "1732z9f",
-      "testHash": "1t6s7l1",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 9
-      }
-    },
-    {
-      "day": 83,
-      "fullHash": "1jphh7i",
-      "testHash": "1fuijn1",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 10
-      }
-    },
-    {
-      "day": 84,
-      "fullHash": "ae77m0",
-      "testHash": "1ff4qd4",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 10
-      }
-    },
-    {
-      "day": 85,
-      "fullHash": "1faaq9x",
-      "testHash": "1qm5inu",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 8
-      }
-    },
-    {
-      "day": 86,
-      "fullHash": "1x8jwap",
-      "testHash": "1o3dtaf",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 10
-      }
-    },
-    {
-      "day": 87,
-      "fullHash": "sofcwo",
-      "testHash": "1uxkjav",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 3
-      }
-    },
-    {
-      "day": 88,
-      "fullHash": "1a1onys",
-      "testHash": "1tjom2i",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 8
-      }
-    },
-    {
-      "day": 89,
-      "fullHash": "wjcktm",
-      "testHash": "ngyyrg",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 4
-      }
-    },
-    {
-      "day": 90,
-      "fullHash": "14g6ty",
-      "testHash": "du2pj3",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 4
-      }
-    },
-    {
-      "day": 91,
-      "fullHash": "457elg",
-      "testHash": "8n5s4p",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 1
-      }
-    },
-    {
-      "day": 92,
-      "fullHash": "bkx3nu",
-      "testHash": "t0brgk",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 1
-      }
-    },
-    {
-      "day": 93,
-      "fullHash": "1m8wn2o",
-      "testHash": "1mr5rwr",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 1
-      }
-    },
-    {
-      "day": 94,
-      "fullHash": "1ywmkwk",
-      "testHash": "1tdg5w2",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 1
-      }
-    },
-    {
-      "day": 95,
-      "fullHash": "onndob",
-      "testHash": "ffv8q1",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 1
-      }
-    },
-    {
-      "day": 96,
-      "fullHash": "6jk795",
-      "testHash": "1k4q09v",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 5
-      }
-    },
-    {
-      "day": 97,
-      "fullHash": "v38jfo",
-      "testHash": "15nvkqk",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 7
-      }
-    },
-    {
-      "day": 98,
-      "fullHash": "1qi7zg2",
-      "testHash": "1llwjxd",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 8
-      }
-    },
-    {
-      "day": 99,
-      "fullHash": "1cuhtxc",
-      "testHash": "1yyzkov",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 7
-      }
-    },
-    {
-      "day": 100,
-      "fullHash": "x3kbyq",
-      "testHash": "1gaun1u",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 9
-      }
-    },
-    {
-      "day": 101,
-      "fullHash": "1h3vm0i",
-      "testHash": "1qqlkq0",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 8
-      }
-    },
-    {
-      "day": 102,
-      "fullHash": "1qk03yf",
-      "testHash": "tpdmwz",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 8
-      }
-    },
-    {
-      "day": 103,
-      "fullHash": "10mc7bs",
-      "testHash": "wjh8hq",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 7
-      }
-    },
-    {
-      "day": 104,
-      "fullHash": "1s8vdh3",
-      "testHash": "y3ktsp",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 7
-      }
-    },
-    {
-      "day": 105,
-      "fullHash": "12ps39c",
-      "testHash": "wczhei",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 8
-      }
-    },
-    {
-      "day": 106,
-      "fullHash": "o2jaas",
-      "testHash": "60lt0z",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 8
-      }
-    },
-    {
-      "day": 107,
-      "fullHash": "z5xrph",
-      "testHash": "qlplp4",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 8
-      }
-    },
-    {
-      "day": 108,
-      "fullHash": "k02yro",
-      "testHash": "1igg22w",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 5
-      }
-    },
-    {
-      "day": 109,
-      "fullHash": "nlbncp",
-      "testHash": "xx9ysn",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 7
-      }
-    },
-    {
-      "day": 110,
-      "fullHash": "1yk31yr",
-      "testHash": "1fmw1ay",
-      "counts": {
-        "tests": 24,
-        "keyed": 24,
-        "cards": 0,
-        "golds": 7,
-        "written": 7
-      }
-    }
-  ]
+ "sourceCommit": "06e3a3236505892e18e730fe29824d3d8e4eb9a1",
+ "parserBlob": "9aae1fafc075a38fd6b3fa11c5dc80f7c85e8aee",
+ "days": [
+  {
+   "day": 1,
+   "fullHash": "d9wm0j",
+   "testHash": "102mz1k",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 2,
+   "fullHash": "1620zap",
+   "testHash": "285mu0",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 3,
+   "fullHash": "19yo1dh",
+   "testHash": "1kwmpu0",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 4,
+   "fullHash": "154k962",
+   "testHash": "9wj703",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 5,
+   "fullHash": "wdnu3l",
+   "testHash": "lyc6pv",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 6,
+   "fullHash": "1wyrhxy",
+   "testHash": "1gc0njj",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 7,
+   "fullHash": "1uvvf4x",
+   "testHash": "1imul0s",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 8,
+   "fullHash": "t9mkkf",
+   "testHash": "1a16u3w",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 9,
+   "fullHash": "127d9p1",
+   "testHash": "1ms7npk",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 10,
+   "fullHash": "9g9973",
+   "testHash": "1v5cmp7",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 11,
+   "fullHash": "1pol1i6",
+   "testHash": "1j24u06",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 12,
+   "fullHash": "z6kqi4",
+   "testHash": "14cebab",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 13,
+   "fullHash": "79ijrs",
+   "testHash": "i69m1u",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 14,
+   "fullHash": "1ciaz3v",
+   "testHash": "1dqhlfn",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 15,
+   "fullHash": "kr5q0b",
+   "testHash": "1rzmmow",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 16,
+   "fullHash": "1a28pmw",
+   "testHash": "1yav4am",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 17,
+   "fullHash": "xjvk7c",
+   "testHash": "1yxagts",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 18,
+   "fullHash": "10q5lkf",
+   "testHash": "1nsdsw1",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 19,
+   "fullHash": "a2mrdn",
+   "testHash": "ons183",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 20,
+   "fullHash": "19q7jv",
+   "testHash": "vnm7ms",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 21,
+   "fullHash": "qzw6ft",
+   "testHash": "v1e4kl",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 22,
+   "fullHash": "1skb89x",
+   "testHash": "1970e95",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 23,
+   "fullHash": "1v31gnj",
+   "testHash": "p8fqb3",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 24,
+   "fullHash": "1bdcjn5",
+   "testHash": "1sgnwdk",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 25,
+   "fullHash": "1cbvjw",
+   "testHash": "lcz8vi",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 26,
+   "fullHash": "617yg0",
+   "testHash": "163vk1r",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 27,
+   "fullHash": "wdefjx",
+   "testHash": "birph0",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 28,
+   "fullHash": "13o2kjp",
+   "testHash": "1w30ov6",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 29,
+   "fullHash": "1lg0wzd",
+   "testHash": "t1fmdw",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 30,
+   "fullHash": "1sr5385",
+   "testHash": "xz47er",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 31,
+   "fullHash": "1q32egw",
+   "testHash": "shkkdf",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 32,
+   "fullHash": "d7e4tz",
+   "testHash": "z2gkah",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 33,
+   "fullHash": "b0c722",
+   "testHash": "13tir6h",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 34,
+   "fullHash": "16qszjv",
+   "testHash": "1dda4mb",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 35,
+   "fullHash": "ceejio",
+   "testHash": "1nqv7bf",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 36,
+   "fullHash": "18gj497",
+   "testHash": "16gbqdl",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 37,
+   "fullHash": "1xw3fhc",
+   "testHash": "1pd29rc",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 38,
+   "fullHash": "s8wa6f",
+   "testHash": "506egt",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 39,
+   "fullHash": "15t2158",
+   "testHash": "todnal",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 40,
+   "fullHash": "106yl2",
+   "testHash": "dsege2",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 41,
+   "fullHash": "17edcc3",
+   "testHash": "1iqjixo",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 42,
+   "fullHash": "g50d6",
+   "testHash": "1m5dyth",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 43,
+   "fullHash": "1hekqy0",
+   "testHash": "1teb3u1",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 44,
+   "fullHash": "16o1nzm",
+   "testHash": "cyr749",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 45,
+   "fullHash": "1m4vlty",
+   "testHash": "cjsc29",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 46,
+   "fullHash": "19euypv",
+   "testHash": "g8lt9z",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 47,
+   "fullHash": "y75cov",
+   "testHash": "lgu6vv",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 48,
+   "fullHash": "kh60g0",
+   "testHash": "1se5kzz",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 49,
+   "fullHash": "18h18um",
+   "testHash": "183ntk6",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 50,
+   "fullHash": "1jqqobc",
+   "testHash": "1h5t4o3",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 51,
+   "fullHash": "v0gw1r",
+   "testHash": "19fd2su",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 52,
+   "fullHash": "dj6fja",
+   "testHash": "1qdapj5",
+   "counts": {
+    "tests": 20,
+    "keyed": 20,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 53,
+   "fullHash": "4oobqh",
+   "testHash": "1iy71hn",
+   "counts": {
+    "tests": 20,
+    "keyed": 20,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 54,
+   "fullHash": "1xu9j9x",
+   "testHash": "gemweo",
+   "counts": {
+    "tests": 20,
+    "keyed": 20,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 55,
+   "fullHash": "8a2ikx",
+   "testHash": "wse6dq",
+   "counts": {
+    "tests": 20,
+    "keyed": 20,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 56,
+   "fullHash": "1w95a8",
+   "testHash": "1pdjray",
+   "counts": {
+    "tests": 20,
+    "keyed": 20,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 57,
+   "fullHash": "8rib4s",
+   "testHash": "1gckoly",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 58,
+   "fullHash": "11s21w0",
+   "testHash": "epv6z2",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 59,
+   "fullHash": "12bdpsx",
+   "testHash": "1u2wucd",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 60,
+   "fullHash": "ldb0gb",
+   "testHash": "1sdnuc5",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 61,
+   "fullHash": "1sug0pe",
+   "testHash": "1b7a0sl",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 7,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 62,
+   "fullHash": "lgc5wt",
+   "testHash": "1akgn8o",
+   "counts": {
+    "tests": 16,
+    "keyed": 16,
+    "cards": 12,
+    "golds": 0,
+    "written": 4
+   }
+  },
+  {
+   "day": 63,
+   "fullHash": "mbt5ns",
+   "testHash": "1sz7s4i",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 19,
+    "golds": 0,
+    "written": 1
+   }
+  },
+  {
+   "day": 64,
+   "fullHash": "v7oqek",
+   "testHash": "rqqn94",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 18,
+    "golds": 0,
+    "written": 5
+   }
+  },
+  {
+   "day": 65,
+   "fullHash": "1r2nh3e",
+   "testHash": "9hmv7l",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 25,
+    "golds": 0,
+    "written": 5
+   }
+  },
+  {
+   "day": 66,
+   "fullHash": "1akmw1h",
+   "testHash": "ryvm0p",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 33,
+    "golds": 0,
+    "written": 5
+   }
+  },
+  {
+   "day": 67,
+   "fullHash": "9bv7r7",
+   "testHash": "1v25kvm",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 36,
+    "golds": 0,
+    "written": 11
+   }
+  },
+  {
+   "day": 68,
+   "fullHash": "i2lsj1",
+   "testHash": "97tw66",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 48,
+    "golds": 0,
+    "written": 14
+   }
+  },
+  {
+   "day": 69,
+   "fullHash": "kf1y25",
+   "testHash": "39xc97",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 51,
+    "golds": 0,
+    "written": 9
+   }
+  },
+  {
+   "day": 70,
+   "fullHash": "1v54ymc",
+   "testHash": "gttsis",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 21,
+    "golds": 0,
+    "written": 6
+   }
+  },
+  {
+   "day": 71,
+   "fullHash": "gzpaa5",
+   "testHash": "4s5lj9",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 22,
+    "golds": 0,
+    "written": 6
+   }
+  },
+  {
+   "day": 72,
+   "fullHash": "z1a29k",
+   "testHash": "13ak3oo",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 25,
+    "golds": 0,
+    "written": 6
+   }
+  },
+  {
+   "day": 73,
+   "fullHash": "2q6om1",
+   "testHash": "tx3q6d",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 23,
+    "golds": 0,
+    "written": 6
+   }
+  },
+  {
+   "day": 74,
+   "fullHash": "1v0gc07",
+   "testHash": "flo86",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 17,
+    "golds": 0,
+    "written": 7
+   }
+  },
+  {
+   "day": 75,
+   "fullHash": "1xtjzdc",
+   "testHash": "xebxyg",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 5,
+    "golds": 0,
+    "written": 11
+   }
+  },
+  {
+   "day": 76,
+   "fullHash": "hgruse",
+   "testHash": "1oqsihy",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 16,
+    "golds": 0,
+    "written": 6
+   }
+  },
+  {
+   "day": 77,
+   "fullHash": "gnz297",
+   "testHash": "1bd5itb",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 16,
+    "golds": 0,
+    "written": 6
+   }
+  },
+  {
+   "day": 78,
+   "fullHash": "1njij0s",
+   "testHash": "3huf8g",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 22,
+    "golds": 0,
+    "written": 6
+   }
+  },
+  {
+   "day": 79,
+   "fullHash": "1fdtsh1",
+   "testHash": "c5vm9e",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 8,
+    "golds": 0,
+    "written": 10
+   }
+  },
+  {
+   "day": 80,
+   "fullHash": "7wcjt3",
+   "testHash": "1nbswit",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 12,
+    "golds": 0,
+    "written": 5
+   }
+  },
+  {
+   "day": 81,
+   "fullHash": "1uyoax8",
+   "testHash": "9d4cfl",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 12,
+    "golds": 0,
+    "written": 12
+   }
+  },
+  {
+   "day": 82,
+   "fullHash": "1nq2znc",
+   "testHash": "1t6s7l1",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 9
+   }
+  },
+  {
+   "day": 83,
+   "fullHash": "1tuh0ly",
+   "testHash": "1fuijn1",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 10
+   }
+  },
+  {
+   "day": 84,
+   "fullHash": "1mkgtnq",
+   "testHash": "1ff4qd4",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 10
+   }
+  },
+  {
+   "day": 85,
+   "fullHash": "11knu16",
+   "testHash": "1qm5inu",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 8
+   }
+  },
+  {
+   "day": 86,
+   "fullHash": "uarxn4",
+   "testHash": "1o3dtaf",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 10
+   }
+  },
+  {
+   "day": 87,
+   "fullHash": "9giges",
+   "testHash": "1uxkjav",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 3
+   }
+  },
+  {
+   "day": 88,
+   "fullHash": "d6qqsk",
+   "testHash": "1tjom2i",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 8
+   }
+  },
+  {
+   "day": 89,
+   "fullHash": "m919xa",
+   "testHash": "n12lpd",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 4
+   }
+  },
+  {
+   "day": 90,
+   "fullHash": "1a3g4kt",
+   "testHash": "du2pj3",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 4
+   }
+  },
+  {
+   "day": 91,
+   "fullHash": "8u04r1",
+   "testHash": "8n5s4p",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 1
+   }
+  },
+  {
+   "day": 92,
+   "fullHash": "1agafo0",
+   "testHash": "t0brgk",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 1
+   }
+  },
+  {
+   "day": 93,
+   "fullHash": "1g0fgqz",
+   "testHash": "1mr5rwr",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 1
+   }
+  },
+  {
+   "day": 94,
+   "fullHash": "1umkk4h",
+   "testHash": "1tdg5w2",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 1
+   }
+  },
+  {
+   "day": 95,
+   "fullHash": "1j8edco",
+   "testHash": "ffv8q1",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 1
+   }
+  },
+  {
+   "day": 96,
+   "fullHash": "54i9gt",
+   "testHash": "1k4q09v",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 5
+   }
+  },
+  {
+   "day": 97,
+   "fullHash": "1d8dia3",
+   "testHash": "15nvkqk",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 7
+   }
+  },
+  {
+   "day": 98,
+   "fullHash": "vmzhlg",
+   "testHash": "1llwjxd",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 8
+   }
+  },
+  {
+   "day": 99,
+   "fullHash": "azy55h",
+   "testHash": "1yyzkov",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 7
+   }
+  },
+  {
+   "day": 100,
+   "fullHash": "17dakhu",
+   "testHash": "1gaun1u",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 9
+   }
+  },
+  {
+   "day": 101,
+   "fullHash": "1xzufat",
+   "testHash": "2x2p41",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 8
+   }
+  },
+  {
+   "day": 102,
+   "fullHash": "1lc63u6",
+   "testHash": "kihssf",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 8
+   }
+  },
+  {
+   "day": 103,
+   "fullHash": "l0rip0",
+   "testHash": "wjh8hq",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 7
+   }
+  },
+  {
+   "day": 104,
+   "fullHash": "l8cioh",
+   "testHash": "y3ktsp",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 7
+   }
+  },
+  {
+   "day": 105,
+   "fullHash": "twvppk",
+   "testHash": "wczhei",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 8
+   }
+  },
+  {
+   "day": 106,
+   "fullHash": "tb8fk7",
+   "testHash": "60lt0z",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 8
+   }
+  },
+  {
+   "day": 107,
+   "fullHash": "fh33o9",
+   "testHash": "qlplp4",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 8
+   }
+  },
+  {
+   "day": 108,
+   "fullHash": "1szve3i",
+   "testHash": "1igg22w",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 5
+   }
+  },
+  {
+   "day": 109,
+   "fullHash": "1bnejgh",
+   "testHash": "xx9ysn",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 7
+   }
+  },
+  {
+   "day": 110,
+   "fullHash": "19ygita",
+   "testHash": "1fmw1ay",
+   "counts": {
+    "tests": 24,
+    "keyed": 24,
+    "cards": 0,
+    "golds": 7,
+    "written": 7
+   }
+  }
+ ]
 }

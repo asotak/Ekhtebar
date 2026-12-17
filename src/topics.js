@@ -33,6 +33,17 @@
         if (source.headingOccurrence != null && (!Number.isInteger(source.headingOccurrence) || source.headingOccurrence < 1)) errors.push(label + '.sources[' + si + ']: headingOccurrence باید عدد مثبت باشد');
       });
       if (topic.questionRefs != null && !Array.isArray(topic.questionRefs)) errors.push(label + ': questionRefs باید آرایه باشد');
+      else if (Array.isArray(topic.questionRefs)) {
+        const seenRefs = new Set();
+        topic.questionRefs.forEach((ref, ri) => {
+          if (!ref || !Number.isInteger(ref.day) || ref.day < 1 || ref.id == null || String(ref.id) === '') {
+            errors.push(label + '.questionRefs[' + ri + ']: ارجاع تست نامعتبر'); return;
+          }
+          const k = ref.day + ':' + ref.id;
+          if (seenRefs.has(k)) errors.push(label + '.questionRefs[' + ri + ']: ارجاع تکراری ' + k);
+          seenRefs.add(k);
+        });
+      }
     });
 
     data.topics.forEach(topic => {
@@ -79,7 +90,9 @@
         const inSourceRange = question.line >= source.lineStart && question.line < source.lineEnd;
         const explicitlyReferenced = explicitRefs.some(ref => ref && ref.day === source.day &&
           [question.id, question.legacyId, question.stableId].some(id => id != null && String(id) === String(ref.id)));
-        if (!inSourceRange && !explicitlyReferenced && !isOnlyTopicForDay) return;
+        // روز مشترک میان چند مبحث: فقط تخصیص صریح معتبر است؛ بازهٔ سرتیتر نباید تست مبحث دیگر را ببلعد.
+        if (owners && owners.size > 1) { if (!explicitlyReferenced) return; }
+        else if (!inSourceRange && !explicitlyReferenced && !isOnlyTopicForDay) return;
         const key = source.day + ':' + question.id;
         if (seen.has(key)) return;
         seen.add(key); out.push(Object.assign({ day: source.day }, question));

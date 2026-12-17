@@ -65,7 +65,7 @@ const nextIndex = days.map(day => {
     counts: parsed.counts,
     warn: parsed.warn,
     issues: parsed.issues,
-    written: parsed.written.map(w => ({ id: w.id, kind: w.kind, title: w.title, a: !!w.answer }))
+    written: parsed.written.map(w => ({ id: w.id, stableId: w.stableId, kind: w.kind, title: w.title, a: !!w.answer }))
   });
 });
 const nextIndexSource = 'window.__EK = window.__EK || { md: {}, index: [] };\nwindow.__EK.index = ' +

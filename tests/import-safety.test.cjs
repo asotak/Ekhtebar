@@ -17,5 +17,5 @@ test('legacy backup restore remains compatible without topicState', () => {
   const exam = fs.readFileSync(path.join(__dirname, '../src/exam.js'), 'utf8');
   assert.match(main, /window\.ExamPure\.restoreBackupData/);
   assert.match(exam, /j\.topicState && j\.topicState\.schemaVersion === 1/);
-  assert.match(exam, /\{ schemaVersion: 1, topics: \{\} \}/);
+  assert.match(exam, /topicState: j\.topicState[\s\S]*?: null/); // کهنه = نگه‌داشتن فعلی
 });

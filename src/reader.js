@@ -5,13 +5,19 @@
 
   function sanitize(html) {
     const t = document.createElement('template'); t.innerHTML = html;
-    t.content.querySelectorAll('script,iframe,object,embed,link,style,form').forEach(n => n.remove());
+    t.content.querySelectorAll('script,iframe,object,embed,link,style,form,svg,math,video,audio,source,track,base,meta,title,textarea,button,input,select,frame,frameset').forEach(n => n.remove());
     t.content.querySelectorAll('*').forEach(n => {
       Array.from(n.attributes).forEach(a => {
-        if (/^on/i.test(a.name) || (/^(href|src)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) n.removeAttribute(a.name);
+        const name = a.name.toLowerCase();
+        if (/^on/.test(name) || name === 'style' || name === 'id' || name === 'name' || name === 'formaction' || name === 'xlink:href') { n.removeAttribute(a.name); return; }
+        if (/^(href|src)$/.test(name)) {
+          const v = String(a.value).trim();
+          if (!/^(https?:|mailto:|tel:|#|\/|\.\/|\.\.\/)/i.test(v) && /^[a-z][a-z0-9+.-]*:/i.test(v)) n.removeAttribute(a.name);
+        }
       });
     });
-    t.content.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    t.content.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+    t.content.querySelectorAll('img').forEach(im => { im.setAttribute('referrerpolicy', 'no-referrer'); im.setAttribute('loading', 'lazy'); });
     return t.innerHTML;
   }
   App.mdToHtml = md => sanitize(window.marked.parse(md, { gfm: true, breaks: false }));
@@ -141,7 +147,7 @@
     const menuBtn = h('button', { class: 'icon', 'aria-label': 'ابزارها', onclick: openMenu }, '⋯');
     const bar = h('div', { class: 'rbar' },
       h('a', { class: 'icon', href: '#/lib/' + course.id, 'aria-label': 'بازگشت' }, '›'),
-      h('div', { class: 'rtitle' }, h('span', { class: 'dn', style: 'background:' + course.c }, 'روز ' + fa(day)), h('span', { class: 't' }, meta.title || '')),
+      h('div', { class: 'rtitle' }, h('span', { class: 'dn', style: 'background:' + course.c }, 'روز ' + fa(day)), h('span', { class: 't' }, (meta.title || '') + (meta.imported ? ' · نسخهٔ واردشده' : ''))),
       tocBtn, menuBtn);
     const prog = h('div', { class: 'rprog' }, h('i'));
     const body = h('article', { class: 'md' });
