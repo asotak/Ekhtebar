@@ -30,5 +30,5 @@ test('menu closes on Escape and traps keyboard focus while open', () => {
 });
 
 test('offline shell cache is versioned for the new menu', () => {
-  assert.match(read('sw.js'), /const VER = 'ek-v20-civil-acp-p0-batch1'/);
+  assert.match(read('sw.js'), /const VER = 'ek-v21-civil-acp-upgrade-final'/);
 });

@@ -5,7 +5,7 @@ const path = require('node:path');
 
 test('service worker updates activate automatically and preserve other apps caches', () => {
   const sw = fs.readFileSync(path.join(__dirname, '../sw.js'), 'utf8');
-  assert.match(sw, /const VER = 'ek-v20-civil-acp-p0-batch1'/);
+  assert.match(sw, /const VER = 'ek-v21-civil-acp-upgrade-final'/);
   assert.match(sw, /if \(e\.data && e\.data\.type === 'SKIP_WAITING'\) self\.skipWaiting\(\)/);
   assert.match(sw, /k\.startsWith\('ek-'\) && k !== VER/);
   assert.match(sw, /await self\.clients\.claim\(\)/);

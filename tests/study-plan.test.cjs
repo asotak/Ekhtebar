@@ -109,7 +109,7 @@ test('plan UI is wired, optional study stays free, cache includes new file', () 
   assert.match(ui, /انجام شد/);
   assert.match(read('index.html'), /src\/study-plan\.js/);
   const sw = read('sw.js');
-  assert.match(sw, /const VER = 'ek-v20-civil-acp-p0-batch1'/);
+  assert.match(sw, /const VER = 'ek-v21-civil-acp-upgrade-final'/);
   assert.match(sw, /'src\/study-plan\.js'/);
 });
 
