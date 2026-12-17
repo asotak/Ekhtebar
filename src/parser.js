@@ -205,7 +205,7 @@
       let map = {}, count = 0, last = 0;
       for (let i = h.line + 1; i < end; i++) {
         const line = digits(lines[i]);
-        const m = /^\s*(?:[-*]\s*)?\**\s*(\d{1,3})\s*[-:.)]\s*\**\s*(الف|ب|ج|د|[1-4])\s*\**\s*(?:[—–-]\s*(.{0,200}))?\s*$/.exec(line);
+        const m = /^\s*(?:[-*]\s*)?\**\s*(\d{1,3})\s*[-:.)]\s*\**\s*(الف|ب|ج|د|[1-4])\s*\**\s*(?:[—–-]\s*(.+?))?\s*$/.exec(line);
         if (!m) continue;
         const n = +m[1], a = /^\d$/.test(m[2]) ? +m[2] : LET.indexOf(m[2]) + 1;
         if (n <= last && count) {
@@ -281,9 +281,13 @@
   function parseWritten(lines, headings, day) {
     const items = [];
     const segs = segments(lines, headings);
+    const isWrSeg = x => WR.test(x.h.text) && !/منبع/.test(x.h.text) &&
+      !/جدول پوشش|مبنا از صفر|مقایسه|دام‌ها|نظریه|رویه|نکتهٔ طلایی|نکات طلایی|مرور سریع|پاسخنامه/.test(x.h.text);
     segs.forEach((s, si) => {
       const t = s.h.text;
-      if (!WR.test(t) || /منبع/.test(t)) return;
+      if (!isWrSeg(s)) return;
+      // بخش پدر که زیربخش تشریحی دارد خودش آیتم نیست؛ وگرنه عنوان بخش‌ها و تکرارها آیتم می‌شوند.
+      if (segs.some(x => x !== s && isWrSeg(x) && x.h.line >= s.from && x.h.line < s.to && x.h.level > s.h.level)) return;
       if (/پاسخ\s*نامه|پاسخ‌نامه/.test(headCore(t)) && !/پرونده|تحلیلی/.test(headCore(t).slice(0, 12))) return;
       if (/^راهنمای/.test(headCore(t)) || /^پاسخ پرونده/.test(headCore(t))) return;
       const kind = /واقعی/.test(t) ? 'real' : /تحلیلی/.test(t) ? 'analytic' : 'case';
@@ -334,7 +338,18 @@
         });
       });
     });
-    return items;
+    // حذف تکراری معنایی: یک عنوان/متن یک بار؛ نسخهٔ پاسخ‌دار و «واقعی» بر نسخهٔ بی‌پاسخ/پرونده مقدم است.
+    const byKey = new Map();
+    items.forEach(it => {
+      const key = norm(it.title) + '|' + norm((it.prompt || '').slice(0, 160));
+      const prev = byKey.get(key);
+      if (!prev) { byKey.set(key, it); return; }
+      const score = x => (x.answer ? 2 : 0) + (x.kind === 'real' ? 1 : 0);
+      if (score(it) > score(prev)) byKey.set(key, it);
+    });
+    const deduped = Array.from(byKey.values());
+    deduped.forEach((it, i) => { it.id = day + ':w' + i; });
+    return deduped;
   }
 
   /* ---------- شناسه پایدار سؤال (افزایشی؛ شناسه legacy حفظ می‌شود) ---------- */
@@ -351,15 +366,35 @@
     const source = norm([question.q || '', ...(question.opts || [])].join('|'));
     return 'qv1-' + String(day).padStart(3, '0') + '-' + stableHash(source) + (occurrence > 1 ? '-' + occurrence : '');
   }
+  // شناسه محتوایی برای کارت/نکته/نوشتن؛ تغییر متن = شناسه تازه، تا سابقه به محتوای دیگر نچسبد.
+  function stableItemId(prefix, day, text, occurrence) {
+    return prefix + 'v1-' + String(day).padStart(3, '0') + '-' + stableHash(norm(text || '')) + (occurrence > 1 ? '-' + occurrence : '');
+  }
+  function assignStableIds(day, items, prefix, textOf) {
+    const seen = new Map();
+    items.forEach((item, i) => {
+      const text = textOf(item);
+      const base = stableHash(norm(text || ''));
+      const occurrence = (seen.get(base) || 0) + 1;
+      seen.set(base, occurrence);
+      item.legacyIndex = i;
+      if (item.id) item.legacyId = item.id;
+      item.stableId = stableItemId(prefix, day, text, occurrence);
+    });
+    return items;
+  }
 
   /* ---------- تحلیل کامل یک روز ---------- */
   function parseDay(md, day) {
     const lines = md.replace(/\r\n/g, '\n').split('\n');
     const headings = getHeadings(lines);
     const h1 = headings.find(h => h.level === 1);
-    const sets = parseQuestionSets(lines).filter(st => st.length >= 4);
+    const allSets = parseQuestionSets(lines);
+    const sets = allSets.filter(st => st.length >= 4);
+    const droppedSets = allSets.length - sets.length;
     const keys = parseKeyTables(lines).concat(parseKeyLines(lines)).concat(parseKeyColumn(lines, headings));
     const used = new Set(); const tests = []; const issues = [];
+    if (droppedSets) issues.push(droppedSets + ' مجموعهٔ کمتر از ۴ تست کنار گذاشته شد');
     sets.forEach((set, si) => {
       let kset = null;
       const idx = keys.findIndex((k, ki) => !used.has(ki) && set.every(q => k.map[q.n]));
@@ -385,13 +420,23 @@
       t.legacyId = t.id;
       t.stableId = stableQuestionId(day, t, occurrence);
     });
-    const cards = parseCards(lines, headings);
-    const golds = parseGolds(lines, headings);
-    const written = parseWritten(lines, headings, day);
+    const cards = assignStableIds(day, parseCards(lines, headings), 'c', c => (c.front || '') + '|' + (c.back || ''));
+    const goldTexts = parseGolds(lines, headings);
+    const goldSeen = new Map();
+    const golds = goldTexts.map((text, i) => {
+      const base = stableHash(norm(text));
+      const occurrence = (goldSeen.get(base) || 0) + 1;
+      goldSeen.set(base, occurrence);
+      return { text, legacyIndex: i, stableId: stableItemId('n', day, text, occurrence) };
+    });
+    // سازگاری نمایشی: golds رشته‌ای می‌ماند، شناسه‌ها در goldItems است.
+    const goldItems = golds;
+    const written = assignStableIds(day, parseWritten(lines, headings, day), 'w',
+      w => [w.kind || '', w.title || '', w.prompt || ''].join('|'));
     const warn = (md.match(/\[(?:اجتهادی|تأییدنشده)[^\]]*\]/g) || []).length;
     return {
       day, title: h1 ? h1.text : '', subtitle: (headings.find(h => h.level > 1) || {}).text || '',
-      headings, tests, cards, golds, written, warn, issues,
+      headings, tests, cards, golds: goldItems.map(g => g.text), goldItems, written, warn, issues,
       counts: { tests: tests.length, keyed: tests.filter(t => t.ans).length, cards: cards.length, golds: golds.length, written: written.length },
     };
   }
@@ -414,5 +459,5 @@
     return t || String(heading || '');
   }
 
-  return { digits, norm, stripMd, getHeadings, parseDay, dayFromName, dayFromText, shortTitle, splitOptions, stableQuestionId };
+  return { digits, norm, stripMd, getHeadings, parseDay, dayFromName, dayFromText, shortTitle, splitOptions, stableQuestionId, stableItemId, stableHash };
 });

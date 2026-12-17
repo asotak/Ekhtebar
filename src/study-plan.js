@@ -13,7 +13,7 @@
     { n: 3, label: 'دور سوم · آزمون و مرور', days: 28, per: 7, hint: 'روش ترکیبی آزمونی: هر روز ۶ تا ۷ واحد از درس‌های مختلف؛ فقط نکته‌های طلایی، فلش‌کارت، غلط‌های قبلی و پاسخ نوشتاری زمان‌دار به سؤال‌های واقعی.' },
   ];
   const TOTAL_DAYS = CYCLES.reduce((s, c) => s + c.days, 0); // 133
-  const DEFAULTS = { v: 2, start: '2026-12-09', exam: '2027-04-21', done: {}, reviewDone: {}, mockDone: {}, legacyMigrated: false };
+  const DEFAULTS = { v: 2, start: '2026-12-09', exam: '2027-05-10', done: {}, reviewDone: {}, mockDone: {}, archives: [], legacyMigrated: false };
 
   const pad = n => String(n).padStart(2, '0');
   function parseD(s) { const [y, m, d] = String(s).split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); }
@@ -24,7 +24,10 @@
 
   function defaultState(today) {
     const start = isDate(today) ? today : DEFAULTS.start;
-    return { v: 2, start, exam: addDays(start, TOTAL_DAYS), done: {}, reviewDone: {}, mockDone: {}, legacyMigrated: true };
+    const standard = addDays(start, TOTAL_DAYS);
+    // تاریخ آزمون اعلام‌شدهٔ کاربر ۲۰ اردیبهشت ۱۴۰۶ است؛ اگر از پایان استاندارد دیرتر است، حاشیهٔ امن می‌شود.
+    const exam = DEFAULTS.exam > standard ? DEFAULTS.exam : standard;
+    return { v: 2, start, exam, done: {}, reviewDone: {}, mockDone: {}, archives: [], legacyMigrated: true };
   }
   function validateDates(start, exam) { return isDate(start) && isDate(exam) && diffDays(start, exam) > 0; }
 
@@ -35,9 +38,12 @@
     if (!isDate(s.start)) s.start = isDate(today) ? today : DEFAULTS.start;
     if (!isDate(s.exam)) s.exam = addDays(s.start, TOTAL_DAYS);
     for (const k of ['done', 'reviewDone', 'mockDone']) if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
+    if (!Array.isArray(s.archives)) s.archives = [];
     // مهاجرت یک‌بارهٔ حالت دست‌نخوردهٔ نسخهٔ قبلی؛ پس از ثبت پرچم، انتخاب عمدی همان تاریخ‌ها برگردانده نمی‌شود.
     const untouched = !Object.keys(s.done).length && !Object.keys(s.reviewDone).length && !Object.keys(s.mockDone).length;
     if (!s.legacyMigrated && untouched && s.start === '2026-12-10' && (s.exam === '2027-04-22' || s.exam === '2027-03-20')) { s.start = DEFAULTS.start; s.exam = DEFAULTS.exam; }
+    // پیش‌فرض اشتباه قبلی (۱ اردیبهشت) فقط وقتی دست‌نخورده است به تاریخ اعلام‌شده اصلاح می‌شود.
+    if (untouched && s.exam === '2027-04-21') s.exam = DEFAULTS.exam;
     s.legacyMigrated = true;
     if (diffDays(s.start, s.exam) <= 0) s.exam = addDays(s.start, TOTAL_DAYS);
     s.v = 2;
@@ -170,6 +176,18 @@
     return Object.assign({}, s, { start, exam, reviewDone, mockDone, legacyMigrated: true, v: 2 });
   }
 
+  /* شروع تازه با جابه‌جایی تاریخ فرق دارد: تیک‌های قبلی بایگانی می‌شوند و واحدهای شروع، انجام‌نشده‌اند. */
+  function freshRestart(state, start, exam, ts) {
+    if (!validateDates(start, exam)) return null;
+    const s = normalizeState(state);
+    const archives = (s.archives || []).slice();
+    if (Object.keys(s.done).length || Object.keys(s.reviewDone).length || Object.keys(s.mockDone).length) {
+      archives.push({ archivedAt: ts || Date.now(), start: s.start, exam: s.exam,
+        done: Object.assign({}, s.done), reviewDone: Object.assign({}, s.reviewDone), mockDone: Object.assign({}, s.mockDone) });
+    }
+    return { v: 2, start, exam, done: {}, reviewDone: {}, mockDone: {}, archives, legacyMigrated: true };
+  }
+
   function status(state, today, courses) {
     const s = state ? normalizeState(state, today) : normalizeState(null);
     const { items, info, finish } = buildSchedule(s.start, s.exam);
@@ -239,7 +257,7 @@
     return s;
   }
 
-  const Pure = { UNITS, CYCLES, LESSONS, TOTAL_DAYS, DEFAULTS, addDays, diffDays, isDate, defaultState, validateDates, normalizeState, cycleDurations, distribute, interleavedUnits, buildSchedule, cycleDailyRange, cycleHint, reviewTasks, mockTasks, changeDates, status, openOptional, toggleDone };
+  const Pure = { UNITS, CYCLES, LESSONS, TOTAL_DAYS, DEFAULTS, addDays, diffDays, isDate, defaultState, validateDates, normalizeState, cycleDurations, distribute, interleavedUnits, buildSchedule, cycleDailyRange, cycleHint, reviewTasks, mockTasks, changeDates, freshRestart, status, openOptional, toggleDone };
   if (typeof module !== 'undefined' && module.exports) module.exports = Pure;
   root.StudyPlan = Pure;
 
@@ -274,7 +292,18 @@
   };
   App.planSnapshot = async function () { await App.loadPlan(); await saveQueue; return JSON.parse(JSON.stringify(cache)); };
   App.restorePlan = async function (raw) { cache = normalizeState(raw, App.today()); await App.savePlan(); }; // همگام‌سازی هدف پس از بارگذاری دوباره انجام می‌شود
-  App.clearPlan = async function () { cache = defaultState(App.today()); syncGoal(); await App.savePlan(); };
+  App.freshRestartPlan = async function (start, exam) {
+    await App.loadPlan();
+    const next = freshRestart(cache, start, exam);
+    if (!next) return false;
+    cache = next; syncGoal(); await App.savePlan(); return true;
+  };
+  App.clearPlan = async function () {
+    await App.loadPlan();
+    const today = App.today();
+    const exam = cache.exam > today ? cache.exam : defaultState(today).exam;
+    cache = freshRestart(cache, today, exam); syncGoal(); await App.savePlan();
+  };
 
   // عبور از نیمه‌شب در برنامهٔ باز: وضعیت امروز خودکار تازه می‌شود.
   (function midnight() {
@@ -457,16 +486,18 @@
     el.append(h('div', { class: 'card' },
       h('label', { class: 'fld' }, 'تاریخ شروع (میلادی در ورودی) · ', startLab, startIn),
       h('label', { class: 'fld' }, 'تاریخ تقریبی آزمون (میلادی در ورودی) · ', examLab, examIn),
-      h('p', { class: 'mut' }, 'تاریخ آزمون شنیده‌هاست و رسمی نیست؛ هر وقت قطعی شد اینجا اصلاحش کن. اگر فاصله کمتر از ۱۳۳ روز شود، دورها خودکار فشرده می‌شوند و هشدار می‌بینی. با تغییر تاریخ، موعد واحدها و مرورها جابه‌جا می‌شود و ممکن است عقب‌مانده تازه بسازد؛ تیک واحدها، مرورها و آزمون‌های انجام‌شده حفظ می‌شوند و دوباره ظاهر نمی‌شوند.'),
+      h('p', { class: 'mut' }, 'تاریخ آزمون شنیده‌هاست و رسمی نیست؛ هر وقت قطعی شد اینجا اصلاحش کن. «ذخیرهٔ تاریخ‌ها» فقط موعدها را جابه‌جا می‌کند و تیک‌ها را حفظ می‌کند. اگر می‌خواهی از تاریخ شروع انتخابی واقعاً از صفر شروع کنی، «شروع تازه» را بزن: تیک‌های قبلی بایگانی می‌شوند (حذف نمی‌شوند) و واحدهای روز شروع انجام‌نشده دیده می‌شوند.'),
       h('div', { class: 'row' },
         h('button', { class: 'btn pri', type: 'button', onclick: async () => {
           if (!validateDates(startIn.value, examIn.value)) { App.toast('تاریخ‌ها معتبر نیستند؛ آزمون باید بعد از شروع باشد'); return; }
           if (!await App.setPlanDates(startIn.value, examIn.value)) { App.toast('تاریخ‌ها معتبر نیستند'); return; }
           App.toast('برنامه به‌روز شد'); rerender();
-        } }, 'ذخیرهٔ تاریخ‌ها'),
+        } }, 'ذخیرهٔ تاریخ‌ها (حفظ تیک‌ها)'),
         h('button', { class: 'btn bad', type: 'button', onclick: async () => {
-          if (!confirm('همهٔ تیک‌های برنامهٔ سه‌دوره‌ای پاک شود و برنامه از امروز دوباره شروع شود؟ پیشرفت مطالعه و تست‌ها دست نمی‌خورد.')) return;
-          await App.clearPlan(); rerender();
-        } }, 'شروع دوبارهٔ برنامه'))));
+          if (!validateDates(startIn.value, examIn.value)) { App.toast('تاریخ‌ها معتبر نیستند؛ آزمون باید بعد از شروع باشد'); return; }
+          if (!confirm('شروع تازه از ' + App.jal(startIn.value, true) + '؟ تیک‌های فعلی برنامه بایگانی می‌شوند و واحدهای شروع انجام‌نشده خواهند بود. پیشرفت مطالعه و تست‌ها دست نمی‌خورد.')) return;
+          if (!await App.freshRestartPlan(startIn.value, examIn.value)) { App.toast('تاریخ‌ها معتبر نیستند'); return; }
+          App.toast('شروع تازه ثبت شد'); rerender();
+        } }, 'شروع تازه از تاریخ شروع'))));
   };
 })(typeof window !== 'undefined' ? window : globalThis);

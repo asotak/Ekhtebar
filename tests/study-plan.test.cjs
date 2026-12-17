@@ -103,28 +103,28 @@ test('plan UI is wired, optional study stays free, cache includes new file', () 
   assert.match(main, /name === 'plan'/);
   assert.match(main, /'#\/plan', 'برنامهٔ سه‌دوره‌ای'/);
   assert.match(main, /studyPlan: await App\.planSnapshot\(\)/);
-  assert.match(main, /App\.restorePlan\(data\.studyPlan \|\| null\)/);
+  assert.match(main, /if \(data\.studyPlan\) await App\.restorePlan\(data\.studyPlan\)/);
   assert.match(ui, /مطالعهٔ اختیاری/);
   assert.match(ui, /href: '#\/lib'/);
   assert.match(ui, /انجام شد/);
   assert.match(read('index.html'), /src\/study-plan\.js/);
   const sw = read('sw.js');
-  assert.match(sw, /const VER = 'ek-v21-civil-acp-upgrade-final'/);
+  assert.match(sw, /const VER = 'ek-v22-exhaustive-audit-fix'/);
   assert.match(sw, /'src\/study-plan\.js'/);
 });
 
 test('today has mandatory units and untouched old defaults migrate to today', () => {
   const st = P.status(null, '2026-12-09', COURSES);
   assert.deepEqual(st.todayItems.map(i => i.unit), [1, 82, 35]); // ترکیبی: مدنی، جزا، آیین دادرسی مدنی
-  assert.equal(st.daysToExam, 133);
+  assert.equal(st.daysToExam, 152); // تا ۲۰ اردیبهشت ۱۴۰۶
   assert.equal(st.phase, 'active');
   const migrated = P.normalizeState({ start: '2026-12-10', exam: '2027-04-22', done: {}, reviewDone: {}, mockDone: {} });
   assert.equal(migrated.start, '2026-12-09');
-  assert.equal(migrated.exam, '2027-04-21');
+  assert.equal(migrated.exam, '2027-05-10');
   // حالت ذخیره‌شدهٔ نسخهٔ قدیمی حتی اگر برنامه باز شده و تاریخ هدف قدیمی (۲۹ اسفند) همگام شده باشد
   const migratedOldGoal = P.normalizeState({ start: '2026-12-10', exam: '2027-03-20', done: {}, reviewDone: {}, mockDone: {} });
   assert.equal(migratedOldGoal.start, '2026-12-09');
-  assert.equal(migratedOldGoal.exam, '2027-04-21');
+  assert.equal(migratedOldGoal.exam, '2027-05-10');
   const withProgress = P.normalizeState({ start: '2026-12-10', exam: '2027-04-22', done: { 'c1-u1': 1 } });
   assert.equal(withProgress.start, '2026-12-10'); // پیشرفت موجود جابه‌جا نمی‌شود
   assert.equal(withProgress.exam, '2027-04-22');
@@ -140,7 +140,7 @@ test('missed weekly mock stays visible and invalid exam date is repaired', () =>
   assert.equal(st.mock.overdue, true);
   const doneMock = P.status({ mockDone: { 'mock:2026-12-15': 1 } }, '2026-12-17', COURSES);
   assert.equal(doneMock.mock, null);
-  assert.equal(P.normalizeState({ start: '2026-12-09', exam: '2026-12-01' }).exam, '2027-04-21');
+  assert.equal(P.normalizeState({ start: '2026-12-09', exam: '2026-12-01' }).exam, '2027-04-21'); // شروع+۱۳۳
 });
 
 test('home and plan name the lesson for every mandatory unit; one exam countdown', () => {
@@ -153,7 +153,7 @@ test('home and plan name the lesson for every mandatory unit; one exam countdown
   assert.match(ui, /App\.setPlanDates\(startIn\.value, examIn\.value\)/);
   assert.match(main, /روز تا آزمون تقریبی/);
   assert.doesNotMatch(main, /روز تا هدف/);
-  assert.match(core, /goal: '2027-04-21'/);
+  assert.match(core, /goal: '2027-05-10'/);
   assert.match(core, /goal === '2027-03-20'/);
 });
 

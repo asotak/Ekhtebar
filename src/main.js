@@ -62,7 +62,7 @@
       '\nبخواه: ۱) چرا گزینهٔ من غلط بود ۲) دام سؤال چه بود ۳) قاعدهٔ درست را در سه خط بگو ۴) یک تست مشابه با کلید بساز.';
   };
   App.makeWrittenVerdict = async function (day, item) {
-    const state = App.S.wr[item.id] || {};
+    const state = App.S.wr[item.stableId] || App.S.wr[item.id] || {};
     const source = await App.verdictSource(day, item.prompt || item.title);
     return 'تو مصحح تمرین آزمون اختبار وکالت هستی. پاسخ باید کوتاه، مستدل، مشخص و داخل کادر همان سؤال جا شود؛ دستورالعمل کانون تعداد سؤال، مدت جلسه و اندازهٔ کادر را مشخص نکرده است.\n' +
       'سؤال: ' + item.prompt + '\nپاسخ من: ' + (state.draft || 'پاسخی نوشته نشده است') +
@@ -358,6 +358,24 @@
 
     // افزودن روز
     const file = h('input', { type: 'file', multiple: true, accept: '.md,.txt,.zip,text/markdown,text/plain,application/zip', style: 'display:none', onchange: ev => importFiles(Array.from(ev.target.files)) });
+    const importedDays = Object.values(App.S.extra || {}).filter(m => m && m.imported).sort((a, b) => a.day - b.day);
+    if (importedDays.length) {
+      const card = h('div', { class: 'card' }, h('b', null, 'روزهای واردشده'),
+        h('p', { class: 'mut' }, 'نسخهٔ واردشده روی نسخهٔ داخلی برنامه می‌نشیند و اصلاحات بعدی نسخهٔ داخلی را نمی‌گیرد؛ هر وقت خواستی به نسخهٔ داخلی برگرد. پیشرفت و یادداشت‌ها پاک نمی‌شود.'));
+      importedDays.forEach(m => card.append(h('div', { class: 'rowline' },
+        h('span', null, 'روز ' + fa(m.day) + ' · ' + (m.title || '')),
+        h('button', { class: 'btn sm', onclick: async () => {
+          if (!confirm('روز ' + fa(m.day) + ' به نسخهٔ داخلی برنامه برگردد؟ نسخهٔ واردشده حذف می‌شود؛ پیشرفت و یادداشت می‌ماند.')) return;
+          await App.idb.del('x:' + m.day); delete App.S.extra[m.day]; App.invalidate(m.day);
+          await App.flush(); await App.loadIndex(); App.toast('به نسخهٔ داخلی برگشت'); App.route(true);
+        } }, 'بازگشت به نسخهٔ داخلی'))));
+      el.append(card);
+    }
+    const arch = App.S.archive || {};
+    const archCount = Object.values(arch.att || {}).reduce((s, d) => s + Object.keys(d || {}).length, 0) +
+      Object.keys(arch.rev || {}).length + Object.keys(arch.wr || {}).length;
+    if (archCount) el.append(h('div', { class: 'card' }, h('b', null, 'بایگانی سابقهٔ نسخهٔ قبلی'),
+      h('p', { class: 'mut' }, fa(archCount) + ' سابقهٔ پاسخ/مرور/نوشتنی از نسخهٔ قبلی محتوا بایگانی شده و در آمار فعلی شمرده نمی‌شود؛ حذف نشده و در فایل پشتیبان می‌آید.')));
     el.append(h('div', { class: 'card' }, h('b', null, 'افزودن یا به‌روزرسانی روز'), h('p', { class: 'mut' }, 'فایل‌های .md (یا یک ZIP از آن‌ها) را انتخاب کن. شمارهٔ روز از نام فایل یا تیتر خوانده می‌شود. اگر روزی از قبل وجود داشته باشد، نسخهٔ جدید جایگزین می‌شود و پیشرفت و یادداشت‌هایت می‌ماند.'),
       h('button', { class: 'btn pri', onclick: () => file.click() }, 'انتخاب فایل'), file));
 
@@ -384,7 +402,7 @@
       await Promise.all([App.flush(), App.saveTopicState()]);
       const keys = (await App.idb.keys()).filter(k => String(k).startsWith('x:')); const extra = {};
       for (const k of keys) extra[k] = await App.idb.get(k);
-      const payload = window.ExamPure.backupPayload({ state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra });
+      const payload = window.ExamPure.backupPayload({ state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra, contentVersion: 'ek-v22-exhaustive-audit-fix' });
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       download('ekhtebar-backup-' + App.today() + '.json', blob);
       // زمان پشتیبان فقط پس از ساخته شدن فایل و شروع دانلود ثبت می‌شود، نه پیش از آن.
@@ -397,10 +415,24 @@
     if (!f) return;
     try {
       const data = window.ExamPure.restoreBackupData(JSON.parse(await f.text()));
-      if (!confirm('اطلاعات فعلی با این پشتیبان جایگزین شود؟')) return;
+      const summary = 'اطلاعات فعلی با این پشتیبان جایگزین شود؟' +
+        (data.at ? '\nتاریخ پشتیبان: ' + App.jal(App.dateOfTs(data.at), true) : '') +
+        '\nبرنامهٔ مطالعه: ' + (data.studyPlan ? 'از پشتیبان' : 'فعلی نگه داشته می‌شود') +
+        '\nپیشرفت مباحث: ' + (data.topicState ? 'از پشتیبان' : 'فعلی نگه داشته می‌شود') +
+        '\nروزهای واردشده در پشتیبان: ' + fa(Object.keys(data.extra).length) +
+        '\nپیش از بازیابی، از وضعیت فعلی یک نسخهٔ داخلی نگه داشته می‌شود.';
+      if (!confirm(summary)) return;
+      // نسخهٔ داخلی پیش از بازیابی + مجموعهٔ دقیق روزهای واردشده (حذف غایب‌ها)
+      await App.flush();
+      const curKeys = (await App.idb.keys()).filter(k => String(k).startsWith('x:'));
+      const curExtra = {}; for (const k of curKeys) curExtra[k] = await App.idb.get(k);
+      await App.idb.set('pre-restore:' + Date.now(), { state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra: curExtra });
+      for (const k of curKeys) if (!(k in data.extra)) await App.idb.del(k);
       for (const k in data.extra) await App.idb.set(k, data.extra[k]);
-      const restoredTopics = data.topicState;
-      await Promise.all([App.idb.set('state', data.state), App.idb.set('topicState', restoredTopics)]); await App.restorePlan(data.studyPlan || null); location.reload();
+      await App.idb.set('state', data.state);
+      if (data.topicState) await App.idb.set('topicState', data.topicState);
+      if (data.studyPlan) await App.restorePlan(data.studyPlan);
+      location.reload();
     } catch (e) { alert('بازیابی انجام نشد: ' + e.message); }
   }
 
@@ -412,8 +444,11 @@
     for (const f of files) {
       if (/\.zip$/i.test(f.name)) {
         try {
+          if (f.size > 30 * 1024 * 1024) { App.toast('ZIP بیش از حد بزرگ است: ' + f.name); continue; }
           const z = await JSZip.loadAsync(f);
-          for (const name of Object.keys(z.files)) { const e = z.files[name]; if (e.dir || !/\.(md|txt)$/i.test(name) || /__MACOSX|\/\./.test(name)) continue; items.push({ name: name.split('/').pop(), text: await e.async('string') }); }
+          const names = Object.keys(z.files).filter(name => !z.files[name].dir && /\.(md|txt)$/i.test(name) && !/__MACOSX|\/\./.test(name));
+          if (names.length > 400) { App.toast('تعداد فایل‌های ZIP بیش از حد است: ' + f.name); continue; }
+          for (const name of names) { const e = z.files[name]; const text = await e.async('string'); if (text.length > 2 * 1024 * 1024) { App.toast('فایل بیش از حد بزرگ رد شد: ' + name); continue; } items.push({ name: name.split('/').pop(), text }); }
         } catch (e) { App.toast('ZIP خوانده نشد: ' + f.name); }
       } else items.push({ name: f.name, text: await f.text() });
     }
@@ -435,7 +470,8 @@
       for (const r of rows) {
         if (!r.on) continue;
         const d = +r.day;
-        if (!d) { rep.push({ message: r.name + ': شمارهٔ روز نامشخص، رد شد' }); continue; }
+        if (!Number.isInteger(d) || d < 1 || d > 999) { rep.push({ message: r.name + ': شمارهٔ روز نامعتبر، رد شد' }); continue; }
+        if (prepared.some(x => x.d === d)) { rep.push({ message: r.name + ': روز ' + fa(d) + ' در همین دسته تکراری است، رد شد' }); continue; }
         const p = window.Parser.parseDay(r.text, d), old = App.metaOf(d);
         prepared.push({ r, d, p, old });
       }
@@ -445,12 +481,12 @@
         const oldParsed = await App.getParsed(item.d);
         const attempts = Object.keys(App.S.att[item.d] || {}).length;
         const reviews = Object.values(App.S.rev).filter(x => x && x.day === item.d).length;
-        const drafts = Object.keys(App.S.wr || {}).filter(k => k.startsWith(item.d + ':w') && App.S.wr[k] && App.S.wr[k].draft).length;
+        const drafts = Object.keys(App.S.wr || {}).filter(k => (k.startsWith(item.d + ':w') || k.startsWith('wv1-' + App.pad3(item.d) + '-')) && App.S.wr[k] && App.S.wr[k].draft).length;
         item.backup = {
           day: item.d, md: oldMd, meta: item.old,
           att: App.S.att[item.d] || {},
           rev: Object.fromEntries(Object.entries(App.S.rev).filter(([,v]) => v && v.day === item.d)),
-          wr: Object.fromEntries(Object.entries(App.S.wr || {}).filter(([k]) => k.startsWith(item.d + ':w'))),
+          wr: Object.fromEntries(Object.entries(App.S.wr || {}).filter(([k]) => k.startsWith(item.d + ':w') || k.startsWith('wv1-' + App.pad3(item.d) + '-'))),
           ann: (App.S.ann || []).filter(x => x.day === item.d),
           counts: { tests: oldParsed.counts.tests, attempts, reviews, drafts }
         };
@@ -496,7 +532,7 @@
           rep.push({ message: 'روز ' + fa(d) + ': جایگزینی انجام نشد؛ ' + why.join('؛ ') });
           continue;
         }
-        const meta = { day: d, title: window.Parser.shortTitle(p.title, r.name) || ('روز ' + d), subtitle: p.subtitle, size: r.text.length, counts: p.counts, warn: p.warn, issues: p.issues, course: r.course, written: p.written.map(w => ({ id: w.id, kind: w.kind, title: w.title, a: !!w.answer })), imported: true };
+        const meta = { day: d, title: window.Parser.shortTitle(p.title, r.name) || ('روز ' + d), subtitle: p.subtitle, size: r.text.length, counts: p.counts, warn: p.warn, issues: p.issues, course: r.course, written: p.written.map(w => ({ id: w.id, stableId: w.stableId, kind: w.kind, title: w.title, a: !!w.answer })), imported: true, importedAt: Date.now() };
         await App.idb.set('x:' + d, { md: r.text });
         App.S.extra[d] = meta; App.invalidate(d);
         rep.push({ message: 'روز ' + fa(d) + ' ' + (old ? '(جایگزین شد؛ پشتیبان ذخیره شد)' : '(جدید)') + ': ' + fa(p.counts.tests) + ' تست، ' + fa(p.counts.cards + p.counts.golds) + ' کارت، ' + fa(p.written.length) + ' تمرین نوشتن' + (p.issues.length ? ' — هشدار: ' + p.issues.join('؛ ') : '') });
@@ -579,6 +615,10 @@
       let reloadingForUpdate = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (!hadController || reloadingForUpdate) return;
+        const ex = (App.S && App.S.exam) || {};
+        const inSession = (ex.activeWritten && Date.now() < ex.activeWritten.endsAt) ||
+          (ex.activeOral && ['thinking', 'speaking'].includes(ex.activeOral.phase));
+        if (inSession) { App.toast('نسخهٔ جدید آماده است؛ پس از پایان جلسه برنامه را ببند و باز کن'); return; }
         reloadingForUpdate = true;
         location.reload();
       });

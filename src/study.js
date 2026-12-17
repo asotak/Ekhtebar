@@ -28,7 +28,7 @@
     let cur = null;
     list.forEach(w => {
       if (w.day !== cur) { cur = w.day; el.append(h('h3', { class: 'gh2' }, 'روز ' + fa(w.day) + ' · ' + (w.dayTitle || ''))); }
-      const g = lastGrade(w.id);
+      const g = lastGrade(w.stableId || w.id);
       el.append(h('a', { class: 'li', href: '#/write/item/' + encodeURIComponent(w.id) }, h('span', { class: 'kd k-' + w.kind }, KIND[w.kind]), h('span', { class: 'lt' }, w.title || '—'), g ? h('span', { class: 'badge g-' + g }, GL[g]) : null));
     });
   };
@@ -39,7 +39,7 @@
     const m = App.metaOf(day) || {};
     el.append(h('div', { class: 'rbar' }, h('a', { class: 'icon', href: '#/write', 'aria-label': 'بازگشت' }, '›'), h('div', { class: 'rtitle' }, h('span', { class: 'dn' }, 'روز ' + fa(day)), h('span', { class: 't' }, KIND[it.kind] + ' · ' + (it.title || '')))));
     el.append(h('article', { class: 'md card', html: App.mdToHtml(it.prompt) }));
-    const st = App.S.wr[id] || (App.S.wr[id] = { draft: '', hist: [] });
+    const st = App.S.wr[it.stableId] || (App.S.wr[it.stableId] = { draft: '', hist: [], legacyId: id });
     const ta = h('textarea', { rows: 9, placeholder: 'پاسخت را بنویس (حدود پنج خط)…', oninput: () => { st.draft = ta.value; App.save(); } }, st.draft || '');
     let tleft = 18 * 60, tm = null; const tEl = h('span', { class: 'timer' }, fa('18:00'));
     const fmt = s => fa(String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.abs(s) % 60).padStart(2, '0'));
@@ -59,9 +59,9 @@
       await App.copyVerdict(await App.makeWrittenVerdict(day, it));
     } }, 'محک پاسخ من'));
     function grade(g) {
-      st.hist.push({ ts: Date.now(), g }); const key = 'w:' + id;
+      st.hist.push({ ts: Date.now(), g }); const key = 'w:' + it.stableId;
       if (g === 'full') { if (App.S.rev[key]) App.rateReview(key, 'good'); }
-      else if (!App.S.rev[key]) App.addReview(key, { t: 'w', day, ref: id }, App.addDays(App.today(), g === 'weak' ? 1 : 3));
+      else if (!App.S.rev[key]) App.addReview(key, { t: 'w', day, ref: it.stableId, legacyRef: id }, App.addDays(App.today(), g === 'weak' ? 1 : 3));
       else { App.S.rev[key].due = App.addDays(App.today(), g === 'weak' ? 1 : 3); }
       App.save(); App.toast(g === 'full' ? 'ثبت شد' : 'به صف مرور اضافه شد'); setTimeout(() => { location.hash = '#/write' + (id ? '?day=' + day : ''); }, 600);
     }
@@ -75,7 +75,7 @@
     const rows = App.COURSES.map(c => {
       const ds = days.filter(d => App.courseOf(d) === c.id); if (!ds.length) return null;
       const rd = ds.filter(d => App.S.read[d]).length; let n = 0, ok = 0;
-      ds.forEach(d => { const A = App.S.att[d] || {}; Object.keys(A).forEach(i => { n++; if (A[i].f.c) ok++; }); });
+      ds.forEach(d => { const A = App.S.att[d] || {}; Object.keys(A).forEach(i => { if (/^qv1-/.test(i) && A[i] && A[i].f) { n++; if (A[i].f.c) ok++; } }); });
       return { c, total: ds.length, rd, n, ok };
     }).filter(Boolean);
     const tbl = h('table', { class: 'tbl' }, h('thead', null, h('tr', null, ['درس', 'روز خوانده‌شده', 'تست پاسخ‌داده', 'درستی بار اول'].map(t => h('th', null, t)))));
@@ -90,7 +90,7 @@
 
     // مواد ضعیف
     const cnt = {};
-    Object.keys(App.S.att).forEach(d => { const c = App.courseOf(+d); const A = App.S.att[d]; Object.keys(A).forEach(i => { const r = A[i]; if (r.w > 0) (r.refs || []).forEach(x => { const k = c + '|' + x; cnt[k] = cnt[k] || { c, x, w: 0, days: new Set() }; cnt[k].w += r.w; cnt[k].days.add(+d); }); }); });
+    Object.keys(App.S.att).forEach(d => { const c = App.courseOf(+d); const A = App.S.att[d]; Object.keys(A).forEach(i => { const r = A[i]; if (/^qv1-/.test(i) && r && r.w > 0) (r.refs || []).forEach(x => { const k = c + '|' + x; cnt[k] = cnt[k] || { c, x, w: 0, days: new Set() }; cnt[k].w += r.w; cnt[k].days.add(+d); }); }); });
     const arts = Object.values(cnt).sort((a, b) => b.w - a.w).slice(0, 12);
     el.append(h('h2', { class: 'gh' }, 'موادی که بیشتر در آن‌ها اشتباه کرده‌ای'));
     el.append(arts.length ? h('div', { class: 'card' }, arts.map(a => h('div', { class: 'rowline' }, h('span', null, 'ماده ' + fa(a.x) + ' · ' + App.course(a.c).name), h('span', { class: 'badge bad' }, fa(a.w) + ' اشتباه'), h('a', { class: 'btn sm', href: '#/search?q=' + encodeURIComponent('ماده ' + a.x) + '&c=' + a.c }, 'جست‌وجو'))))
@@ -110,7 +110,7 @@
     el.append(h('div', { class: 'card' }, h('b', null, 'اشتباه‌های فعال · ' + fa(wl.length)), h('p', { class: 'mut' }, 'تست‌هایی که غلط زده‌ای و هنوز دو بار پشت‌سرهم درست نزده‌ای.'), wl.length ? h('a', { class: 'btn pri', href: '#/tests' }, 'دفتر اشتباهات') : null));
     const marks = []; Object.keys(App.S.marks).forEach(d => App.S.marks[d].forEach(t => marks.push({ d: +d, t })));
     el.append(h('div', { class: 'card' }, h('b', null, 'بخش‌های علامت‌خورده · ' + fa(marks.length)), marks.slice(0, 40).map(m => h('a', { class: 'li', href: '#/day/' + m.d + '?j=' + encodeURIComponent(m.t) }, h('span', { class: 'lt' }, m.t), h('span', { class: 'mut' }, 'روز ' + fa(m.d)))), marks.length > 40 ? h('p', { class: 'mut' }, 'و ' + fa(marks.length - 40) + ' مورد دیگر') : null));
-    const weakW = allWritten().filter(w => { const g = lastGrade(w.id); return g === 'weak' || g === 'part'; });
+    const weakW = allWritten().filter(w => { const g = lastGrade(w.stableId || w.id); return g === 'weak' || g === 'part'; });
     el.append(h('div', { class: 'card' }, h('b', null, 'نوشتن‌های ضعیف یا ناقص · ' + fa(weakW.length)), weakW.map(w => h('a', { class: 'li', href: '#/write/item/' + encodeURIComponent(w.id) }, h('span', { class: 'lt' }, 'روز ' + fa(w.day) + ' · ' + (w.title || '')), h('span', { class: 'badge g-' + lastGrade(w.id) }, GL[lastGrade(w.id)])))));
     // مطالب تأییدنشده
     const box = h('div', { class: 'card' }, h('b', null, 'مطالب تأییدنشده و اجتهادی'), h('p', { class: 'mut' }, 'جمله‌هایی که در فایل‌ها با [اجتهادی] یا [تأییدنشده] علامت خورده‌اند. هر کدام را با متن رسمی تطبیق بده و تیک بزن.'), h('div', { class: 'loading' }, 'در حال آماده‌سازی…'));

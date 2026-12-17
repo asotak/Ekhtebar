@@ -15,8 +15,8 @@ test('topic progress is flushed and included in exported backups', () => {
 test('backup restore restores topic progress and safely handles older backups', () => {
   assert.match(main, /window\.ExamPure\.restoreBackupData/);
   assert.match(exam, /j\.topicState\s*&&\s*j\.topicState\.schemaVersion\s*===\s*1/);
-  assert.match(exam, /\{\s*schemaVersion:\s*1,\s*topics:\s*\{\}\s*\}/);
-  assert.match(main, /App\.idb\.set\('topicState',\s*restoredTopics\)/);
+  assert.match(exam, /topicState: j\.topicState[\s\S]*?: null/);
+  assert.match(main, /if \(data\.topicState\) await App\.idb\.set\('topicState', data\.topicState\)/);
 });
 
 test('clear progress resets topic progress but retains imported days', () => {

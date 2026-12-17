@@ -92,7 +92,7 @@
   function dedupePool(pool) {
     const seen = new Set(), out = [];
     (pool || []).forEach(w => {
-      const k = w.day + '|' + w.kind + '|' + String(w.title || w.id).trim();
+      const k = w.stableId || (w.day + '|' + w.kind + '|' + String(w.title || w.id).trim());
       if (seen.has(k)) return;
       seen.add(k); out.push(w);
     });
@@ -209,6 +209,7 @@
       course: input.course || null,
       day: input.day == null ? null : +input.day,
       ref: input.ref == null ? null : String(input.ref),
+      legacyRef: input.legacyRef == null ? null : String(input.legacyRef),
       title: String(input.title || '').slice(0, 160),
       score: scoreOrNull(input.score),
       elapsedMs: Number.isFinite(+input.elapsedMs) && input.elapsedMs != null ? +input.elapsedMs : null,
@@ -228,10 +229,10 @@
   function reviewTarget(entry) {
     if (!entry || entry.day == null) return null;
     if ((entry.source === 'written' || entry.source === 'oral') && entry.ref) {
-      return { key: 'w:' + entry.ref, item: { t: 'w', day: entry.day, ref: entry.ref } };
+      return { key: 'w:' + entry.ref, item: { t: 'w', day: entry.day, ref: entry.ref, legacyRef: entry.legacyRef || null } };
     }
     if (entry.source === 'quiz' && entry.ref) {
-      return { key: 'q:' + entry.day + ':' + entry.ref, item: { t: 'q', day: entry.day, ref: entry.ref } };
+      return { key: String(entry.ref).startsWith('qv1-') ? 'q:' + entry.ref : 'q:' + entry.day + ':' + entry.ref, item: { t: 'q', day: entry.day, ref: entry.ref, legacyRef: entry.legacyRef || null } };
     }
     if (entry.source === 'drill') {
       const ref = entry.ref || entry.title;
@@ -343,7 +344,7 @@
   function backupPayload(parts, at) {
     parts = parts || {};
     return {
-      app: 'ekhtebar', v: 2, at: at || Date.now(),
+      app: 'ekhtebar', v: 2, at: at || Date.now(), contentVersion: parts.contentVersion || null,
       state: parts.state, topicState: parts.topicState,
       studyPlan: parts.studyPlan, extra: parts.extra || {},
     };
@@ -356,14 +357,28 @@
       throw new Error('فایل پشتیبان معتبر نیست');
     }
     const clone = v => v == null ? v : JSON.parse(JSON.stringify(v));
+    const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+    // اعتبارسنجی ساختار؛ شکل خراب نباید بعداً در نما منفجر شود.
+    const st = j.state;
+    for (const k of ['settings', 'read', 'study', 'att', 'rev', 'wr', 'marks', 'act', 'extra', 'courses', 'final']) {
+      if (st[k] != null && !isObj(st[k])) throw new Error('فایل پشتیبان معتبر نیست: ' + k);
+    }
+    if (st.ann != null && !Array.isArray(st.ann)) throw new Error('فایل پشتیبان معتبر نیست: ann');
     const extra = {};
-    Object.keys(j.extra || {}).forEach(k => { if (String(k).startsWith('x:')) extra[k] = clone(j.extra[k]); });
+    Object.keys(j.extra || {}).forEach(k => {
+      const m = /^x:(\d{1,3})$/.exec(String(k));
+      const v = j.extra[k];
+      if (m && +m[1] >= 1 && +m[1] <= 999 && isObj(v) && typeof v.md === 'string') extra[k] = clone(v);
+    });
     return {
       state: clone(j.state),
-      topicState: j.topicState && j.topicState.schemaVersion === 1 && j.topicState.topics && typeof j.topicState.topics === 'object'
-        ? clone(j.topicState) : { schemaVersion: 1, topics: {} },
-      studyPlan: j.studyPlan ? clone(j.studyPlan) : null,
+      // نبودن زیرحالت در پشتیبان کهنه یعنی «فعلی را نگه دار»، نه پاک‌کردن.
+      topicState: j.topicState && j.topicState.schemaVersion === 1 && isObj(j.topicState.topics)
+        ? clone(j.topicState) : null,
+      studyPlan: isObj(j.studyPlan) ? clone(j.studyPlan) : null,
       extra,
+      contentVersion: j.contentVersion || null,
+      at: j.at || null,
     };
   }
 
@@ -440,12 +455,18 @@
   async function loadItems(picked) {
     const items = [];
     for (const w of picked) {
+      if (w.prompt) { items.push(safeItem(Object.assign({}, w))); continue; } // snapshot جلسه
       const p = await App.getParsed(w.day);
-      const it = p.written.find(x => x.id === w.id);
+      const it = p.written.find(x => (w.stableId && x.stableId === w.stableId) || x.id === w.id);
       if (it) items.push(safeItem(Object.assign({}, it, { course: w.course || App.courseOf(w.day), fallback: !!w.fallback })));
+      else items.push({ id: w.id, stableId: w.stableId || null, day: w.day, kind: w.kind || 'case', course: w.course || App.courseOf(w.day),
+        fallback: !!w.fallback, title: w.title || '', missing: true,
+        prompt: 'متن این سؤال در محتوای فعلی پیدا نشد؛ جلسه حذف نشده است. پاسخ کاغذی را نگه دار و پس از بازیابی محتوا نمره بده.', answer: '' });
     }
     return items;
   }
+  const snapshotItem = it => ({ id: it.id, stableId: it.stableId, day: it.day, kind: it.kind, course: it.course,
+    fallback: !!it.fallback, title: it.title, prompt: it.prompt, answer: it.answer || '', answerHead: it.answerHead || '' });
   function lessonSelect(value) {
     const sel = h('select', null, lessons().map(c => h('option', { value: c.id, selected: c.id === value ? true : null }, c.name)));
     return sel;
@@ -589,7 +610,7 @@
         const minutes = clampInt(mIn.value, 5, 300, 90);
         const active = {
           course: cSel.value, minutes, startedAt: Date.now(), endsAt: Date.now() + minutes * 60000,
-          items: items.map(it => ({ id: it.id, day: it.day, kind: it.kind, course: it.course, fallback: !!it.fallback })),
+          items: items.map(snapshotItem),
         };
         E.activeWritten = active; App.save(); await App.flush();
         el.innerHTML = ''; runWritten(el, active, items);
@@ -666,7 +687,7 @@
         items: rows.map(r => ({ id: r.it.id, day: r.it.day, kind: r.it.kind, fallback: !!r.it.fallback, score: scoreOrNull(r.score.value), cause: r.cause.value || null })),
       };
       E.sessions.push(record);
-      rows.forEach(r => { if (r.cause.value) App.addExamError({ source: 'written', cause: r.cause.value, course: active.course, day: r.it.day, ref: r.it.id, title: r.it.title, score: r.score.value, note: r.note.value }); });
+      rows.forEach(r => { if (r.cause.value) App.addExamError({ source: 'written', cause: r.cause.value, course: active.course, day: r.it.day, ref: r.it.stableId || r.it.id, legacyRef: r.it.id, title: r.it.title, score: r.score.value, note: r.note.value }); });
       if (toReport.checked) {
         E.scores[active.course] = Object.assign({}, E.scores[active.course], { written: score, updatedAt: Date.now() });
       }
@@ -786,7 +807,7 @@
         const active = {
           course: it.course, thinkMin, speakMin, phase: 'thinking',
           startedAt: Date.now(), phaseEndsAt: Date.now() + thinkMin * 60000,
-          item: { id: it.id, day: it.day, kind: it.kind, course: it.course, fallback: !!it.fallback },
+          item: snapshotItem(it),
         };
         E.activeOral = active; App.save(); await App.flush();
         el.innerHTML = '';
@@ -874,8 +895,8 @@
         h('button', { class: 'btn pri lg', type: 'button', onclick: () => {
           const v = scoreOrNull(score.value);
           if (v == null) { App.toast('نمره‌ای میان ۰ و ۲۰ بده'); return; }
-          E.oral.push({ id: App.uid(), ts: Date.now(), course: it.course, day: it.day, ref: it.id, kind: it.kind, fallback: !!it.fallback, thinkMin: active.thinkMin, speakMin: active.speakMin, startedAt: active.startedAt, endedAt: active.endedAt || Date.now(), score: v, cause: cause.value || null });
-          if (cause.value) App.addExamError({ source: 'oral', cause: cause.value, course: it.course, day: it.day, ref: it.id, title: it.title, score: v, note: note.value });
+          E.oral.push({ id: App.uid(), ts: Date.now(), course: it.course, day: it.day, ref: it.stableId || it.id, legacyRef: it.id, kind: it.kind, fallback: !!it.fallback, thinkMin: active.thinkMin, speakMin: active.speakMin, startedAt: active.startedAt, endedAt: active.endedAt || Date.now(), score: v, cause: cause.value || null });
+          if (cause.value) App.addExamError({ source: 'oral', cause: cause.value, course: it.course, day: it.day, ref: it.stableId || it.id, legacyRef: it.id, title: it.title, score: v, note: note.value });
           if (toReport.checked) E.scores[it.course] = Object.assign({}, E.scores[it.course], { oral: v, updatedAt: Date.now() });
           E.activeOral = null; App.save(); App.flush(); App.toast('شفاهی ثبت شد'); location.hash = '#/exam/report';
         } }, 'ثبت شفاهی'),

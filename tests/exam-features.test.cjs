@@ -181,11 +181,11 @@ test('error causes are the five directive causes and feed the existing review sc
   assert.deepEqual(X.CAUSE_IDS, ['article-not-found', 'rule-unknown', 'wrong-application', 'time', 'presentation']);
   assert.equal(X.makeErrorEntry({ cause: 'bad-cause' }), null);
   const w = X.makeErrorEntry({ source: 'written', cause: 'time', course: 'cpp', day: 111, ref: '111:w0', title: 'اناطه', score: 8 }, 1000, 'e1');
-  assert.deepEqual(X.reviewTarget(w), { key: 'w:111:w0', item: { t: 'w', day: 111, ref: '111:w0' } });
+  assert.deepEqual(X.reviewTarget(w), { key: 'w:111:w0', item: { t: 'w', day: 111, ref: '111:w0', legacyRef: null } });
   const o = X.makeErrorEntry({ source: 'oral', cause: 'rule-unknown', day: 82, ref: '82:w1' }, 2000, 'e2');
   assert.equal(X.reviewTarget(o).key, 'w:82:w1');
   const q = X.makeErrorEntry({ source: 'quiz', cause: 'wrong-application', day: 1, ref: '3' }, 3000, 'e3');
-  assert.deepEqual(X.reviewTarget(q), { key: 'q:1:3', item: { t: 'q', day: 1, ref: '3' } });
+  assert.deepEqual(X.reviewTarget(q), { key: 'q:1:3', item: { t: 'q', day: 1, ref: '3', legacyRef: null } });
   const d = X.makeErrorEntry({ source: 'drill', cause: 'article-not-found', day: 133, ref: '۳-۵. مواد ۶۰۲ تا ۶۱۳', elapsedMs: 95000 }, 4000, 'e4');
   assert.deepEqual(X.reviewTarget(d).item, { t: 's', day: 133, ref: '۳-۵. مواد ۶۰۲ تا ۶۱۳' });
   assert.equal(d.elapsedMs, 95000);
@@ -239,7 +239,7 @@ test('automated restore: exported backup round-trips state, exam data, topics, p
 
   // پشتیبان کهنه بدون مبحث، برنامه و دادهٔ آزمون
   const legacy = X.restoreBackupData({ app: 'ekhtebar', v: 1, state: { v: 1, read: { 2: 5 } } });
-  assert.deepEqual(legacy.topicState, { schemaVersion: 1, topics: {} });
+  assert.equal(legacy.topicState, null); // نبودن در پشتیبان کهنه یعنی نگه‌داشتن فعلی
   assert.equal(legacy.studyPlan, null);
   assert.equal(legacy.state.read[2], 5);
   assert.deepEqual(X.normalizeExam(legacy.state.exam), X.emptyExam());
@@ -314,7 +314,7 @@ test('exam UI is wired, locked during sessions, disclaimed, cached and printable
   // فایل تازه در صفحه و پیش‌حافظه، با نسخهٔ کش تازه
   assert.match(read('index.html'), /src\/exam\.js/);
   const sw = read('sw.js');
-  assert.match(sw, /const VER = 'ek-v21-civil-acp-upgrade-final'/);
+  assert.match(sw, /const VER = 'ek-v22-exhaustive-audit-fix'/);
   assert.match(sw, /'src\/exam\.js'/);
   // دادهٔ تازه افزایشی است
   assert.match(read('src/core.js'), /exam: \{ v: 1, sessions: \[\]/);
