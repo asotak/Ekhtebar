@@ -311,3 +311,12 @@ body.exam-locked #view{padding-top:16px}
   body[data-page=exam] #view{max-width:none;margin:0;padding:0}
   .print-sheet{border:0;border-radius:0;padding:0;margin:0}
 }
+
+/* دسترس‌پذیری: فوکوس دیدنی، هدف لمسی کافی، کاهش حرکت */
+:focus-visible{outline:3px solid var(--acc,#2f6fed);outline-offset:2px;border-radius:6px}
+.btn.sm{min-height:40px}
+.icon{min-width:44px;min-height:44px}
+.ha{min-width:36px;min-height:36px}
+.hact{opacity:.75}
+@media (hover:none){.hact{opacity:.85}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
