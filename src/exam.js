@@ -360,8 +360,16 @@
     const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
     // اعتبارسنجی ساختار؛ شکل خراب نباید بعداً در نما منفجر شود.
     const st = j.state;
-    for (const k of ['settings', 'read', 'study', 'att', 'rev', 'wr', 'marks', 'act', 'extra', 'courses', 'final']) {
+    for (const k of ['settings', 'read', 'study', 'att', 'rev', 'wr', 'marks', 'act', 'extra', 'courses', 'final', 'archive']) {
       if (st[k] != null && !isObj(st[k])) throw new Error('فایل پشتیبان معتبر نیست: ' + k);
+    }
+    if (st.archive != null) {
+      for (const k of ['att', 'rev', 'wr', 'topics']) {
+        if (st.archive[k] != null && !isObj(st.archive[k])) throw new Error('فایل پشتیبان معتبر نیست: archive.' + k);
+      }
+      if (st.archive.reviewQueues != null && !Array.isArray(st.archive.reviewQueues)) {
+        throw new Error('فایل پشتیبان معتبر نیست: archive.reviewQueues');
+      }
     }
     if (st.ann != null && !Array.isArray(st.ann)) throw new Error('فایل پشتیبان معتبر نیست: ann');
     const extra = {};

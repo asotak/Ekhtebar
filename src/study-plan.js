@@ -296,7 +296,17 @@
     await App.loadPlan();
     const next = freshRestart(cache, start, exam);
     if (!next) return false;
-    cache = next; syncGoal(); await App.savePlan(); return true;
+    // اول اعتبار تاریخ قطعی می‌شود، بعد صف مرور بایگانی می‌شود؛ تاریخ نامعتبر چیزی را جابه‌جا نمی‌کند.
+    if (window.HistoryPure && window.HistoryPure.archiveReviewQueue) {
+      window.HistoryPure.archiveReviewQueue(App.S, {
+        reason: 'fresh-restart', start, exam, today: App.today(), archivedAt: Date.now(),
+      });
+    }
+    cache = next; syncGoal();
+    const stateSaved = await App.flush();
+    const planSaved = await App.savePlan();
+    if (App.updBadge) App.updBadge();
+    return stateSaved !== false && planSaved !== false;
   };
   App.clearPlan = async function () {
     await App.loadPlan();
@@ -486,7 +496,7 @@
     el.append(h('div', { class: 'card' },
       h('label', { class: 'fld' }, 'تاریخ شروع (میلادی در ورودی) · ', startLab, startIn),
       h('label', { class: 'fld' }, 'تاریخ تقریبی آزمون (میلادی در ورودی) · ', examLab, examIn),
-      h('p', { class: 'mut' }, 'تاریخ آزمون شنیده‌هاست و رسمی نیست؛ هر وقت قطعی شد اینجا اصلاحش کن. «ذخیرهٔ تاریخ‌ها» فقط موعدها را جابه‌جا می‌کند و تیک‌ها را حفظ می‌کند. اگر می‌خواهی از تاریخ شروع انتخابی واقعاً از صفر شروع کنی، «شروع تازه» را بزن: تیک‌های قبلی بایگانی می‌شوند (حذف نمی‌شوند) و واحدهای روز شروع انجام‌نشده دیده می‌شوند.'),
+      h('p', { class: 'mut' }, 'تاریخ آزمون شنیده‌هاست و رسمی نیست؛ هر وقت قطعی شد اینجا اصلاحش کن. «ذخیرهٔ تاریخ‌ها» فقط موعدها را جابه‌جا می‌کند و تیک‌ها و صف مرور را حفظ می‌کند. «شروع تازه» تیک‌های برنامه و کل صف فعال مرور را بایگانی می‌کند (حذف نمی‌شوند)، واحدهای روز شروع انجام‌نشده دیده می‌شوند و نشان مرور صفر می‌شود؛ خوانده‌شده‌ها، پاسخ تست‌ها، یادداشت‌ها، نوشتنی‌ها و پیشرفت مباحث می‌مانند.'),
       h('div', { class: 'row' },
         h('button', { class: 'btn pri', type: 'button', onclick: async () => {
           if (!validateDates(startIn.value, examIn.value)) { App.toast('تاریخ‌ها معتبر نیستند؛ آزمون باید بعد از شروع باشد'); return; }
@@ -495,8 +505,8 @@
         } }, 'ذخیرهٔ تاریخ‌ها (حفظ تیک‌ها)'),
         h('button', { class: 'btn bad', type: 'button', onclick: async () => {
           if (!validateDates(startIn.value, examIn.value)) { App.toast('تاریخ‌ها معتبر نیستند؛ آزمون باید بعد از شروع باشد'); return; }
-          if (!confirm('شروع تازه از ' + App.jal(startIn.value, true) + '؟ تیک‌های فعلی برنامه بایگانی می‌شوند و واحدهای شروع انجام‌نشده خواهند بود. پیشرفت مطالعه و تست‌ها دست نمی‌خورد.')) return;
-          if (!await App.freshRestartPlan(startIn.value, examIn.value)) { App.toast('تاریخ‌ها معتبر نیستند'); return; }
+          if (!confirm('شروع تازه از ' + App.jal(startIn.value, true) + '؟ تیک‌های فعلی برنامه و کل صف فعال مرور بایگانی می‌شوند، واحدهای شروع انجام‌نشده خواهند بود و نشان مرور صفر می‌شود. خوانده‌شده‌ها، پاسخ تست‌ها، یادداشت‌ها، نوشتنی‌ها و پیشرفت مباحث دست نمی‌خورد.')) return;
+          if (!await App.freshRestartPlan(startIn.value, examIn.value)) { App.toast('ذخیره‌سازی شروع تازه کامل نشد؛ پشتیبان بگیر و دوباره تلاش کن', 5000); return; }
           App.toast('شروع تازه ثبت شد'); rerender();
         } }, 'شروع تازه از تاریخ شروع'))));
   };

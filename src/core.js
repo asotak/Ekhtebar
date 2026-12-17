@@ -109,7 +109,7 @@
       v: 1,
       settings: { theme: 'auto', fs: 17, goal: '2027-05-10', cap: 40, autoCards: true },
       historyV: 0,
-      archive: { v: 1, att: {}, rev: {}, wr: {}, topics: {} },
+      archive: { v: 1, att: {}, rev: {}, wr: {}, topics: {}, reviewQueues: [] },
       holiday: null,        // {start:'YYYY-MM-DD'}
       read: {},             // day → ts
       study: {},            // day → {sessions:[{id,startedAt,endedAt,durationMs,lastHeading}]}
@@ -133,8 +133,9 @@
   };
   App.flush = async () => {
     clearTimeout(saveT);
-    await idb.set('state', App.S);
-    await topicSaveQueue;
+    const stateSaved = await idb.set('state', App.S);
+    const topicsSaved = await topicSaveQueue;
+    return stateSaved !== false && topicsSaved !== false;
   };
   App.bump = function (kind, n) {
     const t = App.today(); const a = App.S.act[t] || (App.S.act[t] = { r: 0, q: 0, v: 0 });
@@ -245,6 +246,7 @@
       if (!App.S[k] || typeof App.S[k] !== 'object' || Array.isArray(App.S[k])) App.S[k] = def[k];
     }
     if (!Array.isArray(App.S.ann)) App.S.ann = [];
+    if (window.HistoryPure && window.HistoryPure.ensureArchive) window.HistoryPure.ensureArchive(App.S);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(App.S.settings.goal || '')) App.S.settings.goal = def.settings.goal;
     if (App.S.settings.goal === '2027-03-20' || App.S.settings.goal === '2027-04-21') App.S.settings.goal = def.settings.goal; // هدف پیش‌فرض قدیمی با تاریخ آزمون برنامه یکی شد
     await App.loadIndex();
