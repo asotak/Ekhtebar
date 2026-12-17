@@ -14,9 +14,14 @@
   };
   App.archiveReview = function (key) {
     const it = App.S.rev[key]; if (!it) return;
-    if (!App.S.archive) App.S.archive = { v: 1, att: {}, rev: {}, wr: {}, topics: {} };
+    if (window.HistoryPure && window.HistoryPure.ensureArchive) window.HistoryPure.ensureArchive(App.S);
+    if (!App.S.archive) App.S.archive = { v: 1, att: {}, rev: {}, wr: {}, topics: {}, reviewQueues: [] };
     if (!App.S.archive.rev) App.S.archive.rev = {};
-    App.S.archive.rev[key] = it; delete App.S.rev[key]; App.save();
+    let archiveKey = key;
+    if (App.S.archive.rev[archiveKey]) archiveKey = key + ':archived:' + Date.now();
+    let n = 2;
+    while (App.S.archive.rev[archiveKey]) archiveKey = key + ':archived:' + Date.now() + ':' + (n++);
+    App.S.archive.rev[archiveKey] = it; delete App.S.rev[key]; App.save();
   };
   App.addDayCards = function (day, parsed, now) {
     let n = 0; const due = now ? App.today() : App.addDays(App.today(), 1);
@@ -38,7 +43,14 @@
     App.bump('v'); App.save();
   }
   App.rateReview = rate;
-  function reviewedToday() { const a = App.S.act[App.today()]; return a ? (a.v || 0) : 0; }
+  function reviewedToday() {
+    const today = App.today();
+    const a = App.S.act[today];
+    const actual = a ? (a.v || 0) : 0;
+    const baseline = App.S.reviewCapBaseline;
+    // بعد از شروع تازه، مرورهای همان روزِ پیش از شروع نباید سقف صف تازه را مصرف کنند.
+    return baseline && baseline.date === today ? Math.max(0, actual - (+baseline.count || 0)) : actual;
+  }
   App.dueList = function () {
     if (App.S.holiday) return [];
     const t = App.today();

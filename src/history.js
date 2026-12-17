@@ -13,6 +13,45 @@
   const AFFECTED_TOPICS = ['civil.contracts-named', 'civil.obligations-discharge', 'civil.unauthorized-transaction'];
 
   function isObj(x) { return x && typeof x === 'object' && !Array.isArray(x); }
+  function clone(x) { return x == null ? x : JSON.parse(JSON.stringify(x)); }
+  function ensureArchive(S) {
+    if (!isObj(S.archive)) S.archive = { v: 1, att: {}, rev: {}, wr: {}, topics: {}, reviewQueues: [] };
+    for (const k of ['att', 'rev', 'wr', 'topics']) if (!isObj(S.archive[k])) S.archive[k] = {};
+    if (!Array.isArray(S.archive.reviewQueues)) S.archive.reviewQueues = [];
+    return S.archive;
+  }
+
+  /* شروع تازه: کل صف فعال مرور، با زمان و دلیل، در یک ورودی جدا بایگانی می‌شود.
+     ورودی جدا لازم است تا شروع تازهٔ بعدی همان کلیدها را روی بایگانی قبلی ننویسد.
+     صف خالی ورودی تازه نمی‌سازد؛ پس فشردن دوبارهٔ شروع تازه تکراری و مخرب نیست. */
+  function archiveReviewQueue(input, meta) {
+    const S = isObj(input) ? input : {};
+    const m = isObj(meta) ? meta : {};
+    const archive = ensureArchive(S);
+    const active = isObj(S.rev) ? S.rev : {};
+    const keys = Object.keys(active);
+    const archivedAt = m.archivedAt || Date.now();
+    if (keys.length) {
+      archive.reviewQueues.push({
+        v: 1,
+        archivedAt,
+        reason: m.reason || 'fresh-restart',
+        start: m.start || null,
+        exam: m.exam || null,
+        count: keys.length,
+        items: clone(active),
+      });
+    }
+    S.rev = {};
+    // تعطیلی، وضعیت زمان‌بندی همان صف قبلی است؛ اگر بماند، مرورهای تازهٔ بعد از شروع هم پنهان می‌شوند.
+    S.holiday = null;
+    // سقف مرور امروز نباید مرورهای پیش از شروع تازه را از صف تازه کم کند.
+    if (m.today) {
+      const act = isObj(S.act) && isObj(S.act[m.today]) ? S.act[m.today] : {};
+      S.reviewCapBaseline = { date: m.today, count: Math.max(0, +act.v || 0), archivedAt };
+    }
+    return keys.length;
+  }
   function changedSet(kind, day) {
     const list = (LEGACY_CHANGED[kind] || {})[day] || [];
     return new Set(list.map(String));
@@ -27,8 +66,7 @@
     if (!isObj(S.att)) S.att = {};
     if (!isObj(S.rev)) S.rev = {};
     if (!isObj(S.wr)) S.wr = {};
-    if (!isObj(S.archive)) S.archive = { v: 1, att: {}, rev: {}, wr: {}, topics: {} };
-    for (const k of ['att', 'rev', 'wr', 'topics']) if (!isObj(S.archive[k])) S.archive[k] = {};
+    ensureArchive(S);
 
     // --- تست‌ها: کلید موقعیتی -> stableId، یا بایگانی اگر محتوا عوض شده و پاسخ پیش از ارتقاست
     for (const day of Object.keys(S.att)) {
@@ -145,5 +183,5 @@
     return ts;
   }
 
-  return { migrateState, migrateTopicState, LEGACY_CHANGED, UPGRADE_CUTOFF, AFFECTED_TOPICS };
+  return { migrateState, migrateTopicState, archiveReviewQueue, ensureArchive, LEGACY_CHANGED, UPGRADE_CUTOFF, AFFECTED_TOPICS };
 });

@@ -373,9 +373,10 @@
     }
     const arch = App.S.archive || {};
     const archCount = Object.values(arch.att || {}).reduce((s, d) => s + Object.keys(d || {}).length, 0) +
-      Object.keys(arch.rev || {}).length + Object.keys(arch.wr || {}).length;
-    if (archCount) el.append(h('div', { class: 'card' }, h('b', null, 'بایگانی سابقهٔ نسخهٔ قبلی'),
-      h('p', { class: 'mut' }, fa(archCount) + ' سابقهٔ پاسخ/مرور/نوشتنی از نسخهٔ قبلی محتوا بایگانی شده و در آمار فعلی شمرده نمی‌شود؛ حذف نشده و در فایل پشتیبان می‌آید.')));
+      Object.keys(arch.rev || {}).length + Object.keys(arch.wr || {}).length +
+      (Array.isArray(arch.reviewQueues) ? arch.reviewQueues.reduce((s, q) => s + Object.keys((q && q.items) || {}).length, 0) : 0);
+    if (archCount) el.append(h('div', { class: 'card' }, h('b', null, 'بایگانی سابقه'),
+      h('p', { class: 'mut' }, fa(archCount) + ' سابقهٔ پاسخ/مرور/نوشتنی از نسخهٔ قبلی محتوا یا شروع تازه بایگانی شده و در آمار و صف فعلی شمرده نمی‌شود؛ حذف نشده و در فایل پشتیبان می‌آید.')));
     el.append(h('div', { class: 'card' }, h('b', null, 'افزودن یا به‌روزرسانی روز'), h('p', { class: 'mut' }, 'فایل‌های .md (یا یک ZIP از آن‌ها) را انتخاب کن. شمارهٔ روز از نام فایل یا تیتر خوانده می‌شود. اگر روزی از قبل وجود داشته باشد، نسخهٔ جدید جایگزین می‌شود و پیشرفت و یادداشت‌هایت می‌ماند.'),
       h('button', { class: 'btn pri', onclick: () => file.click() }, 'انتخاب فایل'), file));
 
@@ -402,7 +403,7 @@
       await Promise.all([App.flush(), App.saveTopicState()]);
       const keys = (await App.idb.keys()).filter(k => String(k).startsWith('x:')); const extra = {};
       for (const k of keys) extra[k] = await App.idb.get(k);
-      const payload = window.ExamPure.backupPayload({ state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra, contentVersion: 'ek-v22-exhaustive-audit-fix' });
+      const payload = window.ExamPure.backupPayload({ state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra, contentVersion: 'ek-v23-fresh-restart-review-archive' });
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       download('ekhtebar-backup-' + App.today() + '.json', blob);
       // زمان پشتیبان فقط پس از ساخته شدن فایل و شروع دانلود ثبت می‌شود، نه پیش از آن.
