@@ -130,7 +130,7 @@ test('storage failure is not reported as success and retry does not duplicate ar
 test('review archive is included in backup and restore; legacy backup remains compatible', () => {
   const S = { rev: nineDue(), archive: { v: 1, att: {}, rev: {}, wr: {}, topics: {}, reviewQueues: [] }, act: {} };
   assert.equal(History.archiveReviewQueue(S, { reason: 'fresh-restart', start: '2026-12-18', exam: '2027-05-10', today: '2026-12-17', archivedAt: 123 }), 9);
-  const payload = Exam.backupPayload({ state: S, topicState: null, studyPlan: null, extra: {}, contentVersion: 'ek-v24-learning-methods-p0-p1' }, 456);
+  const payload = Exam.backupPayload({ state: S, topicState: null, studyPlan: null, extra: {}, contentVersion: 'ek-v25-full-178-legal-audit' }, 456);
   const restored = Exam.restoreBackupData(JSON.parse(JSON.stringify(payload)));
   assert.deepEqual(restored.state.rev, {});
   assert.equal(restored.state.archive.reviewQueues.length, 1);

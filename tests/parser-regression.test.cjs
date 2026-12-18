@@ -12,7 +12,7 @@ function hash(s) {
   return (h >>> 0).toString(36);
 }
 
-test('parseDay regression: days 1-110 retain every old field except day 63 written extraction', () => {
+test('parseDay regression: days 1-110 match the full-178-day legal-audit baseline fixture', () => {
   const baseline = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/parser-regression-1-110.json'), 'utf8'));
   const window = { __EK: { md: {} } };
   const dir = path.join(__dirname, '../src/content');
@@ -24,17 +24,8 @@ test('parseDay regression: days 1-110 retain every old field except day 63 writt
     const md = window.__EK.md[String(old.day).padStart(3, '0')];
     const parsed = Parser.parseDay(md, old.day);
     assert.equal(hash(JSON.stringify(parsed.tests)), old.testHash, 'test IDs/data changed on day ' + old.day);
-    if (old.day === 63) {
-      assert.equal(old.counts.written, 1);
-      assert.equal(parsed.counts.written, 6);
-      assert.equal(parsed.counts.tests, old.counts.tests);
-      assert.equal(parsed.counts.keyed, old.counts.keyed);
-      assert.equal(parsed.counts.cards, old.counts.cards);
-      assert.equal(parsed.counts.golds, old.counts.golds);
-      assert.deepEqual(parsed.issues, []);
-    } else {
-      assert.equal(hash(JSON.stringify(parsed)), old.fullHash, 'parseDay output changed on day ' + old.day);
-    }
+    assert.deepEqual(parsed.counts, old.counts, 'counts changed on day ' + old.day);
+    assert.equal(hash(JSON.stringify(parsed)), old.fullHash, 'parseDay output changed on day ' + old.day);
   }
 });
 
