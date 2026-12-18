@@ -23,10 +23,15 @@
     while (App.S.archive.rev[archiveKey]) archiveKey = key + ':archived:' + Date.now() + ':' + (n++);
     App.S.archive.rev[archiveKey] = it; delete App.S.rev[key]; App.save();
   };
-  App.addDayCards = function (day, parsed, now) {
+  App.addDayCards = function (day, parsed, now, all) {
     let n = 0; const due = now ? App.today() : App.addDays(App.today(), 1);
-    parsed.cards.forEach(c => { if (App.addReview('c:' + c.stableId, { t: 'c', day, ref: c.stableId, legacyRef: c.legacyIndex }, due)) n++; });
-    (parsed.goldItems || []).forEach(g => { if (App.addReview('n:' + g.stableId, { t: 'n', day, ref: g.stableId, legacyRef: g.legacyIndex }, due)) n++; });
+    const selected = all || !window.LearningPure
+      ? (parsed.cards || []).map(c => ({ key: 'c:' + c.stableId, item: c, t: 'c' }))
+          .concat((parsed.goldItems || []).map(g => ({ key: 'n:' + g.stableId, item: g, t: 'n' })))
+      : window.LearningPure.selectAutoCards(parsed, App.S.rev, 5);
+    selected.forEach(x => {
+      if (App.addReview(x.key, { t: x.t, day, ref: x.item.stableId, legacyRef: x.item.legacyIndex }, due)) n++;
+    });
     if (n) App.save();
     return n;
   };
@@ -40,6 +45,7 @@
       if (it.step < 0) it.step = 0;
       it.due = App.addDays(t, STEPS[it.step]);
     }
+    if (App.recordReviewOutcome) App.recordReviewOutcome(key, it, g);
     App.bump('v'); App.save();
   }
   App.rateReview = rate;
@@ -54,9 +60,19 @@
   App.dueList = function () {
     if (App.S.holiday) return [];
     const t = App.today();
-    return Object.keys(App.S.rev).filter(k => App.S.rev[k].due <= t).sort((a, b) => App.S.rev[a].due.localeCompare(App.S.rev[b].due));
+    const keys = Object.keys(App.S.rev).filter(k => App.S.rev[k].due <= t);
+    return window.LearningPure ? window.LearningPure.sortReviewKeys(App.S.rev, keys, t)
+      : keys.sort((a, b) => App.S.rev[a].due.localeCompare(App.S.rev[b].due));
   };
-  App.dueCount = function () { return Math.min(App.dueList().length, Math.max(0, App.S.settings.cap - reviewedToday())); };
+  App.selectedDueList = function () {
+    const due = App.dueList();
+    if (!window.LearningPure) return due.slice(0, Math.max(0, App.S.settings.cap - reviewedToday()));
+    const minutes = App.S.settings.reviewMinutes == null ? 20 : App.S.settings.reviewMinutes;
+    return window.LearningPure.selectDueReviews(App.S.rev, due, {
+      today: App.today(), minutes, maxItems: App.S.settings.cap, spentMinutes: reviewedToday(),
+    });
+  };
+  App.dueCount = function () { return App.selectedDueList().length; };
   App.setHoliday = function (on) {
     if (on && !App.S.holiday) { App.S.holiday = { start: App.today() }; }
     else if (!on && App.S.holiday) {
@@ -68,9 +84,8 @@
   };
 
   App.view.review = async function (el) {
-    const all = Object.keys(App.S.rev).length; const due = App.dueList(); const cap = App.S.settings.cap;
-    const avail = Math.max(0, cap - reviewedToday());
-    const n = Math.min(due.length, avail);
+    const all = Object.keys(App.S.rev).length; const due = App.dueList(); const selected = App.selectedDueList(); const cap = App.S.settings.cap;
+    const n = selected.length;
     el.append(h('h1', { class: 'ph' }, 'مرور'));
     const hol = App.S.holiday;
     el.append(h('div', { class: 'card big' },
@@ -78,15 +93,15 @@
         h('button', { class: 'btn pri', onclick: () => { App.setHoliday(false); App.route(true); } }, 'پایان تعطیلی'))
         : h('div', null,
           h('div', { class: 'stat' }, h('b', null, fa(n)), h('span', null, 'مورد برای امروز')),
-          h('p', { class: 'mut' }, 'سقف روزانه ' + fa(cap) + ' · امروز مرور شده ' + fa(reviewedToday()) + ' · موعدگذشتهٔ کل ' + fa(due.length) + ' · کل صف ' + fa(all)),
-          n ? h('button', { class: 'btn pri lg', onclick: () => runReview(el, due.slice(0, n)) }, 'شروع مرور') : h('p', null, all ? 'برای امروز کاری نمانده است.' : 'صف مرور خالی است. با علامت‌گذاری «خوانده شد» یا پاسخ غلط به تست‌ها، موارد خودکار اضافه می‌شوند.'),
+          h('p', { class: 'mut' }, 'سقف زمانی امروز ' + fa(App.S.settings.reviewMinutes == null ? 20 : App.S.settings.reviewMinutes) + ' دقیقه و حداکثر ' + fa(cap) + ' مورد · خطا و بازگشت سررسیدشده اول‌اند · امروز مرور شده ' + fa(reviewedToday()) + ' · موعدگذشتهٔ کل ' + fa(due.length) + ' · کل صف ' + fa(all)),
+          n ? h('button', { class: 'btn pri lg', onclick: () => runReview(el, selected) }, 'شروع مرور') : h('p', null, all ? 'برای امروز کاری نمانده است.' : 'صف مرور خالی است. با علامت‌گذاری «خوانده شد» یا پاسخ غلط به تست‌ها، موارد خودکار اضافه می‌شوند.'),
           h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: () => { App.setHoliday(true); App.route(true); } }, 'حالت تعطیلی')))));
     // پیش‌بینی ۷ روز آینده
     const fc = []; for (let i = 0; i < 7; i++) { const d = App.addDays(App.today(), i); fc.push(Object.values(App.S.rev).filter(x => i === 0 ? x.due <= d : x.due === d).length); }
     const mx = Math.max(1, ...fc);
     el.append(h('div', { class: 'card' }, h('b', null, 'بار مرور هفتهٔ آینده'),
       h('div', { class: 'bars' }, fc.map((v, i) => h('div', { class: 'bar' }, h('i', { style: 'height:' + Math.round(v / mx * 70) + 'px' }), h('span', null, fa(v)), h('small', null, i === 0 ? 'امروز' : i === 1 ? 'فردا' : fa(i)))))));
-    const types = { c: 'فلش‌کارت', n: 'نکتهٔ طلایی', q: 'تست اشتباه', s: 'بخش علامت‌خورده', w: 'نوشتن' };
+    const types = { c: 'فلش‌کارت', n: 'نکتهٔ طلایی', q: 'تست اشتباه/مردد', s: 'بخش علامت‌خورده', w: 'نوشتن' };
     const cnt = {}; Object.values(App.S.rev).forEach(x => cnt[x.t] = (cnt[x.t] || 0) + 1);
     if (all) el.append(h('p', { class: 'mut' }, 'ترکیب صف: ' + Object.keys(cnt).map(k => types[k] + ' ' + fa(cnt[k])).join(' · ')));
   };
@@ -163,21 +178,32 @@
     if (/^[\d\s و،\-–]+$/.test(e)) (e.match(/\d{1,4}/g) || []).forEach(x => set.add(x));
     return Array.from(set).slice(0, 4);
   }
-  function recordAttempt(day, t, chosen, hes, fromReview, topicId) {
+  function recordAttempt(day, t, chosen, confidence, fromReview, topicId) {
+    const conf = window.LearningPure ? window.LearningPure.normalizeConfidence(confidence) : (confidence ? 'hesitant' : 'confident');
+    const hes = conf !== 'confident';
     const A = App.S.att[day] || (App.S.att[day] = {});
     const ok = chosen === t.ans; let r = A[t.stableId];
     if (r && r.keyAns != null && r.keyAns !== t.ans) {
       // کلید عوض شده: سابقهٔ کلید قبلی بایگانیِ داخل رکورد و شمارش از نو شروع می‌شود.
       r.epochs = (r.epochs || []).concat([{ keyAns: r.keyAns, f: r.f, n: r.n, w: r.w, s: r.s, archivedAt: Date.now() }]);
-      r.f = { c: ok ? 1 : 0, ts: Date.now(), h: hes ? 1 : 0 }; r.n = 0; r.w = 0; r.s = 0; r.refs = refsOf(t);
+      r.f = { c: ok ? 1 : 0, ts: Date.now(), h: hes ? 1 : 0, conf }; r.n = 0; r.w = 0; r.s = 0; r.u = 0; r.us = 0; r.refs = refsOf(t);
     }
-    if (!r) r = A[t.stableId] = { f: { c: ok ? 1 : 0, ts: Date.now(), h: hes ? 1 : 0 }, n: 0, w: 0, s: 0, refs: refsOf(t), legacyId: t.id };
+    if (!r) r = A[t.stableId] = { f: { c: ok ? 1 : 0, ts: Date.now(), h: hes ? 1 : 0, conf }, n: 0, w: 0, s: 0, u: 0, us: 0, refs: refsOf(t), legacyId: t.id };
     r.keyAns = t.ans; r.legacyId = t.id;
     r.n++; if (ok) r.s++; else { r.w++; r.s = 0; }
+    r.lastConf = conf; r.lastTs = Date.now();
+    if (ok && hes) { r.u = (r.u || 0) + 1; r.us = 0; }
+    else if (ok && !hes) r.us = (r.us || 0) + 1;
+    else r.us = 0;
     if (!fromReview) App.bump('q');
     const key = 'q:' + t.stableId;
     if (!ok) { const it = App.S.rev[key]; if (it) { it.step = -1; it.relearn = true; it.due = App.addDays(App.today(), 1); it.lapses = (it.lapses || 0) + 1; } else App.addReview(key, { t: 'q', day, ref: t.stableId, legacyRef: t.id }); }
-    else if (hes) App.addReview(key, { t: 'q', day, ref: t.stableId, legacyRef: t.id, step: 0 }, App.addDays(App.today(), 3));
+    else if (hes) {
+      const due = App.addDays(App.today(), conf === 'guess' ? 1 : 3);
+      if (!App.addReview(key, { t: 'q', day, ref: t.stableId, legacyRef: t.id, step: 0, confidence: conf }, due) && App.S.rev[key]) {
+        App.S.rev[key].due = due; App.S.rev[key].confidence = conf;
+      }
+    }
     if (topicId) {
       const ts = App.topicState || (App.topicState = { schemaVersion: 1, topics: {} });
       const tp = ts.topics[topicId] || (ts.topics[topicId] = { attempts: 0, correct: 0 });
@@ -202,22 +228,42 @@
 
   /* ================= آزمون یک روز ================= */
   App.view.quizDay = async function (el, params) {
-    const day = +params[0]; const qs = await questionsOf(day); const m = App.metaOf(day) || {};
+    const day = +params[0]; const allQs = await questionsOf(day); const m = App.metaOf(day) || {};
+    const query = new URLSearchParams(params.q || '');
+    const split = window.LearningPure ? window.LearningPure.splitCoreReserve(allQs, day, 'test') : { core: allQs, reserve: [] };
+    let scope = ['core', 'reserve', 'all'].includes(query.get('scope')) ? query.get('scope') : 'core';
     el.append(h('h1', { class: 'ph' }, 'آزمون روز ' + fa(day)), h('p', { class: 'mut' }, m.title || ''));
-    if (!qs.length) { el.append(h('div', { class: 'empty' }, 'برای این روز تستی شناسایی نشد.', h('a', { href: '#/day/' + day }, ' بازگشت به درس'))); return; }
+    if (!allQs.length) { el.append(h('div', { class: 'empty' }, 'برای این روز تستی شناسایی نشد.', h('a', { href: '#/day/' + day }, ' بازگشت به درس'))); return; }
     const a = accOf(day);
-    configPanel(el, { qs, title: 'روز ' + fa(day), minutes: Math.max(5, Math.round(qs.length * 1.25)), info: a ? 'دفعهٔ اول: ' + fa(a.ok) + ' درست از ' + fa(a.n) + ' · ' + fa(a.pct) + '٪' : 'هنوز به این آزمون پاسخ نداده‌ای.' });
+    const scopeBox = h('div', { class: 'seg' });
+    const body = h('div');
+    function drawScope() {
+      scopeBox.innerHTML = ''; body.innerHTML = '';
+      [['core', 'هستهٔ چرخهٔ اول · ' + fa(split.core.length)], ['reserve', 'ذخیرهٔ چرخهٔ دوم · ' + fa(split.reserve.length)], ['all', 'همه · ' + fa(allQs.length)]].forEach(([id, label]) => {
+        scopeBox.append(h('button', { class: 'segb' + (scope === id ? ' on' : ''), type: 'button', onclick: () => {
+          if (id !== 'core' && scope === 'core' && !confirm('ذخیره برای سنجش واقعی چرخهٔ دوم نگه داشته شده است. آگاهانه مصرفش می‌کنی؟')) return;
+          if (id !== 'core' && App.learningState) { App.learningState().reserveOverrides['day:' + day + ':' + id] = Date.now(); App.save(); }
+          scope = id; drawScope();
+        } }, label));
+      });
+      const qs = scope === 'core' ? split.core : scope === 'reserve' ? split.reserve : allQs;
+      if (!qs.length) body.append(h('div', { class: 'empty' }, 'در این بخش تستی نیست.'));
+      else configPanel(body, { qs, title: 'روز ' + fa(day) + (scope === 'core' ? ' · هسته' : scope === 'reserve' ? ' · ذخیره' : ''), minutes: Math.max(5, Math.round(qs.length * 1.25)), info: a ? 'دفعهٔ اول: ' + fa(a.ok) + ' درست از ' + fa(a.n) + ' · ' + fa(a.pct) + '٪' : 'هنوز به این آزمون پاسخ نداده‌ای.' });
+    }
+    el.append(h('div', { class: 'card' }, h('b', null, 'هسته و ذخیره'), h('p', { class: 'mut' }, 'در چرخهٔ اول فقط هسته را مصرف کن تا ذخیره برای سنجش بدون آشنایی در چرخهٔ دوم بماند.'), scopeBox), body);
+    drawScope();
   };
   function configPanel(el, cfg) {
-    let mode = 'practice'; let min = cfg.minutes; let shuffle = false;
+    let mode = 'practice'; let min = cfg.minutes; let shuffle = false; let produceFirst = !!(App.S.settings && App.S.settings.produceFirst);
     const mBox = h('div', { class: 'seg' });
     const mk = (id, lab) => h('button', { class: 'segb' + (mode === id ? ' on' : ''), onclick: ev => { mode = id; $$('.segb', mBox).forEach(b => b.classList.remove('on')); ev.currentTarget.classList.add('on'); timeRow.style.display = id === 'exam' ? '' : 'none'; } }, lab);
     mBox.append(mk('practice', 'تمرین با پاسخ فوری'), mk('exam', 'آزمون زمان‌دار'));
     const mi = h('input', { type: 'number', min: 1, max: 180, value: min, oninput: () => { min = +mi.value || 1; } });
     const timeRow = h('label', { class: 'fld', style: 'display:none' }, 'مدت (دقیقه)', mi);
     const sh = h('label', { class: 'chk' }, h('input', { type: 'checkbox', onchange: ev => { shuffle = ev.target.checked; } }), ' ترتیب سؤال‌ها تصادفی');
-    el.append(h('div', { class: 'card' }, h('p', null, h('b', null, fa(cfg.qs.length) + ' سؤال'), ' · ', cfg.info || ''), mBox, timeRow, sh,
-      h('button', { class: 'btn pri lg', onclick: () => { let q = cfg.qs.slice(); if (shuffle) q.sort(() => Math.random() - 0.5); el.innerHTML = ''; runQuiz(el, q, { mode, minutes: min, title: cfg.title }); } }, 'شروع')));
+    const pf = h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: produceFirst ? true : null, onchange: ev => { produceFirst = ev.target.checked; } }), ' اول پاسخ خودم را تولید کنم، بعد گزینه‌ها را ببینم');
+    el.append(h('div', { class: 'card' }, h('p', null, h('b', null, fa(cfg.qs.length) + ' سؤال'), ' · ', cfg.info || ''), mBox, timeRow, sh, pf,
+      h('button', { class: 'btn pri lg', onclick: () => { let q = cfg.qs.slice(); if (shuffle) q.sort(() => Math.random() - 0.5); el.innerHTML = ''; runQuiz(el, q, { mode, minutes: min, title: cfg.title, produceFirst, unlabeled: cfg.unlabeled }); } }, 'شروع')));
   }
 
   /* ================= آزمون ترکیبی ================= */
@@ -242,6 +288,31 @@
     const mode = h('select', null, h('option', { value: 'practice' }, 'تمرین با پاسخ فوری'), h('option', { value: 'exam' }, 'آزمون زمان‌دار'));
     const mins = h('input', { type: 'number', min: 1, max: 240, value: 40 });
     cnt.oninput = () => { mins.value = Math.max(5, Math.round((+cnt.value || 0) * 1.25)); };
+    el.append(h('div', { class: 'card learning-mixed' }, h('b', null, 'مسئلهٔ مخلوط بدون برچسب'),
+      h('p', { class: 'mut' }, 'درس و مبحث تا پس از پاسخ پنهان است؛ هدف انتخاب قاعده میان نهادهای مشابه است، نه اجرای قاعده‌ای که از قبل معلوم است. در چرخه‌های دوم و سوم وزن اصلی تمرین تستی همین باشد.'),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn pri', type: 'button', onclick: async () => {
+          const pool = [];
+          for (const d of days) pool.push(...await questionsOf(d));
+          const byCourse = {};
+          pool.forEach(q => { const c = App.courseOf(q.day); (byCourse[c] = byCourse[c] || []).push(q); });
+          Object.values(byCourse).forEach(list => list.sort((a, b) => {
+            const ra = App.S.att[a.day] && App.S.att[a.day][a.stableId], rb = App.S.att[b.day] && App.S.att[b.day][b.stableId];
+            const sa = ra ? (ra.w || 0) + (ra.u || 0) : 0.5, sb = rb ? (rb.w || 0) + (rb.u || 0) : 0.5;
+            return sb - sa || Math.random() - 0.5;
+          }));
+          const qs = []; let round = 0;
+          while (qs.length < 12 && Object.values(byCourse).some(list => list[round])) {
+            Object.values(byCourse).forEach(list => { if (list[round] && qs.length < 12) qs.push(list[round]); });
+            round++;
+          }
+          qs.sort(() => Math.random() - 0.5);
+          if (!qs.length) { App.toast('سؤالی پیدا نشد'); return; }
+          if (App.learningState) { App.learningState().mixed.push({ ts: Date.now(), count: qs.length }); App.save(); }
+          el.innerHTML = ''; runQuiz(el, qs, { mode: 'practice', title: 'مسئلهٔ مخلوط بدون برچسب', unlabeled: true, produceFirst: true });
+        } }, 'شروع ۱۲ مسئلهٔ مخلوط'),
+        h('a', { class: 'btn', href: '#/write?mixed=1' }, 'مسئلهٔ نوشتنی مخلوط'))));
+    if (query.get('mixed') === '1') setTimeout(() => { const b = el.querySelector('.learning-mixed .btn.pri'); if (b) b.scrollIntoView({ block: 'center' }); }, 50);
     el.append(h('div', { class: 'card' },
       h('label', { class: 'fld' }, 'درس', cSel),
       h('div', { class: 'two' }, h('label', { class: 'fld' }, 'از روز', from), h('label', { class: 'fld' }, 'تا روز', to)),
@@ -255,7 +326,7 @@
         const lo = h('div', { class: 'loading' }, 'در حال آماده‌سازی…'); el.append(lo);
         let qs = []; for (const d of ds) qs = qs.concat(await questionsOf(d));
         if (src.value === 'new') qs = qs.filter(q => !(App.S.att[q.day] && App.S.att[q.day][q.stableId]));
-        if (src.value === 'wrong') qs = qs.filter(q => { const r = App.S.att[q.day] && App.S.att[q.day][q.stableId]; return r && r.w > 0 && r.s < 2; });
+        if (src.value === 'wrong') qs = qs.filter(q => { const r = App.S.att[q.day] && App.S.att[q.day][q.stableId]; return r && ((r.w > 0 && r.s < 2) || (r.u > 0 && (r.us || 0) < 2)); });
         qs.sort(() => Math.random() - 0.5); qs = qs.slice(0, Math.max(1, +cnt.value || 30));
         if (!qs.length) { lo.remove(); App.toast('سؤالی با این شرایط پیدا نشد'); return; }
         el.innerHTML = ''; runQuiz(el, qs, { mode: mode.value, minutes: +mins.value || 30, title: cSel.value ? 'آزمون درس · ' + App.course(cSel.value).name : 'آزمون ترکیبی' });
@@ -283,7 +354,7 @@
   };
   function wrongList() {
     const out = [];
-    Object.keys(App.S.att).forEach(d => { const A = App.S.att[d]; Object.keys(A).forEach(id => { const r = A[id]; if (/^qv1-/.test(id) && r && r.w > 0 && r.s < 2) out.push({ day: +d, id, r }); }); });
+    Object.keys(App.S.att).forEach(d => { const A = App.S.att[d]; Object.keys(A).forEach(id => { const r = A[id]; if (/^qv1-/.test(id) && r && ((r.w > 0 && r.s < 2) || (r.u > 0 && (r.us || 0) < 2))) out.push({ day: +d, id, r }); }); });
     return out;
   }
   App.wrongList = wrongList;
@@ -291,7 +362,7 @@
   /* ================= اجرای آزمون ================= */
   function runQuiz(el, qs, cfg) {
     const exam = cfg.mode === 'exam';
-    let i = 0; const ans = new Array(qs.length).fill(0); const hes = new Array(qs.length).fill(false); const locked = new Array(qs.length).fill(false);
+    let i = 0; const ans = new Array(qs.length).fill(0); const conf = new Array(qs.length).fill('confident'); const produced = new Array(qs.length).fill(''); const revealed = new Array(qs.length).fill(!cfg.produceFirst || exam); const locked = new Array(qs.length).fill(false);
     let left = (cfg.minutes || 30) * 60; let tm = null; let finished = false;
     const timer = h('span', { class: 'timer' });
     const fmt = s => fa(String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'));
@@ -305,9 +376,18 @@
       bar.firstChild.style.width = Math.round((i + 1) / qs.length * 100) + '%';
       const card = h('div', { class: 'card q' });
       const m = App.metaOf(q.day) || {};
-      card.append(h('div', { class: 'qn' }, 'سؤال ' + fa(i + 1) + ' از ' + fa(qs.length), h('span', { class: 'mut' }, ' · روز ' + fa(q.day))), h('div', { class: 'front' }, q.q));
-      const hesChk = h('label', { class: 'chk hes' }, h('input', { type: 'checkbox', checked: hes[i] ? true : null, disabled: locked[i] ? true : null, onchange: ev => { hes[i] = ev.target.checked; } }), ' مطمئن نیستم');
-      card.append(hesChk);
+      card.append(h('div', { class: 'qn' }, 'سؤال ' + fa(i + 1) + ' از ' + fa(qs.length), cfg.unlabeled && !locked[i] ? h('span', { class: 'mut' }, ' · بدون برچسب درس/مبحث') : h('span', { class: 'mut' }, ' · روز ' + fa(q.day))), h('div', { class: 'front' }, q.q));
+      const confBox = h('div', { class: 'seg confidence' });
+      [['confident', 'مطمئن'], ['hesitant', 'مردد'], ['guess', 'حدس']].forEach(([id, label]) => {
+        confBox.append(h('button', { class: 'segb' + (conf[i] === id ? ' on' : ''), type: 'button', disabled: locked[i] ? true : null, onclick: () => { conf[i] = id; draw(); } }, label));
+      });
+      card.append(h('p', { class: 'mut' }, 'پیش از پاسخ، اعتماد را مشخص کن؛ درستِ مردد یا حدسی هم وارد بازگشت می‌شود.'), confBox);
+      if (!revealed[i]) {
+        const ta = h('textarea', { rows: 3, placeholder: 'پاسخ خودت را پیش از دیدن گزینه‌ها بنویس یا با صدای بلند بگو…', oninput: () => { produced[i] = ta.value; } }, produced[i]);
+        card.append(ta, h('button', { class: 'btn pri', type: 'button', onclick: () => { revealed[i] = true; draw(); } }, 'پاسخم را تولید کردم؛ گزینه‌ها را نشان بده'));
+        const nav0 = h('div', { class: 'row sb' }, h('span'), h('span', { class: 'mut' }, 'اول تولید، بعد بازشناسی'));
+        area.append(card, nav0); return;
+      }
       const box = h('div', { class: 'opts' });
       q.opts.forEach((o, k) => {
         const b = h('button', { class: 'opt' + (ans[i] === k + 1 ? ' sel' : ''), onclick: () => choose(k + 1) }, h('b', null, LETTER[k]), h('span', null, o));
@@ -333,7 +413,7 @@
       ans[i] = k;
       if (!exam) {
         locked[i] = true;
-        recordAttempt(qs[i].day, qs[i], k, hes[i], false, cfg.topicId);
+        recordAttempt(qs[i].day, qs[i], k, conf[i], false, cfg.topicId);
         if (cfg.topicId && App.topicSavePromise) await App.topicSavePromise;
       }
       draw();
@@ -343,14 +423,15 @@
       if (ask && exam) { const un = ans.filter(a => !a).length; if (un && !confirm(fa(un) + ' سؤال بی‌پاسخ مانده. تمام شود؟')) return; }
       finished = true; clearInterval(tm); App.cleanup = null;
       if (exam) {
-        qs.forEach((q, k) => { if (ans[k]) recordAttempt(q.day, q, ans[k], hes[k], false, cfg.topicId); });
+        qs.forEach((q, k) => { if (ans[k]) recordAttempt(q.day, q, ans[k], conf[k], false, cfg.topicId); });
         if (cfg.topicId && App.topicSavePromise) await App.topicSavePromise;
       }
       const answered = ans.filter(Boolean).length; const ok = qs.filter((q, k) => ans[k] === q.ans).length;
       const wrong = qs.map((q, k) => ({ q, k })).filter(x => ans[x.k] !== x.q.ans);
+      const uncertainRight = qs.filter((q, k) => ans[k] === q.ans && conf[k] !== 'confident').length;
       el.innerHTML = '';
       el.append(h('h1', { class: 'ph' }, 'نتیجه'), h('div', { class: 'card big c' }, h('div', { class: 'stat' }, h('b', null, fa(ok) + ' / ' + fa(qs.length)), h('span', null, fa(qs.length ? Math.round(ok / qs.length * 100) : 0) + '٪ درست')),
-        h('p', { class: 'mut' }, 'پاسخ‌داده‌شده ' + fa(answered) + (exam ? ' · زمان مصرف‌شده ' + fmt((cfg.minutes || 30) * 60 - Math.max(0, left)) : ''))),
+        h('p', { class: 'mut' }, 'پاسخ‌داده‌شده ' + fa(answered) + (uncertainRight ? ' · ' + fa(uncertainRight) + ' درستِ مردد/حدسی هم به بازگشت رفت' : '') + (exam ? ' · زمان مصرف‌شده ' + fmt((cfg.minutes || 30) * 60 - Math.max(0, left)) : ''))),
         h('div', { class: 'row c' }, wrong.length ? h('button', { class: 'btn pri', onclick: () => { el.innerHTML = ''; runQuiz(el, wrong.map(x => x.q), { mode: 'practice', title: 'مرور اشتباه‌های همین آزمون', topicId: cfg.topicId }); } }, 'حل دوبارهٔ اشتباه‌ها · ' + fa(wrong.length)) : null, h('a', { class: 'btn', href: '#/tests' }, 'آزمون‌ها'), h('a', { class: 'btn', href: '#/' }, 'خانه')));
       if (wrong.length) {
         el.append(h('h2', { class: 'gh' }, 'اشتباه‌ها و بی‌پاسخ‌ها'));

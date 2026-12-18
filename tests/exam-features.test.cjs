@@ -177,8 +177,8 @@ test('article extraction takes statute lines and headings, not prose mentions or
 });
 
 /* ---------- دفتر خطا و صف مرور ---------- */
-test('error causes are the five directive causes and feed the existing review schema', () => {
-  assert.deepEqual(X.CAUSE_IDS, ['article-not-found', 'rule-unknown', 'wrong-application', 'time', 'presentation']);
+test('error causes include directive and learning causes and feed the existing review schema', () => {
+  assert.deepEqual(X.CAUSE_IDS, ['article-not-found', 'rule-unknown', 'wrong-application', 'time', 'presentation', 'cross-out', 'outside-box', 'uncertain-answer', 'illegible', 'qualifier-exception', 'similar-institution', 'deadline-authority', 'misread']);
   assert.equal(X.makeErrorEntry({ cause: 'bad-cause' }), null);
   const w = X.makeErrorEntry({ source: 'written', cause: 'time', course: 'cpp', day: 111, ref: '111:w0', title: 'اناطه', score: 8 }, 1000, 'e1');
   assert.deepEqual(X.reviewTarget(w), { key: 'w:111:w0', item: { t: 'w', day: 111, ref: '111:w0', legacyRef: null } });
@@ -314,7 +314,7 @@ test('exam UI is wired, locked during sessions, disclaimed, cached and printable
   // فایل تازه در صفحه و پیش‌حافظه، با نسخهٔ کش تازه
   assert.match(read('index.html'), /src\/exam\.js/);
   const sw = read('sw.js');
-  assert.match(sw, /const VER = 'ek-v23-fresh-restart-review-archive'/);
+  assert.match(sw, /const VER = 'ek-v24-learning-methods-p0-p1'/);
   assert.match(sw, /'src\/exam\.js'/);
   // دادهٔ تازه افزایشی است
   assert.match(read('src/core.js'), /exam: \{ v: 1, sessions: \[\]/);

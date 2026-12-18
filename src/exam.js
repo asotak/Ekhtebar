@@ -17,7 +17,15 @@
     { id: 'rule-unknown', label: 'قاعده را نمی‌دانستم' },
     { id: 'wrong-application', label: 'کاربرد اشتباه قاعده' },
     { id: 'time', label: 'کمبود وقت' },
-    { id: 'presentation', label: 'خط‌خوردگی، ارائه و خوانایی' },
+    { id: 'presentation', label: 'ارائه و خوانایی' },
+    { id: 'cross-out', label: 'خط‌خوردگی' },
+    { id: 'outside-box', label: 'بیرون کادر یا پشت برگه' },
+    { id: 'uncertain-answer', label: 'پاسخ نامعین یا دوپهلو' },
+    { id: 'illegible', label: 'ناخوانایی' },
+    { id: 'qualifier-exception', label: 'قید یا استثنا را ندیدم' },
+    { id: 'similar-institution', label: 'نهاد مشابه را انتخاب کردم' },
+    { id: 'deadline-authority', label: 'مهلت یا مرجع صالح' },
+    { id: 'misread', label: 'صورت مسئله را بد خواندم' },
   ];
   const CAUSE_IDS = CAUSES.map(c => c.id);
   const BACKUP_INTERVAL_DAYS = 7;
@@ -360,12 +368,15 @@
     const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
     // اعتبارسنجی ساختار؛ شکل خراب نباید بعداً در نما منفجر شود.
     const st = j.state;
-    for (const k of ['settings', 'read', 'study', 'att', 'rev', 'wr', 'marks', 'act', 'extra', 'courses', 'final', 'archive']) {
+    for (const k of ['settings', 'read', 'study', 'att', 'rev', 'wr', 'marks', 'act', 'extra', 'courses', 'final', 'archive', 'learning']) {
       if (st[k] != null && !isObj(st[k])) throw new Error('فایل پشتیبان معتبر نیست: ' + k);
     }
     if (st.archive != null) {
       for (const k of ['att', 'rev', 'wr', 'topics']) {
         if (st.archive[k] != null && !isObj(st.archive[k])) throw new Error('فایل پشتیبان معتبر نیست: archive.' + k);
+      }
+      if (st.archive.learning != null && !Array.isArray(st.archive.learning)) {
+        throw new Error('فایل پشتیبان معتبر نیست: archive.learning');
       }
       if (st.archive.reviewQueues != null && !Array.isArray(st.archive.reviewQueues)) {
         throw new Error('فایل پشتیبان معتبر نیست: archive.reviewQueues');
@@ -896,6 +907,12 @@
       App.realAnswerDisclaimer(),
       h('div', { class: 'card' }, h('div', { class: 'qn' }, kindLabel(it) + ' · روز ' + fa(it.day)),
         h('article', { class: 'md', html: App.mdToHtml(it.prompt) }), answerBlock(it),
+        h('div', { class: 'card oral-followups' }, h('b', null, 'پیگیری شفاهی؛ با صدای بلند جواب بده'),
+          h('ol', null, h('li', null, 'چرا؟ مبنا و قید تعیین‌کننده چیست؟'),
+            h('li', null, 'فقط یک واقعه را عوض کن؛ نتیجه چه می‌شود؟'),
+            h('li', null, 'استثنا چیست و بار اثبات آن با کیست؟'),
+            h('li', null, 'با نزدیک‌ترین نهاد مشابه چه تفاوتی دارد؟')),
+          h('p', { class: 'mut' }, 'ضبط صدا ذخیره نمی‌شود تا دادهٔ صوتی و حریم خصوصی وارد پشتیبان نشود.')),
         h('label', { class: 'fld' }, 'نمرهٔ خودت از ۲۰', score),
         h('label', { class: 'fld' }, 'علت اصلی خطا', cause),
         h('label', { class: 'fld' }, 'یادداشت', note),

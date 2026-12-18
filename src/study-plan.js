@@ -8,9 +8,9 @@
   /* ---------- منطق خالص ---------- */
   const UNITS = 178;
   const CYCLES = [
-    { n: 1, label: 'دور اول · عمیق', days: 60, per: 3, hint: 'روش ترکیبی: هر روز ۳ درس متفاوت. هر واحد را عمیق بخوان، بعد تست و یک پروندهٔ فرضی؛ آخر هر واحد ۷ نکتهٔ طلایی را بدون نگاه کردن بازگو کن.' },
-    { n: 2, label: 'دور دوم · تثبیت', days: 45, per: 4, hint: 'روش ترکیبی و بازیابی: هر روز ۴ درس متفاوت؛ اول تست و سؤال واقعی، بعد فقط جاهایی را بخوان که غلط زدی یا شک داشتی؛ علت هر غلط را یادداشت کن.' },
-    { n: 3, label: 'دور سوم · آزمون و مرور', days: 28, per: 7, hint: 'روش ترکیبی آزمونی: هر روز ۶ تا ۷ واحد از درس‌های مختلف؛ فقط نکته‌های طلایی، فلش‌کارت، غلط‌های قبلی و پاسخ نوشتاری زمان‌دار به سؤال‌های واقعی.' },
+    { n: 1, label: 'دور اول · عمیق', days: 60, per: 3, hint: 'جلسهٔ کامل: پیش‌بازیابی، طرحواره، مثال حل‌شده، مسئلهٔ تازه، ثبت خطا و بازیابی پایانی؛ فقط تست و پروندهٔ هسته.' },
+    { n: 2, label: 'دور دوم · تثبیت', days: 45, per: 4, hint: 'بازیابی و تمایز: اول مسئلهٔ مخلوط بدون برچسب و ذخیرهٔ دست‌نخورده، بعد فقط گره‌های خطا و تردید.' },
+    { n: 3, label: 'دور سوم · آزمون و مرور', days: 28, per: 7, hint: 'عملکرد انتخابی: واحد قوی نمونه‌برداری کوتاه، واحد ضعیف مسئله و شبیه‌سازی کامل؛ وزن اصلی با سؤال ادوار، کتبی، شفاهی و یافتن ماده.' },
   ];
   const TOTAL_DAYS = CYCLES.reduce((s, c) => s + c.days, 0); // 133
   const DEFAULTS = { v: 2, start: '2026-12-09', exam: '2027-05-10', done: {}, reviewDone: {}, mockDone: {}, archives: [], legacyMigrated: false };
@@ -136,9 +136,9 @@
   function cycleHint(cycle, info) {
     const r = cycleDailyRange(info, cycle);
     const per = r.min === r.max ? r.min : r.min + ' تا ' + r.max;
-    if (cycle === 1) return 'روش ترکیبی: هر روز ' + per + ' واحد از درس‌های متفاوت. هر واحد را عمیق بخوان، بعد تست و یک پروندهٔ فرضی؛ آخر هر واحد ۷ نکتهٔ طلایی را بدون نگاه کردن بازگو کن.';
-    if (cycle === 2) return 'روش ترکیبی و بازیابی: هر روز ' + per + ' واحد از درس‌های متفاوت؛ اول تست و سؤال واقعی، بعد فقط جاهایی را بخوان که غلط زدی یا شک داشتی؛ علت هر غلط را یادداشت کن.';
-    return 'روش ترکیبی آزمونی: هر روز ' + per + ' واحد از درس‌های مختلف؛ فقط نکته‌های طلایی، فلش‌کارت، غلط‌های قبلی و پاسخ نوشتاری زمان‌دار به سؤال‌های واقعی.';
+    if (cycle === 1) return 'هر روز ' + per + ' واحد از درس‌های متفاوت؛ جلسهٔ کامل با پیش‌بازیابی، طرحواره، مثال حل‌شده، مسئلهٔ تازه، ثبت خطا و بازیابی پایانی. فقط هستهٔ تست و پرونده مصرف شود.';
+    if (cycle === 2) return 'هر روز ' + per + ' واحد از درس‌های متفاوت؛ اول بازیابی و مسئلهٔ مخلوط بدون برچسب، بعد فقط جاهایی را بخوان که غلط زدی، مردد بودی یا حدس زدی.';
+    return 'هر روز ' + per + ' واحد، اما نابرابر: قوی‌ها نمونه‌برداری کوتاه، ضعیف‌ها و خطاهای تکراری مسئله و شبیه‌سازی کامل؛ وزن اصلی با سؤال ادوار، جلسهٔ کتبی، شفاهی پیگیرانه و یافتن ماده.';
   }
   // کلیدهای پایدار مرور/آزمون بر اساس جایگاه در برنامه‌اند، نه تاریخ؛ با تغییر تاریخ دوباره ظاهر نمی‌شوند.
   function reviewTasks(s, items) {
@@ -146,10 +146,11 @@
     items.forEach(it => { if (!byDate.has(it.date)) byDate.set(it.date, []); byDate.get(it.date).push(it); });
     const out = [];
     byDate.forEach((units, date) => {
-      [1, 3].forEach(back => {
+      [1, 3, 10, 21].forEach(back => {
         const key = 'rev:c' + units[0].cycle + ':d' + units[0].dayIndex + ':b' + back;
         const legacyKey = 'rev:' + addDays(date, back);
-        out.push({ back, date, dueDate: addDays(date, back), units, key, legacyKey,
+        const task = ({ 1: 'بازیابی ارکان و یک دام', 3: 'مسئلهٔ کوتاه و تست‌های خطادار/مردد', 10: 'مسئلهٔ بدون برچسب و تمایز نهاد مشابه', 21: 'بازیابی فشردهٔ مهلت/مرجع/استثنا و شفاهی کوتاه' })[back];
+        out.push({ back, date, dueDate: addDays(date, back), units, key, legacyKey, task,
           done: !!(s.reviewDone[key] || s.reviewDone[legacyKey]),
           mandatoryDone: units.filter(it => s.done[it.id]).length });
       });
@@ -328,9 +329,10 @@
     const isDone = !!st.state.done[it.id];
     const future = it.date > App.today();
     return h('div', { class: 'li big' },
-      h('a', { class: 'lt', href: '#/day/' + it.unit, style: 'text-decoration:none' },
+      h('a', { class: 'lt', href: '#/day/' + it.unit + '?cycle=' + it.cycle, style: 'text-decoration:none' },
         h('b', null, courseName(it.unit) + ' · روز ' + fa(it.unit)),
-        h('small', null, (unitTitle(it) ? unitTitle(it) + ' · ' : '') + 'دور ' + fa(it.cycle) + ' · ' + App.jal(it.date, true))),
+        h('small', null, (unitTitle(it) ? unitTitle(it) + ' · ' : '') + 'دور ' + fa(it.cycle) + ' · ' + App.jal(it.date, true) +
+          (it.cycle === 3 && App.unitStrength ? ' · ' + ({ strong: 'قوی: نمونه‌برداری کوتاه', weak: 'ضعیف: مسئله و شبیه‌سازی کامل', normal: 'معمولی: بازیابی و مسئلهٔ مخلوط' })[App.unitStrength(it.unit)] : ''))),
       future
         ? h('span', { class: 'badge' }, isDone ? '✓ جلوتر انجام شده' : 'پیش‌نمایش')
         : h('button', {
@@ -434,6 +436,25 @@
       groupedItems(st.nextItems, st, rerender).forEach(n => el.append(n));
     }
 
+    // روز حداقلی و بازگشت پس از وقفه: بدون تغییر تاریخ/تیک و بدون بدهی دوبرابری
+    const minPlan = window.LearningPure ? window.LearningPure.minimumPlan({ overdue: st.overdue, perDay: 1 }) : null;
+    if (minPlan) {
+      const L = App.learningState ? App.learningState() : null;
+      const minDone = L && L.minimumDays[today];
+      el.append(h('div', { class: 'card learning-minimum' },
+        h('div', { class: 'rowline' }, h('b', null, 'نسخهٔ حداقلی امروز · حدود ' + fa(minPlan.minutes) + ' دقیقه'),
+          h('span', { class: 'badge ' + (minDone ? 'ok' : '') }, minDone ? 'ثبت شده' : 'برای روز بیماری/کاری سنگین')),
+        h('p', { class: 'mut' }, minPlan.tasks.join('؛ ') + '. ' + minPlan.rule),
+        st.overdue.length ? h('p', { class: 'mut' }, 'پخش شفاف عقب‌مانده‌ها: ' + minPlan.spread.slice(0, 7).map(x => courseName(x.unit) + ' روز ' + fa(x.unit) + ' ← ' + (x.suggestedOffset ? fa(x.suggestedOffset) + ' روز بعد' : 'امروز')).join('، ') + (st.overdue.length > 7 ? ' و بقیه با همین ریتم' : '') + '. تاریخ و تیک برنامه خودکار عوض نمی‌شود.') : null,
+        h('div', { class: 'row' }, h('a', { class: 'btn sm', href: '#/review' }, 'بازگشت‌های امروز'),
+          h('a', { class: 'btn sm', href: '#/tests?mixed=1' }, 'یک مسئلهٔ کوتاه'),
+          h('button', { class: 'btn sm' + (minDone ? ' good' : ''), type: 'button', onclick: () => {
+            if (!L) return;
+            if (L.minimumDays[today]) delete L.minimumDays[today]; else L.minimumDays[today] = Date.now();
+            App.save(); rerender();
+          } }, minDone ? '✓ روز حداقلی انجام شد' : 'ثبت روز حداقلی'))));
+    }
+
     // عقب‌مانده‌ها
     if (st.overdue.length) {
       el.append(h('h2', { class: 'gh' }, 'عقب‌مانده‌ها · ' + fa(st.overdue.length) + ' واحد'));
@@ -446,12 +467,16 @@
     if (!st.reviews.length && !st.mocks.length) el.append(h('p', { class: 'mut' }, 'امروز مرور فاصله‌دار یا آزمون هفتگی نداری.'));
     st.reviews.forEach(r => {
       el.append(h('div', { class: 'card' },
-        h('div', { class: 'rowline' }, h('b', null, 'مرور واحدهای ' + fa(r.back) + ' روز پس از مطالعه' + (r.overdue ? ' · عقب‌افتاده' : '')),
+        h('div', { class: 'rowline' }, h('b', null, 'بازگشت ' + fa(r.back) + ' روزه · ' + r.task + (r.overdue ? ' · عقب‌افتاده' : '')),
           h('span', { class: 'mut' }, 'موعد: ' + App.jal(r.dueDate, true) + ' · واحدهای ' + App.jal(r.date, true))),
-        h('p', { class: 'mut' }, 'نکته‌های طلایی و فلش‌کارت این واحدها را مرور کن: ' + r.units.map(it => courseName(it.unit) + ' روز ' + fa(it.unit)).join('، ') + (r.mandatoryDone < r.units.length ? ' · توجه: تکلیف اجباری ' + fa(r.units.length - r.mandatoryDone) + ' واحد از این‌ها هنوز تیک نخورده است.' : '')),
+        h('p', { class: 'mut' }, 'بدون خواندن دوبارهٔ کل واحد انجامش بده: ' + r.units.map(it => courseName(it.unit) + ' روز ' + fa(it.unit)).join('، ') + (r.mandatoryDone < r.units.length ? ' · توجه: تکلیف اجباری ' + fa(r.units.length - r.mandatoryDone) + ' واحد از این‌ها هنوز تیک نخورده است.' : '')),
         h('div', { class: 'row' },
-          h('a', { class: 'btn sm', href: '#/review' }, 'صف مرور فلش‌کارت'),
-          ...r.units.map(it => h('a', { class: 'btn sm ghost', href: '#/day/' + it.unit }, courseName(it.unit) + ' · روز ' + fa(it.unit))),
+          h('a', { class: 'btn sm', href: '#/review' }, 'صف بازگشت'),
+          r.back === 10 ? h('a', { class: 'btn sm', href: '#/tests?mixed=1' }, 'مسئلهٔ مخلوط') : null,
+          r.back === 21 ? h('a', { class: 'btn sm', href: '#/exam/oral' }, 'شفاهی کوتاه') : null,
+          ...r.units.map(it => h('a', { class: 'btn sm ghost', href: '#/day/' + it.unit + '?cycle=' + it.cycle }, courseName(it.unit) + ' · روز ' + fa(it.unit))),
+          h('button', { class: 'btn sm good', type: 'button', onclick: async () => { cache.reviewDone[r.key] = Date.now(); if (App.recordReturnResult) App.recordReturnResult(r.units, r.back, 'pass'); await App.savePlan(); rerender(); } }, 'عبور کرد'),
+          h('button', { class: 'btn sm bad', type: 'button', onclick: async () => { cache.reviewDone[r.key] = Date.now(); if (App.recordReturnResult) App.recordReturnResult(r.units, r.back, 'retry'); await App.savePlan(); rerender(); } }, 'نیاز به بازگشت'),
           h('button', { class: 'btn sm' + (r.done ? ' good' : ''), type: 'button', onclick: async () => {
             if (cache.reviewDone[r.key] || cache.reviewDone[r.legacyKey]) { delete cache.reviewDone[r.key]; delete cache.reviewDone[r.legacyKey]; }
             else cache.reviewDone[r.key] = Date.now();
@@ -496,7 +521,7 @@
     el.append(h('div', { class: 'card' },
       h('label', { class: 'fld' }, 'تاریخ شروع (میلادی در ورودی) · ', startLab, startIn),
       h('label', { class: 'fld' }, 'تاریخ تقریبی آزمون (میلادی در ورودی) · ', examLab, examIn),
-      h('p', { class: 'mut' }, 'تاریخ آزمون شنیده‌هاست و رسمی نیست؛ هر وقت قطعی شد اینجا اصلاحش کن. «ذخیرهٔ تاریخ‌ها» فقط موعدها را جابه‌جا می‌کند و تیک‌ها و صف مرور را حفظ می‌کند. «شروع تازه» تیک‌های برنامه و کل صف فعال مرور را بایگانی می‌کند (حذف نمی‌شوند)، واحدهای روز شروع انجام‌نشده دیده می‌شوند و نشان مرور صفر می‌شود؛ خوانده‌شده‌ها، پاسخ تست‌ها، یادداشت‌ها، نوشتنی‌ها و پیشرفت مباحث می‌مانند.'),
+      h('p', { class: 'mut' }, 'تاریخ آزمون شنیده‌هاست و رسمی نیست؛ هر وقت قطعی شد اینجا اصلاحش کن. «ذخیرهٔ تاریخ‌ها» فقط موعدها را جابه‌جا می‌کند و تیک‌ها و صف مرور را حفظ می‌کند. «شروع تازه» تیک‌های برنامه، کل صف فعال مرور و وضعیت جلسه/بازگشت یادگیری را بایگانی می‌کند (حذف نمی‌شوند)، واحدهای روز شروع انجام‌نشده دیده می‌شوند و نشان مرور صفر می‌شود؛ خوانده‌شده‌ها، پاسخ تست‌ها، یادداشت‌ها، نوشتنی‌ها و پیشرفت مباحث می‌مانند.'),
       h('div', { class: 'row' },
         h('button', { class: 'btn pri', type: 'button', onclick: async () => {
           if (!validateDates(startIn.value, examIn.value)) { App.toast('تاریخ‌ها معتبر نیستند؛ آزمون باید بعد از شروع باشد'); return; }
@@ -505,7 +530,7 @@
         } }, 'ذخیرهٔ تاریخ‌ها (حفظ تیک‌ها)'),
         h('button', { class: 'btn bad', type: 'button', onclick: async () => {
           if (!validateDates(startIn.value, examIn.value)) { App.toast('تاریخ‌ها معتبر نیستند؛ آزمون باید بعد از شروع باشد'); return; }
-          if (!confirm('شروع تازه از ' + App.jal(startIn.value, true) + '؟ تیک‌های فعلی برنامه و کل صف فعال مرور بایگانی می‌شوند، واحدهای شروع انجام‌نشده خواهند بود و نشان مرور صفر می‌شود. خوانده‌شده‌ها، پاسخ تست‌ها، یادداشت‌ها، نوشتنی‌ها و پیشرفت مباحث دست نمی‌خورد.')) return;
+          if (!confirm('شروع تازه از ' + App.jal(startIn.value, true) + '؟ تیک‌های فعلی برنامه، کل صف فعال مرور و وضعیت جلسه/بازگشت یادگیری بایگانی می‌شوند، واحدهای شروع انجام‌نشده خواهند بود و نشان مرور صفر می‌شود. خوانده‌شده‌ها، پاسخ تست‌ها، یادداشت‌ها، نوشتنی‌ها و پیشرفت مباحث دست نمی‌خورد.')) return;
           if (!await App.freshRestartPlan(startIn.value, examIn.value)) { App.toast('ذخیره‌سازی شروع تازه کامل نشد؛ پشتیبان بگیر و دوباره تلاش کن', 5000); return; }
           App.toast('شروع تازه ثبت شد'); rerender();
         } }, 'شروع تازه از تاریخ شروع'))));

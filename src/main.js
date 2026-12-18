@@ -164,7 +164,7 @@
     let n = 0, ok = 0; Object.values(S.att).forEach(A => Object.values(A).forEach(r => { n++; if (r.f.c) ok++; }));
     const left = App.diffDays(App.today(), S.settings.goal);
     el.append(h('div', { class: 'tiles' },
-      h('a', { class: 'tile' + (due ? ' hot' : ''), href: '#/review' }, h('b', null, fa(due)), h('span', null, 'مرور امروز')),
+      h('a', { class: 'tile' + (due ? ' hot' : ''), href: '#/review' }, h('b', null, fa(due)), h('span', null, 'بازگشت امروز')),
       h('a', { class: 'tile', href: '#/lib' }, h('b', null, fa(readN) + '/' + fa(days.length)), h('span', null, 'روز خوانده‌شده')),
       h('a', { class: 'tile', href: '#/stats' }, h('b', null, n ? fa(Math.round(ok / n * 100)) + '٪' : '—'), h('span', null, 'درستی تست‌ها، بار اول')),
       h('a', { class: 'tile', href: '#/settings' }, h('b', null, left >= 0 ? fa(left) : '—'), h('span', null, left >= 0 ? 'روز تا آزمون تقریبی' : 'آزمون گذشته'))));
@@ -348,12 +348,16 @@
     const gl = h('span', { class: 'mut' }, App.jal(st.goal, true));
     const cap = h('input', { type: 'number', min: 5, max: 300, value: st.cap, onchange: () => { st.cap = Math.max(5, +cap.value || 40); App.save(); } });
     const ac = h('input', { type: 'checkbox', checked: st.autoCards ? true : null, onchange: () => { st.autoCards = ac.checked; App.save(); } });
+    const reviewMinutes = h('input', { type: 'number', min: 5, max: 120, value: st.reviewMinutes == null ? 20 : st.reviewMinutes, onchange: () => { st.reviewMinutes = Math.max(5, Math.min(120, +reviewMinutes.value || 20)); App.save(); } });
+    const produceFirst = h('input', { type: 'checkbox', checked: st.produceFirst ? true : null, onchange: () => { st.produceFirst = produceFirst.checked; App.save(); } });
     el.append(h('div', { class: 'card' },
       h('label', { class: 'fld' }, 'ظاهر', seg),
       h('label', { class: 'fld' }, 'اندازهٔ متن درس', fs),
       h('label', { class: 'fld' }, 'تاریخ تقریبی آزمون اختبار (میلادی در ورودی؛ با برنامه سه‌دوره‌ای یکی است)', goal, gl),
-      h('label', { class: 'fld' }, 'سقف مرور روزانه', cap),
-      h('label', { class: 'chk' }, ac, ' با «خوانده شد» زدن یک روز، فلش‌کارت‌ها و نکات طلایی آن روز خودکار به صف مرور بروند'),
+      h('label', { class: 'fld' }, 'حداکثر مورد بازگشت روزانه', cap),
+      h('label', { class: 'fld' }, 'سقف زمانی بازگشت روزانه (دقیقه)', reviewMinutes),
+      h('label', { class: 'chk' }, produceFirst, ' در تمرین تستی اول پاسخم را تولید کنم، بعد گزینه‌ها را ببینم'),
+      h('label', { class: 'chk' }, ac, ' با «خوانده شد» زدن یک روز، حداکثر ۵ فلش‌کارت/نکتهٔ منتخب خودکار به صف بازگشت بروند'),
       h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { App.setHoliday(!S.holiday); App.toast(S.holiday ? 'حالت تعطیلی روشن شد' : 'حالت تعطیلی خاموش شد'); App.route(true); } }, S.holiday ? 'پایان حالت تعطیلی' : 'روشن کردن حالت تعطیلی'))));
 
     // افزودن روز
@@ -374,7 +378,8 @@
     const arch = App.S.archive || {};
     const archCount = Object.values(arch.att || {}).reduce((s, d) => s + Object.keys(d || {}).length, 0) +
       Object.keys(arch.rev || {}).length + Object.keys(arch.wr || {}).length +
-      (Array.isArray(arch.reviewQueues) ? arch.reviewQueues.reduce((s, q) => s + Object.keys((q && q.items) || {}).length, 0) : 0);
+      (Array.isArray(arch.reviewQueues) ? arch.reviewQueues.reduce((s, q) => s + Object.keys((q && q.items) || {}).length, 0) : 0) +
+      (Array.isArray(arch.learning) ? arch.learning.length : 0);
     if (archCount) el.append(h('div', { class: 'card' }, h('b', null, 'بایگانی سابقه'),
       h('p', { class: 'mut' }, fa(archCount) + ' سابقهٔ پاسخ/مرور/نوشتنی از نسخهٔ قبلی محتوا یا شروع تازه بایگانی شده و در آمار و صف فعلی شمرده نمی‌شود؛ حذف نشده و در فایل پشتیبان می‌آید.')));
     el.append(h('div', { class: 'card' }, h('b', null, 'افزودن یا به‌روزرسانی روز'), h('p', { class: 'mut' }, 'فایل‌های .md (یا یک ZIP از آن‌ها) را انتخاب کن. شمارهٔ روز از نام فایل یا تیتر خوانده می‌شود. اگر روزی از قبل وجود داشته باشد، نسخهٔ جدید جایگزین می‌شود و پیشرفت و یادداشت‌هایت می‌ماند.'),
@@ -388,7 +393,7 @@
     if (deferredInstall) el.append(h('div', { class: 'card' }, h('b', null, 'نصب روی صفحهٔ اصلی'), h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: async () => { deferredInstall.prompt(); deferredInstall = null; } }, 'نصب برنامه'))));
     else el.append(h('p', { class: 'mut' }, 'برای نصب: در Chrome گزینهٔ «افزودن به صفحهٔ اصلی» و در Safari گزینهٔ Share ← «Add to Home Screen».'));
 
-    el.append(h('div', { class: 'card' }, h('b', null, 'پاک‌کردن'), h('p', { class: 'mut' }, 'پاک‌کردن پیشرفت، یادداشت و مرور (روزهای واردشده باقی می‌ماند).'), h('button', { class: 'btn bad', onclick: async () => { if (confirm('همهٔ پیشرفت و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.') && confirm('مطمئنی؟ بهتر است اول پشتیبان بگیری.')) { const ex = App.S.extra; App.S = Object.assign({}, App.S, { read: {}, study: {}, att: {}, rev: {}, ann: [], wr: {}, marks: {}, act: {}, last: null, final: {}, holiday: null, exam: window.ExamPure.emptyExam() }); App.S.extra = ex; App.topicState = { schemaVersion: 1, topics: {} }; await Promise.all([App.flush(), App.saveTopicState(), App.clearPlan()]); location.hash = '#/'; location.reload(); } } }, 'پاک‌کردن پیشرفت')));
+    el.append(h('div', { class: 'card' }, h('b', null, 'پاک‌کردن'), h('p', { class: 'mut' }, 'پاک‌کردن پیشرفت، یادداشت و مرور (روزهای واردشده باقی می‌ماند).'), h('button', { class: 'btn bad', onclick: async () => { if (confirm('همهٔ پیشرفت و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.') && confirm('مطمئنی؟ بهتر است اول پشتیبان بگیری.')) { const ex = App.S.extra; App.S = Object.assign({}, App.S, { read: {}, study: {}, att: {}, rev: {}, ann: [], wr: {}, marks: {}, act: {}, last: null, final: {}, holiday: null, learning: { v: 1, sessions: {}, reviewLog: [], wellbeing: {}, minimumDays: {}, reserveOverrides: {}, mixed: [] }, exam: window.ExamPure.emptyExam() }); App.S.extra = ex; App.topicState = { schemaVersion: 1, topics: {} }; await Promise.all([App.flush(), App.saveTopicState(), App.clearPlan()]); location.hash = '#/'; location.reload(); } } }, 'پاک‌کردن پیشرفت')));
     const tot = App.idx.reduce((s, m) => s + ((m.counts && m.counts.tests) || 0), 0);
     el.append(h('p', { class: 'mut c' }, 'نسخهٔ ۱ · ' + fa(App.idx.length) + ' روز · ' + fa(tot) + ' تست'));
   }
@@ -403,7 +408,7 @@
       await Promise.all([App.flush(), App.saveTopicState()]);
       const keys = (await App.idb.keys()).filter(k => String(k).startsWith('x:')); const extra = {};
       for (const k of keys) extra[k] = await App.idb.get(k);
-      const payload = window.ExamPure.backupPayload({ state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra, contentVersion: 'ek-v23-fresh-restart-review-archive' });
+      const payload = window.ExamPure.backupPayload({ state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra, contentVersion: 'ek-v24-learning-methods-p0-p1' });
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       download('ekhtebar-backup-' + App.today() + '.json', blob);
       // زمان پشتیبان فقط پس از ساخته شدن فایل و شروع دانلود ثبت می‌شود، نه پیش از آن.

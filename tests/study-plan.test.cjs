@@ -109,7 +109,7 @@ test('plan UI is wired, optional study stays free, cache includes new file', () 
   assert.match(ui, /انجام شد/);
   assert.match(read('index.html'), /src\/study-plan\.js/);
   const sw = read('sw.js');
-  assert.match(sw, /const VER = 'ek-v23-fresh-restart-review-archive'/);
+  assert.match(sw, /const VER = 'ek-v24-learning-methods-p0-p1'/);
   assert.match(sw, /'src\/study-plan\.js'/);
 });
 
@@ -198,7 +198,7 @@ test('completed ticks survive the interleaved schedule (same item ids)', () => {
   assert.deepEqual(st.todayItems.filter(i => st.state.done[i.id]).map(i => i.unit), [1, 82]);
   const ui = read('src/study-plan.js');
   assert.match(ui, /هیچ روزی فقط یک درس نیست/);
-  assert.match(ui, /روش ترکیبی/);
+  assert.match(ui, /جلسهٔ کامل/);
 });
 
 test('date matrix: before start, start day, complete, buffer, exam day, after', () => {

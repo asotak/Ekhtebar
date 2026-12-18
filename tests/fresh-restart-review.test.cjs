@@ -130,7 +130,7 @@ test('storage failure is not reported as success and retry does not duplicate ar
 test('review archive is included in backup and restore; legacy backup remains compatible', () => {
   const S = { rev: nineDue(), archive: { v: 1, att: {}, rev: {}, wr: {}, topics: {}, reviewQueues: [] }, act: {} };
   assert.equal(History.archiveReviewQueue(S, { reason: 'fresh-restart', start: '2026-12-18', exam: '2027-05-10', today: '2026-12-17', archivedAt: 123 }), 9);
-  const payload = Exam.backupPayload({ state: S, topicState: null, studyPlan: null, extra: {}, contentVersion: 'ek-v23-fresh-restart-review-archive' }, 456);
+  const payload = Exam.backupPayload({ state: S, topicState: null, studyPlan: null, extra: {}, contentVersion: 'ek-v24-learning-methods-p0-p1' }, 456);
   const restored = Exam.restoreBackupData(JSON.parse(JSON.stringify(payload)));
   assert.deepEqual(restored.state.rev, {});
   assert.equal(restored.state.archive.reviewQueues.length, 1);
@@ -162,7 +162,7 @@ test('fresh-start date states: tomorrow has no planner review/mock due; past sta
 
 test('fresh restart copy states queue archive and preserved progress accurately', () => {
   const plan = fs.readFileSync(path.join(__dirname, '../src/study-plan.js'), 'utf8');
-  assert.match(plan, /کل صف فعال مرور بایگانی می‌شوند/);
+  assert.match(plan, /کل صف فعال مرور و وضعیت جلسه\/بازگشت یادگیری بایگانی می‌شوند/);
   assert.match(plan, /نشان مرور صفر می‌شود/);
   assert.match(plan, /خوانده‌شده‌ها، پاسخ تست‌ها، یادداشت‌ها، نوشتنی‌ها و پیشرفت مباحث دست نمی‌خورد/);
   assert.match(plan, /ذخیرهٔ تاریخ‌ها.*تیک‌ها و صف مرور را حفظ می‌کند/);

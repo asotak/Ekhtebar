@@ -138,7 +138,7 @@
       if (isRead()) { delete App.S.read[day]; }
       else {
         App.S.read[day] = Date.now(); App.bump('r');
-        if (App.S.settings.autoCards && App.addDayCards) { const n = App.addDayCards(day, parsed); if (n) App.toast(fa(n) + ' مورد به صف مرور اضافه شد'); }
+        if (App.S.settings.autoCards && App.addDayCards) { const n = App.addDayCards(day, parsed); if (n) App.toast(fa(n) + ' مورد منتخب به صف بازگشت اضافه شد؛ بقیه صف را منفجر نمی‌کند'); }
       }
       App.save(); upd();
     }
@@ -251,8 +251,8 @@
     const nt = parsed.counts.tests;
     const foot = h('div', { class: 'rfoot' },
       h('div', { class: 'row c' }, readBtn,
-        nt ? h('a', { class: 'btn', href: '#/quiz/day/' + day }, 'آزمون این روز · ' + fa(nt) + ' تست') : null,
-        parsed.written.length ? h('a', { class: 'btn', href: '#/write?day=' + day }, 'تمرین نوشتن · ' + fa(parsed.written.length)) : null),
+        nt ? h('a', { class: 'btn', href: '#/quiz/day/' + day + '?scope=core&cycle=' + (q.get('cycle') || 1) }, 'تست‌های هسته · ' + fa(window.LearningPure ? window.LearningPure.coreCount(day, nt, 'test') : nt) + ' از ' + fa(nt)) : null,
+        parsed.written.length ? h('a', { class: 'btn', href: '#/write?day=' + day + '&scope=core' }, 'پروندهٔ هسته · ۱ از ' + fa(parsed.written.length)) : null),
       h('div', { class: 'row sb' },
         prev ? h('a', { class: 'btn ghost', href: '#/day/' + prev }, '→ روز ' + fa(prev)) : h('span'),
         next ? h('a', { class: 'btn ghost', href: '#/day/' + next }, 'روز ' + fa(next) + ' ←') : h('span')));
@@ -261,7 +261,7 @@
       const it = (txt, fn) => h('button', { class: 'menu-i', onclick: () => { closeSheet(); fn(); } }, txt);
       const items = [
         it('یادداشت‌ها و هایلایت‌های این روز (' + fa(App.S.ann.filter(a => a.day === day).length) + ')', () => { location.hash = '#/notes?day=' + day; }),
-        parsed.cards.length + parsed.golds.length ? it('افزودن فلش‌کارت‌ها و نکات این روز به مرور (' + fa(parsed.cards.length + parsed.golds.length) + ')', () => { const n = App.addDayCards(day, parsed, true); App.toast(n ? fa(n) + ' مورد اضافه شد' : 'همه قبلاً اضافه شده بود'); }) : null,
+        parsed.cards.length + parsed.golds.length ? it('افزودن آگاهانهٔ همهٔ فلش‌کارت‌ها و نکات این روز به مرور (' + fa(parsed.cards.length + parsed.golds.length) + ')', () => { const n = App.addDayCards(day, parsed, true, true); App.toast(n ? fa(n) + ' مورد اضافه شد' : 'همه قبلاً اضافه شده بود'); }) : null,
         it('بزرگ‌تر کردن متن', () => { setFs(+1); }),
         it('کوچک‌تر کردن متن', () => { setFs(-1); }),
       ].filter(Boolean);
@@ -340,7 +340,8 @@
     document.addEventListener('visibilitychange', onStudyVisibility);
     addEventListener('pagehide', onStudyPageHide);
 
-    el.append(bar, prog, tocBg, toc, notices, body, foot, selBar);
+    const sessionCard = App.renderSessionCard ? App.renderSessionCard(day, +(q.get('cycle') || 1), parsed) : null;
+    el.append(bar, prog, tocBg, toc, sessionCard, notices, body, foot, selBar);
     App.view.day.refresh = () => { App.route(true); };
 
     // رفتن به بخش یا جمله
