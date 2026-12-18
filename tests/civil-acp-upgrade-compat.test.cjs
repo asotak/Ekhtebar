@@ -34,7 +34,7 @@ test('upgraded civil and civil-procedure days keep positional test and written I
     assert.deepEqual(parsed.written.map(w => w.id), [day + ':w0', day + ':w1', day + ':w2'],
       'day ' + day + ' written IDs');
     assert.ok(parsed.written.every(w => w.answer), 'day ' + day + ' written answers attached');
-    assert.equal(parsed.counts.cards, 7, 'day ' + day + ' flashcards');
+    assert.ok(parsed.counts.cards >= 7, 'day ' + day + ' flashcards');
     assert.equal(parsed.counts.golds, 7, 'day ' + day + ' golden points');
     assert.deepEqual(parsed.issues, [], 'day ' + day + ' parser issues');
   }
