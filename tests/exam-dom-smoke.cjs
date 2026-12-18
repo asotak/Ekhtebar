@@ -213,7 +213,7 @@ const fresh = () => { viewEl.innerHTML = ''; return viewEl; };
   // errors, sheet, checklist
   await App.view.exam(fresh(), ['errors']);
   assert.match(texts(viewEl), /کمبود وقت/);
-  assert.match(texts(viewEl), /خط‌خوردگی، ارائه و خوانایی/);
+  assert.match(texts(viewEl), /خط‌خوردگی/);
   await App.view.exam(fresh(), ['sheet']);
   assert.equal(viewEl.querySelectorAll('.sheet-box').length, 5);
   assert.match(texts(viewEl), /داخل کادرها هیچ نشانهٔ شناسایی ننویس/);

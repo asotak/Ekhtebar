@@ -18,6 +18,7 @@
     if (!isObj(S.archive)) S.archive = { v: 1, att: {}, rev: {}, wr: {}, topics: {}, reviewQueues: [] };
     for (const k of ['att', 'rev', 'wr', 'topics']) if (!isObj(S.archive[k])) S.archive[k] = {};
     if (!Array.isArray(S.archive.reviewQueues)) S.archive.reviewQueues = [];
+    if (!Array.isArray(S.archive.learning)) S.archive.learning = [];
     return S.archive;
   }
 
@@ -42,6 +43,12 @@
         items: clone(active),
       });
     }
+    const L = isObj(S.learning) ? S.learning : null;
+    const hasLearning = L && ((isObj(L.sessions) && Object.keys(L.sessions).length) || (Array.isArray(L.reviewLog) && L.reviewLog.length) ||
+      (isObj(L.wellbeing) && Object.keys(L.wellbeing).length) || (isObj(L.minimumDays) && Object.keys(L.minimumDays).length) ||
+      (isObj(L.reserveOverrides) && Object.keys(L.reserveOverrides).length) || (Array.isArray(L.mixed) && L.mixed.length));
+    if (hasLearning) archive.learning.push({ v: 1, archivedAt, reason: m.reason || 'fresh-restart', start: m.start || null, exam: m.exam || null, state: clone(L) });
+    S.learning = { v: 1, sessions: {}, reviewLog: [], wellbeing: {}, minimumDays: {}, reserveOverrides: {}, mixed: [] };
     S.rev = {};
     // تعطیلی، وضعیت زمان‌بندی همان صف قبلی است؛ اگر بماند، مرورهای تازهٔ بعد از شروع هم پنهان می‌شوند.
     S.holiday = null;

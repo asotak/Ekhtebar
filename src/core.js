@@ -107,9 +107,10 @@
   function defaults() {
     return {
       v: 1,
-      settings: { theme: 'auto', fs: 17, goal: '2027-05-10', cap: 40, autoCards: true },
+      settings: { theme: 'auto', fs: 17, goal: '2027-05-10', cap: 40, reviewMinutes: 20, produceFirst: false, autoCards: true },
       historyV: 0,
-      archive: { v: 1, att: {}, rev: {}, wr: {}, topics: {}, reviewQueues: [] },
+      archive: { v: 1, att: {}, rev: {}, wr: {}, topics: {}, reviewQueues: [], learning: [] },
+      learning: { v: 1, sessions: {}, reviewLog: [], wellbeing: {}, minimumDays: {}, reserveOverrides: {}, mixed: [] },
       holiday: null,        // {start:'YYYY-MM-DD'}
       read: {},             // day → ts
       study: {},            // day → {sessions:[{id,startedAt,endedAt,durationMs,lastHeading}]}
@@ -242,11 +243,12 @@
     App.S = Object.assign(def, saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {});
     App.S.settings = Object.assign(def.settings, (saved && saved.settings && typeof saved.settings === 'object') || {});
     // نرمال‌سازی شکل دادهٔ خراب/کهنه تا نما منفجر نشود؛ مقدار خراب با پیش‌فرض جایگزین می‌شود.
-    for (const k of ['read', 'study', 'att', 'rev', 'wr', 'marks', 'act', 'extra', 'courses', 'final', 'exam', 'archive']) {
+    for (const k of ['read', 'study', 'att', 'rev', 'wr', 'marks', 'act', 'extra', 'courses', 'final', 'exam', 'archive', 'learning']) {
       if (!App.S[k] || typeof App.S[k] !== 'object' || Array.isArray(App.S[k])) App.S[k] = def[k];
     }
     if (!Array.isArray(App.S.ann)) App.S.ann = [];
     if (window.HistoryPure && window.HistoryPure.ensureArchive) window.HistoryPure.ensureArchive(App.S);
+    if (window.LearningPure && window.LearningPure.ensureLearning) window.LearningPure.ensureLearning(App.S);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(App.S.settings.goal || '')) App.S.settings.goal = def.settings.goal;
     if (App.S.settings.goal === '2027-03-20' || App.S.settings.goal === '2027-04-21') App.S.settings.goal = def.settings.goal; // هدف پیش‌فرض قدیمی با تاریخ آزمون برنامه یکی شد
     await App.loadIndex();

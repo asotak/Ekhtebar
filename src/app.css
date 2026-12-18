@@ -320,3 +320,11 @@ body.exam-locked #view{padding-top:16px}
 .hact{opacity:.75}
 @media (hover:none){.hact{opacity:.85}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* یادگیری فعال P0+P1 */
+.learning-session,.learning-dashboard,.learning-mixed,.learning-minimum{border-inline-start:4px solid var(--acc)}
+.session-steps{margin:.6rem 0;padding-inline-start:1.2rem}.session-steps li{margin:.55rem 0}
+.session-steps textarea,.confidence{margin-top:.35rem}
+.confidence .segb{flex:1}.learning-dashboard .tiles{margin:.6rem 0}
+.oral-followups ol{margin:.4rem 0;padding-inline-start:1.3rem}
+@media(max-width:560px){.session-steps .btn,.learning-minimum .btn{width:100%;justify-content:center}}
