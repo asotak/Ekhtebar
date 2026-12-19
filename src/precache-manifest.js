@@ -204,8 +204,8 @@
       },
       {
         "url": "src/reader.js",
-        "sha256": "fee5300ddbd61e4f4291a18bfa48d0e434c8691bf4a00a56e63eb9cf4fe82c5f",
-        "size": 25629
+        "sha256": "9b9ed2f69a70082668d0f584e8b7eb531dcf31f77692be4d56ce9c6f7534fa6e",
+        "size": 25634
       },
       {
         "url": "src/quiz.js",

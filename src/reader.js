@@ -242,7 +242,7 @@
       const lvl = +hd.tagName[1];
       if (lvl > 3) return;
       const t = hd.textContent.replace(/[☆★✎]/g, '').trim();
-      tocList.append(h('a', { class: 'toc-i l' + lvl, href: 'javascript:void 0', onclick: () => { closeToc(); if (revealAll && isHidden(hd)) revealAll(); hd.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, t));
+      tocList.append(h('a', { class: 'toc-i l' + lvl, href: '#', onclick: ev => { ev.preventDefault(); closeToc(); if (revealAll && isHidden(hd)) revealAll(); hd.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, t));
     });
     const toc = h('aside', { class: 'toc', id: 'toc' }, h('div', { class: 'toc-h' }, h('b', null, 'فهرست مطالب'), h('button', { class: 'x', onclick: closeToc }, '×')), tocList);
     const tocBg = h('div', { class: 'toc-bg', onclick: closeToc });
