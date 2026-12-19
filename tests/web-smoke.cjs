@@ -49,6 +49,7 @@ const { chromium } = require('playwright');
     const resumedY = await page.evaluate(() => window.scrollY);
     assert.ok(resumedY > 0, 'Resume link did not restore the saved reading position');
 
+    console.log('SMOKE STEP: reference pilot');
     // ارجاع‌های قابل‌لمس نمونهٔ روز ۱: برگه، بستن بدون جابه‌جایی، رفتن و برگشت دقیق
     await page.goto('http://127.0.0.1:4173/#/day/1?top=1', { waitUntil: 'networkidle' });
     await page.locator('#view article.md .ref-link').first().waitFor();
@@ -160,6 +161,7 @@ const { chromium } = require('playwright');
     await page.locator('.selbar.on').getByRole('button', { name: 'هایلایت' }).click();
     await page.locator('#view mark.hl').first().waitFor();
 
+    console.log('SMOKE STEP: topics');
     await page.goto('http://127.0.0.1:4173/#/topics', { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'مطالعهٔ موضوعی' }).waitFor();
     const firstTopic = page.locator('#view a[href^="#/topic/"]').first();
@@ -186,6 +188,7 @@ const { chromium } = require('playwright');
     });
     assert.equal(progressAfterReload, 1, 'Topic progress did not survive reload');
 
+    console.log('SMOKE STEP: backup');
     await page.goto('http://127.0.0.1:4173/#/settings', { waitUntil: 'networkidle' });
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'دریافت فایل پشتیبان' }).click();
@@ -283,6 +286,7 @@ const { chromium } = require('playwright');
     assert.deepEqual(pageErrors, [], 'Browser console/page errors: ' + pageErrors.join(' | '));
     console.log('WEB SMOKE PASS: topic list, topic quiz, answer recording, reload persistence, backup export and restore.');
   } catch (error) {
+    console.log('::error::WEB SMOKE FAILURE: ' + String(error && error.message || error).replace(/\n/g, ' | ').slice(0, 900));
     if (browser) {
       try {
         const pages = browser.contexts().flatMap(c => c.pages());
