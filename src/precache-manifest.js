@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v30",
-    "cache": "ek-v30-hybrid-civil-acp",
+    "app": "v31",
+    "cache": "ek-v31-reference-links-pilot",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "62276e3bc6f47dc2e14450ccda6a67246b58612ad866169c47558c74b5548612",
-        "size": 3010
+        "sha256": "027eaae0a3dd21bf8cf9113819f95318d45641b250071549eb1f210c9abc1e57",
+        "size": 3149
       },
       {
         "url": "index.html",
-        "sha256": "62276e3bc6f47dc2e14450ccda6a67246b58612ad866169c47558c74b5548612",
-        "size": 3010
+        "sha256": "027eaae0a3dd21bf8cf9113819f95318d45641b250071549eb1f210c9abc1e57",
+        "size": 3149
       },
       {
         "url": "manifest.webmanifest",
@@ -39,13 +39,13 @@
       },
       {
         "url": "src/app.css",
-        "sha256": "2da835988dce46cddae4094f2ef54d7aa9b7c9ff868d947a92b307704343c979",
-        "size": 23430
+        "sha256": "10ae4773ee2cb2cc88cdaa34d538aff394a164e2f0197fdc5eda0fc44aab3caa",
+        "size": 24746
       },
       {
         "url": "src/version.js",
-        "sha256": "2cf105ed7dcce2c63daa659d4ab517d367b9db0b96691d1da710107faafe050d",
-        "size": 657
+        "sha256": "d3411d3cb6dd54ab555882f05a6d4f079f23952a376147656e7534a5910d69a8",
+        "size": 662
       },
       {
         "url": "src/sw-update.js",
@@ -188,9 +188,24 @@
         "size": 15770
       },
       {
+        "url": "src/reference-index.js",
+        "sha256": "fa9791562207af10a62d183249dd1cfae5da1c18259158d6befb5d28970fce89",
+        "size": 730904
+      },
+      {
+        "url": "src/reference-registry.js",
+        "sha256": "91f595b93df2afe728ad4e4a27ed7a7141f956da12240ec69820ca93317b858a",
+        "size": 327741
+      },
+      {
+        "url": "src/references.js",
+        "sha256": "1bb9d3fe31e607db21d67e56cbbffb541a644482f4df3ca6b116eb80a7c8c3ad",
+        "size": 70996
+      },
+      {
         "url": "src/reader.js",
-        "sha256": "69d1bc1256c483450fed224871f9f985cc5c4d2a1c1556a30026ad515640699d",
-        "size": 25038
+        "sha256": "09cd081ef54e5c5e2e684f504330fb1a9e9c2e1896ebf0512a4209619b5b263f",
+        "size": 25950
       },
       {
         "url": "src/quiz.js",
@@ -219,8 +234,8 @@
       },
       {
         "url": "src/main.js",
-        "sha256": "e600c34e52a11a59345431fa9cd410596ea5c00e7d79efafabebc033398b384b",
-        "size": 52398
+        "sha256": "49978b02896fa1e4551504f5551eaa56303808f04a13d4016673ac155409d588",
+        "size": 52634
       }
     ]
   };

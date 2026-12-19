@@ -1,0 +1,906 @@
+{
+ "meta": {
+  "date": "2026-12-19",
+  "method": "stratified day x status; census of all choices (30) and unresolved (24); 90 linked by largest-remainder proportional allocation, systematic midpoint indices floor((i+0.5)*N/k); total 144",
+  "pilotCounts": {
+   "candidates": 867,
+   "linked": 813,
+   "choices": 30,
+   "unresolved": 24
+  },
+  "rates": {
+   "linked": {
+    "n": 90,
+    "definite": 1,
+    "borderline": 16,
+    "ok": 73
+   },
+   "choices": {
+    "n": 30,
+    "definite": 0,
+    "borderline": 6,
+    "ok": 24
+   },
+   "unresolved": {
+    "n": 24,
+    "definite": 0,
+    "borderline": 8,
+    "ok": 16
+   },
+   "total": {
+    "n": 144,
+    "definite": 1,
+    "borderline": 30,
+    "ok": 113
+   }
+  },
+  "postSampleFix": "The single definite error (day 138, pilotOrdinal 64, مادهٔ ۱ آن قانون after قانون الزام misassigned to cadastre law) was fixed after sampling with a regression test; counts/statuses unchanged, targeted recheck shows elzam-sabt -> day 150. Verdict below records the state as sampled.",
+  "limits": "Linked is a systematic sample (90/813), choices/unresolved are censuses for the seven pilot days only; destination correctness judged against in-app teaching text, not official consolidated law or temporal validity."
+ },
+ "sample": [
+  {
+   "day": 1,
+   "pilotOrdinal": 2,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 4,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 5,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 6,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 8,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 10,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 19,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 28,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 37,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 46,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 55,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 63,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 72,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 73,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 82,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 88,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 92,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 95,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 102,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 1,
+   "pilotOrdinal": 103,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 5,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 14,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 23,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 33,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 42,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 51,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 60,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 69,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 78,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 88,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 97,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 106,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 36,
+   "pilotOrdinal": 111,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 5,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 13,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 15,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 25,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 34,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 43,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 52,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 62,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 71,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 80,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 83,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 91,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 100,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 109,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 114,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 115,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 116,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 117,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 118,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 123,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 133,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 142,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 62,
+   "pilotOrdinal": 143,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 5,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 7,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 8,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 9,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 17,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 26,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 35,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 44,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 53,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 62,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 71,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 80,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 86,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 91,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 98,
+   "status": "choices",
+   "verdict": "borderline"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 101,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 109,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 110,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 112,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 120,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 122,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 128,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 130,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 131,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 134,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 135,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 136,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 140,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 141,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 147,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 150,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 157,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 166,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 174,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 176,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 184,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 82,
+   "pilotOrdinal": 186,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 111,
+   "pilotOrdinal": 5,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 111,
+   "pilotOrdinal": 14,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 111,
+   "pilotOrdinal": 24,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 111,
+   "pilotOrdinal": 33,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 111,
+   "pilotOrdinal": 42,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 111,
+   "pilotOrdinal": 51,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 111,
+   "pilotOrdinal": 56,
+   "status": "unresolved",
+   "verdict": "borderline"
+  },
+  {
+   "day": 111,
+   "pilotOrdinal": 61,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 111,
+   "pilotOrdinal": 71,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 111,
+   "pilotOrdinal": 72,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 111,
+   "pilotOrdinal": 81,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 111,
+   "pilotOrdinal": 90,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 5,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 6,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 7,
+   "status": "choices",
+   "verdict": "borderline"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 11,
+   "status": "choices",
+   "verdict": "borderline"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 17,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 20,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 27,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 36,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 39,
+   "status": "choices",
+   "verdict": "borderline"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 42,
+   "status": "choices",
+   "verdict": "ok"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 46,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 55,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 138,
+   "pilotOrdinal": 64,
+   "status": "linked",
+   "verdict": "definite-error"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 5,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 14,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 22,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 31,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 40,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 49,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 56,
+   "status": "choices",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 58,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 67,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 76,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 85,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 91,
+   "status": "unresolved",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 94,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 99,
+   "status": "unresolved",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 101,
+   "status": "unresolved",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 105,
+   "status": "unresolved",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 106,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 107,
+   "status": "unresolved",
+   "verdict": "ok"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 110,
+   "status": "unresolved",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 117,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 126,
+   "status": "linked",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 128,
+   "status": "choices",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 135,
+   "status": "linked",
+   "verdict": "ok"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 138,
+   "status": "unresolved",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 145,
+   "status": "unresolved",
+   "verdict": "borderline"
+  },
+  {
+   "day": 163,
+   "pilotOrdinal": 146,
+   "status": "linked",
+   "verdict": "ok"
+  }
+ ]
+}

@@ -117,16 +117,22 @@
 
   /* ---------- نمای روز ---------- */
   App.view.day = async function (el, params) {
+    const routeVersion = App.routeVersion || 0;
     const day = +params[0]; const q = new URLSearchParams(params.q || '');
     const meta = App.metaOf(day);
     if (!meta) { el.append(h('div', { class: 'empty' }, 'این روز پیدا نشد.', h('a', { href: '#/lib' }, ' بازگشت به کتابخانه'))); return; }
     el.append(h('div', { class: 'loading' }, 'در حال بارگذاری…'));
     const md = await App.getMd(day); const parsed = await App.getParsed(day);
+    // اگر کاربر در زمان بارگذاری مسیر را عوض کرده، این پاسخ قدیمی نباید DOM مسیر تازه را لمس کند.
+    if (routeVersion !== (App.routeVersion || 0) || el !== document.querySelector('#view')) return;
     el.innerHTML = '';
     const studyDay = App.S.study[day] || (App.S.study[day] = { sessions: [] });
     if (!Array.isArray(studyDay.sessions)) studyDay.sessions = [];
-    const studySession = { id: App.uid(), startedAt: Date.now(), endedAt: null, durationMs: 0, lastHeading: '' };
-    studyDay.sessions.push(studySession);
+    // رفتن/برگشتن با ارجاع، نگاه‌کردن به مبحث دیگر است؛ جلسهٔ مطالعه یا تیک تازه نمی‌سازد.
+    const refMode = !!(q.get('ref') || q.get('refreturn'));
+    const studySession = refMode ? null
+      : { id: App.uid(), startedAt: Date.now(), endedAt: null, durationMs: 0, lastHeading: '' };
+    if (studySession) studyDay.sessions.push(studySession);
     let studyActiveAt = document.hidden ? 0 : Date.now();
     let studyClosed = false;
     App.save();
@@ -239,7 +245,7 @@
       const lvl = +hd.tagName[1];
       if (lvl > 3) return;
       const t = hd.textContent.replace(/[☆★✎]/g, '').trim();
-      tocList.append(h('a', { class: 'toc-i l' + lvl, href: 'javascript:void 0', onclick: () => { closeToc(); if (revealAll && isHidden(hd)) revealAll(); hd.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, t));
+      tocList.append(h('a', { class: 'toc-i l' + lvl, href: '#', onclick: ev => { ev.preventDefault(); closeToc(); if (revealAll && isHidden(hd)) revealAll(); hd.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, t));
     });
     const toc = h('aside', { class: 'toc', id: 'toc' }, h('div', { class: 'toc-h' }, h('b', null, 'فهرست مطالب'), h('button', { class: 'x', onclick: closeToc }, '×')), tocList);
     const tocBg = h('div', { class: 'toc-bg', onclick: closeToc });
@@ -302,9 +308,10 @@
       const sc = document.documentElement; const max = sc.scrollHeight - innerHeight;
       prog.firstChild.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
       const currentHeading = heads.filter(hd => hd.getBoundingClientRect().top <= 150).pop();
-      if (currentHeading) studySession.lastHeading = currentHeading.textContent.replace(/[☆★✎]/g, '').trim();
+      if (currentHeading && studySession) studySession.lastHeading = currentHeading.textContent.replace(/[☆★✎]/g, '').trim();
+      if (refMode) return;
       clearTimeout(st); st = setTimeout(() => {
-        const pos = { y: Math.round(scrollY), heading: studySession.lastHeading, updatedAt: Date.now() };
+        const pos = { y: Math.round(scrollY), heading: studySession ? studySession.lastHeading : '', updatedAt: Date.now() };
         studyDay.lastPosition = pos;
         App.S.last = Object.assign({ day }, pos);
         App.save();
@@ -312,7 +319,7 @@
     }
     addEventListener('scroll', onScroll, { passive: true });
     function settleStudy() {
-      if (studyClosed) return;
+      if (studyClosed || !studySession) return;
       if (studyActiveAt) {
         studySession.durationMs += Math.max(0, Date.now() - studyActiveAt);
         studyActiveAt = 0;
@@ -322,6 +329,7 @@
       App.save();
     }
     function onStudyVisibility() {
+      if (!studySession) return;
       if (document.hidden) {
         if (studyActiveAt) {
           studySession.durationMs += Math.max(0, Date.now() - studyActiveAt);
@@ -343,11 +351,14 @@
 
     const sessionCard = App.renderSessionCard ? App.renderSessionCard(day, +(q.get('cycle') || 1), parsed) : null;
     el.append(bar, prog, tocBg, toc, sessionCard, notices, body, foot, selBar);
+    const refNav = window.ReferenceLinks
+      ? window.ReferenceLinks.prepare(day, q, body, revealAll, isHidden) : null;
     App.view.day.refresh = () => { App.route(true); };
 
     // رفتن به بخش یا جمله
     const jump = q.get('j');
     requestAnimationFrame(() => {
+      if (refNav && refNav.restore()) { onScroll(); return; }
       if (jump) {
         const nj = window.Parser.norm(jump);
         const cands = $$('p,li,td,th,h1,h2,h3,h4,blockquote', body);
@@ -360,7 +371,7 @@
       onScroll();
     });
     App.S.last = App.S.last && App.S.last.day === day ? App.S.last : { day, y: 0 };
-    return () => { settleStudy(); removeEventListener('scroll', onScroll); removeEventListener('pagehide', onStudyPageHide); document.removeEventListener('visibilitychange', onStudyVisibility); document.removeEventListener('selectionchange', onSel); clearTimeout(st); };
+    return () => { if (refNav) refNav.cleanup(); settleStudy(); removeEventListener('scroll', onScroll); removeEventListener('pagehide', onStudyPageHide); document.removeEventListener('visibilitychange', onStudyVisibility); document.removeEventListener('selectionchange', onSel); clearTimeout(st); };
   };
 
   /* ---------- فهرست یادداشت‌ها ---------- */
