@@ -313,9 +313,9 @@ test('exam UI is wired, locked during sessions, disclaimed, cached and printable
   assert.doesNotMatch(study, /شبیه‌سازی آزمون ۹۰ دقیقه‌ای/);
   // فایل تازه در صفحه و پیش‌حافظه، با نسخهٔ کش تازه
   assert.match(read('index.html'), /src\/exam\.js/);
-  const sw = read('sw.js');
-  assert.match(sw, /importScripts\('src\/version\.js'\)/); assert.match(sw, /const VER = self\.AppVersion\.cache/);
-  assert.match(sw, /'src\/exam\.js'/);
+  const sw = read('sw.js') + read('src/precache-manifest.js');
+  assert.match(sw, /importScripts\('src\/version\.js', 'src\/precache-manifest\.js', 'src\/sw-update\.js'\)/); assert.match(sw, /const VER = self\.AppVersion\.cache/);
+  assert.match(sw, /"src\/exam\.js"/);
   // دادهٔ تازه افزایشی است
   assert.match(read('src/core.js'), /exam: \{ v: 1, sessions: \[\]/);
   assert.match(read('src/quiz.js'), /App\.errorCausePicker/);

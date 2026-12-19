@@ -66,7 +66,7 @@ test('superseded pilot history is archived recoverably and idempotently', () => 
 });
 
 test('pilot cache version is bumped and bundles remain in offline core', () => {
-  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /importScripts\('src\/version\.js'\)/); assert.match(sw, /const VER = self\.AppVersion\.cache/);
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8') + fs.readFileSync(path.join(root, 'src/precache-manifest.js'), 'utf8');
+  assert.match(sw, /importScripts\('src\/version\.js', 'src\/precache-manifest\.js', 'src\/sw-update\.js'\)/); assert.match(sw, /const VER = self\.AppVersion\.cache/);
   for (const bundle of ['days-001-010.js', 'days-061-070.js', 'days-081-090.js']) assert.ok(sw.includes(bundle), bundle);
 });

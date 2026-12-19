@@ -5,15 +5,15 @@ const path = require('node:path');
 
 test('service worker updates activate automatically and preserve other apps caches', () => {
   const sw = fs.readFileSync(path.join(__dirname, '../sw.js'), 'utf8');
-  assert.match(sw, /importScripts\('src\/version\.js'\)/); assert.match(sw, /const VER = self\.AppVersion\.cache/);
+  assert.match(sw, /importScripts\('src\/version\.js', 'src\/precache-manifest\.js', 'src\/sw-update\.js'\)/); assert.match(sw, /const VER = self\.AppVersion\.cache/);
   assert.match(sw, /if \(e\.data && e\.data\.type === 'SKIP_WAITING'\) self\.skipWaiting\(\)/);
-  assert.match(sw, /k\.startsWith\('ek-'\) && k !== VER/);
-  assert.match(sw, /await self\.clients\.claim\(\)/);
+  assert.match(fs.readFileSync(path.join(__dirname, '../src/sw-update.js'), 'utf8'), /name\.startsWith\('ek-'\) && name !== cacheName/);
+  assert.match(fs.readFileSync(path.join(__dirname, '../src/sw-update.js'), 'utf8'), /deps\.clients\.claim/);
   const install = sw.slice(sw.indexOf("addEventListener('install'"), sw.indexOf("addEventListener('message'"));
-  assert.match(install, /await c\.addAll\(CORE\);\s*await self\.skipWaiting\(\)/);
+  assert.match(install, /updater\.install\(MANIFEST\)/); assert.doesNotMatch(sw, /addAll/);
   const main = fs.readFileSync(path.join(__dirname, '../src/main.js'), 'utf8');
   assert.match(main, /register\('sw\.js', \{ updateViaCache: 'none' \}\)/);
-  assert.match(main, /\.then\(reg => reg\.update\(\)\)/);
+  assert.match(main, /return reg\.update\(\)/);
   assert.match(main, /const hadController = !!navigator\.serviceWorker\.controller/);
   assert.match(main, /if \(!hadController \|\| reloadingForUpdate\) return;/);
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../manifest.webmanifest'), 'utf8'));

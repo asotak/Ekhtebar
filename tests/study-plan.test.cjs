@@ -108,9 +108,9 @@ test('plan UI is wired, optional study stays free, cache includes new file', () 
   assert.match(ui, /href: '#\/lib'/);
   assert.match(ui, /انجام شد/);
   assert.match(read('index.html'), /src\/study-plan\.js/);
-  const sw = read('sw.js');
-  assert.match(sw, /importScripts\('src\/version\.js'\)/); assert.match(sw, /const VER = self\.AppVersion\.cache/);
-  assert.match(sw, /'src\/study-plan\.js'/);
+  const sw = read('sw.js') + read('src/precache-manifest.js');
+  assert.match(sw, /importScripts\('src\/version\.js', 'src\/precache-manifest\.js', 'src\/sw-update\.js'\)/); assert.match(sw, /const VER = self\.AppVersion\.cache/);
+  assert.match(sw, /"src\/study-plan\.js"/);
 });
 
 test('today has mandatory units and untouched old defaults migrate to today', () => {
