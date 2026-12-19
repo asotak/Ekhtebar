@@ -597,7 +597,7 @@ function buildIndex() {
   for (const [law,from,to,day,heading,priority] of F11) addInterval(law,from,to,day,heading,priority,heading,true);
   for (const [law,from,to,day,heading,priority] of F6) addInterval(law,from,to,day,heading,priority,heading,true);
   for (const [law,from,to,day,heading,priority] of X) addInterval(law,from,to,day,heading,priority,heading,true);
-  for (const iv of intervals) { if (iv.day === 63 && iv.law === 'comm' && /نام تجاری|اسرار تجاری|مالکیت صنعتی/.test(iv.heading || '')) iv.law = 'malekiyat-sanati'; if (iv.day === 149 && iv.law === 'sabt') iv.law = 'taeen-taklif'; }
+  for (const iv of intervals) { if (iv.day === 63 && iv.law === 'comm' && /نام تجاری|اسرار تجاری|مالکیت صنعتی/.test(iv.heading || '')) iv.law = 'malekiyat-sanati'; if (iv.day === 149 && iv.law === 'sabt' && ![147, 148].includes(iv.from)) iv.law = 'taeen-taklif'; }
   intervals.sort((a, b) => a.law.localeCompare(b.law) || a.from - b.from || a.day - b.day);
   return { schemaVersion: 1, pilotDays: P.PILOT_DAYS, intervals, precedents, advisories, days };
 }
