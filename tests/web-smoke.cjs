@@ -84,8 +84,8 @@ const { chromium } = require('playwright');
     assert.equal(backup.app, 'ekhtebar');
     assert.equal(backup.v, 2, 'Legacy backup field is not 2');
     assert.equal(backup.backupFormat, 1, 'Backup format is not 1');
-    assert.equal(backup.appVersion, 'v29', 'Backup app version is not v29');
-    await page.getByText('نسخه برنامه v29 | قالب پشتیبان ۱').waitFor();
+    assert.equal(backup.appVersion, 'v30', 'Backup app version is not v30');
+    await page.getByText('نسخه برنامه v30 | قالب پشتیبان ۱').waitFor();
     assert.ok(backup.topicState && Object.keys(backup.topicState.topics).length, 'Topic progress missing from backup');
     fs.unlinkSync(backupPath);
 
