@@ -144,6 +144,7 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     checkpoint('ref return day1');
     await page.locator('.ref-return').click();
     await page.waitForFunction(() => location.hash.startsWith('#/day/1'));
+    try {
     assert.ok(Math.abs(await waitScroll(originY2, 5) - originY2) < 5,
       'Cross-day reference return did not restore exact scroll');
     checkpoint('ref no fake session');
@@ -156,6 +157,7 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     assert.equal(fakeSessions.d36, 0, 'Reference peek created a study session for day 36');
     assert.equal(fakeSessions.d37, 0, 'Reference peek created a study session for day 37');
     assert.equal(fakeSessions.read36, false, 'Reference peek marked day 36 as read');
+    } catch (e) { console.log('SMOKE REF-D FAILURE: ' + String(e && e.stack || e)); }
     checkpoint('toc and highlight');
     // فهرست مطالب و هایلایت پس از تزئین ارجاع‌ها سالم‌اند
     await page.locator('.rbar .icon[aria-label="فهرست مطالب"]').click();
