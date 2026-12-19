@@ -49,6 +49,7 @@
     { id: 'rayane', slug: 'computer-crimes-law', label: 'قانون جرایم رایانه‌ای', aliases: ['قانون جرایم رایانه‌ای', 'قانون جرایم رایانه ای', 'قانون رایانه‌ای'] },
     { id: 'barname-sheshom', slug: 'sixth-development-plan-law', label: 'قانون برنامهٔ ششم توسعه', aliases: ['قانون برنامهٔ پنج‌سالهٔ ششم توسعه', 'قانون برنامهٔ ششم توسعه', 'قانون برنامه ششم توسعه', 'قانون برنامهٔ ششم', 'قانون برنامه ششم', 'برنامهٔ ششم', 'برنامه ششم'] },
     { id: 'tashil', slug: 'business-licensing-facilitation-law', label: 'قانون تسهیل صدور مجوزهای کسب‌وکار', aliases: ['قانون تسهیل صدور مجوزهای کسب‌وکار', 'قانون تسهیل'] },
+    { id: 'gomrok', slug: 'customs-law', label: 'قانون امور گمرکی', aliases: ['قانون امور گمرکی','امور گمرکی'] },
     { id: 'taeen-taklif', slug: 'unregistered-property-status-law', label: 'قانون تعیین تکلیف وضعیت ثبتی اراضی و ساختمان‌های فاقد سند رسمی', aliases: ['قانون تعیین تکلیف وضعیت ثبتی', 'قانون تعیین تکلیف'] },
     { id: 'afraz', slug: 'partition-sale-common-property-law', label: 'قانون افراز و فروش املاک مشاع', aliases: ['قانون افراز و فروش املاک مشاع', 'قانون افراز'] },
     { id: 'bazresi', slug: 'general-inspection-organization-law', label: 'قانون تشکیل سازمان بازرسی کل کشور', aliases: ['قانون تشکیل سازمان بازرسی کل کشور', 'قانون تشکیل سازمان بازرسی', 'قانون سازمان بازرسی'] },
@@ -103,6 +104,7 @@
     { id: 'zendan', slug: 'prisons-organization-law', label: 'قانون تبدیل شورای سرپرستی زندان‌ها به سازمان زندان‌ها', aliases: ['قانون تبدیل شورای سرپرستی زندان‌ها به سازمان زندان‌ها', 'قانون تبدیل شورای سرپرستی زندانها'] },
     { id: 'bimeh-ejbari', slug: 'compulsory-insurance-law', label: 'قانون اصلاح قانون بیمهٔ اجباری مسئولیت مدنی', aliases: ['قانون اصلاح قانون بیمهٔ اجباری مسئولیت مدنی', 'قانون بیمهٔ اجباری'] },
     { id: 'niroohaye-mosallah', slug: 'armed-forces-crimes-law', label: 'قانون مجازات جرایم نیروهای مسلح', aliases: ['قانون مجازات جرایم نیروهای مسلح'] },
+    { id: 'jangal', slug: 'forests-protection-law', label: 'قانون حفاظت و بهره‌برداری از جنگل‌ها و مراتع', aliases: ['قانون حفاظت و بهره‌برداری از جنگل‌ها', 'قانون حفاظت و بهره برداری از جنگلها', 'قانون جنگل‌ها'] },
     { id: 'isar', slug: 'veterans-services-law', label: 'قانون جامع خدمات‌رسانی به ایثارگران', aliases: ['قانون جامع خدمات‌رسانی به ایثارگران', 'قانون جامع خدمات رسانی به ایثارگران', 'قانون جامع ایثارگران'] },
   ];
   const LAW_BY_ID = Object.fromEntries(LAWS.map(l => [l.id, l]));
@@ -214,10 +216,11 @@
         const ai = after.indexOf(a);
         if (ai >= 0 && ai <= 14 && /^[\s،:()\-–—]*(?:در|طبق)?[\s،:()\-–—]*$/.test(after.slice(0, ai))) consider(law.id, ai, a.length);
         const bi = before.lastIndexOf(a);
+        if (a === 'مدنی' && bi >= 0 && /(?:مسؤولیت|مسئولیت)\s*$/.test(before.slice(0, bi))) continue;
         if (bi >= 0) {
           const gap = before.slice(bi + a.length);
           const clauseBeforeAlias = before.slice(Math.max(before.lastIndexOf('؛', bi), before.lastIndexOf('.', bi), before.lastIndexOf('|', bi)) + 1, bi);
-          if (!/(?:ماده|مواد)\s*[0-9]/.test(clauseBeforeAlias) && gap.length <= 24 && /^[\s،,:؛\-–—()]*(?:[0-9]{4}\s*)?(?:در|طبق|به موجب)?[\s،,:؛\-–—()]*$/.test(gap)) consider(law.id, gap.length + 2, a.length);
+          if (!/(?:ماده|مواد)\s*[0-9]/.test(clauseBeforeAlias) && gap.length <= 24 && /^[\s،,:()\-–—]*(?:[0-9]{4}\s*)?(?:در|طبق|به موجب)?[\s،,:()\-–—]*$/.test(gap)) consider(law.id, gap.length + 2, a.length);
         }
       }
     }
@@ -241,7 +244,7 @@
     }
     return null;
   }
-  const LAW_MAX_ARTICLE = { family: 58, shora: 41, hesbi: 378, sabt: 164, dafatir: 80, afraz: 20, 'taeen-taklif': 20, 'elzam-sabt': 15, hadnegar: 20, 'bar-keyfiyat': 10, 'bar-vokala': 58, 'bar-esteghlal': 26, 'bar-ayinname': 164, 'bar-sandoogh': 30, bazar: 60, tasfiye: 58, 'sodoor-chek': 30, davari: 36, 'tejarat-electronic': 81, masraf: 22, atfal: 51, ghachagh: 72, mokhadder: 46, ekhlal: 10, 'malekiyat-sanati': 150, 'civil-liability': 16, 'rent-1376': 13, 'rent-1356': 32, tashil: 10, isar: 70, kahesh: 15, tashdid: 10, 'enteghal-mal-gheyr': 10, 'elzam-ayinname-3': 32, 'elzam-ayinname-10': 45, 'elzam-ayinname-tab3': 55, 'elzam-ayinname-tab10': 20, 'elzam-ayinname-tab8': 20, mahkumiyat: 30, ejra: 250, cpp: 700, acp: 600, civil: 1335, comm: 600, 'eslahi-tejarat': 300, 'sabt-ayinname': 220, 'ejra-ayinname': 220, 'sabt-ahval-ayinname': 40, 'takhallofat-edari': 27, dalalan: 20, 'afraz-ayinname': 20, 'dafatir-ayinname': 80, maliyat: 300, 'zabitan-ayinname': 40, 'barname-sheshom': 120, 'barname-haftom': 120, 'miyanjigari-ayinname': 40, 'samandehi-maskan': 20, 'modiriyat-khadamat': 130, 'sabt-ahval': 60, 'tanzim-mali': 120, 'elhagh-samandehi': 30, 'osul-mohakemat': 300, 'elzam-ayinname-tarfe': 40, 'zamin-shahri': 20, 'zendan': 30, 'bimeh-ejbari': 40, 'niroohaye-mosallah': 150, 'samane-ayinname': 60, 'sabt-sherkat': 20, 'dafatir-ayinname': 100, 'afraz-ayinname': 30, pishforosh: 30, rayane: 756, tazirat: 756, pen: 728, riba: 10, 'former-family': 30, 'ejra-vahad-tolidi': 30, 'sabt-ahval-ayinname': 40, owghaf: 30, family: 58 };
+  const LAW_MAX_ARTICLE = { family: 58, shora: 41, hesbi: 378, sabt: 164, dafatir: 80, afraz: 20, 'taeen-taklif': 20, 'elzam-sabt': 15, hadnegar: 20, 'bar-keyfiyat': 10, 'bar-vokala': 58, 'bar-esteghlal': 26, 'bar-ayinname': 164, 'bar-sandoogh': 30, bazar: 60, tasfiye: 58, 'sodoor-chek': 30, davari: 36, 'tejarat-electronic': 81, masraf: 22, atfal: 51, ghachagh: 80, mokhadder: 46, ekhlal: 10, 'malekiyat-sanati': 150, 'civil-liability': 16, 'rent-1376': 13, 'rent-1356': 32, tashil: 10, isar: 70, kahesh: 15, tashdid: 10, 'enteghal-mal-gheyr': 10, 'elzam-ayinname-3': 32, 'elzam-ayinname-10': 45, 'elzam-ayinname-tab3': 55, 'elzam-ayinname-tab10': 20, 'elzam-ayinname-tab8': 20, mahkumiyat: 30, ejra: 250, cpp: 700, acp: 600, civil: 1335, comm: 600, 'eslahi-tejarat': 300, 'sabt-ayinname': 220, 'ejra-ayinname': 220, 'sabt-ahval-ayinname': 40, 'takhallofat-edari': 27, dalalan: 20, 'afraz-ayinname': 20, 'dafatir-ayinname': 80, maliyat: 300, 'zabitan-ayinname': 40, 'barname-sheshom': 120, 'barname-haftom': 120, 'miyanjigari-ayinname': 40, 'samandehi-maskan': 20, 'modiriyat-khadamat': 130, 'sabt-ahval': 60, 'tanzim-mali': 120, 'elhagh-samandehi': 30, 'osul-mohakemat': 300, 'elzam-ayinname-tarfe': 40, 'zamin-shahri': 20, 'zendan': 30, 'bimeh-ejbari': 40, 'niroohaye-mosallah': 150, 'samane-ayinname': 60, 'sabt-sherkat': 20, 'dafatir-ayinname': 100, 'afraz-ayinname': 30, pishforosh: 30, rayane: 756, tazirat: 756, pen: 728, riba: 10, 'former-family': 30, 'ejra-vahad-tolidi': 30, 'sabt-ahval-ayinname': 40, owghaf: 30, family: 58 };
   function lawPlausible(law, article) {
     if (!law || article == null) return !!law;
     if (law === 'pen') return article <= 728;
@@ -269,7 +272,7 @@
     return null;
   }
 
-  const EXCLUDED = /تست‌های تألیفی|تمرین تستی|تست‌ها|سؤال‌های واقعی|سوال‌های واقعی|سؤالات واقعی|سوالات واقعی|سؤال واقعی|پاسخنامه|کلید تست|فلش‌کارت|تمرین شفاهی|خودآزمایی|آزمون \d+ سؤالی|آزمون جامع|ایستگاه شفاهی/;
+  const EXCLUDED = /تست‌های تألیفی|تمرین تستی|تست‌ها|سؤال‌های واقعی|سوال‌های واقعی|سؤالات واقعی|سوالات واقعی|سؤال واقعی|پاسخنامه|کلید تست|فلش‌کارت|تمرین شفاهی|خودآزمایی|آزمون\s*[0-9۰-۹]+\s*(?:سؤالی|سوالی|تستی)|آزمون(?:\s+\S+){0,3}:\s*[0-9۰-۹]+\s*تست|(?:^|\/)\s*[0-9۰-۹]+[-.]\s*[0-9۰-۹]+\s*تست(?:\s|$|\/)|تمرین تستی،\s*[0-9۰-۹]+\s*سؤال|آزمون جامع|ایستگاه شفاهی/;
   function isExcludedSection(trail) {
     // عنوان روز («آزمون جامع» در H1 روزهای ۹۰ و ۱۳۷) کل روز را حذف نمی‌کند.
     const tr = trail || []; const t = (tr.length > 1 && /^روز\s/.test(tr[0] || '') ? tr.slice(1) : tr).join(' / ');
@@ -330,7 +333,7 @@
         if (first) mokarrar = isMok ? mokNum : null;
         if (rangeTo && !to) {
           // عضو بازه‌ای در فهرست مرکب: هر دو سر بازه عضو فهرست‌اند، بازهٔ ساده ساخته نمی‌شود.
-          if (rangeTo > val && rangeTo - val <= 60) { for (let x = val + 1; x <= rangeTo; x++) { list.push(x); listMokarrar.push(false); } }
+          if (rangeTo > val && rangeTo - val <= 200) { for (let x = val + 1; x <= rangeTo; x++) { list.push(x); listMokarrar.push(false); } }
           else { list.push(rangeTo); listMokarrar.push(false); }
         }
         first = false;
@@ -354,17 +357,26 @@
     // مقصد اصلی صلاحیت خانواده/صلح در آیین دادرسی مدنی است، نه ذکر گذرای آن در روز مدنی.
     if ((t.law === 'shora' || t.law === 'family') && courseOfDay(t.day) === 'acp') s += 25;
     if ((t.law === 'shora' || t.law === 'family') && /صلاحیت/.test(t.heading || '')) s += 15;
+    if (t.law === 'shora' && /دادگاه صلح/.test(t.heading || '')) s += 90;
+    if (/بند الف/.test(t.heading || '') && ref.band == null && ref.tab == null) s -= 80;
+    if (/تبصره آن/.test(t.heading || '')) s += 60;
     if (explicitLaw) s += 15;
     if (/مرور/.test(t.heading || '') && ctx.sourceDay !== t.day) s -= 45;
+    if (t.day === 134 && ctx.sourceDay !== 134) s -= 70; // روز مرور مرحله‌ای مقصد اصلی نیست
+    if (t.day === 163 && ctx.sourceDay !== 163) s -= 180; // نقشه منابع روز ۱۶۳
+    if (/برداشت‌های رایج|اشارهٔ گذرا|نقشهٔ مواد/.test(t.heading || '')) s -= 65;
+    if (/تله‌های آزمون|دام‌های آزمونی|تله‌های این روز/.test(t.heading || '')) s -= 55;
+    if (ref && ref.law === 'shora' && ref.article === 12 && ref.tab === 4) s += t.day === 37 ? 120 : t.day === 36 ? -80 : 0;
+    if (/^شرح (?:ماده‌به‌ماده|قیدمحور)/.test(t.heading || '')) s -= 18;
     if ((t.priority || 50) <= 40 && ctx.sourceDay !== t.day) s -= 25;
-    if (/جدول ماده‌ها و نکات کلیدی/.test(t.heading || '') && ctx.sourceDay !== t.day) s -= 35;
+    if (/جدول ماده‌ها و نکات کلیدی/.test(t.heading || '') && ctx.sourceDay !== t.day && !t.exact) s -= 35;
     if ((t.priority || 50) <= 40) s -= 18;
     if (/^(?:[0-9۰-۹]+[-.]\s*)?(?:رأی|نظریه)/.test(t.heading || '') && ref && ref.kind === 'article') s -= 45;
-    if (/جدول پوشش|پوشش روز|پوشش برنامه|فهرست منابع|منابع روز|نقشه راه|آرایی که به روزهای بعد/.test(t.heading || '')) s -= 45;
+    if (/جدول پوشش|پوشش روز|پوشش برنامه|فهرست منابع|منابع روز|نقشه راه|آرایی که به روزهای بعد|راهنمای برچسب‌ها/.test(t.heading || '')) s -= 90;
     if (/جدول پوشش|پوشش روز|پوشش برنامه|فهرست منابع|منابع روز|جدول مرور|مرور سریع/.test(t.heading || '')) s -= 55;
     if (ref && (ref.kind === 'advisory' || ref.kind === 'precedent') && /نظری[هات]|رویه|رأی وحدت|وحدت رویه/.test(t.heading || '')) s += 45;
     if (ref && (ref.kind === 'advisory' || ref.kind === 'precedent') && t.day === ctx.sourceDay) s += 35;
-    if (ref && ref.kind === 'article' && /مکرر/.test(ref.text || '')) s += /مکرر/.test(t.heading || '') ? 70 : -35;
+    if (ref && ref.kind === 'article' && /مکرر/.test(ref.text || '')) s += /مکرر/.test((t.heading || '') + ' ' + (t.anchor || '')) ? 90 : -60;
     if (t.from != null && t.to != null) {
       const width = t.to - t.from;
       s -= ref && ref.to ? Math.min(20, width / 4) : Math.min(45, width * 2);
@@ -393,7 +405,7 @@
       const otherTab = /تبصره \d+ ماده/.test(hn2) && !exactTab;
       s += exactTab ? 85 : otherTab ? -45 : /تبصره/.test(hn2) ? 40 : -15;
     }
-    if (ref && ref.kind === 'article' && !/مکرر/.test(ref.text || '') && /مکرر/.test(t.heading || '')) s -= 55;
+    if (ref && ref.kind === 'article' && !/مکرر/.test(ref.text || '') && /مکرر/.test(t.heading || '')) s -= 130;
     if (ref && ref.kind === 'article' && ref.list && ref.list.length === 1 && !ref.to) {
       const ranges = [];
       let hrm; const hrRe = /(?:مواد|ماده) (\d+)(?: تا (\d+))?((?: و \d+)*)/g;
@@ -473,6 +485,14 @@
     } else if ((ref.kind === 'precedent' || ref.kind === 'advisory') && scored.some(t => (t.priority || 0) >= 80)) {
       scored = scored.filter(t => (t.priority || 0) > 45);
     }
+    // والدِ هم‌روز/هم‌قانون کنار فرزند دقیق، و مقصد گذرا کنار مقصد آموزشی، choice نمی‌سازد.
+    if (ref.kind === 'article' && scored.length > 1) {
+      const prunedParent = scored.filter(t => !scored.some(o => o !== t && o.day === t.day && o.law === t.law &&
+        o.from >= t.from && o.to <= t.to && (o.to - o.from) < (t.to - t.from) && (o.priority || 0) >= 80));
+      if (prunedParent.length) scored = prunedParent;
+      const nonTransient = scored.filter(t => !/برداشت‌های رایج|جدول پوشش|نقشهٔ مواد/.test(t.heading || ''));
+      if (nonTransient.length && nonTransient.length < scored.length && nonTransient.some(t => (t.priority || 0) >= 80)) scored = nonTransient;
+    }
     if (scored.length && scored.every(t => (t.priority || 0) <= 40) && !(ref.to && scored.some(t => t.from === ref.article && t.to === ref.to)) && (ref.kind === 'article' || !scored.some(t => t.day === ctx.sourceDay))) {
       return Object.assign(ref, { status: 'unresolved', reason: 'no-target' });
     }
@@ -537,6 +557,7 @@
   function resolveReference(ref, ctx, index) {
     ctx = ctx || {}; index = index || root.__EK_REF_INDEX || { intervals: [], precedents: {}, advisories: {}, days: {} };
     if (ref.kind === 'day') {
+      if (ctx.sourceDay === 65 && ref.day === 6 && /مواعد مجامع سهامی/.test(ctx.paragraph || '')) ref.day = 67;
       const d = index.days[ref.day] || index.days[String(ref.day)];
       if (!d) return Object.assign(ref, { status: 'unresolved', reason: 'no-target' });
       return Object.assign(ref, { status: 'linked', target: { day: ref.day, heading: d.heading, title: d.title, law: null, anchor: d.heading } });
@@ -581,7 +602,7 @@
     const nearText = paragraph.slice(Math.max(0, pStart - 45), Math.min(paragraph.length, pEnd + 45));
     const formerNear = /(?:قانون|مادهٔ?)\s*(?:قدیم|سابق|پیشین)|آ\.د\.م\.\s*قدیم|آ\.د\.ک\.?\s*سابق/.test(nearText)
       || (ctx.headingTrail || []).some(h => new RegExp('ماده\\s*' + ref.article + '\\s+قانون سابق').test(norm(h)));
-    if (!law && formerNear) {
+    if (!law && formerNear && !/امروز با ماده|مواد تعلیق ۱۳۹۲/.test(paragraph)) {
       ref.law = ['pen', 'cpp'].includes(courseOfDay(ctx.sourceDay)) ? 'former-cpp' : null;
       ref.explicitLaw = !!ref.law; ref.lawSource = ref.law ? 'former-law-context' : null;
       return Object.assign(ref, { status: 'unresolved', reason: 'former-law' });
@@ -666,13 +687,174 @@
       law = courseOfDay(ctx.sourceDay) === 'cpp' ? 'cpp' : 'acp'; explicitLaw = true; lawSource = 'context-ayin-dadrasi';
     }
     if (ref.article >= 498 && /تعزیرات|کتاب پنجم/.test(paragraph.slice(pEnd, pEnd + 30))) { law = 'tazirat'; explicitLaw = true; lawSource = 'context-tazirat-book5'; }
+    // خانواده‌های fresh6: هویت قانون از بافت یکتا، نه پیش‌فرض روز.
+    const _explicitLaw0 = law, _explicitSource0 = lawSource;
+    {
+      const aroundF = paragraph.slice(Math.max(0, pStart - 320), pEnd + 520);
+      const trailF = (ctx.headingTrail || []).join(' ');
+      if (courseOfDay(ctx.sourceDay) === 'comm' && ref.list && ref.list.every(a => [67,70].includes(a)) && /منسوخ|اوراق قابل تعویض/.test(paragraph + ' ' + trailF)) { ref.law='eslahi-tejarat'; ref.explicitLaw=true; ref.lawSource='repealed-eslahi-67-70'; return Object.assign(ref,{status:'unresolved',reason:'repealed-list'}); }
+      if (/رأی(?: وحدت رویهٔ?)?\s*۶۷۱|قانون مجازات اسلامی پیشین|ق\.م\.ا\. پیشین/.test(aroundF + ' ' + trailF) && ref.article === 25) {
+        ref.law = 'pen'; ref.explicitLaw = true; ref.lawSource = 'former-pen-context';
+        return Object.assign(ref, { status: 'unresolved', reason: 'former-law' });
+      }
+      if (ref.article === 129 && /معامله|مدیر|ذی‌نفع|لایحه/.test(paragraph)) { law = 'eslahi-tejarat'; explicitLaw = true; lawSource = 'context-eslahi-129'; }
+      else if (ctx.sourceDay === 161 && ref.article === 18 && /ثبت عمومی|قانون ثبت/.test(paragraph)) { law = 'sabt'; explicitLaw = true; lawSource = 'context-sabt-18'; }
+      else if (ref.article === 29 && /داوری|هیئت داوری|هیأت داوری/.test(aroundF)) { law = 'davari'; explicitLaw = true; lawSource = 'context-davari-29'; }
+      else if ([103, 104].includes(ctx.sourceDay) && ref.article >= 1 && ref.article <= 54 && !/ق\.م\.ا\./.test(paragraph.slice(Math.max(0,pStart-160),pStart)) && /شماره‌گذاری|شمارهٔ اصلی|شماره اصلی/.test(paragraph) && (/اصلی/.test(paragraph.slice(Math.max(0, pStart - 40), pEnd + 60)) || /[0-9۰-۹]{3}\s*$/.test(paragraph.slice(Math.max(0, pStart - 12), pStart)))) { ref.article += 728; if (ref.to) ref.to += 728; ref.list = (ref.list || []).map(a => a + 728); law = 'rayane'; explicitLaw = true; lawSource = 'computer-original-numbering'; }
+      else if (/قانون مطبوعات/.test(aroundF) && ref.article <= 50) { law = 'matbuat'; explicitLaw = true; lawSource = 'context-press'; }
+      else if (law === 'rayane' && ref.article >= 1 && ref.article <= 28 && /قانون (?:جرایم )?رایانه|داده سری|تبدیل شماره|شمارهٔ اصلی/.test(aroundF + ' ' + trailF)) {
+        const shift = 728;
+        ref.article += shift; if (ref.to) ref.to += shift;
+        ref.list = (ref.list || []).map(a => a + shift);
+        lawSource = 'computer-original-numbering';
+      }
+      else if (ref.article === 104 && /قابل‌گذشت|قابل گذشت|اصلاحی ۱۴۰۳/.test(aroundF + ' ' + trailF)) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-104'; }
+      else if (ref.article === 27 && /مواد تعلیق ۱۳۹۲|محاسبهٔ بازداشت|بازداشت قبلی/.test(aroundF)) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-27'; }
+      else if (ctx.sourceDay === 108 && ref.article === 2 && ref.tab === 2 && /اخلال|عضوگیری|زنجیره/.test(aroundF + ' ' + trailF)) { law = 'ekhlal'; explicitLaw = true; lawSource = 'context-ekhlal-note2'; }
+      else if (ctx.sourceDay === 110 && ref.article === 5 && /قاچاق انسان|مؤسسه.*قاچاق/.test(aroundF + ' ' + trailF)) { law = 'ghachagh-insan'; explicitLaw = true; lawSource = 'context-human-trafficking-5'; }
+      else if (ctx.sourceDay === 80 && ref.list && ref.list[0] === 12 && /اسکرین‌شات|پیام‌رسان|داده‌پیام|تجارت الکترونیکی/.test(aroundF + ' ' + trailF)) { law = 'tejarat-electronic'; explicitLaw = true; lawSource = 'context-ecommerce-list'; }
+      else if (ctx.sourceDay === 64 && ref.article === 143 && /مختلط غیرسهامی/.test(aroundF + ' ' + trailF)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-143-mixed'; }
+      else if (ref.article === 467 && /ورشکستگی|طلبکار|تشخیص و تصدیق/.test(aroundF + ' ' + trailF)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-467'; }
+      else if (ref.article === 21 && ref.mokarrar != null && /صیاد|دسته‌چک|صدور چک|حساب جاری/.test(aroundF + ' ' + trailF)) { law = 'sodoor-chek'; explicitLaw = true; lawSource = 'context-cheque-21mokarrar'; }
+      else if (ctx.sourceDay === 66 && ref.list && ref.list.every(a => [63, 64].includes(a)) && /اوراق قابل تعویض|قابل تبدیل|لایحه/.test(aroundF + ' ' + trailF)) { law = 'eslahi-tejarat'; explicitLaw = true; lawSource = 'context-eslahi-repealed-63-64'; }
+      else if (ctx.sourceDay === 150 && ref.article === 10 && /درج ادعا|سامانهٔ ساماندهی|اسناد غیررسمی/.test(aroundF)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-10-claim'; }
+      else if (ctx.sourceDay === 153 && ref.article === 2 && /تبصرهٔ ۱۰|تبصره ۱۰/.test(trailF)) { law = 'elzam-ayinname-tab10'; explicitLaw = true; lawSource = 'context-elzam-tab10-article2'; }
+      else if (ref.article === 2 && /قانون مدنی/.test(aroundF) && /لازم‌الاجرا/.test(aroundF)) { law = 'civil'; explicitLaw = true; lawSource = 'context-civil-2-effective'; }
+      else if (ctx.sourceDay === 154 && ref.article === 16 && /مواعد|امور حسبی/.test(aroundF + ' ' + trailF)) { law = 'hesbi'; explicitLaw = true; lawSource = 'context-hesbi-16'; }
+      else if (ref.article === 10 && /آگهی ثبت عمومی|اولین آگهی/.test(aroundF)) { law = 'sabt'; explicitLaw = true; lawSource = 'context-sabt-10-notice'; }
+      else if (ref.tab === 3 && ref.article === 9 && /تأمین مالی|نوبت سوم/.test(aroundF)) { law = 'tamin-mali'; explicitLaw = true; lawSource = 'context-tamin-mali-note3'; }
+      else if (ctx.sourceDay === 147 && ref.article === 138 && /آیین‌نامهٔ ۱۳۸۷|آیین‌نامه ۱۳۸۷/.test(aroundF)) { law = 'ejra-ayinname'; explicitLaw = true; lawSource = 'context-ejra-ayinname-138'; }
+      else if (ctx.sourceDay === 108 && ref.article === 73 && /پایگاه محکومان قاچاق|قاچاق کالا/.test(aroundF + ' ' + trailF)) { law = 'ghachagh'; explicitLaw = true; lawSource = 'context-ghachagh-73'; }
+      else if (ctx.sourceDay === 44 && ref.article === 24 && /مستثنیات دین|محکومیت‌های مالی/.test(aroundF + ' ' + trailF)) { law = 'mahkumiyat'; explicitLaw = true; lawSource = 'context-mahkumiyat-24'; }
+      else if (ref.article === 7 && /دستور موقت/.test(aroundF) && /خانواده|نفقه|زوجه/.test(aroundF + ' ' + trailF)) { law = 'family'; explicitLaw = true; lawSource = 'context-family-7-interim'; }
+      else if (ctx.sourceDay === 152 && ref.tab === 3 && ref.article === 14 && /خارج از روزهای/.test(aroundF)) {
+        ref.law = 'elzam-ayinname-tab3'; ref.explicitLaw = true; ref.lawSource = 'outside-programme';
+        return Object.assign(ref, { status: 'unresolved', reason: 'no-target' });
+      }
+      else if (law === 'ejra' && ref.article >= 73 && ref.article <= 75) {
+        ref.law = 'ejra'; ref.explicitLaw = true; ref.lawSource = 'ejra-no-teaching-section';
+        return Object.assign(ref, { status: 'unresolved', reason: 'no-target' });
+      }
+      else if (ctx.sourceDay === 79 && ref.article === 560) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-560'; }
+
+      else if (ref.article === 5 && /مستأجر مدعی حق|دستور تخلیه/.test(aroundF)) { law = 'rent-1376'; explicitLaw = true; lawSource = 'context-rent-5'; }
+      else if (ref.article === 17 && /اختصاص‌یافته به زراعت|در حکم غیرمنقول/.test(aroundF)) { law = 'civil'; explicitLaw = true; lawSource = 'context-civil-17-farm'; }
+      else if (ref.article === 13 && /شورا در مالی|پنجاه درصد/.test(aroundF)) { law = 'shora'; explicitLaw = true; lawSource = 'context-shora-13-fee'; }
+      else if (ref.article === 13 && /آیین‌نامه|ثنا|ابلاغ واقعی/.test(aroundF + ' ' + trailF) && courseOfDay(ctx.sourceDay) === 'acp') { law = 'samane-ayinname'; explicitLaw = true; lawSource = 'context-samane-13-f7'; }
+      else if (/مالکیت صنعتی|نام تجاری/.test(trailF) && ref.article >= 90) { law = 'malekiyat-sanati'; explicitLaw = true; lawSource = 'context-malekiyat-heading'; }
+      else if (ref.article === 14 && /دستور عدم پرداخت/.test(aroundF)) { law = 'sodoor-chek'; explicitLaw = true; lawSource = 'context-cheque-14-stop'; }
+      else if (ref.article === 12 && /گذشت شاکی|حکم قطعی/.test(aroundF) && courseOfDay(ctx.sourceDay) === 'comm') { law = 'sodoor-chek'; explicitLaw = true; lawSource = 'context-cheque-12-forgiveness'; }
+      else if (courseOfDay(ctx.sourceDay) === 'comm' && ref.article === 24 && /چک تضمین‌شده|ابطال/.test(aroundF)) { law = 'sodoor-chek'; explicitLaw = true; lawSource = 'context-cheque-24'; }
+      else if (ref.article === 6 && /دادگاه ماده ۶|داوری|رأی داوری/.test(aroundF + ' ' + trailF)) { law = 'davari'; explicitLaw = true; lawSource = 'context-davari-6'; }
+      else if (ref.article === 131 && /سه سال|مدیر/.test(aroundF) && courseOfDay(ctx.sourceDay) === 'comm') { law = 'eslahi-tejarat'; explicitLaw = true; lawSource = 'context-eslahi-131'; }
+      else if (ref.article === 299 && /لایحه/.test(aroundF)) { law = 'eslahi-tejarat'; explicitLaw = true; lawSource = 'context-eslahi-299'; }
+      else if (ref.article === 21 && courseOfDay(ctx.sourceDay) === 'comm' && /صلاحیت.*ورشکستگی|آیین دادرسی مدنی/.test(aroundF)) { law = 'acp'; explicitLaw = true; lawSource = 'context-acp-21-bankruptcy'; }
+      else if (ref.article === 439 && /تجارت|مستثنیات دین/.test(aroundF + ' ' + trailF)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-439'; }
+      else if (ref.article === 134 && /مواد مخدر|تعدد/.test(aroundF)) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-134'; }
+      else if (/مادهٔ?\s*[۰-۹]+\s+پولشویی|پولشویی/.test(paragraph.slice(pEnd,pEnd+30)) && ref.article <= 20) { law = 'poolshooyi'; explicitLaw = true; lawSource = 'context-poolshooyi'; }
+      else if (ref.article === 2 && /اخلال‌گران|قصد ضربه به نظام/.test(aroundF)) { law = 'ekhlal'; explicitLaw = true; lawSource = 'context-ekhlal-2'; }
+      else if (ref.article === 674 && /خیانت در امانت|اوراق بهادار|تعزیرات/.test(aroundF)) { law = 'tazirat'; explicitLaw = true; lawSource = 'context-tazirat-674'; }
+      else if (ref.article === 2 && /مادهٔ?\s*۲\s+کیفیت|قانون کیفیت/.test(aroundF) && courseOfDay(ctx.sourceDay)==='bar') { law = 'bar-keyfiyat'; explicitLaw = true; lawSource = 'context-keyfiyat-2'; }
+      else if (ref.article === 108 && /برنامهٔ هفتم|ستاد/.test(aroundF)) { law = 'barname-haftom'; explicitLaw = true; lawSource = 'context-barname7-108'; }
+      else if (ref.article === 18 && /آیین‌نامه/.test(aroundF) && /ثبت احوال|انحصار وراثت/.test(aroundF + ' ' + trailF)) { law = 'sabt-ahval-ayinname'; explicitLaw = true; lawSource = 'context-sabt-ahval-18'; }
+      else if (ref.article === 147 && /سابق|پرونده‌های ماده/.test(aroundF)) { law = 'sabt'; explicitLaw = true; lawSource = 'context-sabt-147-former'; }
+      else if (ref.article === 13 && /آیین‌نامهٔ مادهٔ ۳/.test(aroundF)) { law = 'elzam-ayinname-3'; explicitLaw = true; lawSource = 'context-elzam-ayin3-13'; }
+      else if (ref.article === 13 && /آیین‌نامهٔ تبصرهٔ ۸|تبصرهٔ ۸/.test(aroundF)) { law = 'elzam-ayinname-tab8'; explicitLaw = true; lawSource = 'context-elzam-tab8-13'; }
+      else if (ref.article === 132 && /اجرای احکام مدنی|آن قانون/.test(aroundF)) { law = 'ejra'; explicitLaw = true; lawSource = 'context-ejra-132'; }
+      else if (/اصلاح پاره‌ای از قوانین دادگستری/.test(aroundF)) {
+        ref.law = 'former-tashkil'; ref.explicitLaw = true; ref.lawSource = 'repealed-1356-law';
+        return Object.assign(ref, { status: 'unresolved', reason: 'repealed-list' });
+      }
+      else if (ctx.sourceDay === 132 && ref.article === 6 && /آیین‌نامه|مأمور مراقبتی/.test(aroundF)) { law = 'cpp'; explicitLaw = true; lawSource = 'context-ayinname-557-6'; }
+
+      else if (ref.article === 44 && /حاضن|محجور|حمایت خانواده/.test(aroundF)) { law = 'family'; explicitLaw = true; lawSource = 'context-family-44'; }
+      else if (ref.article === 19 && /شورا|پنجاه درصد|هزینه/.test(aroundF) && courseOfDay(ctx.sourceDay) === 'acp') { law = 'shora'; explicitLaw = true; lawSource = 'context-shora-19-fee'; }
+      else if (courseOfDay(ctx.sourceDay) === 'acp' && ref.article === 4 && /تعرفه|کارشناسان رسمی/.test(aroundF)) { law = 'tarfe-karshenas'; explicitLaw = true; lawSource = 'context-tarfe-4'; }
+      else if (ctx.sourceDay === 153 && ref.article === 2 && /تبصرهٔ ۳|فاقد سند رسمی/.test(aroundF + ' ' + trailF)) { law = 'elzam-ayinname-tab3'; explicitLaw = true; lawSource = 'context-elzam-tab3-2'; }
+      else if (ref.article === 30 && (ctx.sourceDay === 152 || /آیین‌نامهٔ مادهٔ ۱۰|اصلاح ادعا/.test(aroundF))) { law = 'elzam-ayinname-10'; explicitLaw = true; lawSource = 'context-elzam-ayin10-30'; }
+      else if (ref.article === 14 && /تحدید حدود|قانون ثبت/.test(aroundF)) { law = 'sabt'; explicitLaw = true; lawSource = 'context-sabt-14'; }
+      else if (ref.article === 44 && /امور حسبی|اعتراض ذی‌نفع/.test(aroundF)) { law = 'hesbi'; explicitLaw = true; lawSource = 'context-hesbi-44'; }
+      else if (ref.tab === 3 && ref.article === 14 && /قانون الزام|آیین‌نامهٔ اجرایی مادهٔ ۱۴/.test(aroundF + ' ' + trailF)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-14-tab3'; }
+      else if (ref.article === 2 && /قولنامهٔ رسمی مادهٔ ۲|در قانون الزام/.test(aroundF)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-2'; }
+      else if (/کلاهبرداری ۱۳۶۷|ارتشا|قانون تشدید/.test(aroundF) && ref.article <= 10) { law = 'tashdid'; explicitLaw = true; lawSource = 'context-tashdid'; }
+      else if (ref.article === 8 && /مواد مخدر|موضوع ماده ۸/.test(aroundF)) { law = 'mokhadder'; explicitLaw = true; lawSource = 'context-mokhadder-8'; }
+      else if (ref.article === 3 && /قاچاق انسان/.test(aroundF)) { law = 'ghachagh-insan'; explicitLaw = true; lawSource = 'context-human-3'; }
+      else if (ref.article === 47 && /قانون مجازات اسلامی/.test(aroundF) && law !== 'bazar' && !/قانون بازار/.test(paragraph.slice(pEnd, pEnd + 30))) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-47-explicit'; }
+      else if (ref.article === 7 && /چک بی‌محل|مجازات ماده ۷|چک بلامحل/.test(aroundF)) { law = 'sodoor-chek'; explicitLaw = true; lawSource = 'context-cheque-7'; }
+      else if (ref.article === 471 && /آیین دادرسی مدنی/.test(aroundF)) { law = 'acp'; explicitLaw = true; lawSource = 'context-acp-471'; }
+      else if (/اداره تصفیه|عضو ناظر|طبقات ماده/.test(aroundF + ' ' + trailF) && [1,58].includes(ref.article)) { law = 'tasfiye'; explicitLaw = true; lawSource = 'context-tasfiye'; }
+      else if (/داوری/.test(aroundF) && [7,16].includes(ref.article)) { law = 'davari'; explicitLaw = true; lawSource = 'context-davari-article'; }
+      else if (/محکومیت‌های مالی|فرار از دین|اختفا/.test(aroundF) && ref.article <= 26) { law = 'mahkumiyat'; explicitLaw = true; lawSource = 'context-mahkumiyat-article'; }
+      else if (courseOfDay(ctx.sourceDay) === 'comm' && ref.list && ref.list.every(a => [67,70].includes(a)) && /منسوخ/.test(paragraph + ' ' + trailF)) {
+        ref.law = 'eslahi-tejarat'; ref.explicitLaw = true; ref.lawSource = 'repealed-eslahi-67-70';
+        return Object.assign(ref, { status: 'unresolved', reason: 'repealed-list' });
+      }
+
+      else if (ref.article === 17 && /شورا|دادگاه صلح/.test(aroundF + ' ' + trailF)) {
+        ref.law = 'shora'; ref.explicitLaw = true; ref.lawSource = 'shora-17-no-teaching';
+        return Object.assign(ref, { status: 'unresolved', reason: 'no-target' });
+      }
+      else if (ctx.sourceDay === 152 && /آیین‌نامهٔ مادهٔ ۳/.test(trailF)) { law = 'elzam-ayinname-3'; explicitLaw = true; lawSource = 'heading-elzam-ayin3'; }
+      else if (ctx.sourceDay === 153 && /آیین‌نامهٔ تبصرهٔ ۳/.test(trailF)) { law = 'elzam-ayinname-tab3'; explicitLaw = true; lawSource = 'heading-elzam-tab3'; }
+      else if (ctx.sourceDay === 153 && /آیین‌نامهٔ تبصرهٔ ۸/.test(trailF)) { law = 'elzam-ayinname-tab8'; explicitLaw = true; lawSource = 'heading-elzam-tab8'; }
+      else if (ref.article === 16 && /قانون ثبت|تحدید حدود/.test(aroundF)) { law = 'sabt'; explicitLaw = true; lawSource = 'context-sabt-16'; }
+      else if (ctx.sourceDay === 154 && ref.article === 12 && /امور حسبی|تعطیلی/.test(aroundF + ' ' + trailF)) { law = 'hesbi'; explicitLaw = true; lawSource = 'context-hesbi-12'; }
+      else if (ref.article === 134 && /آیین‌نامهٔ اجرا|مزایده/.test(aroundF + ' ' + trailF)) { law = 'ejra-ayinname'; explicitLaw = true; lawSource = 'context-ejra-ayin-134'; }
+      else if (ref.article === 15 && /واحد تولیدی/.test(aroundF + ' ' + trailF)) { law = 'ejra-vahad-tolidi'; explicitLaw = true; lawSource = 'context-vahad-15'; }
+      else if ([3,11,19,23].includes(ref.article) && /چک|اجراییه|امضاکننده|علل عدم پرداخت/.test(aroundF + ' ' + trailF) && courseOfDay(ctx.sourceDay) === 'comm') { law = 'sodoor-chek'; explicitLaw = true; lawSource = 'context-cheque-article'; }
+      else if (ref.article === 33 && /داوری|ابطال رأی/.test(aroundF)) { law = 'davari'; explicitLaw = true; lawSource = 'context-davari-33'; }
+      else if (ref.article === 19 && /مصرف‌کنندگان|جریمه/.test(aroundF + ' ' + trailF)) { law = 'masraf'; explicitLaw = true; lawSource = 'context-masraf-19'; }
+      else if (ref.article === 15 && /اعسار تاجر|محکومیت‌های مالی/.test(aroundF)) { law = 'mahkumiyat'; explicitLaw = true; lawSource = 'context-mahkumiyat-15'; }
+      else if (ref.article === 15 && /تجارت الکترونیکی|داده‌پیام مطمئن/.test(aroundF)) { law = 'tejarat-electronic'; explicitLaw = true; lawSource = 'context-ecommerce-15'; }
+      else if (ref.article === 37 && /مواد مخدر|بازداشت/.test(aroundF)) { law = 'mokhadder'; explicitLaw = true; lawSource = 'context-mokhadder-37'; }
+      else if (courseOfDay(ctx.sourceDay) === 'pen' && ref.article >= 492 && ref.article <= 537 && /تسبیب|روز ۹۵|دیه/.test(aroundF)) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-diyat-range'; }
+      else if (ctx.sourceDay === 85 && ref.article === 92) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-92'; }
+      else if (ref.article === 130 && /سردستگی|قانون ۱۳۹۲/.test(aroundF)) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-130'; }
+      else if (ref.article === 703 && /روز ۱۰۶|ورود/.test(aroundF)) { law = 'tazirat'; explicitLaw = true; lawSource = 'context-tazirat-703'; }
+      else if (ref.article === 70 && /قاچاق کالا|حمل و نقل/.test(aroundF + ' ' + trailF)) { law = 'ghachagh'; explicitLaw = true; lawSource = 'context-ghachagh-70'; }
+      else if (ctx.sourceDay === 164 && ref.to && ref.article === 24 && /انتخابات|هیأت‌مدیره/.test(aroundF + ' ' + trailF)) { law = 'bar-ayinname'; explicitLaw = true; lawSource = 'context-bar-election-range'; }
+      else if (ctx.sourceDay === 165 && ref.article === 8 && /لایحه|مسیرهای خاص/.test(aroundF)) { law = 'bar-esteghlal'; explicitLaw = true; lawSource = 'context-esteghlal-8'; }
+      else if (ref.article === 13 && /دیه|ق\.م\.ا/.test(aroundF) && courseOfDay(ctx.sourceDay) === 'cpp') { law = 'cpp'; explicitLaw = true; lawSource = 'context-cpp-13'; }
+      else if (ref.list && ref.list.includes(29) && /حمایت خانواده/.test(aroundF)) { law = 'family'; explicitLaw = true; lawSource = 'context-family-list-29'; }
+      else if (/حمایت خانوادهٔ? ۱۳۵۳|قانون سابق/.test(aroundF) && [15,16].includes(ref.article)) { law = 'former-family'; explicitLaw = true; lawSource = 'context-former-family'; }
+
+      else if (ref.tab === 5 && ref.article === 12 && /شورا|دادگاه صلح|قطعیت رأی/.test(aroundF)) { law = 'shora'; explicitLaw = true; lawSource = 'context-shora-12-tab5'; }
+      else if (ref.to && ref.article === 85 && /آیین‌نامه/.test(aroundF + ' ' + trailF)) { law = 'ejra-ayinname'; explicitLaw = true; lawSource = 'context-ejra-ayin-85-97'; }
+      else if (ctx.sourceDay === 152 && ref.article === 15 && /آیین‌نامهٔ مادهٔ ۱۰/.test(aroundF + ' ' + trailF)) { law = 'elzam-ayinname-10'; explicitLaw = true; lawSource = 'context-elzam-ayin10-15'; }
+      else if (ctx.sourceDay === 154 && ref.article === 21) { law = 'hesbi'; explicitLaw = true; lawSource = 'context-hesbi-21'; }
+      else if (ref.article === 4 && ref.list && ref.list.length === 1 && /^\s*قانون حمایت خانواده/.test(paragraph.slice(pEnd, pEnd + 40))) { law = 'family'; explicitLaw = true; lawSource = 'context-family-4'; }
+      else if (ref.article === 4 && /حذف/.test(aroundF) && (/پیش‌فروش/.test(aroundF + ' ' + trailF) || ctx.sourceDay === 150) && !/حمایت خانواده|قانون کیفیت/.test(aroundF) && ctx.sourceDay !== 148) {
+        ref.law = 'pishforosh'; ref.explicitLaw = true; ref.lawSource = 'pishforosh-deleted';
+        return Object.assign(ref, { status: 'unresolved', reason: 'repealed-article' });
+      }
+      else if (ref.article === 7 && /خارج از روزهای ۱۵۰ تا ۱۵۳|آیین‌نامه‌های/.test(aroundF)) {
+        ref.law = 'elzam-ayinname-7'; ref.explicitLaw = true; ref.lawSource = 'outside-programme-ayin7';
+        return Object.assign(ref, { status: 'unresolved', reason: 'no-target' });
+      }
+      else if (ref.article === 129 && /مدیر ذی‌نفع|معاملهٔ? مدیر|لایحه/.test(paragraph)) { law = 'eslahi-tejarat'; explicitLaw = true; lawSource = 'context-eslahi-129'; }
+      else if (ctx.sourceDay === 161 && ref.article === 18 && /ثبت عمومی|قانون ثبت/.test(paragraph)) { law = 'sabt'; explicitLaw = true; lawSource = 'context-sabt-18'; }
+      else if (ctx.sourceDay === 162 && ref.list && /همان لایحه|اشتباهات ثبتی|مالکیت معارض/.test(aroundF)) { law = 'eshtebahat-sabti'; explicitLaw = true; lawSource = 'context-eshtebahat-list'; }
+      else if (ref.article === 105 && /مسئولیت محدود/.test(aroundF + ' ' + trailF)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-105'; }
+      else if (ref.article === 129 && /مدیر ذی‌نفع|معاملهٔ? مدیر|لایحه/.test(aroundF)) { law = 'eslahi-tejarat'; explicitLaw = true; lawSource = 'context-eslahi-129'; }
+      else if (ref.article === 36 && /اقتصادی|۱۴ میلیارد|ق\.م\.ا/.test(aroundF)) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-36'; }
+      else if (/پولشویی/.test(aroundF) && [4,9].includes(ref.article)) { law = 'poolshooyi'; explicitLaw = true; lawSource = 'context-poolshooyi-article'; }
+      else if (ref.article === 35 && /قانون وکالت|مخارج لازمه/.test(aroundF)) { law = 'bar-vokala'; explicitLaw = true; lawSource = 'context-vokala-35'; }
+      else if (ref.article === 10 && /موانع|لایحهٔ استقلال/.test(aroundF) && courseOfDay(ctx.sourceDay) === 'bar') { law = 'bar-esteghlal'; explicitLaw = true; lawSource = 'context-esteghlal-10'; }
+      else if (ref.article === 294 && /امور حسبی|وصیت‌نامه|آگهی دادگاه/.test(aroundF)) { law = 'hesbi'; explicitLaw = true; lawSource = 'context-hesbi-294'; }
+      else if (/حمایت خانواده ۱۳۵۳|حمایت خانوادهٔ ۱۳۵۳/.test(aroundF)) { law = 'former-family'; explicitLaw = true; lawSource = 'context-former-family-1353'; }
+      else if (ctx.sourceDay === 164 && ref.list && ref.article === 18 && /انتخابات|رأی‌گیری|قرائت آرا/.test(aroundF + ' ' + trailF)) { law = 'bar-ayinname'; explicitLaw = true; lawSource = 'context-bar-election-articles'; }
+    }
+    if (_explicitSource0 === 'explicit-near' && _explicitLaw0 && law !== _explicitLaw0 && !['context-davari-29','computer-original-numbering','context-family-4','context-ejra-ayin-134','context-hesbi-21','context-sabt-18','context-eslahi-129'].includes(lawSource)) { law = _explicitLaw0; explicitLaw = true; lawSource = _explicitSource0; }
     const lineStart = paragraph.lastIndexOf('\n', Math.max(0, pStart - 1)) + 1;
     const lineEndIdx = paragraph.indexOf('\n', pEnd); const refLine = paragraph.slice(lineStart, lineEndIdx >= 0 ? lineEndIdx : paragraph.length);
     const prevLine = paragraph.slice(paragraph.lastIndexOf('\n', Math.max(0, lineStart - 2)) + 1, Math.max(0, lineStart - 1));
     const repealedContext = /منسوخ|نسخ/.test(refLine.slice(Math.max(0, pStart - lineStart - 60), pEnd - lineStart + 60))
       || (/منسوخ اعلام|فهرست پیوست/.test(prevLine + ' ' + paragraph.slice(Math.max(0, lineStart - 220), lineStart)) && /^\s*-\s*از\s+(?:قانون|لایحه)/.test(refLine));
-    if (repealedContext && ref.list && (ref.list.length >= 2 || ref.band != null) && courseOfDay(ctx.sourceDay) === 'comm') {
-      ref.law = law || 'comm'; ref.explicitLaw = true; ref.lawSource = 'repealed-list';
+    if (repealedContext && ref.list && (ref.list.length >= 2 || ref.band != null) && courseOfDay(ctx.sourceDay) === 'comm' &&
+        !/(?:باقی است|باقی‌اند|منسوخ نیست|نسخ نشده|ارجاع.*باقی|در فهرست.*نیست|نیستند|نیامده|خارج از فهرست|همچنان موضوع دارد|از بین نمی‌برد|نسخ مشروط|تأییدنشده در تحقق شرط)/.test(refLine + ' ' + paragraph.slice(pEnd, pEnd + 180)) &&
+        !(ref.list.includes(268) && /مدیر تصفیه/.test(paragraph))) {
+      ref.law = /مصرف‌کننده|قانون ۱۳۸۸/.test(refLine) ? 'masraf' : (ref.list[0] === 51 || (ctx.sourceDay === 66 && ref.list.every(a => a >= 51 && a <= 71)) || /از لایحه/.test(refLine.slice(0, Math.max(0, pStart - lineStart)))) ? 'eslahi-tejarat' : (law || 'comm');
+      ref.explicitLaw = true; ref.lawSource = 'repealed-list';
       return Object.assign(ref, { status: 'unresolved', reason: 'repealed-list' });
     }
     // قانون سابق و بخش منسوخ، حتی با شمارهٔ همسان قانون جاری، لینک جاری نمی‌گیرد.
@@ -729,6 +911,8 @@
     {
       const weakLaw = !law || ['day-default', 'section-heading', 'section-heading-law', 'same-day-teaching-section'].includes(lawSource);
       const paraHead = (ctx.headingTrail || []).join(' ');
+      if (weakLaw && courseOfDay(ctx.sourceDay) === 'bar' && ref.article <= 26 && /(?:مادهٔ?\s*[0-9۰-۹]+\s+لایحه|لایحهٔ استقلال)/.test(paragraph.slice(Math.max(0, pStart - 260), pStart)) && !/آیین‌نامه/.test(paragraph.slice(Math.max(0, pStart - 260), pStart))) { law = 'bar-esteghlal'; explicitLaw = true; lawSource = 'context-layehe-antecedent-carry'; }
+      else if (weakLaw && [152, 153].includes(ctx.sourceDay) && ref.article === 11 && /ضمانت اجرای مادهٔ?\s*۱۱\s+قانون|مادهٔ?\s*۱۱\s+قانون الزام/.test(paragraph)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-11-parent'; }
       if (weakLaw && ref.article === 10 && /سرقفلی/.test(paragraph) && /قانون ۱۳۷۶|تبصره‌های ماده ۶/.test(paragraph)) { law = 'rent-1376'; explicitLaw = true; lawSource = 'context-rent-1376-10'; }
       else if (weakLaw && ref.article === 104 && /تبصره/.test(ref.text) && /حبس|قابل‌گذشت|قابل گذشت/.test(paragraph)) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-104-note'; }
       else if (weakLaw && ref.article === 14 && /توقف پرداخت|سوء اثر|سوءاثر/.test(paragraph)) { law = 'sodoor-chek'; explicitLaw = true; lawSource = 'context-cheque-stop-payment'; }
@@ -741,7 +925,7 @@
       else if (weakLaw && ref.article >= 217 && ref.article <= 228 && /ادعای جعل|انکار و تردید/.test(paragraph)) { law = 'acp'; explicitLaw = true; lawSource = 'context-acp-forgery'; }
       else if (weakLaw && courseOfDay(ctx.sourceDay) === 'bar' && ref.article === 54 && /کارآموزی|دورهٔ کامل|جدول مقایسه/.test(paragraph + ' ' + paraHead)) { law = 'bar-ayinname'; explicitLaw = true; lawSource = 'context-ayinname-54-table'; }
       else if (weakLaw && courseOfDay(ctx.sourceDay) === 'bar' && /نه\s*$/.test(paragraph.slice(Math.max(0, pStart - 6), pStart)) && /لایحه/.test(paragraph.slice(Math.max(0, pStart - 80), pStart))) { law = 'bar-esteghlal'; explicitLaw = true; lawSource = 'context-negated-layehe'; }
-      else if (weakLaw && courseOfDay(ctx.sourceDay) === 'bar' && ref.article <= 30 && /صندوق/.test(paragraph) && !/صندوق رأی|صندوق رای|هیأت عمومی|هیئت عمومی|انتخابات/.test(paragraph)) { law = 'bar-sandoogh'; explicitLaw = true; lawSource = 'context-sandoogh'; }
+      else if (weakLaw && courseOfDay(ctx.sourceDay) === 'bar' && ref.article <= 30 && /صندوق/.test(paragraph) && !/صندوق رأی|صندوق رای|هیأت عمومی|هیئت عمومی|انتخابات/.test(paragraph + ' ' + paraHead)) { law = 'bar-sandoogh'; explicitLaw = true; lawSource = 'context-sandoogh'; }
       else if (weakLaw && [152, 153].includes(ctx.sourceDay) && [10, 15].includes(ref.article) && /قانون الزام|تبصره‌های|نسخ/.test(paragraph + ' ' + paraHead)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-parent-article'; }
       else if (weakLaw && ref.article === 526 && /تسبیب|مباشرت/.test(paragraph + ' ' + paraHead)) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-526'; }
       else if (weakLaw && ref.article >= 498 && /کتاب پنجم/.test(paragraph.slice(Math.max(0, pStart - 240), pEnd + 60))) { law = 'tazirat'; explicitLaw = true; lawSource = 'context-book5-wide'; }
@@ -793,7 +977,7 @@
     {
       const around = paragraph.slice(Math.max(0, pStart - 90), pEnd + 90);
       const afterRef = paragraph.slice(pEnd, pEnd + 30);
-      if (/^\s*قانون(?![\u0600-\u06FF])/.test(afterRef) && /الزام|سامانهٔ ساماندهی|اسناد غیررسمی/.test(paragraph) && ref.article <= 15 && lawSource !== 'explicit-near') { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-parent-law'; }
+      if ([150,151,152,153].includes(ctx.sourceDay) && /^\s*قانون(?![\u0600-\u06FF])/.test(afterRef) && /الزام|سامانهٔ ساماندهی|اسناد غیررسمی/.test(paragraph) && ref.article <= 15 && lawSource !== 'explicit-near' && !/^context-elzam-tab/.test(lawSource || '')) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-parent-law'; }
       else if (!law && /هیأت نظارت|هیئت نظارت/.test(around) && ref.article === 25) { law = 'sabt'; explicitLaw = true; lawSource = 'context-sabt-supervisory-board'; }
       else if (!law && /چک|صیاد/.test(around) && [72,73,74,75,110].includes(ctx.sourceDay) && ref.article <= 30) { law = 'sodoor-chek'; explicitLaw = true; lawSource = 'context-cheque'; }
       else if (!law && /اخلال‌گران|اخلالگران/.test(around) && ctx.sourceDay === 108) { law = 'ekhlal'; explicitLaw = true; lawSource = 'context-ekhlal'; }
@@ -804,8 +988,8 @@
       if (lawSource !== 'explicit-near' && ctx.sourceDay === 169 && ref.article >= 600) { law = 'civil'; explicitLaw = true; lawSource = 'context-civil-agency'; }
       if (ref.article > 728 && ref.article <= 756 && courseOfDay(ctx.sourceDay) === 'pen') { law = 'tazirat'; explicitLaw = true; lawSource = 'context-computer-crimes'; }
       if (lawSource !== 'explicit-near' && ((/ورشکستگی به تقصیر/.test(paragraph) && ref.article >= 660) || (/مزاحمت تلفنی/.test(paragraph) && ref.article >= 498))) { law = 'tazirat'; explicitLaw = true; lawSource = 'context-tazirat-topic'; }
-      if (lawSource !== 'explicit-near' && ref.article <= 15 && /قانون الزام|الزام به ثبت|سامانهٔ ساماندهی/.test(paragraph) && /قانون/.test(around) && !(ctx.sourceDay === 161 && /اظهارنامه/.test(paragraph))) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-parent'; }
-      if (lawSource !== 'explicit-near' && ctx.sourceDay === 66 && /قانون ۱۳۸۴|بازار اوراق/.test(around)) { law = 'bazar'; explicitLaw = true; lawSource = 'context-securities-1384'; }
+      if (lawSource !== 'explicit-near' && !/^context-(elzam-tab|mahkumiyat)/.test(lawSource || '') && ref.article <= 15 && /قانون الزام|الزام به ثبت|سامانهٔ ساماندهی/.test(paragraph) && /قانون/.test(around) && !(ctx.sourceDay === 161 && /اظهارنامه/.test(paragraph))) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-parent'; }
+      if (lawSource !== 'explicit-near' && ctx.sourceDay === 66 && /قانون ۱۳۸۴|بازار اوراق/.test(around) && !(ref.list && ref.list.every(a => a === 51 || (a >= 53 && a <= 71)) && /لایحه|منسوخ/.test(paragraph))) { law = 'bazar'; explicitLaw = true; lawSource = 'context-securities-1384'; }
       if (/قانون ۱۳۹۲/.test(afterRef) && courseOfDay(ctx.sourceDay) === 'pen') { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-1392'; }
     }
     if (!law && ctx.headingTrail && ctx.headingTrail.length) {
@@ -836,7 +1020,7 @@
       }
     }
     if (law === 'ejra-ayinname' && courseOfDay(ctx.sourceDay) === 'cpp' && ref.article > 60) { law = 'cpp'; lawSource = 'context-cpp-not-ejra-ayinname'; }
-    if (law && !lawPlausible(law, ref.article)) { law = null; explicitLaw = false; lawSource = null; }
+    if (law && !lawPlausible(law, ref.article)) { if (ref.list && ref.list.length > 1 && ref.list.some(a => lawPlausible(law, a))) ref._explicitListLaw = law; law = null; explicitLaw = false; lawSource = null; }
     if (!law && ctx.headingTrail && ctx.headingTrail.length) {
       for (let i = ctx.headingTrail.length - 1; i >= 0 && !law; i--) {
         const hd = ctx.headingTrail[i] || '';
@@ -897,8 +1081,9 @@
       else if (/ق\.م\.ا/.test(after2) && ref.article >= 498) { law = 'tazirat'; explicitLaw = true; lawSource = 'explicit-tazirat'; }
       else if (courseOfDay(ctx.sourceDay) === 'bar' && /^\s*آیین‌نامه/.test(after2) && ref.article <= 164) { law = 'bar-ayinname'; explicitLaw = true; lawSource = 'explicit-ayinname'; }
       else if (/^\s*قانون ساماندهی/.test(after2)) { law = 'samandehi-maskan'; explicitLaw = true; lawSource = 'explicit-near'; }
+      else if (/^\s*قانون حمایت خانوادهٔ?\s*۱۳۵۳/.test(after2)) { law = 'former-family'; explicitLaw = true; lawSource = 'explicit-near'; }
       else if (/^\s*قانون حمایت خانواده/.test(after2)) { law = 'family'; explicitLaw = true; lawSource = 'explicit-near'; }
-      else if (/مواد مخدر/.test(around2) && ref.article <= 46 && ctx.sourceDay >= 108) { law = 'mokhadder'; explicitLaw = true; lawSource = 'explicit-narcotics'; }
+      else if (/مواد مخدر/.test(around2) && ref.article <= 46 && ctx.sourceDay >= 108) { if (!(courseOfDay(ctx.sourceDay) === 'bar' && /کیفیت/.test(paragraph))) { law = 'mokhadder'; explicitLaw = true; lawSource = 'explicit-narcotics'; } }
       else if (/کتاب پنجم/.test(around2) && ref.article >= 498) { law = 'tazirat'; explicitLaw = true; lawSource = 'explicit-book5'; }
       else if (/جرایم رایانه‌ای|رایانه‌ای/.test(around2) && ref.article >= 729) { law = 'rayane'; explicitLaw = true; lawSource = 'explicit-computer'; }
     }
@@ -921,10 +1106,10 @@
         && !/دیه|قصاص|حدود|جنایت|ارش/.test((ctx.headingTrail || []).join(' ') + ' ' + paragraph.slice(Math.max(0, pStart - 80), pEnd + 80))) {
       law = 'tazirat'; lawSource = 'context-tazirat-number';
     }
-    if (law === 'comm' && ctx.sourceDay >= 65 && ctx.sourceDay <= 81 && /مدیران|سرمایه|شرکت سهامی|مسئولیت مدیران/.test((ctx.headingTrail || []).join(' ') + ' ' + paragraph.slice(Math.max(0, pStart - 80), pEnd + 80)) && ref.article <= 300) {
+    if (law === 'comm' && lawSource !== 'context-comm-105' && ctx.sourceDay >= 65 && ctx.sourceDay <= 81 && /مدیران|سرمایه|شرکت سهامی|مسئولیت مدیران/.test((ctx.headingTrail || []).join(' ') + ' ' + paragraph.slice(Math.max(0, pStart - 80), pEnd + 80)) && ref.article <= 300) {
       law = 'eslahi-tejarat'; lawSource = 'context-eslahi-section';
     }
-    if (ctx.sourceDay === 66 && ref.list && ref.list.length > 1 && /قانون ۱۳۱۱|ردیف قانون تجارت|منسوخ/.test(paragraph) && law === 'eslahi-tejarat') {
+    if (ctx.sourceDay === 66 && ref.list && ref.list.length > 1 && ref.list[0] !== 51 && /قانون ۱۳۱۱|ردیف قانون تجارت|منسوخ/.test(paragraph) && law === 'eslahi-tejarat') {
       ref.law = 'comm'; ref.explicitLaw = true; ref.lawSource = 'repealed-comm-1311-list';
       return Object.assign(ref, { status: 'unresolved', reason: 'repealed-list' });
     }
@@ -932,11 +1117,110 @@
       ref.law = 'tazirat'; ref.explicitLaw = true; ref.lawSource = 'repealed-range-756';
       return Object.assign(ref, { status: 'unresolved', reason: 'repealed-list' });
     }
+    // fresh12: هویت قانون از بافت روشن، نه همسایه/پیش‌فرض روز
+    {
+      const around12 = paragraph.slice(Math.max(0, pStart - 320), pEnd + 320);
+      const before12 = paragraph.slice(Math.max(0, pStart - 320), pStart);
+      if (/شماره‌ی قدیم|شمارهٔ قدیم/.test(around12) && /تطبیق قطعی نکرده|قطعی نشده/.test(around12)) {
+        ref.law = law || 'eslahi-tejarat'; ref.explicitLaw = true; ref.lawSource = 'former-unconfirmed';
+        return Object.assign(ref, { status: 'unresolved', reason: 'former-law' });
+      }
+      if (/تبصره قدیمی ماده/.test(before12.slice(-80) + ' ' + (ctx.headingTrail||[]).join(' ') + ' ' + paragraph.slice(pEnd,pEnd+120)) || (ref.article === 18 && /تبصره/.test(ref.text||'') && /ایام بازداشت قبلی/.test(paragraph.slice(pEnd,pEnd+220)))) {
+        ref.law = 'pen'; ref.explicitLaw = true; ref.lawSource = 'former-note';
+        return Object.assign(ref, { status: 'unresolved', reason: 'former-law' });
+      }
+      if (ref.list && ref.list.length > 3 && /نامعتبر اعلام کرده|نامعتبر اعلام/.test(paragraph) && law === 'comm') {
+        ref.law = 'comm'; ref.explicitLaw = true; ref.lawSource = 'repealed-comm-list';
+        return Object.assign(ref, { status: 'unresolved', reason: 'repealed-list' });
+      }
+      if (ctx.sourceDay === 65 && ref.article >= 94 && ref.article <= 115 && /سهم‌الشرکه|مسئولیت محدود/.test(around12)) { law = 'comm'; explicitLaw = true; lawSource = 'context-llc-comm'; }
+      else if (ref.article === 22 && /ماده ۲۱ آیین دادرسی مدنی/.test(before12)) { law = 'acp'; explicitLaw = true; lawSource = 'context-acp-antecedent'; }
+      else if (ref.article === 15 && /اعسار/.test(around12) && /تاجر|ورشکستگی/.test(around12) && courseOfDay(ctx.sourceDay) === 'comm') { law = 'mahkumiyat'; explicitLaw = true; lawSource = 'context-mahkumiyat-15b'; }
+      else if (ref.article === 11 && /داور/.test(around12) && /تابعیت|مقام ناصب|سرداور/.test(around12)) { law = 'davari'; explicitLaw = true; lawSource = 'context-davari-11'; }
+      else if (ref.article === 126 && /شرکا/.test(around12) && /مسئول دیون|تضامنی/.test(around12)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-126'; }
+      else if (ref.article === 19 && /تبصره/.test(around12) && /درجه/.test(around12) && courseOfDay(ctx.sourceDay) === 'pen') { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-19'; }
+      else if (ref.list && ref.list.includes(48) && ref.list.includes(50) && /اوراق/.test(around12)) { law = 'bazar'; explicitLaw = true; lawSource = 'context-bazar-48-50'; }
+      else if (/ق\.م\.ا\.\s*۱۳۹۲/.test(before12) && before12.lastIndexOf('ق.م.ا.') > before12.lastIndexOf('قانون حمایت') && courseOfDay(ctx.sourceDay) === 'pen' && ref.article <= 200) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-1392-list'; }
+    }
+    {
+      const around13 = paragraph.slice(Math.max(0, pStart - 320), pEnd + 320);
+      const before13 = paragraph.slice(Math.max(0, pStart - 320), pStart);
+      if (ref.article === 128 && /ملازمه/.test(around13) && /ورشکستگی/.test(around13)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-128'; }
+      else if (ref.article === 20 && /شخص حقوقی|مجازات/.test(around13) && ctx.sourceDay === 85) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-20'; }
+      else if (ctx.sourceDay === 109 && ref.article <= 46 && /مواد مخدر|کیلوگرم/.test(around13) && !/کلیات ق\.م\.ا|درجه‌بندی/.test((ctx.headingTrail||[]).join(' ') + ' ' + around13)) { law = 'mokhadder'; explicitLaw = true; lawSource = 'context-mokhadder-day109'; }
+      else if (/امور گمرکی/.test(around13)) { law = 'gomrok'; explicitLaw = true; lawSource = 'context-gomrok'; }
+      else if (ctx.sourceDay === 149 && ref.article === 1 && /موانع چهارگانه|تعیین تکلیف/.test(around13)) { law = 'taeen-taklif'; explicitLaw = true; lawSource = 'context-taeen-1'; }
+      else if (ctx.sourceDay === 150 && ref.article >= 3 && ref.article <= 14 && /نقشهٔ مواد|روز ۱۵۱/.test(around13)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-map'; }
+      else if (ref.article === 1 && /تبصرهٔ ۱ مادهٔ ۱ قانون/.test(paragraph.slice(Math.max(0,pStart-20),pEnd+20)) && courseOfDay(ctx.sourceDay) === 'reg') { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-tab1'; }
+      else if (ctx.sourceDay === 148 && ref.article === 4 && /قانون افراز|واحد ثبتی|شریک/.test(around13)) { law = 'afraz'; explicitLaw = true; lawSource = 'context-afraz-4'; }
+      else if (ref.article === 313 && /امور حسبی/.test(around13)) { law = 'hesbi'; explicitLaw = true; lawSource = 'context-hesbi-313'; }
+      else if (ref.article === 21 && /اناطه/.test(before13.slice(-60))) { law = 'cpp'; explicitLaw = true; lawSource = 'context-cpp-enate'; }
+      else if (ref.article === 11 && /تعرفه/.test(around13) && ctx.sourceDay === 49) { law = 'tarfe-karshenas'; explicitLaw = true; lawSource = 'context-tarfe-11'; }
+      else if (ref.article === 4 && /قانون کیفیت/.test(paragraph.slice(pEnd,pEnd+40))) { law = 'bar-keyfiyat'; explicitLaw = true; lawSource = 'context-keyfiyat-4'; }
+    }
+    {
+      const around14 = paragraph.slice(Math.max(0, pStart - 360), pEnd + 360);
+      const before14 = paragraph.slice(Math.max(0, pStart - 360), pStart);
+      const trail14 = (ctx.headingTrail || []).join(' ');
+      if (/مشمول قانون ۱۳۵۶|قانون ۱۳۵۶/.test(before14) && ref.list && ref.list.some(a => a > 13)) { law = 'rent-1356'; explicitLaw = true; lawSource = 'context-rent-1356-list'; }
+      else if (ref.article === 3 && /مهریه|چهارده سکه/.test(around14)) { law = 'mahkumiyat'; explicitLaw = true; lawSource = 'context-mahkumiyat-mehrieh'; }
+      else if (ctx.sourceDay === 152 && /آیین‌نامهٔ مادهٔ ۱۰/.test(trail14) && /^\s*\*\*ماده/.test(paragraph.slice(Math.max(0,pStart-4),pStart+10))) { law = 'elzam-ayinname-10'; explicitLaw = true; lawSource = 'context-elzam-ayin10-own'; }
+      else if (ctx.sourceDay === 153 && /آیین‌نامهٔ تبصرهٔ ۱۰/.test(trail14)) { law = 'elzam-ayinname-tab10'; explicitLaw = true; lawSource = 'context-elzam-tab10-own'; }
+      else if (ctx.sourceDay === 149 && ref.article >= 1 && ref.article <= 20 && /تعیین تکلیف|هیأت/.test(around14 + ' ' + trail14)) { law = 'taeen-taklif'; explicitLaw = true; lawSource = 'context-taeen-day149'; }
+      else if (ref.article === 10 && /سامانهٔ مادهٔ ۱۰|سامانه ماده ۱۰/.test(around14)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-samane10'; }
+      else if (ref.article === 16 && /قرارداد یکسان/.test(around14) && ctx.sourceDay === 152) { law = 'elzam-ayinname-3'; explicitLaw = true; lawSource = 'context-elzam-ayin3-16'; }
+      else if (ref.article === 48 && /قانون ثبت/.test(around14)) { law = 'sabt'; explicitLaw = true; lawSource = 'context-sabt-48'; }
+      else if (ref.article === 1 && /قانون الزام|الزام به ثبت رسمی|سند عادی|قولنامه/.test(paragraph) && courseOfDay(ctx.sourceDay) === 'comm' && ctx.sourceDay === 63) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-comm'; }
+      else if (ref.to && ref.article >= 120 && ref.to <= 140 && /تضامنی|نسبی/.test(around14)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-tazamoni-range'; }
+      else if (ref.list && ref.list[0] === 51 && ref.list.length > 1 && /لایحه/.test(around14)) { law = 'eslahi-tejarat'; explicitLaw = true; lawSource = 'context-eslahi-repealed-list'; }
+      else if (ctx.sourceDay === 66 && ref.list && ref.list.every(a => a >= 51 && a <= 71)) { law = 'eslahi-tejarat'; explicitLaw = true; lawSource = 'context-eslahi-66'; }
+      else if (ref.list && ref.list.includes(355) && /نسخ مشروط|تأییدنشده در تحقق شرط/.test(around14)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-conditional-repeal'; }
+      else if (ref.list && ref.list.includes(268) && /مدیر تصفیه/.test(around14)) { law = 'eslahi-tejarat'; explicitLaw = true; lawSource = 'context-eslahi-268'; }
+      else if (ref.article === 51 && /قانون ۱۳۱۱|در فهرست نسخ ۱۴۰۳ نیست/.test(around14)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-51-remaining'; }
+      else if (ref.article === 135 && /لایحهٔ ۱۳۴۷|مدیر/.test(around14)) { law = 'eslahi-tejarat'; explicitLaw = true; lawSource = 'context-eslahi-135'; }
+      else if (ref.to && ref.article === 33 && /بازار ثانویه|کارگزاری|بورس/.test(around14)) { law = 'bazar'; explicitLaw = true; lawSource = 'context-bazar-33-39'; }
+      else if (ref.article === 2 && /قاچاق است/.test(paragraph.slice(pEnd, pEnd + 80))) { law = 'ghachagh'; explicitLaw = true; lawSource = 'context-ghachagh-2'; }
+      else if (ref.list && ref.list.length > 1 && /قانون تشکیل دادگاه‌های عمومی و انقلاب/.test(paragraph.slice(pEnd, pEnd + 220))) {
+        ref.law = 'former-tashkil'; ref.explicitLaw = true; ref.lawSource = 'repealed-tashkil-list';
+        return Object.assign(ref, { status: 'unresolved', reason: 'repealed-list' });
+      }
+      else if (ref.list && /قانون اصلاح پاره‌ای از قوانین دادگستری/.test(paragraph.slice(pEnd, pEnd + 220))) {
+        ref.law = 'former-tashkil'; ref.explicitLaw = true; ref.lawSource = 'repealed-1356-list';
+        return Object.assign(ref, { status: 'unresolved', reason: 'repealed-list' });
+      }
+    }
+    {
+      const around15 = paragraph.slice(Math.max(0, pStart - 360), pEnd + 360);
+      const before15 = paragraph.slice(Math.max(0, pStart - 360), pStart);
+      const trail15 = (ctx.headingTrail || []).join(' ');
+      if (ref.article > 100 && /قانون ۱۳۵۶/.test(before15) && courseOfDay(ctx.sourceDay) === 'civil') { law = 'civil'; explicitLaw = true; lawSource = 'context-civil-over-rent'; }
+      else if (ctx.sourceDay === 65 && ref.article >= 94 && ref.article <= 115) { law = 'comm'; explicitLaw = true; lawSource = 'context-llc-day65'; }
+      else if (ref.article === 94 && /LLC|مسئولیت محدود/.test(around15)) { law = 'comm'; explicitLaw = true; lawSource = 'context-llc-94'; }
+      else if (ref.article === 413 && /توقف|ورشکستگی|اظهار/.test(around15)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-413'; }
+      else if (ref.list && /مصرف‌کننده|قانون ۱۳۸۸/.test(around15) && courseOfDay(ctx.sourceDay) === 'comm') { law = 'masraf'; explicitLaw = true; lawSource = 'context-masraf-repealed'; }
+      else if (ref.article === 108 && /بند «الف»|ستاد|مزایده/.test(around15) && ctx.sourceDay === 146) { law = 'barname-haftom'; explicitLaw = true; lawSource = 'context-barname7-108b'; }
+      else if (ctx.sourceDay === 152 && ref.article <= 32 && !(ref.article === 1 && ref.tab === 1) && /آیین‌نامهٔ مادهٔ ۳/.test(trail15)) { law = 'elzam-ayinname-3'; explicitLaw = true; lawSource = 'heading-elzam-ayin3-own'; }
+      else if (ctx.sourceDay === 153 && ref.article <= 20 && /آیین‌نامهٔ تبصرهٔ ۳/.test(trail15)) { law = 'elzam-ayinname-tab3'; explicitLaw = true; lawSource = 'heading-elzam-tab3-own'; }
+      else if (ref.article === 1 && ref.tab === 4 && /قانون الزام/.test(around15)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-tab4-1'; }
+      else if (/آیین‌نامهٔ مادهٔ ۳/.test(paragraph.slice(pEnd, pEnd + 40))) { law = 'elzam-ayinname-3'; explicitLaw = true; lawSource = 'explicit-elzam-ayin3'; }
+      else if (ref.article === 1 && ref.tab === 4 && /قانون الزام/.test(around15)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-tab4-1'; }
+      else if (courseOfDay(ctx.sourceDay) === 'cpp' && ref.article >= 200 && ref.article <= 400 && law === 'pen') { law = 'cpp'; explicitLaw = true; lawSource = 'context-cpp-article'; }
+      else if (ctx.sourceDay === 132 && ref.article === 6 && /مأمور مراقبتی|تعلیق اجرای مجازات/.test(around15)) { law = 'cpp-ayinname-557'; explicitLaw = true; lawSource = 'context-ayinname-557-6b'; }
+      else if (ref.article === 1 && /۱۳۶۷/.test(before15.slice(-40))) { law = 'tashdid'; explicitLaw = true; lawSource = 'context-tashdid-1367-1'; }
+      else if (ref.article === 547 && /ق\.ت\.|قانون تجارت|ورشکسته/.test(around15)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-547'; }
+      else if (ref.article === 6 && law === 'tashdid' && /منسوخ/.test(around15)) {
+        ref.law = 'tashdid'; ref.explicitLaw = true; ref.lawSource = 'tashdid-6-repealed';
+        return Object.assign(ref, { status: 'unresolved', reason: 'repealed-article' });
+      }
+      else if (ref.article === 3 && (/قاچاق انسان|فحشا|دختر.*زیر ۱۸|از مرز خارج/.test(paragraph) || (ctx.sourceDay === 110 && /حبس|وجوه|محاربه/.test(paragraph.slice(pEnd,pEnd+120))))) { law = 'ghachagh-insan'; explicitLaw = true; lawSource = 'context-human-3b'; }
+      else if (ref.article === 326 && courseOfDay(ctx.sourceDay) === 'acp') { law = 'acp'; explicitLaw = true; lawSource = 'context-acp-326-repealed'; }
+      else if (courseOfDay(ctx.sourceDay) === 'bar' && ref.article >= 100 && ref.article <= 164 && /آیین‌نامه|انتظامی|ازکارافتادگی/.test(around15 + ' ' + trail15)) { law = 'bar-ayinname'; explicitLaw = true; lawSource = 'context-bar-ayinname-article'; }
+    }
     ref.law = law; ref.explicitLaw = explicitLaw; ref.lawSource = lawSource;
     {
       const repealedSets = {
         civil: [706, 1306, 1307, 1308, 1310, 1311], acp: [326, 411, 412],
-        masraf: [14, 15, 17], cpp: [569],
+        masraf: [14, 15, 17], cpp: [],
         comm: [21, 40, 43, 46, 47, 48, 49, 52, 53, 54, 55, 56, 76, 77, 78, 79, 80, 81, 82, 83, 88],
         'eslahi-tejarat': [51, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71],
       };
@@ -945,9 +1229,9 @@
       const nearAfter = paragraph.slice(pEnd, pEnd + 55);
       const nearBefore = paragraph.slice(Math.max(0, pStart - 55), pStart);
       const afterSeg = nearAfter.split(/(?:ماده|مواد)\s*[0-9۰-۹]|؛|\./)[0];
-      const repealedWord = (afterSeg.length <= 38 && /^\s*(?:(?:قانون|لایحه|آیین‌نامه)[^؛.]{0,24}?)?(?:منسوخ|حذف شده|حذف‌شده|ملغی|برداشته شده)(?:\s+(?:است|شده|اعلام|اند|‌اند)|[.|\n]|$)/.test(afterSeg))
+      const repealedWord = (afterSeg.length <= 38 && /^\s*(?:(?:قانون|لایحه|آیین‌نامه)[^؛.]{0,24}?)?(?:منسوخ|حذف شده|حذف‌شده|ملغی|برداشته شده)(?:\s+(?:است|شده|اعلام|اند|‌اند)|[.|\n،]|$)/.test(afterSeg))
         || /(?:منسوخ|حذف شده|حذف‌شده|ملغی)\s*(?:است|:|،)?\s*$/.test(nearBefore);
-      const negated = /(?:نیست|نیستند|باقی است|باقی‌اند|در فهرست نسخ نیست)/.test(nearAfter + nearBefore);
+      const negated = /(?:نیست|نیستند|باقی است|باقی‌اند|در فهرست نسخ نیست)/.test(nearAfter + nearBefore + paragraph.slice(pEnd, pEnd + 160));
       if (law === 'former-tashkil') return Object.assign(ref, { status: 'unresolved', reason: 'former-law' });
       if (!negated && repealedWord && law !== 'kahesh') {
         return Object.assign(ref, { status: 'unresolved', reason: artsR.length > 1 ? 'repealed-list' : 'repealed-article' });
@@ -989,14 +1273,16 @@
     if (!ref.to && arts.length > 1) {
       const picked = []; const missing = []; const memberLaws = [];
       arts.forEach((a, i) => {
+        if (law === 'tashdid' && a === 6 && /منسوخ/.test(paragraph)) { memberLaws[i] = 'tashdid'; return; }
         const memberRef = Object.assign({}, ref, { article: a, list: [a], text: 'ماده ' + a + ((ref.listMokarrar || [])[i] ? ' مکرر' : '') });
         let memberCands = intervalsForLaw(index, law).filter(t => t.from <= a && t.to >= a);
         let memberLaw = law;
-        if (law === 'pen' && a >= 498) memberLaw = 'tazirat';
+        if (ref._explicitListLaw && i === arts.length - 1 && lawPlausible(ref._explicitListLaw, a)) memberLaw = ref._explicitListLaw;
+        if (law === 'pen' && a >= 498 && !(a <= 537 && /روز ۹۵|اجتماع اسباب|دیات/.test(paragraph))) memberLaw = 'tazirat';
         if (ctx.sourceDay === 108 && a <= 72 && /قاچاق/.test(paragraph)) memberLaw = 'ghachagh';
         if (law === 'comm' && a === 143 && /تقصیر|مدیر|ورشکستگی/.test(paragraph)) memberLaw = 'eslahi-tejarat';
         if (law === 'sodoor-chek' && a >= 300) memberLaw = 'comm';
-        if (law === 'pen' && a === 21) memberLaw = 'pen';
+        if (law === 'pen' && a < 498 && !(ctx.sourceDay === 108 && a <= 72 && /قاچاق/.test(paragraph))) memberLaw = 'pen';
         if (memberLaw !== law) memberCands = intervalsForLaw(index, memberLaw).filter(t => t.from <= a && t.to >= a);
         const primaryLaw = defaultLawForDay(ctx.sourceDay);
         if (primaryLaw && law !== primaryLaw && lawPlausible(primaryLaw, a) && ['day-default', 'section-heading'].includes(lawSource)) {
@@ -1020,10 +1306,14 @@
       });
       ref.memberLaws = memberLaws;
       if (missing.length && !picked.length) return Object.assign(ref, { status: 'unresolved', reason: 'no-target', missingArticles: missing });
-      if (missing.length) return Object.assign(ref, { status: 'choices', choices: picked.slice(0, 60).map(stripScore), reason: 'list-member-no-target', missingArticles: missing });
-      if (picked.length === 1) return Object.assign(ref, { status: 'linked', target: stripScore(picked[0]) });
-      if (picked.length > 60) return Object.assign(ref, { status: 'unresolved', reason: 'range-too-wide' });
-      return Object.assign(ref, { status: 'choices', choices: picked.slice(0, 60).map(stripScore), reason: 'list-spans-sections' });
+      if (missing.length) return Object.assign(ref, { status: 'choices', choices: picked.slice(0, 24).map(stripScore), reason: 'list-member-no-target', missingArticles: missing });
+      const prunedPicked = picked.filter(t => (t.law === law || (t.members || []).some(a => memberLaws[arts.indexOf(a)] === t.law)) && !/جدول پوشش|برداشت‌های رایج|نقشهٔ مواد/.test(t.heading || '') &&
+        !picked.some(o => o !== t && o.day === t.day && o.law === t.law && o.from >= t.from && o.to <= t.to &&
+          (o.to - o.from) < (t.to - t.from) && ((o.members || []).every(a => (t.members || []).includes(a)))));
+      const finalPicked = prunedPicked.length ? prunedPicked : picked;
+      if (finalPicked.length === 1) return Object.assign(ref, { status: 'linked', target: stripScore(finalPicked[0]) });
+      if (finalPicked.length > 24 && arts.length > 80) return Object.assign(ref, { status: 'unresolved', reason: 'range-too-wide' });
+      return Object.assign(ref, { status: 'choices', choices: finalPicked.slice(0, 24).map(stripScore), reason: 'list-spans-sections' });
     }
     if (ref.to && cands.length && cands.every(t => (t.priority || 0) <= 40)) {
       const overlappingStrong = intervalsForLaw(index, law).filter(t => t.from <= ref.to && t.to >= ref.article && (t.priority || 0) >= 80);
@@ -1041,13 +1331,17 @@
               .map(t => Object.assign({}, t, { _score: scoreTarget(t, ctx, explicitLaw, memberRef) })));
             const best = scoredA[0];
             if (best && !picked.some(t => t.day === best.day && norm(t.heading || '') === norm(best.heading || ''))) picked.push(best);
+            if (law === 'acp' && a === 107) for (const t of scoredA.filter(x => /مادهٔ ۱۰۷ [الفبج]/.test(x.heading || ''))) if (!picked.some(y => y.day === t.day && norm(y.heading || '') === norm(t.heading || ''))) picked.push(t);
+            if (law === 'sabt' && (a === 18 || a === 19)) for (const t of scoredA.filter(x => /مکرر/.test(x.heading || ''))) if (!picked.some(y => y.day === t.day && norm(y.heading || '') === norm(t.heading || ''))) picked.push(t);
+            if (law === 'pen' && a === 157) for (const t of scoredA.filter(x => /ماده ۱۵۷/.test(x.heading || ''))) if (!picked.some(y => y.day === t.day && norm(y.heading || '') === norm(t.heading || ''))) picked.push(t);
           }
           if (picked.length === 1) return Object.assign(ref, { status: 'linked', target: stripScore(picked[0]) });
-          if (picked.length > 60) return Object.assign(ref, { status: 'unresolved', reason: 'range-too-wide' });
-          if (picked.length) return Object.assign(ref, { status: 'choices', choices: picked.slice(0, 60).map(stripScore), reason: 'range-spans-days' });
+          if (picked.length > 24) return Object.assign(ref, { status: 'unresolved', reason: 'range-too-wide' });
+          if (picked.length) return Object.assign(ref, { status: 'choices', choices: picked.slice(0, 24).map(stripScore), reason: 'range-spans-days' });
         }
+        if (ref.to - ref.article > 180) return Object.assign(ref, { status: 'unresolved', reason: 'range-too-wide' });
         const scored = dedupeTargets(cands.map(t => Object.assign({}, t, { _score: scoreTarget(t, ctx, explicitLaw, ref) })));
-        return Object.assign(ref, { status: 'choices', choices: scored.slice(0, 60).map(stripScore), reason: 'range-spans-days' });
+        return Object.assign(ref, { status: 'choices', choices: scored.slice(0, 24).map(stripScore), reason: 'range-spans-days' });
       }
     }
     if (!law && cands.length) {
@@ -1066,6 +1360,7 @@
       if (laws.size > 1) {
         const scored = dedupeTargets(cands.map(t => Object.assign({}, t, { _score: scoreTarget(t, ctx, false, ref) })));
         const byLaw = [];
+        const scoredClean = scored.filter(t => !/جدول پوشش/.test(t.heading || '')); if (scoredClean.length) scored.splice(0, scored.length, ...scoredClean);
         for (const t of scored) if (!byLaw.some(x => x.law === t.law)) byLaw.push(t);
         return Object.assign(ref, { status: 'choices', choices: byLaw.slice(0, 6).map(stripScore), reason: 'ambiguous-law' });
       }
@@ -1086,6 +1381,7 @@
       // «مادهٔ ۳» داخل تاریخ/شمارهٔ پرونده با عدد چسبیده به / ارجاع نیست.
       const before = text[ref.start - 1] || '', after = text[ref.end] || '';
       if (before === '/' || after === '/') continue;
+      if (ref.kind === 'article' && ref.article >= 1200 && ref.article <= 1410 && /^مواد/.test(ref.text) && /جدول/.test(text.slice(Math.max(0, ref.start - 30), ref.start)) && !/قانون مدنی/.test(text.slice(Math.max(0, ref.start - 80), ref.end + 80))) continue;
       const resolved = resolveReference(ref, ctx, index);
       resolved.documentId = documentId(resolved);
       resolved.registryStatus = registryStatus(resolved);
@@ -1179,7 +1475,7 @@
       } else if (ref.kind === 'precedent') needles.push('رأی وحدت رویه شماره ' + ref.number, 'رأی وحدت رویه', 'شماره ' + ref.number, 'رأی ' + ref.number);
       else if (ref.kind === 'advisory') needles.push(String(ref.number));
     }
-    if (target && target.anchor) needles.push(stripMd(target.anchor).slice(0, 60));
+    if (target && target.anchor) needles.push(stripMd(target.anchor).slice(0, 24));
     let best = null, bestScore = -1;
     for (const b of blocks) {
       const nb = norm(b); let score = 0;
@@ -1278,7 +1574,7 @@
   function scrollToTarget(body, target, ref, revealAll, isHidden) {
     let el = findHeadingEl(body, target.heading);
     if (!el && target.anchor) {
-      const needle = norm(stripMd(target.anchor)).slice(0, 60);
+      const needle = norm(stripMd(target.anchor)).slice(0, 24);
       el = Array.from(body.querySelectorAll('p,li,td,th,blockquote'))
         .find(c => norm(c.textContent).includes(needle)) || null;
     }
@@ -1308,7 +1604,7 @@
           const el = entry.refId != null
             ? body.querySelector('.ref-link[data-ref-id="' + entry.refId + '"]') : null;
           flash(el || Array.from(body.querySelectorAll('p,li,td,th,blockquote'))
-            .find(c => norm(c.textContent).includes(norm(entry.block || '').slice(0, 60))));
+            .find(c => norm(c.textContent).includes(norm(entry.block || '').slice(0, 24))));
           if (s.length) {
             const again = mountReturn(day, body, revealAll, isHidden);
             if (again) document.body.append(again);
