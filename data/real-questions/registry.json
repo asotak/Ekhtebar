@@ -1,0 +1,2706 @@
+{
+  "meta": {
+    "title": "ثبت آماده‌سازی سؤال‌های واقعی اختبار — اولویت روزهای ۱ تا ۶۱ و ۱۶۳ تا ۱۷۸",
+    "preparedOn": "2026-12-19",
+    "scope": "فقط مدنی، آیین دادرسی مدنی و مقررات وکالت از منابع اولویت اول موجودی ۲۰۲۶-۱۲-۱۹؛ هیچ محتوای اپ یا repo تغییر نکرده است.",
+    "sources": [
+      "گیلان رسمی بهمن ۱۳۹۷، بهمن ۱۳۹۸، خرداد ۱۴۰۱، اردیبهشت ۱۴۰۴",
+      "PDF کاربر مقررات وکالت مرکز ۱۴۰۴/۱۱/۹",
+      "مرکز آبان ۱۴۰۵ (بازنشر وکلاپرس با مشخصات کامل)",
+      "یزد ۱۴۰۴ (بازنشر وکلای اول؛ متن نیازمند رونویسی از اصل)"
+    ],
+    "answerPolicy": "برای هیچ رکوردی پاسخ رسمی مصحح پیدا نشد؛ پاسخ تحلیلی در این مرحله ساخته نشده است.",
+    "redactionPolicy": "نام خانوادگی اشخاص و شماره پرونده/پلاک/سند در متن‌های آماده‌سازی با [حذف‌شده] جایگزین شد؛ نام‌های کوچک فرضی سؤال به‌عنوان برچسب فرض نگه داشته شدند.",
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Real Ekhtebar Questions Registry",
+      "type": "object",
+      "required": [
+        "meta",
+        "records"
+      ],
+      "properties": {
+        "meta": {
+          "type": "object"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "bar",
+              "period",
+              "lesson",
+              "questionNumber",
+              "topic",
+              "suggestedAppDays",
+              "lessonDayRange",
+              "mappingStatus",
+              "sourceUrlOrFile",
+              "attributionLevel",
+              "textStatus",
+              "textFile",
+              "readability",
+              "lawAtQuestionTimeWarning",
+              "answerStatus",
+              "entryStatus"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^rq-[a-z0-9-]+$"
+              },
+              "lesson": {
+                "enum": [
+                  "civil",
+                  "civil-procedure",
+                  "bar-regulations"
+                ]
+              },
+              "mappingStatus": {
+                "enum": [
+                  "suggested",
+                  "needs-topic-review"
+                ]
+              },
+              "attributionLevel": {
+                "enum": [
+                  "official",
+                  "original",
+                  "republication-complete",
+                  "attributed-unverified"
+                ]
+              },
+              "textStatus": {
+                "enum": [
+                  "full",
+                  "partial",
+                  "needs-transcription"
+                ]
+              },
+              "answerStatus": {
+                "const": "official-answer-not-found"
+              },
+              "entryStatus": {
+                "enum": [
+                  "ready-for-entry-review",
+                  "ready-pending-topic-review",
+                  "blocked-needs-transcription"
+                ]
+              },
+              "suggestedAppDays": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 178
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "total": 85,
+      "byLesson": {
+        "civil": 33,
+        "civil-procedure": 27,
+        "bar-regulations": 25
+      },
+      "byAttribution": {
+        "official": 47,
+        "original": 5,
+        "republication-complete": 6,
+        "attributed-unverified": 27
+      },
+      "byEntryStatus": {
+        "ready-for-entry-review": 57,
+        "ready-pending-topic-review": 1,
+        "blocked-needs-transcription": 27
+      },
+      "byTextStatus": {
+        "full": 58,
+        "needs-transcription": 27
+      },
+      "byMappingStatus": {
+        "suggested": 83,
+        "needs-topic-review": 2
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "rq-guilan-1397-civil-01",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۱ (بخش نخست مدنی)",
+      "subQuestions": "الف، ب",
+      "topic": "هبه پیش از تسلیم و فوت واهب؛ اقرار دختران به اسقاط حق در ماترک در برابر جهیزیه",
+      "suggestedAppDays": [
+        14,
+        8
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-civil-02",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۲ (بخش نخست مدنی)",
+      "subQuestions": "",
+      "topic": "انفساخ بیع با برگشت چک ثمن و شرط عدم عودت پرداخت‌های قبلی",
+      "suggestedAppDays": [
+        11,
+        17,
+        31
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-civil-03",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۳ (بخش نخست مدنی)",
+      "subQuestions": "الف، ب",
+      "topic": "وکالت فروش به هر قیمت و فروش بسیار زیر قیمت روز",
+      "suggestedAppDays": [
+        14
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-civil-04",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۴ (بخش نخست مدنی)",
+      "subQuestions": "",
+      "topic": "خیار شرط و انفساخ با عودت ثمن",
+      "suggestedAppDays": [
+        17,
+        31
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "تاریخ قرارداد در منبع ناخوانا/پرغلط است؛ در متن با [؟] مشخص شد.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-civil-05",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۱ (بخش دوم مدنی)",
+      "subQuestions": "",
+      "topic": "صلح با حق انتفاع عمری و حق فسخ؛ فسخ پس از توقیف طلبکار و ماده ۴۵۵ قانون مدنی",
+      "suggestedAppDays": [
+        14,
+        23,
+        17
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "شماره‌گذاری منبع در بخش دوم مدنی از نو آغاز شده است.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-civil-06",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۲ (بخش دوم مدنی)",
+      "subQuestions": "",
+      "topic": "بیع، چک بی‌محل ثمن، خیار تفلیس/تأخیر ثمن؛ فرض چک مؤخر",
+      "suggestedAppDays": [
+        11,
+        17
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-civil-07",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۳ (بخش دوم مدنی)",
+      "subQuestions": "الف، ب",
+      "topic": "اجاره پیش از ۱۳۶۵ و قرارداد رسمی ۱۳۷۷؛ قانون حاکم موجر و مستأجر و وجه التزام عدم تخلیه",
+      "suggestedAppDays": [
+        18
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-civil-08",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۴ (بخش دوم مدنی، نخستین ۴)",
+      "subQuestions": "",
+      "topic": "اسقاط حضانت در طلاق توافقی و دعوای بازگرداندن حضانت پدر",
+      "suggestedAppDays": [
+        7,
+        6
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-civil-09",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۴ (بخش دوم مدنی، دومین ۴)",
+      "subQuestions": "",
+      "topic": "ارث قاتل عمدی مادر؛ محاسبه سهم وراث در فرض محکومیت و برائت",
+      "suggestedAppDays": [
+        8,
+        9
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "شماره ۴ در منبع تکرار شده است.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-civil-10",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۵ (بخش دوم مدنی)",
+      "subQuestions": "",
+      "topic": "فروش عادی مال مرهون بانک و قابلیت مطالبه ثمن",
+      "suggestedAppDays": [
+        13,
+        11
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-acp-01",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۱",
+      "subQuestions": "",
+      "topic": "صلاحیت دعوای خسارت زمین مزروعی علیه پیمانکار و اداره راه و شهرسازی",
+      "suggestedAppDays": [
+        36
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "مبلغ خسارت قدیمی است؛ نصاب فعلی دادگاه صلح جداگانه بررسی شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-acp-02",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۲",
+      "subQuestions": "الف، ب",
+      "topic": "اثر زوال دعوای اصلی بر ورود ثالث؛ ورود ثالث در جریان اعتراض ثالث",
+      "suggestedAppDays": [
+        45,
+        57
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-acp-03",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۳",
+      "subQuestions": "الف، ب",
+      "topic": "واخواهی محکوم‌علیه غیابی پس از تجدیدنظرخواهی طرف‌های دیگر",
+      "suggestedAppDays": [
+        52,
+        51
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-acp-04",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۴",
+      "subQuestions": "",
+      "topic": "اعاده دادرسی از رأی ابرام‌شده در فرجام و مرجع و اثر آن بر رأی دیوان",
+      "suggestedAppDays": [
+        57,
+        55,
+        56
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1397-reg-01",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۷",
+      "examDateFa": "1397-11",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "۶ (در بخش آیین دادرسی مدنی)",
+      "subQuestions": "الف، ب",
+      "topic": "حق‌الوکاله ۲۵ درصد محکوم‌به در دعوای خلع‌ید؛ تخلف و اثر بر رسیدگی",
+      "suggestedAppDays": [
+        169,
+        171
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d9%85%d8%af%d9%86%db%8c-%d8%a8%d9%87%d9%85%d9%86-1397/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1397.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "سؤال پیش از آیین‌نامه اجرایی لایحه استقلال ۱۴۰۰ (یا هم‌زمان با آغاز آن) است؛ مقررات زمان سؤال از مقررات فعلی تفکیک شود و پاسخ با آیین‌نامه ۱۴۰۰ و اصلاحات بعدی سنجیده شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "سؤال مقررات وکالت است که داخل بخش آیین دادرسی مدنی آمده؛ شماره ۵ در منبع نیست.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1398-civil-01",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۸",
+      "examDateFa": "1398-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۱",
+      "subQuestions": "",
+      "topic": "وکالت بلاعزل فروش به هر مبلغ، فروش زیر قیمت و اسقاط خیار غبن",
+      "suggestedAppDays": [
+        14,
+        17
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a8%d9%87%d9%85%d9%86-1398/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1398.md",
+      "readability": "readable-minor-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1398-civil-02",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۸",
+      "examDateFa": "1398-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۲",
+      "subQuestions": "",
+      "topic": "هبه مهریه ۳۰۰ سکه به شوهر و مطالبه دوباره مهریه",
+      "suggestedAppDays": [
+        14,
+        26
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a8%d9%87%d9%85%d9%86-1398/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1398.md",
+      "readability": "readable-minor-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1398-civil-03",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۸",
+      "examDateFa": "1398-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۳",
+      "subQuestions": "",
+      "topic": "نبود امضای خریدار در فروشنامه و ایراد عدم قبول",
+      "suggestedAppDays": [
+        11
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a8%d9%87%d9%85%d9%86-1398/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1398.md",
+      "readability": "readable-minor-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1398-civil-04",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۸",
+      "examDateFa": "1398-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۴",
+      "subQuestions": "",
+      "topic": "تقسیم زمین میان وراث پیش از فوت و فوت یکی از وراث پیش از مورث",
+      "suggestedAppDays": [
+        8,
+        30
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a8%d9%87%d9%85%d9%86-1398/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1398.md",
+      "readability": "readable-minor-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1398-civil-05",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۸",
+      "examDateFa": "1398-11",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۵",
+      "subQuestions": "",
+      "topic": "بذل مهریه در طلاق خلع و مطالبه پس از یک ماه",
+      "suggestedAppDays": [
+        6,
+        26
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a8%d9%87%d9%85%d9%86-1398/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1398.md",
+      "readability": "readable-minor-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1398-acp-01",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۸",
+      "examDateFa": "1398-11",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۱",
+      "subQuestions": "۱-۱ تا ۱-۴",
+      "topic": "صلاحیت محلی، دستور موقت خودرو، دعوای تقابل و تعهدات جلسه مذاکرات اصلاحی",
+      "suggestedAppDays": [
+        36,
+        46,
+        45,
+        58
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a8%d9%87%d9%85%d9%86-1398/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1398.md",
+      "readability": "readable-minor-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1398-acp-02",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۸",
+      "examDateFa": "1398-11",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۲",
+      "subQuestions": "۲-۱ تا ۲-۵",
+      "topic": "واخواهی، فرجام در مهلت تجدیدنظر، اعاده دادرسی، اجرای حکم و تأمین، اعتراض ثالث",
+      "suggestedAppDays": [
+        52,
+        57,
+        55
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a8%d9%87%d9%85%d9%86-1398/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1398.md",
+      "readability": "readable-minor-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1398-acp-03",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "بهمن ۱۳۹۸",
+      "examDateFa": "1398-11",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۳",
+      "subQuestions": "۳-۱ تا ۳-۴",
+      "topic": "تعارض ادله: سند رسمی و شهادت، شهادت و کارشناسی، اماره و شهادت، کارشناسی و اقرار",
+      "suggestedAppDays": [
+        33,
+        34,
+        47,
+        49
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a8%d9%87%d9%85%d9%86-1398/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1398.md",
+      "readability": "readable-minor-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "میان‌رشته‌ای مدنی/آیین دادرسی؛ روزها پیشنهادی‌اند.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1401-civil-01",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "خرداد ۱۴۰۱",
+      "examDateFa": "1401-03",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۱",
+      "subQuestions": "",
+      "topic": "سرقفلی، تغییر شغل بدون رضایت موجر و تخلیه بدون پرداخت سرقفلی",
+      "suggestedAppDays": [
+        18
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d8%ac%d8%b2%d8%a7-%d8%ae%d8%b1%d8%af%d8%a7%d8%af-1401/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1401.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1401-civil-02",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "خرداد ۱۴۰۱",
+      "examDateFa": "1401-03",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۲",
+      "subQuestions": "",
+      "topic": "حق فسخ تا مراجعه به دفترخانه، اظهارنامه ابلاغ‌نشده و الزام به تنظیم سند بدون مانده ثمن",
+      "suggestedAppDays": [
+        17,
+        11
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d8%ac%d8%b2%d8%a7-%d8%ae%d8%b1%d8%af%d8%a7%d8%af-1401/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1401.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1401-civil-03",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "خرداد ۱۴۰۱",
+      "examDateFa": "1401-03",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۳",
+      "subQuestions": "۳-۱، ۳-۲",
+      "topic": "معاملات عادی وراث، رهن رسمی کل ملک و مزایده اجرایی ثبتی",
+      "suggestedAppDays": [
+        13,
+        11
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d8%ac%d8%b2%d8%a7-%d8%ae%d8%b1%d8%af%d8%a7%d8%af-1401/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1401.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "نام خانوادگی و شماره وکالتنامه/سند رهنی/پرونده اجرایی در متن آماده‌سازی حذف شد.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1401-acp-01",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "خرداد ۱۴۰۱",
+      "examDateFa": "1401-03",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۱",
+      "subQuestions": "الف، ب",
+      "topic": "تجدیدنظرخواهی خارج از مهلت و تلقی آن به فرجام‌خواهی",
+      "suggestedAppDays": [
+        52,
+        55
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d8%ac%d8%b2%d8%a7-%d8%ae%d8%b1%d8%af%d8%a7%d8%af-1401/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1401.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1401-acp-02",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "خرداد ۱۴۰۱",
+      "examDateFa": "1401-03",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۲",
+      "subQuestions": "",
+      "topic": "جلب ثالث و راه طرح دعوای ثالث برای ثمن پرداخت‌نشده",
+      "suggestedAppDays": [
+        45
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d8%ac%d8%b2%d8%a7-%d8%ae%d8%b1%d8%af%d8%a7%d8%af-1401/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1401.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1401-acp-03",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "خرداد ۱۴۰۱",
+      "examDateFa": "1401-03",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۳",
+      "subQuestions": "",
+      "topic": "اعتراض همسایه به اجرای حکم خلع‌ید در زمین او",
+      "suggestedAppDays": [
+        57
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d8%ac%d8%b2%d8%a7-%d8%ae%d8%b1%d8%af%d8%a7%d8%af-1401/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1401.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1401-acp-04",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "خرداد ۱۴۰۱",
+      "examDateFa": "1401-03",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۴",
+      "subQuestions": "",
+      "topic": "انکار اثر انگشت سند عادی، ادعای پرداخت و ادعای الحاق عدد به مبلغ",
+      "suggestedAppDays": [
+        58,
+        34
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d8%ac%d8%b2%d8%a7-%d8%ae%d8%b1%d8%af%d8%a7%d8%af-1401/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1401.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1401-reg-01",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "خرداد ۱۴۰۱",
+      "examDateFa": "1401-03",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "۵ (در بخش آیین دادرسی مدنی)",
+      "subQuestions": "الف تا و (پنج مورد)",
+      "topic": "تخلف‌بودن پنج رفتار وکیل و مجازات انتظامی هر یک",
+      "suggestedAppDays": [
+        171,
+        172,
+        166
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d8%ac%d8%b2%d8%a7-%d8%ae%d8%b1%d8%af%d8%a7%d8%af-1401/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1401.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "سؤال پیش از آیین‌نامه اجرایی لایحه استقلال ۱۴۰۰ (یا هم‌زمان با آغاز آن) است؛ مقررات زمان سؤال از مقررات فعلی تفکیک شود و پاسخ با آیین‌نامه ۱۴۰۰ و اصلاحات بعدی سنجیده شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "سؤال مقررات وکالت داخل بخش آیین دادرسی مدنی؛ بندها در منبع الف، ب، ج، د، و است.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1401-acp-05",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "خرداد ۱۴۰۱",
+      "examDateFa": "1401-03",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۶",
+      "subQuestions": "الف تا د",
+      "topic": "صلاحیت ذاتی دعوای حقوق کار؛ دیوان عدالت اداری، دادگاه حقوقی و اداره کار",
+      "suggestedAppDays": [
+        36,
+        37
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d8%ac%d8%b2%d8%a7-%d8%ae%d8%b1%d8%af%d8%a7%d8%af-1401/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1401.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1401-acp-06",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "خرداد ۱۴۰۱",
+      "examDateFa": "1401-03",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "۷",
+      "subQuestions": "الف، ب",
+      "topic": "اعاده دادرسی به علت حکم قطعی معارض اثبات مالکیت",
+      "suggestedAppDays": [
+        57
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%ad%d9%82%d9%88%d9%82-%d8%ac%d8%b2%d8%a7-%d8%ae%d8%b1%d8%af%d8%a7%d8%af-1401/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1401.md",
+      "readability": "readable-with-source-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-civil-01",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۱",
+      "subQuestions": "الف تا ج",
+      "topic": "انحلال معامله نخست با خیار و استرداد مبیع از ایادی بعدی؛ انفساخ و تفاسخ",
+      "suggestedAppDays": [
+        17,
+        11
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-civil-02",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۲",
+      "subQuestions": "الف، ب",
+      "topic": "شرط انتقال مالکیت پیش از عقد و وجه روزانه تخلف از پرداخت ثمن",
+      "suggestedAppDays": [
+        31,
+        11
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-civil-03",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "۳",
+      "subQuestions": "الف تا د",
+      "topic": "دو وکالت فروش، شرط مدت، فوت وکیل نخست و فروش زیر قیمت توسط وکیل دوم",
+      "suggestedAppDays": [
+        14
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-acp-01",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "مسئله نخست",
+      "subQuestions": "اولا تا خامسا",
+      "topic": "انکار و ادعای جعل امضای مورث، افزایش خواسته و جاافتادن تجدیدنظرخوانده",
+      "suggestedAppDays": [
+        58,
+        53
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "نام خانوادگی و پلاک ثبتی در متن آماده‌سازی حذف شد.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-acp-02",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "مسئله دوم",
+      "subQuestions": "اولا، ثانیا",
+      "topic": "زمین در محدوده اراضی ملی؛ اثبات مالکیت و رفع مزاحمت ناودان",
+      "suggestedAppDays": [],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "needs-topic-review",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-pending-topic-review",
+      "notes": "موضوع اراضی ملی مرز روشنی با عنوان یک روز ندارد؛ نگاشت نیازمند بازبینی موضوعی است. نام خانوادگی حذف شد.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-acp-03",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "مسئله سوم",
+      "subQuestions": "اولا، ثانیا",
+      "topic": "تأمین خواسته هم‌زمان با اقرار خوانده؛ پرداخت پیش از جلسه و عدم استرداد دعوا",
+      "suggestedAppDays": [
+        44,
+        47
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "نام خانوادگی حذف شد.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-acp-04",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "مسئله چهارم",
+      "subQuestions": "اولا تا ثالثا",
+      "topic": "فرجام پس از اسقاط تجدیدنظر، طرق فوق‌العاده و گزارش خلاف واقع کارشناسان",
+      "suggestedAppDays": [
+        55,
+        57,
+        49
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "نام خانوادگی و پلاک ثبتی حذف شد.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-acp-05",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "مسئله پنجم",
+      "subQuestions": "اولا تا ثالثا",
+      "topic": "میانجی یا داور، رأی الزام به سند و خسارت تأخیر و اعتراض طرفین",
+      "suggestedAppDays": [
+        59,
+        60
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "نام خانوادگی در متن آماده‌سازی حذف شد.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-reg-01",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "سوال اول",
+      "subQuestions": "",
+      "topic": "دو وکیل مجتمع، غیبت یکی و عدم ارائه اصل سند توسط خوانده",
+      "suggestedAppDays": [
+        169,
+        170
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-reg-02",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "سوال دوم",
+      "subQuestions": "اولا تا ثالثا",
+      "topic": "عدم حضور وکیل در پرونده کیفری کلاهبرداری و گزارش قاضی به کانون",
+      "suggestedAppDays": [
+        171,
+        173
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-reg-03",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "سوال سوم",
+      "subQuestions": "اولا، ثانیا",
+      "topic": "محرومیت دائم درجه ۶، شکایت بعدی موکل سابق و تفاوت ابطال پروانه با محرومیت دائم",
+      "suggestedAppDays": [
+        172,
+        167
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-reg-04",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "سوال چهارم",
+      "subQuestions": "",
+      "topic": "متقاضیان تعلیق موقت وکیل و اعتراض به حکم تعلیق",
+      "suggestedAppDays": [
+        167,
+        173
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-reg-05",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "سوال پنجم",
+      "subQuestions": "اولا تا ثالثا",
+      "topic": "تکرار تخلف پس از محکومیت درجه ۳؛ تشدید و امکان تخفیف هم‌زمان",
+      "suggestedAppDays": [
+        172
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-guilan-1404-reg-06",
+      "bar": "کانون وکلای دادگستری گیلان",
+      "period": "اردیبهشت ۱۴۰۴ (اختبار ۲۸)",
+      "examDateFa": "1404-02",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "سوال ششم",
+      "subQuestions": "اولا تا ثالثا",
+      "topic": "عدم اعتراض به نظریه کارشناس، عودت حق‌الوکاله و رضایت شاکی انتظامی",
+      "suggestedAppDays": [
+        169,
+        171,
+        173
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://guilanbar.ir/%d9%86%d9%85%d9%88%d9%86%d9%87-%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%a7%d8%b1%d8%af%db%8c%d8%a8%d9%87%d8%b4%d8%aa-1404-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1/",
+      "attributionLevel": "official",
+      "textStatus": "full",
+      "textFile": "texts/guilan-1404.md",
+      "readability": "readable-good",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-center-1404-regulations-reg-01",
+      "bar": "کانون وکلای دادگستری مرکز",
+      "period": "سومین اختبار کتبی ۱۴۰۴، ۱۴۰۴/۱۱/۹",
+      "examDateFa": "1404-11-09",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "سوال ۱",
+      "subQuestions": "",
+      "topic": "قرارداد حق‌الوکاله ۱۳۹۷، عدم تسلیم نسخه وکالتنامه و شکایت انتظامی ۱۴۰۳",
+      "suggestedAppDays": [
+        169,
+        173
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "workspace/user/files/upload-dcde7bee.pdf",
+      "attributionLevel": "original",
+      "textStatus": "full",
+      "textFile": "texts/center-1404-regulations.md",
+      "readability": "readable-original-sheet",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "قرارداد پیش از آیین‌نامه ۱۴۰۰ منعقد شده؛ مرور زمان و تکلیف تسلیم نسخه با قانون زمان‌های مختلف سنجیده شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-center-1404-regulations-reg-02",
+      "bar": "کانون وکلای دادگستری مرکز",
+      "period": "سومین اختبار کتبی ۱۴۰۴، ۱۴۰۴/۱۱/۹",
+      "examDateFa": "1404-11-09",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "سوال ۲",
+      "subQuestions": "",
+      "topic": "استفاده دانشجوی دکتری حقوق خصوصی از عنوان دکتر در سربرگ",
+      "suggestedAppDays": [
+        170,
+        171
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "workspace/user/files/upload-dcde7bee.pdf",
+      "attributionLevel": "original",
+      "textStatus": "full",
+      "textFile": "texts/center-1404-regulations.md",
+      "readability": "readable-original-sheet",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-center-1404-regulations-reg-03",
+      "bar": "کانون وکلای دادگستری مرکز",
+      "period": "سومین اختبار کتبی ۱۴۰۴، ۱۴۰۴/۱۱/۹",
+      "examDateFa": "1404-11-09",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "سوال ۳",
+      "subQuestions": "",
+      "topic": "عدم حضور و ندادن لایحه و گزارش قاضی به دادسرای انتظامی",
+      "suggestedAppDays": [
+        171,
+        173
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "workspace/user/files/upload-dcde7bee.pdf",
+      "attributionLevel": "original",
+      "textStatus": "full",
+      "textFile": "texts/center-1404-regulations.md",
+      "readability": "readable-original-sheet",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-center-1404-regulations-reg-04",
+      "bar": "کانون وکلای دادگستری مرکز",
+      "period": "سومین اختبار کتبی ۱۴۰۴، ۱۴۰۴/۱۱/۹",
+      "examDateFa": "1404-11-09",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "سوال ۴",
+      "subQuestions": "",
+      "topic": "پروانه اسلامشهر و تأسیس دفتر و اشتغال در کاشان؛ حکم تمرکز و مرجع صالح",
+      "suggestedAppDays": [
+        174,
+        166
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "workspace/user/files/upload-dcde7bee.pdf",
+      "attributionLevel": "original",
+      "textStatus": "full",
+      "textFile": "texts/center-1404-regulations.md",
+      "readability": "readable-original-sheet",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-center-1404-regulations-reg-05",
+      "bar": "کانون وکلای دادگستری مرکز",
+      "period": "سومین اختبار کتبی ۱۴۰۴، ۱۴۰۴/۱۱/۹",
+      "examDateFa": "1404-11-09",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "سوال ۵",
+      "subQuestions": "",
+      "topic": "وکالت علیه اداره دولتی با سابقه مشاوره حقوقی همان اداره",
+      "suggestedAppDays": [
+        171,
+        170
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "workspace/user/files/upload-dcde7bee.pdf",
+      "attributionLevel": "original",
+      "textStatus": "full",
+      "textFile": "texts/center-1404-regulations.md",
+      "readability": "readable-original-sheet",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-center-1405-aban-civil-01",
+      "bar": "کانون وکلای دادگستری مرکز",
+      "period": "دومین اختبار ۱۴۰۵، ۲۸ آبان ۱۴۰۵",
+      "examDateFa": "1405-08-28",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "پرسش‌های حقوق مدنی، ۱ تا ۴",
+      "subQuestions": "۱ تا ۴",
+      "topic": "رهن بانک، وکالت بلاعزل فروش ملک مرهونه و شرط انفساخ با عدم پرداخت مانده ثمن",
+      "suggestedAppDays": [
+        13,
+        14,
+        31
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://vokalapress.ir/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%d9%88%d9%85%db%8c%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%db%b1%db%b4%db%b0%db%b5-%da%a9%d8%a7%d9%86%d9%88%d9%86-%d9%88/",
+      "attributionLevel": "republication-complete",
+      "textStatus": "full",
+      "textFile": "texts/center-1405-aban.md",
+      "readability": "readable-with-typing-typos",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "متن تایپی بازنشر چند غلط دارد؛ شماره‌گذاری زیرسؤال‌ها در بازنشر ناقص است.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-center-1405-aban-acp-01",
+      "bar": "کانون وکلای دادگستری مرکز",
+      "period": "دومین اختبار ۱۴۰۵، ۲۸ آبان ۱۴۰۵",
+      "examDateFa": "1405-08-28",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "پرسش نخست",
+      "subQuestions": "۱ تا ۵ و سه زیرپرسش گزارش اصلاحی",
+      "topic": "تقویم سود سهام، هزینه دادرسی، صلاحیت دادگاه صلح/حقوقی، کارشناسی و گزارش اصلاحی",
+      "suggestedAppDays": [
+        40,
+        61,
+        36,
+        58
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://vokalapress.ir/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%d9%88%d9%85%db%8c%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%db%b1%db%b4%db%b0%db%b5-%da%a9%d8%a7%d9%86%d9%88%d9%86-%d9%88/",
+      "attributionLevel": "republication-complete",
+      "textStatus": "full",
+      "textFile": "texts/center-1405-aban.md",
+      "readability": "readable-with-typing-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "نصاب دادگاه صلح زمان سؤال و بخشنامه مؤخر جداگانه بررسی شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-center-1405-aban-acp-02",
+      "bar": "کانون وکلای دادگستری مرکز",
+      "period": "دومین اختبار ۱۴۰۵، ۲۸ آبان ۱۴۰۵",
+      "examDateFa": "1405-08-28",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "پرسش دوم",
+      "subQuestions": "۱ تا ۴",
+      "topic": "تعیین داور مرضی‌الطرفین، ابلاغ رأی داور و ذی‌نفعی داور",
+      "suggestedAppDays": [
+        59,
+        60
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://vokalapress.ir/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%d9%88%d9%85%db%8c%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%db%b1%db%b4%db%b0%db%b5-%da%a9%d8%a7%d9%86%d9%88%d9%86-%d9%88/",
+      "attributionLevel": "republication-complete",
+      "textStatus": "full",
+      "textFile": "texts/center-1405-aban.md",
+      "readability": "readable-with-typing-typos",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-center-1405-aban-reg-01",
+      "bar": "کانون وکلای دادگستری مرکز",
+      "period": "دومین اختبار ۱۴۰۵، ۲۸ آبان ۱۴۰۵",
+      "examDateFa": "1405-08-28",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "پرسش نخست",
+      "subQuestions": "الف تا ج",
+      "topic": "عدم اعتراض به کارشناسی با گفت‌وگوی تلفنی و عدم حضور و ارائه اسناد پرداخت",
+      "suggestedAppDays": [
+        169,
+        171
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://vokalapress.ir/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%d9%88%d9%85%db%8c%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%db%b1%db%b4%db%b0%db%b5-%da%a9%d8%a7%d9%86%d9%88%d9%86-%d9%88/",
+      "attributionLevel": "republication-complete",
+      "textStatus": "full",
+      "textFile": "texts/center-1405-aban.md",
+      "readability": "readable-with-typing-typos",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-center-1405-aban-reg-02",
+      "bar": "کانون وکلای دادگستری مرکز",
+      "period": "دومین اختبار ۱۴۰۵، ۲۸ آبان ۱۴۰۵",
+      "examDateFa": "1405-08-28",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "پرسش دوم",
+      "subQuestions": "الف، ب",
+      "topic": "استعفای دیرهنگام وکیل در دو پرونده و اثر آن بر موکل و تجدیدنظر",
+      "suggestedAppDays": [
+        169,
+        170
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://vokalapress.ir/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%d9%88%d9%85%db%8c%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%db%b1%db%b4%db%b0%db%b5-%da%a9%d8%a7%d9%86%d9%88%d9%86-%d9%88/",
+      "attributionLevel": "republication-complete",
+      "textStatus": "full",
+      "textFile": "texts/center-1405-aban.md",
+      "readability": "readable-with-typing-typos",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "تاریخ‌های فرض آینده نسبت به تاریخ آزمون‌اند؛ عین منبع نگه داشته شد.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-center-1405-aban-reg-03",
+      "bar": "کانون وکلای دادگستری مرکز",
+      "period": "دومین اختبار ۱۴۰۵، ۲۸ آبان ۱۴۰۵",
+      "examDateFa": "1405-08-28",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "پرسش سوم",
+      "subQuestions": "الف تا ج",
+      "topic": "قرارداد مالی الکترونیکی با مبلغ صوری، سهم صندوق و کانون و توافق دوم بر افزایش حق‌الوکاله",
+      "suggestedAppDays": [
+        169,
+        174
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://vokalapress.ir/%d8%b3%d9%88%d8%a7%d9%84%d8%a7%d8%aa-%d8%af%d9%88%d9%85%db%8c%d9%86-%d8%a2%d8%b2%d9%85%d9%88%d9%86-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%db%b1%db%b4%db%b0%db%b5-%da%a9%d8%a7%d9%86%d9%88%d9%86-%d9%88/",
+      "attributionLevel": "republication-complete",
+      "textStatus": "full",
+      "textFile": "texts/center-1405-aban.md",
+      "readability": "readable-with-typing-typos",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "ready-for-entry-review",
+      "notes": "",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-civil-exam1-1",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "آزمون اول، پرسش ۱",
+      "subQuestions": "",
+      "topic": "قرض و شرط تعلق سه دانگ کارگاه در صورت عدم بازپرداخت؛ دفاع وکیل قرض‌گیرنده",
+      "suggestedAppDays": [
+        12,
+        31
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-civil-exam1-2",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "آزمون اول، پرسش ۲",
+      "subQuestions": "",
+      "topic": "تعهد به نفع شخص ثالث و بطلان قرارداد اصلی",
+      "suggestedAppDays": [
+        31
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-civil-exam1-3",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "آزمون اول، پرسش ۳",
+      "subQuestions": "",
+      "topic": "وکالت بلاعزل فروش و تعارض معاملات وکیل و موکل؛ انجام موضوع توسط موکل و وکالت دوم",
+      "suggestedAppDays": [
+        14
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-civil-exam1-4",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "آزمون اول، پرسش ۴",
+      "subQuestions": "",
+      "topic": "حواله ثمن و اثر بطلان یا انحلال قرارداد اولیه بر حواله",
+      "suggestedAppDays": [
+        19
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-civil-exam1-5",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "آزمون اول، پرسش ۵",
+      "subQuestions": "",
+      "topic": "حق حبس فروشنده و وجه التزام تأخیر تحویل",
+      "suggestedAppDays": [
+        11,
+        31
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-civil-exam1-6",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "آزمون اول، پرسش ۶",
+      "subQuestions": "",
+      "topic": "رهن همراه وکالت فروش؛ اقدام مرتهن بر اساس قانون مدنی و قانون ثبت",
+      "suggestedAppDays": [
+        13
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-civil-exam2-1",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "آزمون دوم، پرسش ۱",
+      "subQuestions": "",
+      "topic": "وکالت کلی پدر و انتقال ملک به خود و برادر با بهای نامتناسب و فوت موکل",
+      "suggestedAppDays": [
+        14,
+        17
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-civil-exam2-2",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "آزمون دوم، پرسش ۲",
+      "subQuestions": "",
+      "topic": "فروش ششدانگ با مالکیت سه دانگ؛ فضولی و دعاوی خریدار",
+      "suggestedAppDays": [
+        21,
+        11
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-civil-exam2-3",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "آزمون دوم، پرسش ۳",
+      "subQuestions": "",
+      "topic": "زمان انتقال مالکیت عین و منافع در فضولی، اکراه، معلق، صغیر ممیز و سفیه و وصیت تملیکی",
+      "suggestedAppDays": [
+        21,
+        31,
+        25
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-civil-exam2-4",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "آزمون دوم، پرسش ۴",
+      "subQuestions": "",
+      "topic": "تبدیل تعهد شکر به قند، ضمان همسر و اقاله تعهد جدید",
+      "suggestedAppDays": [
+        21,
+        13,
+        20
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-civil-exam2-5",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil",
+      "lessonFa": "حقوق مدنی",
+      "questionNumber": "آزمون دوم، پرسش ۵",
+      "subQuestions": "",
+      "topic": "قرض سیمان و تلف پیش از تحویل؛ تلف به فعل ثالث",
+      "suggestedAppDays": [
+        12
+      ],
+      "lessonDayRange": [
+        1,
+        34
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون مدنی و قوانین خاص زمان سؤال؛ در معاملات اسناد عادی و رهن، اثر قانون الزام به ثبت رسمی معاملات اموال غیرمنقول (۱۴۰۳) و آیین‌نامه‌های آن بر فرض‌های قدیمی جداگانه بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-acp-exam1-1",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "آزمون اول، پرسش ۱",
+      "subQuestions": "",
+      "topic": "پرونده چندفرضی خودرو: خواسته و تقویم، اصل سند، واخواهی، رد دعوا، شهادت کذب و داوری",
+      "suggestedAppDays": [],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "needs-topic-review",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-acp-exam2-1",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "آزمون دوم، پرسش ۱",
+      "subQuestions": "",
+      "topic": "مستحق‌للغیرشدن منزل؛ دادخواست استرداد ثمن و غرامات و تقویم",
+      "suggestedAppDays": [
+        39,
+        40
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-acp-exam2-2",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "آزمون دوم، پرسش ۲",
+      "subQuestions": "",
+      "topic": "اعتراض همسایه به اجرای حکم خلع‌ید در زمین او",
+      "suggestedAppDays": [
+        57
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-acp-exam2-3",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "آزمون دوم، پرسش ۳",
+      "subQuestions": "",
+      "topic": "انکار امضای سند عادی، ادعای پرداخت پس از اثبات امضا و هزینه کارشناسی",
+      "suggestedAppDays": [
+        58,
+        49
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-acp-exam2-4",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "آزمون دوم، پرسش ۴",
+      "subQuestions": "",
+      "topic": "صلاحیت کمیسیون ماده ۱۲ (در بازنشر: ۱۷۷ [؟]) و هیأت نظارت ثبت",
+      "suggestedAppDays": [
+        36,
+        37
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-acp-exam2-5",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "آزمون دوم، پرسش ۵",
+      "subQuestions": "",
+      "topic": "تأمین خواسته و مهلت تقدیم دادخواست اصلی و رفع اثر",
+      "suggestedAppDays": [
+        44
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-acp-exam2-6",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "civil-procedure",
+      "lessonFa": "آیین دادرسی مدنی",
+      "questionNumber": "آزمون دوم، پرسش ۶",
+      "subQuestions": "",
+      "topic": "داوری: بندهای ماده ۴۸۹ (در بازنشر: ۴۸۴ [؟])، سلب اعتراض، اعاده دادرسی رأی داور و عزل داور اختصاصی",
+      "suggestedAppDays": [
+        59,
+        60
+      ],
+      "lessonDayRange": [
+        35,
+        61
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون آیین دادرسی مدنی زمان سؤال؛ در صلاحیت و نصاب، قانون شوراهای حل اختلاف و دادگاه صلح (۱۴۰۲) و بخشنامه‌های نصاب مؤخر جداگانه بررسی شود؛ سؤال‌های پیش از آن با قانون زمان خود خوانده شوند.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-reg-exam1-1",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "آزمون اول، پرسش ۱",
+      "subQuestions": "",
+      "topic": "حق‌الوکاله درصدی از خواسته خلع‌ید، داوری کانون و الزام به سند به میزان حق‌الوکاله",
+      "suggestedAppDays": [
+        169,
+        171
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-reg-exam1-2",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "آزمون اول، پرسش ۲",
+      "subQuestions": "",
+      "topic": "دعوت هم‌زمان به دادگاه‌های حقوقی، کیفری و انقلاب",
+      "suggestedAppDays": [
+        170,
+        171
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-reg-exam1-3",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "آزمون اول، پرسش ۳",
+      "subQuestions": "",
+      "topic": "تمرکز فعالیت در تهران برخلاف محل اشتغال میبد؛ سابقه محکومیت و کاندیداتوری هیأت‌مدیره",
+      "suggestedAppDays": [
+        174,
+        172
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-reg-exam1-4",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "آزمون اول، پرسش ۴",
+      "subQuestions": "",
+      "topic": "قاضی بازنشسته، پروانه و تمرکز در یزد و ممنوعیت وکالت در حوزه سابق",
+      "suggestedAppDays": [
+        165,
+        174,
+        171
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-reg-exam1-5",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "آزمون اول، پرسش ۵",
+      "subQuestions": "",
+      "topic": "تشدید مجازات تمرکز، مرور زمان و اعاده حیثیت",
+      "suggestedAppDays": [
+        172,
+        173
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-reg-exam2-1",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "آزمون دوم، پرسش ۱",
+      "subQuestions": "",
+      "topic": "مشاوره حقوقی بدون پروانه و ماده ۵۵ قانون وکالت",
+      "suggestedAppDays": [
+        165,
+        171
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-reg-exam2-2",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "آزمون دوم، پرسش ۲",
+      "subQuestions": "",
+      "topic": "تمرکز، سربرگ بدون نشانی، برابر اصل‌کردن کپی بدون اصل و عدم تسلیم قرارداد مالی",
+      "suggestedAppDays": [
+        174,
+        170,
+        169
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-reg-exam2-3",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "آزمون دوم، پرسش ۳",
+      "subQuestions": "",
+      "topic": "قرارداد الکترونیکی صوری، درصد محکوم‌به و برداشت حق‌الوکاله از محکوم‌به با تأخیر در پرداخت به موکل",
+      "suggestedAppDays": [
+        169,
+        171
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "rq-yazd-1404-reg-exam2-4",
+      "bar": "کانون وکلای دادگستری یزد",
+      "period": "اختبار ۱۴۰۴، دو آزمون (تاریخ دقیق هر آزمون در بازنشر نیامده)",
+      "examDateFa": "1404",
+      "lesson": "bar-regulations",
+      "lessonFa": "قوانین و مقررات وکالت",
+      "questionNumber": "آزمون دوم، پرسش ۴",
+      "subQuestions": "",
+      "topic": "دعوت هم‌زمان به دادگاه حقوقی و تجدیدنظر و دادگاه کیفری دو و تجدیدنظر",
+      "suggestedAppDays": [
+        170
+      ],
+      "lessonDayRange": [
+        163,
+        178
+      ],
+      "mappingStatus": "suggested",
+      "sourceUrlOrFile": "https://www.vokalayeaval.ir/news/--1785587550",
+      "secondarySourceUrl": "https://www.ekhtebar.ir/wp-content/uploads/2026/08/%D9%86%D9%85%D9%88%D9%86%D9%87-%D8%B3%D9%88%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1.pdf",
+      "attributionLevel": "attributed-unverified",
+      "textStatus": "needs-transcription",
+      "textFile": null,
+      "readability": "ocr-corrupt-numbers-dates",
+      "lawAtQuestionTimeWarning": "قانون زمان سؤال: لایحه استقلال، قانون وکالت و آیین‌نامه ۱۴۰۰ با اصلاحات تا تاریخ سؤال؛ پیش از ورود، اصلاحات مؤخر بر درجه/مرجع/مرور زمان بررسی شود.",
+      "answerStatus": "official-answer-not-found",
+      "entryStatus": "blocked-needs-transcription",
+      "notes": "متن بازنشر OCR خراب دارد (عددها و تاریخ‌ها)؛ پیش از ورود از اصل برگه/PDF رونویسی و مقابله شود.",
+      "accessedOn": "2026-12-19"
+    }
+  ]
+}
