@@ -2,7 +2,7 @@
  "generatedBy": "tools/build-reference-audit-171.js",
  "scope": "۱۷۱ روز غیرنمونه؛ لینک مرئی همچنان فقط روزهای ۱،۳۶،۶۲،۸۲،۱۱۱،۱۳۸،۱۶۳",
  "acceptance": "نمونهٔ مستقل طبقه‌ای ۴۲۰تایی (هر درس ۶۰: linked۳۶+choices۱۲+unresolved۱۲)؛ خطای قطعی نظام‌مند یعنی توقف همان دسته، اصلاح علت، رگرسیون و نمونهٔ تازه؛ borderline جدا؛ نمونه تأیید تک‌تک همهٔ ارجاع‌ها نیست",
- "readinessRule": "ready-candidate فقط یعنی unresolved ≤۵٪ و ≤۵ و unknown/ambiguous ≤۲؛ فعال‌سازی هر دسته تصمیم جداگانه است",
+ "readinessRule": "همهٔ روزهای غیرنمونه تا ثبت ممیزی مستقل حقوقی در وضعیت pending-independent-review می‌مانند؛ هیچ غربال خودکاری مجوز فعال‌سازی نیست",
  "temporal": "unknown/[حل‌نشده] بدون منبع رسمی؛ درستی مقصد آموزشی از تنقیح رسمی جداست",
  "totals": {
   "candidates": 14676,
@@ -646,8 +646,9 @@
     "range-spans-days": 4,
     "list-spans-sections": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "3": {
    "course": "civil",
@@ -659,8 +660,9 @@
     "range-spans-days": 1,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "4": {
    "course": "civil",
@@ -672,8 +674,9 @@
     "list-spans-sections": 2,
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "5": {
    "course": "civil",
@@ -685,8 +688,9 @@
     "list-spans-sections": 2,
     "range-spans-days": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "6": {
    "course": "civil",
@@ -698,8 +702,9 @@
     "list-spans-sections": 3,
     "range-spans-days": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "7": {
    "course": "civil",
@@ -711,8 +716,9 @@
     "range-spans-days": 1,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "8": {
    "course": "civil",
@@ -725,8 +731,9 @@
     "list-spans-sections": 6,
     "repealed-article": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "9": {
    "course": "civil",
@@ -738,8 +745,9 @@
     "list-spans-sections": 6,
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "10": {
    "course": "civil",
@@ -750,8 +758,9 @@
    "reasons": {
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "11": {
    "course": "civil",
@@ -763,8 +772,9 @@
     "range-spans-days": 3,
     "no-target": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "12": {
    "course": "civil",
@@ -777,8 +787,9 @@
     "no-target": 3,
     "list-spans-sections": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "13": {
    "course": "civil",
@@ -790,8 +801,9 @@
     "range-spans-days": 1,
     "repealed-article": 4
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "14": {
    "course": "civil",
@@ -802,8 +814,9 @@
    "reasons": {
     "multiple-targets": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "15": {
    "course": "civil",
@@ -814,8 +827,9 @@
    "reasons": {
     "range-spans-days": 4
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "16": {
    "course": "civil",
@@ -826,8 +840,9 @@
    "reasons": {
     "list-spans-sections": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "17": {
    "course": "civil",
@@ -839,8 +854,9 @@
     "list-spans-sections": 2,
     "range-spans-days": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "18": {
    "course": "civil",
@@ -852,8 +868,9 @@
     "list-spans-sections": 4,
     "no-target": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "19": {
    "course": "civil",
@@ -865,8 +882,9 @@
     "range-spans-days": 3,
     "list-spans-sections": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "20": {
    "course": "civil",
@@ -877,8 +895,9 @@
    "reasons": {
     "range-spans-days": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "21": {
    "course": "civil",
@@ -889,8 +908,9 @@
    "reasons": {
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "22": {
    "course": "civil",
@@ -902,8 +922,9 @@
     "range-spans-days": 1,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "23": {
    "course": "civil",
@@ -914,8 +935,9 @@
    "reasons": {
     "list-spans-sections": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "24": {
    "course": "civil",
@@ -926,8 +948,9 @@
    "reasons": {
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "25": {
    "course": "civil",
@@ -936,8 +959,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "26": {
    "course": "civil",
@@ -946,8 +970,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "27": {
    "course": "civil",
@@ -958,8 +983,9 @@
    "reasons": {
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "28": {
    "course": "civil",
@@ -968,8 +994,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "29": {
    "course": "civil",
@@ -978,8 +1005,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "30": {
    "course": "civil",
@@ -990,8 +1018,9 @@
    "reasons": {
     "no-target": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "31": {
    "course": "civil",
@@ -1000,8 +1029,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "32": {
    "course": "civil",
@@ -1010,8 +1040,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "33": {
    "course": "civil",
@@ -1020,8 +1051,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "34": {
    "course": "civil",
@@ -1035,8 +1067,9 @@
     "no-target": 3,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "35": {
    "course": "acp",
@@ -1048,8 +1081,9 @@
     "range-spans-days": 3,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "37": {
    "course": "acp",
@@ -1060,8 +1094,9 @@
    "reasons": {
     "list-spans-sections": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "38": {
    "course": "acp",
@@ -1073,8 +1108,9 @@
     "list-spans-sections": 2,
     "range-spans-days": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "39": {
    "course": "acp",
@@ -1086,8 +1122,9 @@
     "range-spans-days": 2,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "40": {
    "course": "acp",
@@ -1098,8 +1135,9 @@
    "reasons": {
     "list-spans-sections": 5
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "41": {
    "course": "acp",
@@ -1112,8 +1150,9 @@
     "list-spans-sections": 2,
     "range-spans-days": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "42": {
    "course": "acp",
@@ -1126,8 +1165,9 @@
     "no-target": 3,
     "multiple-targets": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "43": {
    "course": "acp",
@@ -1139,8 +1179,9 @@
     "no-target": 3,
     "range-spans-days": 2
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "44": {
    "course": "acp",
@@ -1151,8 +1192,9 @@
    "reasons": {
     "no-target": 4
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "45": {
    "course": "acp",
@@ -1165,8 +1207,9 @@
     "multiple-targets": 4,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "46": {
    "course": "acp",
@@ -1180,8 +1223,9 @@
     "repealed-article": 1,
     "no-target": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "47": {
    "course": "acp",
@@ -1193,8 +1237,9 @@
     "range-spans-days": 2,
     "no-target": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "48": {
    "course": "acp",
@@ -1205,8 +1250,9 @@
    "reasons": {
     "no-target": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "49": {
    "course": "acp",
@@ -1215,8 +1261,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "50": {
    "course": "acp",
@@ -1225,8 +1272,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "51": {
    "course": "acp",
@@ -1238,8 +1286,9 @@
     "no-target": 1,
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "52": {
    "course": "acp",
@@ -1251,8 +1300,9 @@
     "repealed-article": 9,
     "list-spans-sections": 2
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "53": {
    "course": "acp",
@@ -1266,8 +1316,9 @@
     "list-spans-sections": 1,
     "repealed-article": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "54": {
    "course": "acp",
@@ -1280,8 +1331,9 @@
     "repealed-article": 4,
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "55": {
    "course": "acp",
@@ -1292,8 +1344,9 @@
    "reasons": {
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "56": {
    "course": "acp",
@@ -1307,8 +1360,9 @@
     "no-target": 7,
     "repealed-article": 2
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "57": {
    "course": "acp",
@@ -1319,8 +1373,9 @@
    "reasons": {
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "58": {
    "course": "acp",
@@ -1333,8 +1388,9 @@
     "no-target": 1,
     "list-spans-sections": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "59": {
    "course": "acp",
@@ -1346,8 +1402,9 @@
     "list-spans-sections": 2,
     "range-spans-days": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "60": {
    "course": "acp",
@@ -1359,8 +1416,9 @@
     "list-spans-sections": 2,
     "range-spans-days": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "61": {
    "course": "acp",
@@ -1374,8 +1432,9 @@
     "repealed-list": 1,
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "63": {
    "course": "comm",
@@ -1388,8 +1447,9 @@
     "list-spans-sections": 6,
     "no-target": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "64": {
    "course": "comm",
@@ -1404,8 +1464,9 @@
     "repealed-article": 3,
     "range-spans-days": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "65": {
    "course": "comm",
@@ -1422,8 +1483,9 @@
     "range-spans-days": 8,
     "repealed-list": 3
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "66": {
    "course": "comm",
@@ -1438,8 +1500,9 @@
     "range-spans-days": 2,
     "repealed-article": 12
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "67": {
    "course": "comm",
@@ -1452,8 +1515,9 @@
     "repealed-list": 4,
     "multiple-targets": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "68": {
    "course": "comm",
@@ -1468,8 +1532,9 @@
     "multiple-targets": 5,
     "no-target": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "69": {
    "course": "comm",
@@ -1485,8 +1550,9 @@
     "repealed-list": 6,
     "ambiguous-law": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "70": {
    "course": "comm",
@@ -1501,8 +1567,9 @@
     "no-target": 3,
     "repealed-list": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "71": {
    "course": "comm",
@@ -1514,8 +1581,9 @@
     "range-spans-days": 3,
     "list-spans-sections": 14
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "72": {
    "course": "comm",
@@ -1529,8 +1597,9 @@
     "list-member-no-target": 3,
     "multiple-targets": 12
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "73": {
    "course": "comm",
@@ -1543,8 +1612,9 @@
     "list-spans-sections": 14,
     "no-target": 4
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "74": {
    "course": "comm",
@@ -1557,8 +1627,9 @@
     "no-target": 1,
     "multiple-targets": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "75": {
    "course": "comm",
@@ -1570,8 +1641,9 @@
     "multiple-targets": 1,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "76": {
    "course": "comm",
@@ -1583,8 +1655,9 @@
     "list-spans-sections": 7,
     "no-target": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "77": {
    "course": "comm",
@@ -1595,8 +1668,9 @@
    "reasons": {
     "list-spans-sections": 5
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "78": {
    "course": "comm",
@@ -1609,8 +1683,9 @@
     "no-target": 1,
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "79": {
    "course": "comm",
@@ -1624,8 +1699,9 @@
     "no-target": 2,
     "multiple-targets": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "80": {
    "course": "comm",
@@ -1638,8 +1714,9 @@
     "list-spans-sections": 12,
     "repealed-list": 3
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "81": {
    "course": "comm",
@@ -1655,8 +1732,9 @@
     "list-member-no-target": 1,
     "no-target": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "83": {
    "course": "pen",
@@ -1668,8 +1746,9 @@
     "list-spans-sections": 11,
     "range-spans-days": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "84": {
    "course": "pen",
@@ -1682,8 +1761,9 @@
     "range-spans-days": 3,
     "multiple-targets": 4
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "85": {
    "course": "pen",
@@ -1694,8 +1774,9 @@
    "reasons": {
     "list-spans-sections": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "86": {
    "course": "pen",
@@ -1707,8 +1788,9 @@
     "range-spans-days": 2,
     "list-spans-sections": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "87": {
    "course": "pen",
@@ -1721,8 +1803,9 @@
     "range-spans-days": 1,
     "multiple-targets": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "88": {
    "course": "pen",
@@ -1735,8 +1818,9 @@
     "former-law": 2,
     "no-target": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "89": {
    "course": "pen",
@@ -1750,8 +1834,9 @@
     "multiple-targets": 1,
     "former-law": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "90": {
    "course": "pen",
@@ -1766,8 +1851,9 @@
     "repealed-note": 2,
     "list-member-no-target": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "91": {
    "course": "pen",
@@ -1779,8 +1865,9 @@
     "range-spans-days": 2,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "92": {
    "course": "pen",
@@ -1791,8 +1878,9 @@
    "reasons": {
     "range-spans-days": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "93": {
    "course": "pen",
@@ -1804,8 +1892,9 @@
     "range-spans-days": 2,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "94": {
    "course": "pen",
@@ -1817,8 +1906,9 @@
     "range-spans-days": 2,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "95": {
    "course": "pen",
@@ -1829,8 +1919,9 @@
    "reasons": {
     "list-spans-sections": 4
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "96": {
    "course": "pen",
@@ -1841,8 +1932,9 @@
    "reasons": {
     "list-spans-sections": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "97": {
    "course": "pen",
@@ -1855,8 +1947,9 @@
     "list-spans-sections": 1,
     "range-spans-days": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "98": {
    "course": "pen",
@@ -1867,8 +1960,9 @@
    "reasons": {
     "list-spans-sections": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "99": {
    "course": "pen",
@@ -1880,8 +1974,9 @@
     "list-spans-sections": 4,
     "no-target": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "100": {
    "course": "pen",
@@ -1893,8 +1988,9 @@
     "range-spans-days": 1,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "101": {
    "course": "pen",
@@ -1906,8 +2002,9 @@
     "list-spans-sections": 4,
     "former-law": 5
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "102": {
    "course": "pen",
@@ -1919,8 +2016,9 @@
     "range-spans-days": 2,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "103": {
    "course": "pen",
@@ -1934,8 +2032,9 @@
     "repealed-list": 1,
     "repealed-section": 3
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "104": {
    "course": "pen",
@@ -1948,8 +2047,9 @@
     "list-spans-sections": 2,
     "repealed-section": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "105": {
    "course": "pen",
@@ -1960,8 +2060,9 @@
    "reasons": {
     "list-spans-sections": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "106": {
    "course": "pen",
@@ -1974,8 +2075,9 @@
     "list-spans-sections": 3,
     "no-target": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "107": {
    "course": "pen",
@@ -1987,8 +2089,9 @@
     "list-spans-sections": 3,
     "repealed-article": 8
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "108": {
    "course": "pen",
@@ -2002,8 +2105,9 @@
     "no-target": 2,
     "ambiguous-law": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "109": {
    "course": "pen",
@@ -2016,8 +2120,9 @@
     "list-spans-sections": 11,
     "repealed-article": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "110": {
    "course": "pen",
@@ -2031,8 +2136,9 @@
     "ambiguous-law": 1,
     "list-member-no-target": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "112": {
    "course": "cpp",
@@ -2043,8 +2149,9 @@
    "reasons": {
     "repealed-article": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "113": {
    "course": "cpp",
@@ -2055,8 +2162,9 @@
    "reasons": {
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "114": {
    "course": "cpp",
@@ -2067,8 +2175,9 @@
    "reasons": {
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "115": {
    "course": "cpp",
@@ -2077,8 +2186,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "116": {
    "course": "cpp",
@@ -2089,8 +2199,9 @@
    "reasons": {
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "117": {
    "course": "cpp",
@@ -2099,8 +2210,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "118": {
    "course": "cpp",
@@ -2111,8 +2223,9 @@
    "reasons": {
     "list-spans-sections": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "119": {
    "course": "cpp",
@@ -2123,8 +2236,9 @@
    "reasons": {
     "list-spans-sections": 8
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "120": {
    "course": "cpp",
@@ -2136,8 +2250,9 @@
     "range-spans-days": 1,
     "list-spans-sections": 7
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "121": {
    "course": "cpp",
@@ -2149,8 +2264,9 @@
     "list-spans-sections": 18,
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "122": {
    "course": "cpp",
@@ -2162,8 +2278,9 @@
     "range-spans-days": 1,
     "list-spans-sections": 5
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "123": {
    "course": "cpp",
@@ -2176,8 +2293,9 @@
     "list-spans-sections": 1,
     "no-target": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "124": {
    "course": "cpp",
@@ -2189,8 +2307,9 @@
     "list-spans-sections": 3,
     "range-spans-days": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "125": {
    "course": "cpp",
@@ -2201,8 +2320,9 @@
    "reasons": {
     "list-spans-sections": 6
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "126": {
    "course": "cpp",
@@ -2215,8 +2335,9 @@
     "range-spans-days": 1,
     "no-target": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "127": {
    "course": "cpp",
@@ -2228,8 +2349,9 @@
     "range-spans-days": 1,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "128": {
    "course": "cpp",
@@ -2241,8 +2363,9 @@
     "range-spans-days": 1,
     "list-spans-sections": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "129": {
    "course": "cpp",
@@ -2253,8 +2376,9 @@
    "reasons": {
     "list-spans-sections": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "130": {
    "course": "cpp",
@@ -2266,8 +2390,9 @@
     "list-spans-sections": 7,
     "no-target": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "131": {
    "course": "cpp",
@@ -2279,8 +2404,9 @@
     "list-spans-sections": 9,
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "132": {
    "course": "cpp",
@@ -2294,8 +2420,9 @@
     "no-target": 1,
     "former-law": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "133": {
    "course": "cpp",
@@ -2309,8 +2436,9 @@
     "repealed-list": 1,
     "no-target": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "134": {
    "course": "cpp",
@@ -2322,8 +2450,9 @@
     "range-spans-days": 18,
     "list-spans-sections": 5
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "135": {
    "course": "cpp",
@@ -2336,8 +2465,9 @@
     "range-spans-days": 7,
     "list-spans-sections": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "136": {
    "course": "cpp",
@@ -2350,8 +2480,9 @@
     "list-spans-sections": 4,
     "range-spans-days": 7
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "137": {
    "course": "cpp",
@@ -2364,8 +2495,9 @@
     "range-spans-days": 1,
     "range-too-wide": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "139": {
    "course": "reg",
@@ -2378,8 +2510,9 @@
     "list-spans-sections": 7,
     "unknown-law": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "140": {
    "course": "reg",
@@ -2392,8 +2525,9 @@
     "no-target": 1,
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "141": {
    "course": "reg",
@@ -2406,8 +2540,9 @@
     "list-spans-sections": 3,
     "no-target": 8
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "142": {
    "course": "reg",
@@ -2419,8 +2554,9 @@
     "list-spans-sections": 2,
     "no-target": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "143": {
    "course": "reg",
@@ -2433,8 +2569,9 @@
     "former-law": 1,
     "repealed-article": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "144": {
    "course": "reg",
@@ -2446,8 +2583,9 @@
     "range-spans-days": 2,
     "no-target": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "145": {
    "course": "reg",
@@ -2460,8 +2598,9 @@
     "list-spans-sections": 1,
     "no-target": 4
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "146": {
    "course": "reg",
@@ -2473,8 +2612,9 @@
     "range-spans-days": 3,
     "no-target": 10
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "147": {
    "course": "reg",
@@ -2486,8 +2626,9 @@
     "list-spans-sections": 5,
     "no-target": 4
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "148": {
    "course": "reg",
@@ -2499,8 +2640,9 @@
     "no-target": 2,
     "list-spans-sections": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "149": {
    "course": "reg",
@@ -2513,8 +2655,9 @@
     "range-spans-days": 1,
     "no-target": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "150": {
    "course": "reg",
@@ -2527,8 +2670,9 @@
     "range-spans-days": 2,
     "no-target": 5
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "151": {
    "course": "reg",
@@ -2541,8 +2685,9 @@
     "range-spans-days": 1,
     "no-target": 12
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "152": {
    "course": "reg",
@@ -2555,8 +2700,9 @@
     "list-spans-sections": 2,
     "no-target": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "153": {
    "course": "reg",
@@ -2569,8 +2715,9 @@
     "no-target": 10,
     "ambiguous-law": 2
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "154": {
    "course": "reg",
@@ -2581,8 +2728,9 @@
    "reasons": {
     "range-too-wide": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "155": {
    "course": "reg",
@@ -2593,8 +2741,9 @@
    "reasons": {
     "range-too-wide": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "156": {
    "course": "reg",
@@ -2605,8 +2754,9 @@
    "reasons": {
     "range-too-wide": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "157": {
    "course": "reg",
@@ -2617,8 +2767,9 @@
    "reasons": {
     "range-too-wide": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "158": {
    "course": "reg",
@@ -2629,8 +2780,9 @@
    "reasons": {
     "range-too-wide": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "159": {
    "course": "reg",
@@ -2641,8 +2793,9 @@
    "reasons": {
     "range-too-wide": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "160": {
    "course": "reg",
@@ -2654,8 +2807,9 @@
     "range-too-wide": 1,
     "no-target": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "161": {
    "course": "reg",
@@ -2666,8 +2820,9 @@
    "reasons": {
     "list-spans-sections": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "162": {
    "course": "reg",
@@ -2680,8 +2835,9 @@
     "range-spans-days": 1,
     "ambiguous-law": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "164": {
    "course": "bar",
@@ -2694,8 +2850,9 @@
     "range-spans-days": 1,
     "multiple-targets": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "165": {
    "course": "bar",
@@ -2706,8 +2863,9 @@
    "reasons": {
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "166": {
    "course": "bar",
@@ -2718,8 +2876,9 @@
    "reasons": {
     "range-spans-days": 4
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "167": {
    "course": "bar",
@@ -2732,8 +2891,9 @@
     "no-target": 1,
     "range-spans-days": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "168": {
    "course": "bar",
@@ -2742,8 +2902,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "169": {
    "course": "bar",
@@ -2756,8 +2917,9 @@
     "list-spans-sections": 2,
     "no-target": 2
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "fail"
   },
   "170": {
    "course": "bar",
@@ -2769,8 +2931,9 @@
     "multiple-targets": 7,
     "range-spans-days": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "171": {
    "course": "bar",
@@ -2782,8 +2945,9 @@
     "range-spans-days": 4,
     "list-spans-sections": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "172": {
    "course": "bar",
@@ -2795,8 +2959,9 @@
     "range-spans-days": 1,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "173": {
    "course": "bar",
@@ -2808,8 +2973,9 @@
     "list-spans-sections": 6,
     "range-spans-days": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "174": {
    "course": "bar",
@@ -2821,8 +2987,9 @@
     "list-spans-sections": 1,
     "multiple-targets": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "175": {
    "course": "bar",
@@ -2835,8 +3002,9 @@
     "list-spans-sections": 6,
     "multiple-targets": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "176": {
    "course": "bar",
@@ -2848,8 +3016,9 @@
     "range-spans-days": 2,
     "list-spans-sections": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "177": {
    "course": "bar",
@@ -2858,8 +3027,9 @@
    "choices": 0,
    "unresolved": 0,
    "reasons": {},
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   },
   "178": {
    "course": "bar",
@@ -2870,8 +3040,10 @@
    "reasons": {
     "list-spans-sections": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "pending-independent-review",
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
+   "screening": "pass"
   }
- }
+ },
+ "screeningRule": "pass فقط یعنی unresolved ≤۵٪ و ≤۵ و unknown/ambiguous ≤۲؛ این غربال کمی، تأیید مقصد یا صحت حقوقی نیست"
 }
