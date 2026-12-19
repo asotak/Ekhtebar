@@ -137,8 +137,8 @@ function buildIndex() {
         addInterval(law, from, to, day, heading, 40, line.trim().slice(0, 160));
       }
       // مادهٔ ۲ قانون جامع حدنگار در بخش اختصاصی ۳-۸ روز ۱۳۸ تدریس شده است.
-      if (day === 138 && /حدنگار/.test(heading) && /سازمان ثبت.*مادهٔ?\\s*۲/.test(line)) {
-        addInterval('hadnegar', 2, 2, day, heading, 95, heading, true);
+      if (day === 138 && /قانون جامع حدنگار/.test(line) && /سازمان ثبت.*مادهٔ?\\s*۲/.test(line)) {
+        addInterval('hadnegar', 2, 2, day, '۳-۸. حدنگار (کاداستر)', 95, '۳-۸. حدنگار (کاداستر)', true);
       }
     }
   }
