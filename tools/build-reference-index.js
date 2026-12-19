@@ -20,7 +20,7 @@ function dayPrimaryLaw(day, title, md) {
 
 const N = '[0-9۰-۹٠-٩]+';
 const HEAD_ART_RE = new RegExp('(?:مواد|مادهٔ?|ماده)\\s*(' + N + ')(?:\\s*(?:تا|-|–)\\s*(' + N + '))?(?:\\s*و\\s*(' + N + ')(?:\\s*و\\s*(' + N + '))?)?', 'g');
-const EXPLICIT_RE = new RegExp('(?:بند\\s*' + N + '\\s+)?(?:تبصرهٔ?\\s*(?:' + N + ')?\\s*)?(?:مواد|مادهٔ?|ماده)\\s*(' + N + ')(?:\\s*(?:تا|-|–)\\s*(' + N + '))?', 'g');
+const EXPLICIT_RE = new RegExp('(?:بند\\s*' + N + '\\s+)?(?:تبصرهٔ?\\s*(?:' + N + ')?\\s*)?(?:مواد|مادهٔ?|ماده)\\s*(' + N + ')(?:\\s*(?:تا|-|–)\\s*(' + N + '))?(?:\\s*و\\s*(' + N + '))?', 'g');
 const PREC_RE = new RegExp('رأی\\s+وحدت\\s+رویه(?:ٔ|ی)?\\s*(?:شمارهٔ?\\s*)?(' + N + ')', 'g');
 const ADV_RE = new RegExp('نظریهٔ?\\s+(?:مشورتی\\s+)?(?:شمارهٔ?\\s*)?(' + N + '\\s*/\\s*' + N + '\\s*/\\s*' + N + ')', 'g');
 
@@ -132,9 +132,18 @@ function buildIndex() {
         const from = P.num(em[1]);
         const to = em[2] ? P.num(em[2]) : from;
         const skey = law + '|' + from + '|' + to + '|' + day;
-        if (seenSecondary.has(skey)) continue;
-        seenSecondary.add(skey);
-        addInterval(law, from, to, day, heading, 40, line.trim().slice(0, 160));
+        if (!seenSecondary.has(skey)) {
+          seenSecondary.add(skey);
+          addInterval(law, from, to, day, heading, 40, line.trim().slice(0, 160));
+        }
+        if (em[3]) {
+          const extra = P.num(em[3]);
+          const extraKey = law + '|' + extra + '|' + extra + '|' + day;
+          if (!seenSecondary.has(extraKey)) {
+            seenSecondary.add(extraKey);
+            addInterval(law, extra, extra, day, heading, 40, line.trim().slice(0, 160));
+          }
+        }
       }
     }
   }
