@@ -162,7 +162,7 @@ function buildIndex() {
           if (day === 72 && /چک|صادرکننده|دارنده/.test(sectionTrail) && !/قانون تجارت/.test(sectionTrail) &&
               [2, 3, 5, 7, 11, 12].includes(from)) law = 'sodoor-chek';
           if (day === 148 && /آیین‌نامه/.test(heading)) law = 'afraz-ayinname';
-          if (day === 149 && /مادهٔ ۱۶/.test(heading)) law = 'taeen-taklif';
+          if (day === 149 && from === 16 && /مادهٔ ۱۶/.test(heading)) law = 'taeen-taklif';
           if (law === 'pen' && from >= 498 && day >= 99 && day <= 110) law = 'tazirat';
           if (/آیین‌نامه/.test(heading) && !/آیین‌نامهٔ اجرایی لایحه|آیین‌نامه اجرایی لایحه|آیین‌نامهٔ اجرا|آیین‌نامه اجرا|آیین‌نامهٔ ماده|آیین‌نامهٔ تبصره|آیین‌نامهٔ ثبت|آیین‌نامهٔ قانون ثبت|آیین‌نامهٔ بند/.test(heading) && !['bar-ayinname','elzam-ayinname-3','elzam-ayinname-10','elzam-ayinname-tab3','elzam-ayinname-tab10','elzam-ayinname-tab8','sabt-ayinname','ejra-ayinname','sabt-ahval-ayinname','ejra-vahad-tolidi'].includes(law)) law = null;
           else if (/آیین‌نامهٔ اجرا|آیین‌نامه اجرا/.test(heading) && heading.indexOf('آیین‌نامه') < mention.index) law = 'ejra-ayinname';
