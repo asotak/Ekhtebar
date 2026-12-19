@@ -8,7 +8,7 @@
 
   const LAWS = [
     { id: 'civil', slug: 'civil-code', label: 'قانون مدنی', aliases: ['قانون مدنی', 'مدنی', 'ق.م.'] },
-    { id: 'acp', slug: 'civil-procedure-code', label: 'قانون آیین دادرسی مدنی', aliases: ['قانون آیین دادرسی مدنی', 'آیین دادرسی مدنی', 'آ.د.م'] },
+    { id: 'acp', slug: 'civil-procedure-code', label: 'قانون آیین دادرسی مدنی', aliases: ['قانون آیین دادرسی دادگاه‌های عمومی و انقلاب در امور مدنی', 'قانون آیین دادرسی مدنی', 'آیین دادرسی مدنی', 'آ.د.م'] },
     { id: 'comm', slug: 'commercial-code', label: 'قانون تجارت', aliases: ['قانون تجارت', 'تجارت', 'ق.ت.'] },
     { id: 'pen', slug: 'islamic-penal-code', label: 'قانون مجازات اسلامی', aliases: ['قانون مجازات اسلامی', 'مجازات اسلامی', 'ق.م.ا'] },
     { id: 'cpp', slug: 'criminal-procedure-code', label: 'قانون آیین دادرسی کیفری', aliases: ['قانون آیین دادرسی کیفری', 'آیین دادرسی کیفری', 'آ.د.ک'] },
@@ -21,7 +21,7 @@
     { id: 'bar-vokala', slug: 'advocacy-law', label: 'قانون وکالت', aliases: ['قانون وکالت'] },
     { id: 'bar-esteghlal', slug: 'bar-independence-bill', label: 'لایحهٔ قانونی استقلال کانون وکلای دادگستری', aliases: ['لایحهٔ قانونی استقلال', 'لایحه استقلال', 'قانون استقلال'] },
     { id: 'bar-keyfiyat', slug: 'advocacy-licence-quality-law', label: 'قانون کیفیت اخذ پروانهٔ وکالت دادگستری', aliases: ['قانون کیفیت اخذ پروانه', 'قانون کیفیت'] },
-    { id: 'bar-ayinname', slug: 'bar-independence-regulations-1400', label: 'آیین‌نامهٔ اجرایی لایحهٔ استقلال', aliases: ['آیین‌نامهٔ اجرایی لایحهٔ استقلال', 'آیین‌نامه اجرایی لایحه استقلال', 'آیین‌نامهٔ لایحهٔ استقلال', 'آیین‌نامهٔ اجرایی ۱۴۰۰', 'آیین‌نامه اجرایی ۱۴۰۰'] },
+    { id: 'bar-ayinname', slug: 'bar-independence-regulations-1400', label: 'آیین‌نامهٔ اجرایی لایحهٔ استقلال', aliases: ['آیین‌نامهٔ اجرایی لایحهٔ استقلال', 'آیین‌نامه اجرایی لایحه استقلال', 'آیین‌نامهٔ لایحهٔ استقلال', 'آیین‌نامهٔ اجرایی ۱۴۰۰', 'آیین‌نامه اجرایی ۱۴۰۰', 'آیین‌نامهٔ ۱۴۰۰', 'آیین‌نامه ۱۴۰۰'] },
     { id: 'tazirat', slug: 'tazirat-law', label: 'قانون تعزیرات', aliases: ['قانون تعزیرات', 'تعزیرات'] },
     { id: 'kahesh', slug: 'tazir-imprisonment-reduction-law', label: 'قانون کاهش مجازات حبس تعزیری', aliases: ['قانون کاهش مجازات حبس تعزیری', 'کاهش مجازات حبس'] },
     { id: 'sodoor-chek', slug: 'cheque-issuance-law', label: 'قانون صدور چک', aliases: ['قانون صدور چک', 'صدور چک'] },
@@ -30,7 +30,7 @@
     { id: 'dafatir', slug: 'notary-offices-law', label: 'قانون دفاتر اسناد رسمی و کانون سردفتران و دفتریاران', aliases: ['قانون دفاتر اسناد رسمی', 'قانون دفاتر'] },
     { id: 'hadnegar', slug: 'cadastre-law', label: 'قانون جامع حدنگار (کاداستر)', aliases: ['قانون جامع حدنگار', 'قانون حدنگار', 'حدنگار'] },
     { id: 'elzam-sabt', slug: 'mandatory-official-registration-law', label: 'قانون الزام به ثبت رسمی معاملات اموال غیرمنقول', aliases: ['قانون الزام به ثبت رسمی معاملات', 'الزام به ثبت رسمی معاملات', 'قانون الزام به ثبت رسمی', 'قانون الزام'] },
-    { id: 'malekiyat-sanati', slug: 'industrial-property-law-1403', label: 'قانون مالکیت صنعتی ۱۴۰۳', aliases: ['قانون مالکیت صنعتی'] },
+    { id: 'malekiyat-sanati', slug: 'industrial-property-law-1403', label: 'قانون مالکیت صنعتی ۱۴۰۳', aliases: ['قانون حمایت از مالکیت صنعتی', 'قانون مالکیت صنعتی'] },
     { id: 'mokhadder', slug: 'anti-narcotics-law', label: 'قانون مبارزه با مواد مخدر', aliases: ['قانون مبارزه با مواد مخدر', 'مبارزه با مواد مخدر'] },
     { id: 'eslahi-tejarat', slug: 'commercial-code-amendment-bill-1347', label: 'لایحهٔ اصلاحی قانون تجارت ۱۳۴۷', aliases: ['لایحهٔ اصلاحی قانون تجارت', 'لایحه اصلاحی قانون تجارت', 'لایحهٔ اصلاحی ۱۳۴۷', 'لایحه اصلاحی ۱۳۴۷', 'لایحهٔ ۱۳۴۷', 'لایحه ۱۳۴۷', 'لایحه‌ی قانونی اصلاح قسمتی از قانون تجارت', 'لایحه قانونی اصلاح قسمتی از قانون تجارت', 'اصلاح قسمتی از قانون تجارت'] },
     { id: 'tejarat-electronic', slug: 'e-commerce-law', label: 'قانون تجارت الکترونیکی', aliases: ['قانون تجارت الکترونیکی', 'تجارت الکترونیکی'] },
@@ -42,7 +42,18 @@
     { id: 'sabt-sherkat', slug: 'companies-registration-law', label: 'قانون ثبت شرکت‌ها', aliases: ['قانون ثبت شرکت‌ها', 'ثبت شرکت‌ها'] },
     { id: 'ghachagh', slug: 'anti-smuggling-law', label: 'قانون مبارزه با قاچاق کالا و ارز', aliases: ['قانون مبارزه با قاچاق کالا و ارز', 'مبارزه با قاچاق کالا و ارز', 'قاچاق کالا و ارز'] },
     { id: 'ekhlal', slug: 'economic-disruption-law', label: 'قانون مجازات اخلال‌گران در نظام اقتصادی', aliases: ['قانون مجازات اخلال‌گران در نظام اقتصادی', 'اخلال‌گران در نظام اقتصادی'] },
-    { id: 'isar', slug: 'veterans-services-law', label: 'قانون جامع خدمات‌رسانی به ایثارگران', aliases: ['قانون جامع خدمات‌رسانی به ایثارگران', 'قانون جامع خدمات رسانی به ایثارگران'] },
+    { id: 'tasfiye', slug: 'bankruptcy-administration-law-1318', label: 'قانون ادارهٔ تصفیهٔ امور ورشکستگی ۱۳۱۸', aliases: ['قانون اداره تصفیه امور ورشکستگی', 'قانون ادارهٔ تصفیهٔ امور ورشکستگی', 'قانون اداره تصفیه'] },
+    { id: 'atfal', slug: 'children-adolescents-protection-law', label: 'قانون حمایت از اطفال و نوجوانان', aliases: ['قانون حمایت از اطفال و نوجوانان', 'قانون حمایت اطفال و نوجوانان'] },
+    { id: 'tashdid', slug: 'aggravated-corruption-fraud-law-1367', label: 'قانون تشدید مجازات مرتکبین ارتشاء، اختلاس و کلاهبرداری ۱۳۶۷', aliases: ['قانون تشدید مجازات مرتکبین ارتشاء، اختلاس و کلاهبرداری', 'قانون تشدید مجازات مرتکبین ارتشا، اختلاس و کلاهبرداری', 'قانون تشدید'] },
+    { id: 'former-cpp', slug: 'former-criminal-procedure-code', label: 'قانون آیین دادرسی دادگاه‌های عمومی و انقلاب در امور کیفری (سابق)', aliases: ['قانون آیین‌دادرسی دادگاه‌های عمومی و انقلاب در امور کیفری', 'قانون آیین دادرسی دادگاه‌های عمومی و انقلاب در امور کیفری'] },
+    { id: 'rayane', slug: 'computer-crimes-law', label: 'قانون جرایم رایانه‌ای', aliases: ['قانون جرایم رایانه‌ای', 'قانون جرایم رایانه ای', 'قانون رایانه‌ای'] },
+    { id: 'barname-sheshom', slug: 'sixth-development-plan-law', label: 'قانون برنامهٔ ششم توسعه', aliases: ['قانون برنامهٔ ششم توسعه', 'قانون برنامه ششم توسعه', 'قانون برنامهٔ ششم', 'قانون برنامه ششم', 'برنامهٔ ششم', 'برنامه ششم'] },
+    { id: 'tashil', slug: 'business-licensing-facilitation-law', label: 'قانون تسهیل صدور مجوزهای کسب‌وکار', aliases: ['قانون تسهیل صدور مجوزهای کسب‌وکار', 'قانون تسهیل'] },
+    { id: 'taeen-taklif', slug: 'unregistered-property-status-law', label: 'قانون تعیین تکلیف وضعیت ثبتی اراضی و ساختمان‌های فاقد سند رسمی', aliases: ['قانون تعیین تکلیف وضعیت ثبتی', 'قانون تعیین تکلیف'] },
+    { id: 'afraz', slug: 'partition-sale-common-property-law', label: 'قانون افراز و فروش املاک مشاع', aliases: ['قانون افراز و فروش املاک مشاع', 'قانون افراز'] },
+    { id: 'bazresi', slug: 'general-inspection-organization-law', label: 'قانون تشکیل سازمان بازرسی کل کشور', aliases: ['قانون تشکیل سازمان بازرسی کل کشور', 'قانون تشکیل سازمان بازرسی', 'قانون سازمان بازرسی'] },
+    { id: 'ejra-ayinname', slug: 'enforcement-regulations-official-deeds', label: 'آیین‌نامهٔ اجرای مفاد اسناد رسمی لازم‌الاجرا', aliases: ['آیین‌نامهٔ اجرای مفاد اسناد رسمی لازم‌الاجرا', 'آیین‌نامه اجرای مفاد اسناد رسمی', 'آیین‌نامهٔ اجرای مفاد اسناد رسمی', 'آیین‌نامهٔ اجرا', 'آیین‌نامه اجرا'] },
+    { id: 'isar', slug: 'veterans-services-law', label: 'قانون جامع خدمات‌رسانی به ایثارگران', aliases: ['قانون جامع خدمات‌رسانی به ایثارگران', 'قانون جامع خدمات رسانی به ایثارگران', 'قانون جامع ایثارگران'] },
   ];
   const LAW_BY_ID = Object.fromEntries(LAWS.map(l => [l.id, l]));
   const COURSE_LAW = { civil: 'civil', acp: 'acp', comm: 'comm', pen: 'pen', cpp: 'cpp' };
@@ -91,10 +102,19 @@
     }
     return best ? best.id : null;
   }
+  function aliasIn(t, a) {
+    let i = t.indexOf(a);
+    while (i >= 0) {
+      const after = t[i + a.length] || '';
+      if (!/[آ-ی]/.test(after)) return i;
+      i = t.indexOf(a, i + 1);
+    }
+    return -1;
+  }
   function detectLawIn(text) {
     const found = new Set();
     const t = norm(text);
-    for (const law of LAWS) for (const alias of law.aliases) if (t.includes(norm(alias))) found.add(law.id);
+    for (const law of LAWS) for (const alias of law.aliases) if (aliasIn(t, norm(alias)) >= 0) found.add(law.id);
     if (found.has('acp')) found.delete('civil');
     if (found.has('tejarat-electronic') || found.has('eslahi-tejarat')) found.delete('comm');
     if (found.has('bar-ayinname')) found.delete('bar-esteghlal');
@@ -103,23 +123,22 @@
   /* قانون صریح فقط وقتی چسبیده به ارجاع است: «مادهٔ ۱۲ قانون شوراها» یا «حمایت خانواده، مادهٔ ۱۲».
      نام قانونی که چند جمله قبل آمده، قانون این ماده نیست. */
   function detectExplicitLaw(text, start, end) {
-    const after = String(text || '').slice(end, end + 48);
-    const before = String(text || '').slice(Math.max(0, start - 48), start);
+    const after = norm(String(text || '').slice(end, end + 56));
+    const before = norm(String(text || '').slice(Math.max(0, start - 56), start));
     let best = null;
+    const consider = (id, dist, len) => {
+      if (!best || dist < best.dist || (dist === best.dist && len > best.len)) best = { id, dist, len };
+    };
     for (const law of LAWS) {
       for (const alias of law.aliases) {
         const a = norm(alias);
-        const ai = norm(after).indexOf(a);
-        if (ai >= 0 && ai <= 14 && !/[.؛؟!]/.test(after.slice(0, ai)) && !/ماده|مواد/.test(after.slice(0, ai))) {
-          if (!best || ai < best.dist) best = { id: law.id, dist: ai };
-        }
-        const nb = norm(before); const bi = nb.lastIndexOf(a);
+        const ai = after.indexOf(a);
+        if (ai >= 0 && ai <= 14 && /^[\s،:()\-–—]*(?:در|طبق)?[\s،:()\-–—]*$/.test(after.slice(0, ai))) consider(law.id, ai, a.length);
+        const bi = before.lastIndexOf(a);
         if (bi >= 0) {
-          const gap = before.slice(bi + alias.length);
-          if (gap.length <= 16 && /^[\s،,:؛\-–—]*(در|طبق|به موجب)?[\s،,:؛\-–—]*$/.test(gap)) {
-            const dist = gap.length + 2;
-            if (!best || dist < best.dist) best = { id: law.id, dist };
-          }
+          const gap = before.slice(bi + a.length);
+          const clauseBeforeAlias = before.slice(Math.max(before.lastIndexOf('؛', bi), before.lastIndexOf('.', bi), before.lastIndexOf('|', bi)) + 1, bi);
+          if (!/(?:ماده|مواد)\s*[0-9]/.test(clauseBeforeAlias) && gap.length <= 24 && /^[\s،,:؛\-–—()]*(?:[0-9]{4}\s*)?(?:در|طبق|به موجب)?[\s،,:؛\-–—()]*$/.test(gap)) consider(law.id, gap.length + 2, a.length);
         }
       }
     }
@@ -147,7 +166,7 @@
     // نظریهٔ مشورتی شماره
     '(?<adv>نظریهٔ?\\s+(?:مشورتی\\s+)?(?:شمارهٔ?\\s*)?(?<advNum>' + N + '\\s*/\\s*' + N + '\\s*/\\s*' + N + '))',
     // بند/تبصرهٔ ماده، مواد بازه‌ای و فهرستی، مادهٔ منفرد
-    '(?<art>(?:بند(?:ها)?ی?ٔ?\\s*(?<band>' + N + ')\\s+(?:و\\s+بند\\s*' + N + '\\s+)?)?(?:تبصرهٔ?\\s*(?<tab>' + N + ')?\\s*)?(?:مواد|مادهٔ?|ماده)\\s*(?<a1>' + N + ')(?:\\s*(?<mokFlag>مکرر)(?:\\s*(?<mok>' + N + '))?)?(?:\\s*(?:تا|-|–)\\s*(?<a2>' + N + '))?(?<listTail>(?:\\s*[،,]\\s*' + N + ')+)?(?:\\s*و\\s*(?<a3>' + N + ')(?:\\s*(?<mok3Flag>مکرر)(?:\\s*(?<mok3>' + N + '))?)?(?:\\s*و\\s*(?<a4>' + N + ')(?:\\s*مکرر\\s*(?<mok4>' + N + ')?)?)?)?)',
+    '(?<art>(?:بند(?:ها)?ی?ٔ?\\s*(?<band>' + N + '|الف|ب|پ|ت|ث|ج|چ|ح|خ|د|ذ|ر|ز|ژ|س|ش|ص|ض|ط|ظ|ع|غ|ف|ق|ک|گ|ل|م|ن|ه|ی)\\s+(?:و\\s+بند\\s*(?:' + N + '|[الف-ی])\\s+)?)?(?:تبصرهٔ?\\s*(?<tab>' + N + ')?\\s*)?(?:مواد|مادهٔ?|ماده)\\s*(?<a1>' + N + ')(?:\\s*(?<mokFlag>مکرر)(?:\\s*(?<mok>' + N + '))?)?(?:\\s*(?:تا|-|–)\\s*(?<a2>' + N + '))?(?:\\s*[،,]\\s*' + N + '(?:\\s*مکرر(?:\\s*' + N + ')?)?(?:\\s*(?:تا|-|–)\\s*' + N + ')?)*(?:\\s*و\\s*' + N + '(?:\\s*مکرر(?:\\s*' + N + ')?)?(?:\\s*(?:تا|-|–)\\s*' + N + ')?)*)',
     // روز دیگر
     '(?<dayRef>روز\\s+(?<dayNum>' + N + '))',
   ].join('|'), 'g');
@@ -176,16 +195,35 @@
       return { kind: 'day', text, start: m.index, end: m.index + text.length, day: d };
     }
     if (g.art) {
-      const a1 = num(g.a1), a2 = num(g.a2), a3 = num(g.a3), a4 = num(g.a4);
+      const a1 = num(g.a1);
       if (!a1 || a1 > 3000) return null;
-      // «مادهٔ ۱۲ قانون شوراها ۱۴۰۲» سال قانون جزو ارجاع نیست؛ بازهٔ معکوس هم ارجاع نیست.
-      if (a2 && a2 < a1) return null;
+      const kw = text.search(/مواد|ماده/);
+      const tail = kw >= 0 ? text.slice(kw) : text;
+      const list = []; const listMokarrar = []; let to = null; let mokarrar = null;
+      const tokenRe = new RegExp('(' + N + ')(\\s*مکرر(?:\\s*(' + N + '))?)?(\\s*(?:تا|-|–)\\s*(' + N + '))?', 'g');
+      let tm; let first = true;
+      while ((tm = tokenRe.exec(tail))) {
+        const val = num(tm[1]); if (!val || val > 3000) continue;
+        const isMok = !!tm[2]; const mokNum = tm[3] ? num(tm[3]) : null;
+        const rangeTo = tm[5] ? num(tm[5]) : null;
+        if (first && rangeTo && /^\s*(?:مواد|مادهٔ?|ماده)\s*[0-9۰-۹٠-٩]+(?:\s*مکرر)?\s*(?:تا|-|–)\s*[0-9۰-۹٠-٩]+\s*$/.test(tail)) to = rangeTo;
+        list.push(val); listMokarrar.push(isMok);
+        if (first) mokarrar = isMok ? mokNum : null;
+        if (rangeTo && !to) {
+          // عضو بازه‌ای در فهرست مرکب: هر دو سر بازه عضو فهرست‌اند، بازهٔ ساده ساخته نمی‌شود.
+          if (rangeTo > val && rangeTo - val <= 60) { for (let x = val + 1; x <= rangeTo; x++) { list.push(x); listMokarrar.push(false); } }
+          else { list.push(rangeTo); listMokarrar.push(false); }
+        }
+        first = false;
+      }
+      if (to && to < a1) return null;
+      if (to) { list.length = 0; list.push(a1); listMokarrar.length = 0; listMokarrar.push(!!g.mokFlag); }
       return {
         kind: 'article', text, start: m.index, end: m.index + text.length,
-        article: a1, to: a2 || null, list: [a1].concat(g.listTail ? (toEn(g.listTail).match(/\d+/g) || []).map(Number) : [], [a3, a4].filter(Boolean)),
-        listMokarrar: [!!g.mokFlag, !!g.mok3Flag, !!g.mok4Flag],
-        band: g.band ? num(g.band) : null, tab: g.tab ? num(g.tab) : null,
-        mokarrar: g.mok ? num(g.mok) : null,
+        article: a1, to: to || null, list: list.length ? list : [a1],
+        listMokarrar: listMokarrar.length ? listMokarrar : [!!g.mokFlag],
+        band: g.band ? num(g.band) : null, bandLabel: g.band && !num(g.band) ? g.band : null, tab: g.tab ? num(g.tab) : null,
+        mokarrar,
       };
     }
     return null;
@@ -198,21 +236,41 @@
     if ((t.law === 'shora' || t.law === 'family') && courseOfDay(t.day) === 'acp') s += 25;
     if ((t.law === 'shora' || t.law === 'family') && /صلاحیت/.test(t.heading || '')) s += 15;
     if (explicitLaw) s += 15;
-    if (/مرور/.test(t.heading || '') && ctx.sourceDay !== t.day) s -= 35;
-    if (/جدول پوشش|پوشش روز/.test(t.heading || '')) s -= 20;
-    if (t.from != null && t.to != null) s -= Math.min(30, (t.to - t.from) / 4);
+    if (/مرور/.test(t.heading || '') && ctx.sourceDay !== t.day) s -= 45;
+    if ((t.priority || 50) <= 40) s -= 18;
+    if (/^(?:[0-9۰-۹]+[-.]\s*)?(?:رأی|نظریه)/.test(t.heading || '') && ref && ref.kind === 'article') s -= 45;
+    if (/جدول پوشش|پوشش روز|پوشش برنامه|فهرست منابع|منابع روز|نقشه راه|آرایی که به روزهای بعد/.test(t.heading || '')) s -= 45;
+    if (/جدول پوشش|پوشش روز|پوشش برنامه|فهرست منابع|منابع روز|جدول مرور|مرور سریع/.test(t.heading || '')) s -= 55;
+    if (ref && (ref.kind === 'advisory' || ref.kind === 'precedent') && /نظریه|رأی وحدت|وحدت رویه/.test(t.heading || '')) s += 45;
+    if (ref && ref.kind === 'article' && /مکرر/.test(ref.text || '')) s += /مکرر/.test(t.heading || '') ? 70 : -35;
+    if (t.from != null && t.to != null) {
+      const width = t.to - t.from;
+      s -= ref && ref.to ? Math.min(20, width / 4) : Math.min(45, width * 2);
+    }
+    if (ref && ref.kind === 'article' && ref.list && ref.list.length === 1) {
+      const hn = norm(t.heading || '').replace(/^(?:\d+[-.]\s*){0,2}/, '');
+      if (hn.startsWith('ماده ' + ref.article + ' ') || hn.startsWith('ماده ' + ref.article + ' —') || hn.startsWith('ماده ' + ref.article + ' -') || hn === 'ماده ' + ref.article) s += 22;
+      if (/تبصره/.test(hn) && ref.tab == null) s -= 28;
+      if (/^بند \d+ ماده/.test(hn) && ref.band == null) s -= 20;
+    }
     if (ref && ref.kind === 'article' && ref.law === 'hadnegar' && ref.article === 2) {
       const cadastreExact = t.day === 138 && t.from === 2 && t.to === 2;
       s += cadastreExact ? 80 : -40;
     }
     if (ref && ref.kind === 'article' && ref.band != null) {
-      const bandMatch = new RegExp('بند\\s*' + ref.band + '\\s+ماده\\s*' + ref.article).test(norm(t.heading || ''));
-      s += bandMatch ? 65 : -15;
+      const hn3 = norm(t.heading || '');
+      const bandMatch = new RegExp('بند\\s*' + ref.band + '\\s+ماده\\s*' + ref.article).test(hn3);
+      const rangeM = hn3.match(/بندهای (\d+) تا (\d+)/);
+      if (rangeM) s += (ref.band >= +rangeM[1] && ref.band <= +rangeM[2]) ? 85 : -70;
+      else s += bandMatch ? 65 : -25;
     }
     if (ref && ref.kind === 'article' && ref.tab != null) {
-      const tabMatch = /تبصره/.test(norm(t.heading || '')) && new RegExp('ماده\\s*' + ref.article).test(norm(t.heading || ''));
-      s += tabMatch ? 65 : -15;
+      const hn2 = norm(t.heading || '');
+      const exactTab = new RegExp('تبصره ' + ref.tab + ' ماده ' + ref.article).test(hn2);
+      const otherTab = /تبصره \d+ ماده/.test(hn2) && !exactTab;
+      s += exactTab ? 85 : otherTab ? -45 : /تبصره/.test(hn2) ? 40 : -15;
     }
+    if (ref && ref.kind === 'article' && !/مکرر/.test(ref.text || '') && /مکرر/.test(t.heading || '')) s -= 55;
     if (t.exact && ref && ref.kind === 'article') {
       const exactMatch = ref.to ? (t.from === ref.article && t.to === ref.to)
         : ((ref.list.length === 1 && t.from === ref.article && t.to === ref.article) ||
@@ -230,7 +288,20 @@
     return Array.from(seen.values()).sort((a, b) => b._score - a._score);
   }
   function finish(ref, candidates, ctx, explicitLaw) {
-    const scored = dedupeTargets(candidates.map(t => Object.assign({}, t, { _score: scoreTarget(t, ctx, explicitLaw, ref) })));
+    let scored = dedupeTargets(candidates.map(t => Object.assign({}, t, { _score: scoreTarget(t, ctx, explicitLaw, ref) })));
+    // سرتیتر مادر کنار سرتیتر دقیقِ همان روز انتخاب بی‌جهت نمی‌سازد.
+    if (ref.kind === 'article' && ref.list && ref.list.length === 1 && !ref.to) {
+      const narrow = scored.filter(t => t.from === ref.article && t.to === ref.article && t.priority >= 85);
+      if (narrow.length) scored = scored.filter(t => t === narrow[0] || !(narrow.some(n => n.day === t.day && n.from >= t.from && n.to <= t.to) && !(t.from === ref.article && t.to === ref.article && t.priority >= 85)));
+    }
+    if (scored.some(t => (t.priority || 0) >= 80)) scored = scored.filter(t => (t.priority || 0) > 40);
+    if (ref.kind === 'article') {
+      const exactStrong = scored.filter(t => (t.priority || 0) >= 85 && (t.to - t.from) <= (ref.to ? ref.to - ref.article + 4 : 12));
+      if (exactStrong.length) scored = scored.filter(t => !((t.to - t.from) >= 20 && t.from <= ref.article && !exactStrong.includes(t)));
+    }
+    if ((ref.kind === 'precedent' || ref.kind === 'advisory') && scored.some(t => (t.priority || 0) >= 80)) {
+      scored = scored.filter(t => (t.priority || 0) > 45);
+    }
     if (!scored.length) return Object.assign(ref, { status: 'unresolved', reason: 'no-target' });
     const top = scored[0];
     const near = scored.filter(t => top._score - t._score <= 5);
@@ -245,7 +316,8 @@
     const t = norm(String(text || '').slice(0, pos));
     let best = null;
     for (const law of LAWS) for (const alias of law.aliases) {
-      const a = norm(alias); const i = t.lastIndexOf(a);
+      const a = norm(alias); let i = t.lastIndexOf(a);
+      while (i >= 0 && /[آ-ی]/.test(t[i + a.length] || '')) i = t.lastIndexOf(a, i - 1);
       if (i >= 0 && (!best || i > best.i || (i === best.i && a.length > best.len))) best = { id: law.id, i, len: a.length };
     }
     return best ? best.id : null;
@@ -257,6 +329,9 @@
     if (ref.kind === 'precedent') return 'unification-precedent:' + ref.number;
     if (ref.kind === 'advisory') return 'advisory-opinion:' + ref.number;
     if (ref.kind === 'day') return 'study-day:' + ref.day;
+    if (ref.memberLaws && ref.list && ref.list.length > 1 && new Set(ref.memberLaws).size > 1) {
+      return 'mixed:' + ref.list.map((a, i) => lawSlug(ref.memberLaws[i]) + ':' + a + ((ref.listMokarrar || [])[i] ? '-mokarrar' : '')).join('+');
+    }
     const slug = lawSlug(ref.law || (ref.target && ref.target.law));
     const listHasMarker = ref.list && ref.list.length > 1 && (ref.listMokarrar || []).some(Boolean);
     const base = slug + ':' + (listHasMarker
@@ -265,7 +340,7 @@
     let id = base;
     if (ref.to) id += '-' + ref.to;
     else if (!listHasMarker && ref.list && ref.list.length > 1) id += '+' + ref.list.slice(1).join('+');
-    if (ref.band != null) id += ':clause-' + ref.band;
+    if (ref.band != null) id += ':clause-' + ref.band; else if (ref.bandLabel) id += ':clause-' + ref.bandLabel;
     if (ref.tab != null) id += ':note-' + ref.tab;
     else if (/تبصره/.test(ref.text || '')) id += ':note';
     return id;
@@ -298,6 +373,15 @@
     const pEnd = pStart >= 0 ? pStart + ref.text.length : ref.end;
     let law = pStart >= 0 ? detectExplicitLaw(paragraph, pStart, pEnd) : null;
     let explicitLaw = !!law; let lawSource = law ? 'explicit-near' : null;
+    if (!law && pStart >= 0 && /^\s*آن قانون/.test(paragraph.slice(pEnd, pEnd + 16))) {
+      const before = norm(paragraph.slice(0, pStart));
+      let bestPos = -1;
+      for (const cand of LAWS) for (const a of cand.aliases) {
+        const pos = before.lastIndexOf(norm(a));
+        if (pos > bestPos && a.length >= 4) { bestPos = pos; law = cand.id; }
+      }
+      if (law) { explicitLaw = true; lawSource = 'antecedent-that-law'; }
+    }
     if (!law && pStart >= 0 && paragraph.trim().startsWith('|')) {
       // جدول پوشش: نام قانون در ستون اول همان ردیف است.
       const firstCell = paragraph.split('|')[1] || '';
@@ -309,15 +393,109 @@
       law = 'bar-ayinname'; explicitLaw = true; lawSource = 'explicit-near';
     }
     const window = pStart >= 0 ? paragraph.slice(Math.max(0, pStart - 70), pEnd + 70) : '';
-    const historicalContext = window + ' ' + (ctx.headingTrail || []).join(' / ');
-    if (/(?:قانون|مادهٔ?)\s*(?:قدیم|سابق|پیشین)/.test(historicalContext) || /قانون\s+سابق/.test(historicalContext)) {
-      ref.law = null; ref.explicitLaw = false;
+    const clause = pStart >= 0 ? paragraph.slice(Math.max(paragraph.lastIndexOf('؛', pStart - 1), paragraph.lastIndexOf('.', pStart - 1), paragraph.lastIndexOf('،', pStart - 1)) + 1,
+      Math.min(...[paragraph.indexOf('؛', pEnd), paragraph.indexOf('.', pEnd)].filter(i => i >= 0).concat([paragraph.length]))) : '';
+    const nearText = paragraph.slice(Math.max(0, pStart - 45), Math.min(paragraph.length, pEnd + 45));
+    const formerNear = /(?:قانون|مادهٔ?)\s*(?:قدیم|سابق|پیشین)|آ\.د\.م\.\s*قدیم|آ\.د\.ک\.?\s*سابق/.test(nearText)
+      || (ctx.headingTrail || []).some(h => new RegExp('ماده\\s*' + ref.article + '\\s+قانون سابق').test(norm(h)));
+    if (!law && formerNear) {
+      ref.law = ['pen', 'cpp'].includes(courseOfDay(ctx.sourceDay)) ? 'former-cpp' : null;
+      ref.explicitLaw = !!ref.law; ref.lawSource = ref.law ? 'former-law-context' : null;
       return Object.assign(ref, { status: 'unresolved', reason: 'former-law' });
     }
     if (!law && pStart >= 0 && /(?:همان قانون|قانون مذکور|قانون مزبور|همان آیین‌نامه)/.test(paragraph.slice(pEnd, pEnd + 24))) {
       law = lastLawBefore(paragraph, pStart);
       explicitLaw = !!law; lawSource = 'same-law-antecedent';
       if (!law) { ref.law = null; return Object.assign(ref, { status: 'unresolved', reason: 'same-law-antecedent-missing' }); }
+    }
+    // بافت‌های قطعی‌ای که نام قانون چسبیده ندارند.
+    if (!law && /سهمیه|ایثارگران/.test(paragraph) && [13, 52, 59].includes(ref.article)) { law = 'isar'; explicitLaw = true; lawSource = 'context-isar'; }
+    if (!law && courseOfDay(ctx.sourceDay) === 'bar' && /^\s*آیین‌نامه/.test(paragraph.slice(pEnd, pEnd + 20))) { law = 'bar-ayinname'; explicitLaw = true; lawSource = 'context-bar-ayinname'; }
+    if (!law && courseOfDay(ctx.sourceDay) === 'bar' && /^\s*لایحه(?:[\s،.]|$)/.test(paragraph.slice(pEnd, pEnd + 20))) { law = 'bar-esteghlal'; explicitLaw = true; lawSource = 'context-bar-layehe'; }
+    if (!law && /آن قانون/.test(paragraph.slice(pEnd, pEnd + 20))) { law = lastLawBefore(paragraph, pStart); if (law) { explicitLaw = true; lawSource = 'that-law-antecedent'; } }
+    if (!law && /^\s*آن(?=[\s،.:؛)]|$)/.test(paragraph.slice(pEnd, pEnd + 12))) { law = lastLawBefore(paragraph, pStart); if (law) { explicitLaw = true; lawSource = 'that-antecedent'; } }
+    if (!law) {
+      const lineStart0 = paragraph.lastIndexOf('\n', Math.max(0, pStart - 1)) + 1;
+      const lineEnd0 = paragraph.indexOf('\n', pEnd);
+      const sameLine = paragraph.slice(lineStart0, lineEnd0 >= 0 ? lineEnd0 : paragraph.length);
+      const ana = sameLine.search(/(?:همان قانون|آن قانون)/);
+      if (ana >= 0 && lineStart0 + ana < pStart && pStart - (lineStart0 + ana) <= 180) {
+        const candLaw = lastLawBefore(paragraph, lineStart0 + ana);
+        const maxArt = { 'malekiyat-sanati': 200, family: 60, shora: 50, 'bar-keyfiyat': 10, 'bar-vokala': 58, 'bar-esteghlal': 26, 'bar-ayinname': 164, isar: 70, hadnegar: 20, 'elzam-sabt': 20, tashil: 10, 'barname-sheshom': 120 }[candLaw];
+        if (candLaw && (!maxArt || ref.article <= maxArt)) { law = candLaw; explicitLaw = true; lawSource = 'paragraph-anaphora'; }
+      }
+    }
+    if (!law && /^\s*\)/.test(paragraph.slice(pEnd, pEnd + 4)) && /\(\s*$/.test(paragraph.slice(Math.max(0, pStart - 4), pStart))) {
+      const sentStart = Math.max(paragraph.lastIndexOf('.', pStart - 1), paragraph.lastIndexOf('؛', pStart - 1)) + 1;
+      law = lastLawBefore(paragraph.slice(sentStart, pStart), pStart - sentStart);
+      if (law) { explicitLaw = true; lawSource = 'parenthetical-sentence-law'; }
+    }
+    if (!law && /منابع:/.test(paragraph.slice(Math.max(0, pStart - 260), pStart))) {
+      law = lastLawBefore(paragraph, pStart); if (law) { explicitLaw = true; lawSource = 'sources-antecedent'; }
+    }
+    if (!law) {
+      const beforePara = paragraph.slice(0, pStart);
+      const sameArt = new RegExp('(?:مواد|مادهٔ?|ماده)\\s*([0-9۰-۹٠-٩]+)', 'g');
+      let sm; while ((sm = sameArt.exec(beforePara))) {
+        if (num(sm[1]) !== ref.article) continue;
+        const cand = detectExplicitLaw(paragraph, sm.index, sm.index + sm[0].length)
+          || (/^\s*آیین‌نامه/.test(paragraph.slice(sm.index + sm[0].length, sm.index + sm[0].length + 16)) && courseOfDay(ctx.sourceDay) === 'bar' ? 'bar-ayinname' : null);
+        if (cand) { law = cand; explicitLaw = true; lawSource = 'same-article-antecedent'; }
+      }
+    }
+    if (!law && /(?:خانواده|شوراها|صلح)\s*$/.test(paragraph.slice(Math.max(0, pStart - 24), pStart))) {
+      law = /خانواده\s*$/.test(paragraph.slice(Math.max(0, pStart - 24), pStart)) ? 'family' : 'shora';
+      explicitLaw = true; lawSource = 'short-law-name-before';
+    }
+    if (!law && ref.article === 54 && courseOfDay(ctx.sourceDay) === 'bar' && /کارآموزی|اصلاحیه/.test(paragraph)) { law = 'bar-ayinname'; explicitLaw = true; lawSource = 'context-ayinname-54'; }
+    if (!law && ref.article === 37 && /تخفیف|تقلیل|تبدیل مجازات/.test(paragraph)) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-37'; }
+    if (!law && ref.article === 88 && /برنامهٔ ششم|برنامه ششم/.test(paragraph)) { law = 'barname-sheshom'; explicitLaw = true; lawSource = 'context-barname-88'; }
+    if (!law && /سامانهٔ ساماندهی اسناد غیررسمی|اسناد غیررسمی/.test(paragraph) && ref.article === 10) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-system'; }
+    if (!law && ctx.sourceDay === 138 && ref.article >= 1284 && ref.article <= 1295) { law = 'civil'; explicitLaw = true; lawSource = 'context-civil-documents'; }
+    if (!law && ref.article === 13 && /رأی ۷۰۵|مهریهٔ منقول|مهریه منقول/.test(paragraph)) { law = 'acp'; explicitLaw = true; lawSource = 'context-acp-13'; }
+    if (!law && ref.article >= 83 && ref.article <= 86 && (ctx.headingTrail || []).some(h => /امور حسبی/.test(h))) { law = 'hesbi'; explicitLaw = true; lawSource = 'context-hesbi-heading'; }
+    if (!law && ref.article === 3 && /تجاری‌بودن|تجاری بودن|اعمال تجاری/.test(paragraph)) { law = 'comm'; explicitLaw = true; lawSource = 'context-commercial-act'; }
+    if (!law && /در قانون مدنی\s*$/.test(paragraph.slice(Math.max(0, pStart - 30), pStart))) { law = 'civil'; explicitLaw = true; lawSource = 'context-in-civil-code'; }
+    if (!law && ref.article === 3 && courseOfDay(ctx.sourceDay) === 'bar' && /صدر مادهٔ?\s*۳|سهمیه/.test(paragraph)) { law = 'bar-keyfiyat'; explicitLaw = true; lawSource = 'context-keyfiyat-3'; }
+    if (!law && [36, 41].includes(ref.article) && courseOfDay(ctx.sourceDay) === 'acp' && /شورا|قانون ۱۴۰۲|قانون ۱۳۹۴/.test(paragraph) && /نسخ|انتقالی|تشکیل دادگاه‌های صلح|قانون شوراها/.test(paragraph)) { law = 'shora'; explicitLaw = true; lawSource = 'context-shora-transitional'; }
+    if (!law && /^\s*آیین دادرسی(?![\u0600-\u06FF])/.test(paragraph.slice(pEnd, pEnd + 24)) && !/^\s*آیین دادرسی\s+(?:مدنی|کیفری)/.test(paragraph.slice(pEnd, pEnd + 24))) {
+      law = courseOfDay(ctx.sourceDay) === 'cpp' ? 'cpp' : 'acp'; explicitLaw = true; lawSource = 'context-ayin-dadrasi';
+    }
+    if (ref.article >= 498 && /تعزیرات|کتاب پنجم/.test(paragraph.slice(pEnd, pEnd + 30))) { law = 'tazirat'; explicitLaw = true; lawSource = 'context-tazirat-book5'; }
+    const lineStart = paragraph.lastIndexOf('\n', Math.max(0, pStart - 1)) + 1;
+    const lineEndIdx = paragraph.indexOf('\n', pEnd); const refLine = paragraph.slice(lineStart, lineEndIdx >= 0 ? lineEndIdx : paragraph.length);
+    const prevLine = paragraph.slice(paragraph.lastIndexOf('\n', Math.max(0, lineStart - 2)) + 1, Math.max(0, lineStart - 1));
+    const repealedContext = /منسوخ|نسخ/.test(refLine.slice(Math.max(0, pStart - lineStart - 60), pEnd - lineStart + 60))
+      || (/منسوخ اعلام|فهرست پیوست/.test(prevLine + ' ' + paragraph.slice(Math.max(0, lineStart - 220), lineStart)) && /^\s*-\s*از\s+(?:قانون|لایحه)/.test(refLine));
+    if (repealedContext && ref.list && (ref.list.length >= 2 || ref.band != null) && courseOfDay(ctx.sourceDay) === 'comm') {
+      ref.law = law || 'comm'; ref.explicitLaw = true; ref.lawSource = 'repealed-list';
+      return Object.assign(ref, { status: 'unresolved', reason: 'repealed-list' });
+    }
+    // قانون سابق و بخش منسوخ، حتی با شمارهٔ همسان قانون جاری، لینک جاری نمی‌گیرد.
+    if (law === 'former-cpp' || ([270, 272].includes(ref.article) && /قانون آیین[‌ ]?دادرسی دادگاه‌های عمومی و انقلاب در امور کیفری|قانون آیین دادرسی قدیم|قانون قدیم/.test(paragraph + ' ' + (ctx.headingTrail || []).join(' ')))) {
+      ref.law = 'former-cpp'; ref.explicitLaw = true; ref.lawSource = 'explicit-former-law';
+      return Object.assign(ref, { status: 'unresolved', reason: 'former-law' });
+    }
+    if (ref.article === 756 && /قانون (?:جرایم )?رایانه/.test(paragraph) && /منسوخ/.test(paragraph)) {
+      ref.law = 'rayane'; ref.explicitLaw = true; ref.lawSource = 'explicit-repealed-section';
+      return Object.assign(ref, { status: 'unresolved', reason: 'repealed-section' });
+    }
+    if (law === 'tashdid' && ref.article === 36) { law = 'pen'; lawSource = 'context-pen-article-36'; }
+    // جدول قانون کاهش حبس: ستون اول مادهٔ خود قانون اصلاحی است؛ ستون تغییر، مادهٔ
+    // مقصد در کلیات ق.م.ا. یا کتاب پنجم تعزیرات است و نباید قانون سرتیتر را بگیرد.
+    const inKaheshSection = (ctx.headingTrail || []).some(h => /قانون کاهش مجازات حبس تعزیری/.test(h));
+    if (!law && inKaheshSection && pStart >= 0) {
+      const cell = paragraph.trim().startsWith('|')
+        ? paragraph.slice(0, pStart).split('|').length - 1 : 0;
+      if (/قانون ۱۳۶۷/.test(paragraph) && cell > 1 && [1, 5].includes(ref.article)) {
+        ref.law = 'tashdid'; ref.explicitLaw = true; ref.lawSource = 'kahesh-repeal-row';
+        return Object.assign(ref, { status: 'unresolved', reason: 'repealed-note' });
+      }
+      if (cell === 1) { law = 'kahesh'; explicitLaw = true; lawSource = 'kahesh-table-own-article'; }
+      else if (ref.article >= 498) { law = 'tazirat'; explicitLaw = true; lawSource = 'kahesh-table-target-book5'; }
+      else if ([10, 18, 19, 28, 37, 47, 57, 62, 72, 104, 122, 134, 137, 139].includes(ref.article)) {
+        law = 'pen'; explicitLaw = true; lawSource = 'kahesh-table-target-general-part';
+      }
     }
     if (!law && pEnd >= 0) {
       const afterLaw = paragraph.slice(pEnd, pEnd + 40).match(/^\s*(قانون|لایحهٔ?|آیین‌نامهٔ?)\s+([\u0600-\u06FF]{2,})/);
@@ -329,7 +507,7 @@
     if (ref.article === 186 && /تقاضای سازش/.test(window + ' ' + (ctx.headingTrail || []).join(' ')) && courseOfDay(ctx.sourceDay) === 'acp') {
       law = 'acp'; explicitLaw = true; lawSource = 'context';
     }
-    if (!law && ref.article === 12 && ref.list.length === 1 && !ref.to && /صلح/.test(paragraph.slice(Math.max(0, pStart - 60), pStart))) { law = 'shora'; explicitLaw = true; lawSource = 'context'; }
+    if (!law && ref.article === 12 && ref.list.length === 1 && !ref.to && !(ctx.headingTrail || []).some(h => /حمایت خانواده/.test(h)) && (/(?:دادگاه صلح|قانون صلح|بند\s*[0-9۰-۹]+)\s*$/.test(paragraph.slice(Math.max(0, pStart - 30), pStart)) || /^\s*(?:قانون\s+)?صلح/.test(paragraph.slice(pEnd, pEnd + 16)))) { law = 'shora'; explicitLaw = true; lawSource = 'context'; }
     if (!law && ref.article === 29 && ref.list.length === 1 && /مهریه|خانواده/.test(paragraph) && courseOfDay(ctx.sourceDay) === 'acp') { law = 'family'; explicitLaw = true; lawSource = 'context'; }
     if (!law && pStart > 0) {
       const segStart = Math.max(paragraph.lastIndexOf('؛', pStart - 1), paragraph.lastIndexOf('.', pStart - 1)) + 1;
@@ -343,15 +521,14 @@
       for (let i = ctx.headingTrail.length - 1; i >= 0 && !law; i--) {
         const hd = ctx.headingTrail[i] || '';
         const mentions = (hd.match(/مواد|ماده/g) || []).length;
-        if (mentions <= 1) law = detectLawIn(hd);
+        if (mentions <= 1) { law = detectLawIn(hd); if (law === 'civil' && !/قانون مدنی/.test(hd)) law = null; if (law === 'comm' && !/قانون تجارت/.test(hd)) law = null; }
       }
       if (law) { explicitLaw = true; lawSource = 'section-heading'; }
     }
     if (!law) { law = defaultLawForDay(ctx.sourceDay); if (law) lawSource = 'day-default'; }
+    if (law === 'pen' && lawSource === 'day-default' && ref.article >= 498) { law = 'tazirat'; lawSource = 'context-tazirat-book5-number'; }
+    if (law === 'tashdid' && ref.article === 36) { law = 'pen'; lawSource = 'context-pen-article-36'; }
     ref.law = law; ref.explicitLaw = explicitLaw; ref.lawSource = lawSource;
-    if (ref.kind === 'article' && ref.listMokarrar && ref.listMokarrar.some(Boolean) && ref.list.length > 1) {
-      return Object.assign(ref, { status: 'unresolved', reason: 'list-includes-mokarrar' });
-    }
 
     const arts = ref.to ? null : ref.list;
     let cands = intervalsForLaw(index, law).filter(t => {
@@ -375,19 +552,50 @@
         }
       }
     }
-    if (!cands.length && !ref.to && arts.length > 1) {
-      const overlapping = intervalsForLaw(index, law).filter(t => arts.some(a => t.from <= a && t.to >= a));
-      if (overlapping.length) {
-        const scored = dedupeTargets(overlapping.map(t => Object.assign({}, t, { _score: scoreTarget(t, ctx, explicitLaw, ref) })));
-        return Object.assign(ref, { status: 'choices', choices: scored.slice(0, 4).map(stripScore), reason: 'list-spans-sections' });
-      }
+    if (!ref.to && arts.length > 1) {
+      const picked = []; const missing = []; const memberLaws = [];
+      arts.forEach((a, i) => {
+        const memberRef = Object.assign({}, ref, { article: a, list: [a], text: 'ماده ' + a + ((ref.listMokarrar || [])[i] ? ' مکرر' : '') });
+        let memberCands = intervalsForLaw(index, law).filter(t => t.from <= a && t.to >= a);
+        if (!memberCands.length) {
+          const other = (index.intervals || []).filter(t => t.law !== law && t.from <= a && t.to >= a && (t.priority || 0) >= 90);
+          if (other.length) memberCands = memberCands.concat(other);
+        }
+        const scored = dedupeTargets(memberCands.map(t => Object.assign({}, t, { _score: scoreTarget(t, ctx, explicitLaw, memberRef) })));
+        const strong = scored.filter(t => (t.priority || 0) > 40);
+        const best = (strong.length ? strong : scored)[0];
+        memberLaws[i] = best ? (best.law || law) : law;
+        if (!best) missing.push(a);
+        else if (!picked.some(t => t.day === best.day && norm(t.heading || '') === norm(best.heading || ''))) picked.push(best);
+      });
+      ref.memberLaws = memberLaws;
+      if (missing.length && !picked.length) return Object.assign(ref, { status: 'unresolved', reason: 'no-target', missingArticles: missing });
+      if (missing.length) return Object.assign(ref, { status: 'choices', choices: picked.slice(0, 8).map(stripScore), reason: 'list-member-no-target', missingArticles: missing });
+      if (picked.length === 1) return Object.assign(ref, { status: 'linked', target: stripScore(picked[0]) });
+      return Object.assign(ref, { status: 'choices', choices: picked.slice(0, 8).map(stripScore), reason: 'list-spans-sections' });
+    }
+    if (ref.to && cands.length && cands.every(t => (t.priority || 0) <= 40)) {
+      const overlappingStrong = intervalsForLaw(index, law).filter(t => t.from <= ref.to && t.to >= ref.article && (t.priority || 0) >= 80);
+      if (overlappingStrong.length) cands = [];
     }
     if (!cands.length && ref.to) {
       // بازه‌ای که از چند روز می‌گذرد: انتخاب‌ها را شفاف نشان بده، مقصد قطعی نساز.
-      cands = intervalsForLaw(index, law).filter(t => t.from <= ref.to && t.to >= ref.article);
+      cands = intervalsForLaw(index, law).filter(t => t.from <= ref.to && t.to >= ref.article && (t.priority || 0) > 40);
       if (cands.length) {
+        if (ref.to - ref.article <= 40) {
+          const picked = [];
+          for (let a = ref.article; a <= ref.to; a++) {
+            const memberRef = Object.assign({}, ref, { article: a, list: [a], to: null });
+            const scoredA = dedupeTargets(cands.filter(t => t.from <= a && t.to >= a)
+              .map(t => Object.assign({}, t, { _score: scoreTarget(t, ctx, explicitLaw, memberRef) })));
+            const best = scoredA[0];
+            if (best && !picked.some(t => t.day === best.day && norm(t.heading || '') === norm(best.heading || ''))) picked.push(best);
+          }
+          if (picked.length === 1) return Object.assign(ref, { status: 'linked', target: stripScore(picked[0]) });
+          if (picked.length) return Object.assign(ref, { status: 'choices', choices: picked.slice(0, 12).map(stripScore), reason: 'range-spans-days' });
+        }
         const scored = dedupeTargets(cands.map(t => Object.assign({}, t, { _score: scoreTarget(t, ctx, explicitLaw, ref) })));
-        return Object.assign(ref, { status: 'choices', choices: scored.slice(0, 4).map(stripScore), reason: 'range-spans-days' });
+        return Object.assign(ref, { status: 'choices', choices: scored.slice(0, 6).map(stripScore), reason: 'range-spans-days' });
       }
     }
     if (!law && cands.length) {
@@ -488,8 +696,15 @@
   }
   function excerptFor(md, target, ref) {
     const section = extractSection(md, target && target.heading);
+    if (ref && ref.kind === 'article') {
+      const row = section.split(/\n/).find(l => {
+        const cells = l.split('|').map(c => stripMd(c));
+        return cells.length > 2 && cells[1] && num(cells[1].match(/^[0-9۰-۹٠-٩]+/)?.[0]) === ref.article;
+      });
+      if (row) { const t = stripMd(row); return t.length > 760 ? t.slice(0, 760).replace(/\s+\S*$/, '') + '…' : t; }
+    }
     const blocks = section.split(/\n\s*\n/).map(stripMd)
-      .filter(b => b.length > 25 && norm(b) !== norm(target && target.heading));
+      .filter(b => b.length > 25 && norm(b) !== norm(target && target.heading) && !/^\d+[.)]\s/.test(b) && !/^[الفبجد][.)]\s/.test(b));
     const needles = [];
     if (ref) {
       if (ref.kind === 'article') {

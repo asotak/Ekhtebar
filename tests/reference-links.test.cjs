@@ -10,6 +10,7 @@ const builder = require('../tools/build-reference-index.js');
 const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const dayMd = d => read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+const analyzeDay = d => P.analyzeMarkdown(dayMd(d), d, index);
 
 test('نمایه هر ۱۷۸ روز را پوشش می‌دهد و با منبع هم‌گام است', () => {
   assert.equal(Object.keys(index.days).length, 178);
@@ -72,9 +73,9 @@ test('بخش تست، سؤال واقعی و پاسخنامهٔ خام از شم
 
 test('شمارش روزهای نمونه: نامزد، لینک مطمئن، انتخاب و بدون مقصد', () => {
   const expected = {
-    1: [107, 99, 5, 3], 36: [111, 101, 9, 1], 62: [147, 133, 9, 5],
-    82: [190, 140, 2, 48], 111: [94, 82, 5, 7], 138: [68, 47, 15, 6],
-    163: [150, 117, 8, 25],
+    1: [107, 98, 8, 1], 36: [111, 110, 1, 0], 62: [147, 139, 5, 3],
+    82: [190, 172, 8, 10], 111: [94, 92, 0, 2], 138: [68, 62, 6, 0],
+    163: [150, 140, 2, 8],
   };
   for (const day of P.PILOT_DAYS) {
     const { counts } = P.analyzeMarkdown(dayMd(day), day, index);
@@ -174,15 +175,15 @@ test('بند و تبصرهٔ مادهٔ ۲۵ به بخش متناظر خود ه�
   assert.match(note.target.heading, /تبصره‌های مادهٔ ۲۵/);
 });
 
-test('مادهٔ ۵۹ مکرر در فهرست مواد مستقل از مادهٔ ۵۹ تشخیص داده می‌شود و لینک حدسی نمی‌گیرد', () => {
+test('مادهٔ ۵۹ مکرر در فهرست مواد مستقل از مادهٔ ۵۹ تشخیص داده می‌شود', () => {
   const text = 'مواد ۵۹ و ۵۹ مکرر قانون جامع خدمات‌رسانی به ایثارگران';
   const ref = P.findReferences(text, { sourceDay: 163, paragraph: text, paragraphStart: 0,
     headingTrail: ['جدول پوشش برنامه'] }, index)[0];
   assert.deepEqual(ref.list, [59, 59]);
-  assert.deepEqual(ref.listMokarrar, [false, true, false]);
+  assert.deepEqual(ref.listMokarrar, [false, true]);
   assert.match(ref.documentId, /59-mokarrar/);
-  assert.equal(ref.status, 'unresolved');
-  assert.equal(ref.reason, 'list-includes-mokarrar');
+  assert.equal(ref.status, 'linked');
+  assert.equal(ref.target.day, 163);
 });
 
 test('رجیستری از رخدادها جداست و نسخهٔ زمانی حدس زده نمی‌شود', () => {
@@ -193,4 +194,139 @@ test('رجیستری از رخدادها جداست و نسخهٔ زمانی ح�
     assert.equal(v.amended, 'unknown/[حل‌نشده]');
     assert.equal(v.consolidation, 'unknown/[حل‌نشده]');
   }
+});
+
+
+test('روز ۸۲: جدول قانون کاهش، مادهٔ اصلاحی را از مادهٔ مقصد جدا می‌کند', () => {
+  const trail = ['قانون کاهش مجازات حبس تعزیری ۱۳۹۹، مصوب ۱۳۹۹/۲/۲۳ [تأییدشده از متن فایل]'];
+  const row = '| ماده ۱ ب | حبس ماده ۶۲۱: درجه ۴ در عنف یا تهدید | بله | همان |';
+  const refs = P.findReferences(row, { sourceDay: 82, paragraph: row, paragraphStart: 0, headingTrail: trail }, index);
+  assert.equal(refs[0].law, 'kahesh'); assert.equal(refs[0].status, 'linked'); assert.equal(refs[0].target.day, 82);
+  assert.equal(refs[1].law, 'tazirat'); assert.equal(refs[1].status, 'linked'); assert.equal(refs[1].target.day, 106);
+  const penRow = '| ماده ۱۲ | مادهٔ ۱۳۴ اصلاح: تعدد جرم بازنویسی شده است | بخشی مساعد | روز ۸۸ |';
+  const penRefs = P.findReferences(penRow, { sourceDay: 82, paragraph: penRow, paragraphStart: 0, headingTrail: trail }, index);
+  assert.equal(penRefs[1].law, 'pen'); assert.equal(penRefs[1].target.day, 88);
+  const repealRow = '| ماده نسخ در پایان قانون | نسخ تبصره ۱ ماده ۱ و تبصره ۶ ماده ۵ قانون ۱۳۶۷ و ماده ۶۶۶ کتاب پنجم | بله | روز ۱۰۳ |';
+  const repealRefs = P.findReferences(repealRow, { sourceDay: 82, paragraph: repealRow, paragraphStart: 0, headingTrail: trail }, index);
+  assert.deepEqual(repealRefs.slice(0, 2).map(r => r.reason), ['repealed-note', 'repealed-note']);
+  assert.equal(repealRefs[2].law, 'tazirat'); assert.equal(repealRefs[2].target.day, 102);
+});
+
+test('روز ۸۲: قانون سابق و بخش منسوخ لینک جاری نمی‌گیرند، مادهٔ ۹۱ و ۱۲۲ مقصد دارند', () => {
+  const former = 'بند ۷ ماده ۲۷۲ قانون آیین‌دادرسی دادگاه‌های عمومی و انقلاب در امور کیفری';
+  const formerRef = P.findReferences(former, { sourceDay: 82, paragraph: former, paragraphStart: 0, headingTrail: ['توضیح رأی'] }, index)[0];
+  assert.equal(formerRef.law, 'former-cpp'); assert.equal(formerRef.reason, 'former-law');
+  const repealed = 'قاعده در ماده ۷۵۶ قانون رایانه‌ای در فایل منسوخ برچسب خورده است';
+  const repealedRef = P.findReferences(repealed, { sourceDay: 82, paragraph: repealed, paragraphStart: 0, headingTrail: ['پاسخ پرونده‌ها'] }, index)[0];
+  assert.equal(repealedRef.law, 'rayane'); assert.equal(repealedRef.reason, 'repealed-section');
+  const a91 = P.findReferences('شرایط مقرر در ماده ۹۱ این قانون', { sourceDay: 82, paragraph: 'شرایط مقرر در ماده ۹۱ این قانون', paragraphStart: 0, headingTrail: ['توضیح رأی'] }, index)[0];
+  assert.equal(a91.law, 'pen'); assert.equal(a91.target.day, 85);
+  const a122 = P.findReferences('شروع به آدم‌ربایی طبق ماده ۱۲۲ ق.م.ا.', { sourceDay: 82, paragraph: 'شروع به آدم‌ربایی طبق ماده ۱۲۲ ق.م.ا.', paragraphStart: 0, headingTrail: [] }, index)[0];
+  assert.equal(a122.law, 'pen'); assert.equal(a122.target.day, 86);
+  const tashdid = P.findReferences('کلاهبرداری موضوع مادهٔ ۱ قانون تشدید', { sourceDay: 82, paragraph: 'کلاهبرداری موضوع مادهٔ ۱ قانون تشدید', paragraphStart: 0, headingTrail: [] }, index)[0];
+  assert.equal(tashdid.law, 'tashdid'); assert.equal(tashdid.target.day, 101);
+});
+
+
+test('بازبینی دوم: قانون صریح جاری از ماشهٔ قانون سابق عبور می‌کند و نام‌های مستعار کامل‌اند', () => {
+  const find = (text, day, trail) => P.findReferences(text, { sourceDay: day, paragraph: text, paragraphStart: 0, headingTrail: trail || [] }, index);
+  assert.equal(find('ماده ۱۵ آ.د.ک. ۱۳۹۲', 111, ['قانون سابق'])[0].law, 'cpp');
+  assert.notEqual(find('ماده ۱۵ آ.د.ک. ۱۳۹۲', 111, ['قانون سابق'])[0].reason, 'former-law');
+  assert.equal(find('مادهٔ ۲۸ قانون وکالت باقی و قابل استناد است', 163, ['مادهٔ قدیمی یا نسخ کلی'])[0].law, 'bar-vokala');
+  assert.equal(find('ماده ۱۱۷ قانون حمایت از مالکیت صنعتی ۱۴۰۳', 62)[0].law, 'malekiyat-sanati');
+  assert.equal(find('مواد ۵۹ و ۵۹ مکرر قانون جامع ایثارگران', 163)[0].law, 'isar');
+  assert.equal(find('مادهٔ ۴۲ آیین‌نامه', 163)[0].law, 'bar-ayinname');
+  assert.equal(find('مادهٔ ۲۴ لایحه', 163)[0].law, 'bar-esteghlal');
+});
+
+test('بازبینی دوم: مقصدهای صریح و حذف سرتیتر مادر', () => {
+  const find = (text, day, trail) => P.findReferences(text, { sourceDay: day, paragraph: text, paragraphStart: 0, headingTrail: trail || [] }, index);
+  const family12 = find('استثنای مادهٔ ۱۲ فقط اختیار سکونت زوجه را برمی‌دارد', 36, ['حمایت خانواده، مادهٔ ۱۲ — سکونت زوجه'])[0];
+  assert.equal(family12.law, 'family'); assert.match(family12.target.heading, /سکونت زوجه/);
+  const cadastre = find('مواد ۱ و ۲ قانون جامع حدنگار', 138)[0];
+  assert.equal(cadastre.target.day, 138); assert.match(cadastre.target.heading, /حدنگار/);
+  const sabt25 = find('مادهٔ ۲۵ قانون ثبت', 138)[0];
+  assert.equal(sabt25.status, 'linked'); assert.equal(sabt25.target.day, 142);
+  const sabtMokarrar = find('مادهٔ ۲۵ مکرر قانون ثبت', 138)[0];
+  assert.match(sabtMokarrar.target ? sabtMokarrar.target.heading : sabtMokarrar.choices[0].heading, /مکرر/);
+  const comm20 = find('ماده ۲۰ قانون تجارت', 62)[0];
+  assert.equal(comm20.status, 'linked'); assert.equal(comm20.target.day, 64);
+});
+
+
+test('بازبینی دوم تازه: فهرست کامل، مکرر هر عضو و مقصد هر عضو', () => {
+  const find = (text, day, trail) => P.findReferences(text, { sourceDay: day, paragraph: text, paragraphStart: 0, headingTrail: trail || [] }, index);
+  const family = find('قانون حمایت خانواده ۱۳۹۱، مواد ۱ و ۴ و ۱۲ و ۲۹', 36)[0];
+  assert.deepEqual(family.list, [1, 4, 12, 29]);
+  assert.equal(family.law, 'family');
+  assert.equal(family.status, 'choices');
+  assert.ok(family.choices.some(c => c.day === 7));
+  const sabt = find('مواد ۶، ۱۶، ۲۰، ۲۵ و ۲۵ مکرر', 138)[0];
+  assert.deepEqual(sabt.list, [6, 16, 20, 25, 25]);
+  assert.deepEqual(sabt.listMokarrar, [false, false, false, false, true]);
+  assert.match(sabt.documentId, /articles-6-16-20-25-25-mokarrar/);
+  assert.equal(sabt.choices.length, 5);
+  const civil = find('مواد ۱۲۸۱، ۱۲۹۷ و ۱۲۹۸ قانون مدنی', 62)[0];
+  assert.equal(civil.status, 'linked');
+  assert.match(civil.target.heading, /سندیت دفاتر/);
+});
+
+test('بازبینی دوم تازه: سرتیتر عنوانی/مرور/رأی مقصد ماده نمی‌شود', () => {
+  const find = (text, day, trail) => P.findReferences(text, { sourceDay: day, paragraph: text, paragraphStart: 0, headingTrail: trail || [] }, index);
+  assert.match(find('ماده ۵۸۱ قانون تجارت', 62)[0].target.heading, /اسم تجارتی/);
+  assert.match(find('تبصره ۶ ماده ۱۹ قانون مجازات اسلامی', 82)[0].target.heading, /ماده ۱۹/);
+  assert.equal(find('مادهٔ ۱۵ قانون آیین دادرسی کیفری', 111)[0].target.day, 111);
+  assert.equal(find('مواد ۷ و ۸ قانون ثبت', 138)[0].choices.length, 2);
+  assert.equal(find('مواد ۱۶ و ۲۰ قانون ثبت', 138)[0].choices.every(c => c.day === 140), true);
+  assert.equal(find('مادهٔ ۵۹ قانون جامع ایثارگران', 163)[0].target.day, 163);
+  const adv = find('نظریه ۷/۹۴/۵۳۰', 111)[0];
+  assert.equal(adv.status, 'linked'); assert.match(adv.target.heading, /نظریهٔ مشورتی/);
+  const prec = find('رأی ۸۲۸', 111)[0];
+  assert.equal(prec.status, 'linked'); assert.equal(prec.target.day, 126);
+});
+
+test('بازبینی دوم تازه: قانون برنامهٔ ششم و آیین‌نامه هویت درست و بدون مقصد جعلی', () => {
+  const find = (text, day, trail) => P.findReferences(text, { sourceDay: day, paragraph: text, paragraphStart: 0, headingTrail: trail || [] }, index);
+  const a88 = find('بند «چ» مادهٔ ۸۸ قانون برنامهٔ ششم', 163)[0];
+  assert.equal(a88.law, 'barname-sheshom'); assert.equal(a88.status, 'unresolved');
+  const ayin = find('آیین‌نامهٔ ۱۴۰۰ در مواد ۷۶، ۱۲۹ و ۱۶۰ به مادهٔ ۲۸ قانون وکالت ارجاع می‌دهد', 163)[0];
+  assert.equal(ayin.law, 'bar-ayinname');
+  const a28 = find('قانون وکالت ۱۳۱۵ قدیمی است، مادهٔ ۲۸ آن قابل استناد است', 163)[0];
+  assert.equal(a28.law, 'bar-vokala'); assert.equal(a28.status, 'linked');
+  const a3 = find('نسخ صدر مادهٔ ۳ و سهمیهٔ صدور', 163)[0];
+  assert.equal(a3.law, 'bar-keyfiyat');
+});
+
+test('بازبینی دوم تازه: ماشهٔ منسوخ/سابق فقط به همان ارجاع می‌چسبد', () => {
+  const find = (text, day, trail) => P.findReferences(text, { sourceDay: day, paragraph: text, paragraphStart: 0, headingTrail: trail || [] }, index);
+  assert.notEqual(find('رأی‌های سابق مبنا نیستند؛ فقط به نص مواد ۱۵ و ۲۱ تکیه کن', 111)[0].reason, 'former-law');
+  assert.equal(find('از لایحه ۱۳۴۷: مواد ۵۱ و ۵۳ تا ۷۱ و تبصره‌های آن‌ها منسوخ اعلام شده است', 62)[0].law, 'eslahi-tejarat');
+  assert.equal(find('مبالغ مواد ۱۵، ۱۶ و ۱۸ تعدیل شده است', 62)[0].status, 'choices');
+  assert.equal(find('ماده ۳ بند ۱ اعمال تجاری را مطلق می‌داند', 62, ['سندیت دفاتر — مقایسه با مدنی'])[0].law, 'comm');
+});
+
+test('short law name, mixed-list identity, former identity, parent removal', () => {
+  const d36 = analyzeDay(36).refs.find(r => r.text.includes('مادهٔ ۴') && r.law === 'family');
+  assert.ok(d36 && d36.target.day === 36);
+  const mixed = analyzeDay(62).refs.find(r => r.text.includes('۱۴') && r.text.includes('۱۲۹۷'));
+  assert.equal(mixed.documentId, 'mixed:commercial-code:14+civil-code:1297');
+  const former = analyzeDay(82).refs.filter(r => r.article === 272);
+  assert.ok(former.length && former.every(r => r.law === 'former-cpp' && r.status === 'unresolved'));
+  const d163 = analyzeDay(163).refs;
+  const m41 = d163.find(r => r.article === 41 && r.law === 'bar-vokala');
+  assert.equal(m41.status, 'linked'); assert.equal(m41.target.day, 171);
+  const range = d163.find(r => r.article === 1 && r.to === 10 && r.law === 'bar-ayinname');
+  assert.equal(range.status, 'linked'); assert.equal(range.target.day, 166);
+  const band = d163.find(r => r.article === 76 && r.band === 20);
+  assert.equal(band.status, 'linked'); assert.equal(band.target.day, 170);
+  assert.ok(band.target.heading.includes('۱۱ تا ۲۰'));
+  const m54 = d163.filter(r => r.article === 54 && r.list.length === 1).at(-1);
+  assert.equal(m54.law, 'bar-ayinname'); assert.equal(m54.target.day, 168);
+});
+
+test('مادهٔ ۱ آن قانون پس از قانون الزام در جدول مرور، حدنگار نیست', () => {
+  const ref = analyzeDay(138).refs[63];
+  assert.equal(ref.article, 1);
+  assert.equal(ref.law, 'elzam-sabt');
+  assert.equal(ref.target.day, 150);
 });

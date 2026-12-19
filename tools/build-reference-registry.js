@@ -17,7 +17,7 @@ function scanAll() {
   const totals = { candidates: 0, resolved: 0, ambiguous: 0, unresolved: 0 };
   const reasons = {};
   const lawCounts = {};
-  const perDay = {}; const occurrences = [];
+  const perDay = {}; const occurrences = []; const pilotOrdinal = {};
   const get = id => {
     if (!docs.has(id)) docs.set(id, {
       id, occurrences: 0, statuses: { resolved: 0, ambiguous: 0, unresolved: 0 },
@@ -42,7 +42,9 @@ function scanAll() {
       if (r.reason) d.reasons.add(r.reason);
       if (!d.sampleText) d.sampleText = r.text;
       if (!d.law && law) d.law = law;
+      pilotOrdinal[day] = (pilotOrdinal[day] || 0) + 1;
       occurrences.push({
+        pilotOrdinal: pilotOrdinal[day],
         documentId: r.documentId, day, heading: (r.headingTrail || []).filter(Boolean).pop() || '',
         phrase: r.text, status: r.registryStatus, law: law, lawSource: r.lawSource || null,
         reason: r.reason || null,
@@ -114,11 +116,20 @@ function render(scan) {
     '})(typeof window !== "undefined" ? window : globalThis);\n';
 }
 
+function secondReviewMap() {
+  const file = path.join(root, 'docs/research/reference-second-review-2026-12-19.json');
+  if (!fs.existsSync(file)) return { meta: null, byOccurrence: {} };
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const byOccurrence = {};
+  for (const item of data.sample || []) byOccurrence[item.day + ':' + item.pilotOrdinal] = item.verdict;
+  return { meta: data.meta || null, byOccurrence };
+}
 function auditObject(scan) {
+  const secondReview = secondReviewMap();
   return {
     generatedBy: 'tools/build-reference-registry.js',
     note: 'ممیزی خواندنی هر ۱۷۸ روز؛ لینک نمایشی فقط در روزهای نمونه است. نسخهٔ زمانی نامعلوم unknown/[حل‌نشده] است.',
-    totals: scan.totals, uniqueDocuments: scan.docs.size, reasons: scan.reasons,
+    totals: scan.totals, perDay: scan.perDay, uniqueDocuments: scan.docs.size, reasons: scan.reasons, secondReview: secondReview.meta,
     temporal: temporalMap(),
     documents: Array.from(scan.docs.values()).sort((a, b) => a.id.localeCompare(b.id)).map(d => ({
       documentId: d.id, law: d.law, occurrences: d.occurrences, statuses: d.statuses,
@@ -128,7 +139,8 @@ function auditObject(scan) {
       detectionSources: Array.from(d.sources), reasons: Array.from(d.reasons),
       temporal: temporalMap()[d.id.split(':')[0]] || 'unknown/[حل‌نشده]',
     })),
-    occurrences: scan.occurrences.filter(o => P.PILOT_DAYS.includes(o.day)),
+    occurrences: scan.occurrences.filter(o => P.PILOT_DAYS.includes(o.day))
+      .map(o => Object.assign({}, o, { secondReview: secondReview.byOccurrence[o.day + ':' + o.pilotOrdinal] || 'not-in-second-review-sample' })),
     occurrencesNote: 'رخدادهای کامل در شمارش هر ۱۷۸ روز آمده؛ فهرست رخداد این فایل روزهای نمونه است تا حجم PR بی‌جهت بزرگ نشود و با ابزار بازتولید می‌شود.',
   };
 }
