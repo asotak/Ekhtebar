@@ -189,8 +189,8 @@
       },
       {
         "url": "src/reference-index.js",
-        "sha256": "2836e0e3d69a26063d1e3b2ac216a841bea0ceb259320239ce2821caac4fc5aa",
-        "size": 1451845
+        "sha256": "52ef13daa236903eaf74bf5d2d3ec32e287931abe9549805781e39e276287d0f",
+        "size": 1451851
       },
       {
         "url": "src/reference-registry.js",
@@ -199,8 +199,8 @@
       },
       {
         "url": "src/references.js",
-        "sha256": "39ff71ef92090e7a53e36d74c1a68b76865efeaa34a55f6cc379ef8008dd9452",
-        "size": 197553
+        "sha256": "0967d7a7080183979ae9a01b680649310eab0c44d68d3e2dc366449366379a95",
+        "size": 198087
       },
       {
         "url": "src/reader.js",
