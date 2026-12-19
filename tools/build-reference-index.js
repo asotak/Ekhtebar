@@ -41,6 +41,8 @@ function articleMentions(text) {
 }
 function lawForMention(text, mention, day, fallback) {
   const beforeMention = text.slice(Math.max(0, mention.index - 90), mention.index);
+  const localMention = text.slice(Math.max(0, mention.index - 70), mention.index + mention.length + 70);
+  if ([147, 148].includes(mention.from) && /اصلاحی قانون ثبت|مواد ۱۴۷ و ۱۴۸|پرونده‌های ماده.{0,12}سابق|ماده.{0,10}سابق/.test(localMention)) return 'former-sabt-147';
   // مادهٔ قانون مادر در عنوان آیین‌نامه، مادهٔ خود آیین‌نامه نیست.
   if (/آیین‌نامهٔ?\s*$/.test(beforeMention) && [3, 7, 10].includes(mention.from) && P.courseOfDay(day) === 'reg') return 'elzam-sabt';
   if (/آیین‌نامهٔ?\s+(?:مادهٔ?\s*۱۰|تبصرهٔ?\s*(?:۳|۸|۱۰))\s*$/.test(beforeMention) && mention.from === 10) return 'elzam-sabt';
