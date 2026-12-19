@@ -3,8 +3,8 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v31",
-    "cache": "ek-v31-reference-links-pilot",
+    "app": "v32",
+    "cache": "ek-v32-conservative-reference-links",
     "backupFormat": 1,
     "files": [
       {
@@ -39,13 +39,13 @@
       },
       {
         "url": "src/app.css",
-        "sha256": "10ae4773ee2cb2cc88cdaa34d538aff394a164e2f0197fdc5eda0fc44aab3caa",
-        "size": 24746
+        "sha256": "7e5a0ec4a5e4c688eb90b6773f51a82eab820ce05a6312daf3a89b922e089204",
+        "size": 24846
       },
       {
         "url": "src/version.js",
-        "sha256": "d3411d3cb6dd54ab555882f05a6d4f079f23952a376147656e7534a5910d69a8",
-        "size": 662
+        "sha256": "07366422001d914655df4fff0620a0a6e393cd7b95972836d198700b35b187be",
+        "size": 669
       },
       {
         "url": "src/sw-update.js",
@@ -199,8 +199,8 @@
       },
       {
         "url": "src/references.js",
-        "sha256": "17613c6bc3806602f57fcf3bcc26dde32581c32cfdc9ad14d0b276aff8e1d37c",
-        "size": 200298
+        "sha256": "4e0564512cc442d743da10e58575037e7a4ce67c07333f2678e4fac6e1d89901",
+        "size": 200766
       },
       {
         "url": "src/reader.js",

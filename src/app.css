@@ -332,6 +332,7 @@ body.exam-locked #view{padding-top:16px}
 /* ارجاع‌های قابل‌لمس (نمونهٔ روزهای منتخب) */
 .ref-link{color:var(--navy);text-decoration:underline dotted var(--gold) 1.5px;text-underline-offset:3px;cursor:pointer;border-radius:3px}
 .ref-link:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ref-link.ref-probable{color:var(--mut);text-decoration-style:dashed;text-decoration-thickness:1px}
 :root[data-theme=dark] .ref-link{color:var(--gold)}
 @media(prefers-color-scheme:dark){:root[data-theme=auto] .ref-link{color:var(--gold)}}
 .ref-return{position:fixed;bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom));inset-inline-start:14px;z-index:55;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:99px;padding:10px 16px;font:inherit;font-weight:700;box-shadow:0 6px 20px #0005;cursor:pointer}

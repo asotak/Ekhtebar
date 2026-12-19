@@ -1,6 +1,8 @@
 /* references.js — ارجاع‌های قابل‌لمس در متن آموزشی.
    بخش خالص (تشخیص/حل ارجاع) در Node هم تست می‌شود؛ بخش DOM فقط در مرورگر اجرا می‌شود.
-   نمونهٔ فعلی فقط در روزهای PILOT_DAYS لینک نشان می‌دهد، ولی نمایه هر ۱۷۸ روز را پوشش می‌دهد. */
+   لینک مستقیم محافظه‌کارانه در هر ۱۷۸ روز مرئی است؛ روزهای PILOT_DAYS
+   بازبینی‌شده‌اند و از تنزل محافظه‌کارانه مستثنا می‌مانند. انتخاب‌های
+   تنزل‌یافته فقط با هشدار «مقصد احتمالی است و قطعی نیست» در برگه می‌آیند. */
 (function (root) {
   'use strict';
 
@@ -1675,7 +1677,7 @@
   }
 
   function decorate(body, day) {
-    if (!PILOT_DAYS.includes(day) || !root.App) return 0;
+    if (!root.App || !(day >= 1 && day <= 178)) return 0;
     const App = root.App;
     let trail = []; let count = 0; const payloads = [];
     const blocks = Array.from(body.querySelectorAll('h1,h2,h3,h4,p,li,td,th,blockquote'));
@@ -1708,11 +1710,13 @@
           if (ref.start > last) frag.append(document.createTextNode(text.slice(last, ref.start)));
           const id = payloads.length;
           payloads.push({ ref, sourceParagraph: block.textContent });
+          const probable = ref.reason === 'conservative-unverified-law';
           const span = App.h('span', {
-            class: 'ref-link', role: 'button', tabindex: '0',
+            class: 'ref-link' + (probable ? ' ref-probable' : ''),
+            role: 'button', tabindex: '0',
             dataset: { refId: String(id) },
-            title: 'مشاهدهٔ ارجاع',
-            'aria-label': 'ارجاع: ' + ref.text,
+            title: probable ? 'مقصد احتمالی است و قطعی نیست' : 'مشاهدهٔ ارجاع',
+            'aria-label': (probable ? 'ارجاع با مقصد احتمالی: ' : 'ارجاع: ') + ref.text,
           }, ref.text);
           frag.append(span); count++;
           last = ref.end;
@@ -1854,7 +1858,7 @@
     if (ref.status === 'choices') {
       content.append(h('p', { class: 'ref-warn' },
         ref.reason === 'conservative-unverified-law'
-          ? 'قانون این ارجاع در متن صریح نیامده است؛ مقصد زیر احتمالی است و قطعی نیست:'
+          ? 'قانون این ارجاع در متن صریح نیامده است؛ مقصد احتمالی است و قطعی نیست:'
           : 'برای این ارجاع چند مقصد محتمل است؛ مقصد قطعی ساخته نشده است. یکی را انتخاب کنید:'));
       ref.choices.forEach(t => {
         content.append(h('button', {

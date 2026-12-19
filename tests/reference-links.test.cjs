@@ -99,9 +99,9 @@ test('گزیدهٔ برگه از بخش مقصد می‌آید و برچسب ا�
   assert.match(ex, /اثبات رشد/);
 });
 
-test('نسخهٔ v31، قالب پشتیبان ۱ و فایل‌های ارجاع در مانیفست آفلاین‌اند', () => {
+test('نسخهٔ v32، قالب پشتیبان ۱ و فایل‌های ارجاع در مانیفست آفلاین‌اند', () => {
   assert.deepEqual(require('../src/version.js'),
-    { app: 'v31', cache: 'ek-v31-reference-links-pilot', backupFormat: 1 });
+    { app: 'v32', cache: 'ek-v32-conservative-reference-links', backupFormat: 1 });
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
   assert.ok(urls.includes('src/reference-index.js'));
@@ -863,14 +863,15 @@ test('مادهٔ ۱۴۷ اصلاحی قانون ثبت به بخش انتقال�
   assert.match(old147.target.heading, /مادهٔ ۱۶/);
 });
 
-test('غربال کمی هرگز روز را آمادهٔ فعال‌سازی اعلام نمی‌کند', () => {
+test('فعال‌سازی فقط طبقهٔ مستقیم محافظه‌کارانه است، نه نتیجهٔ غربال کمی', () => {
   const report = audit171.audit();
   assert.equal(Object.keys(report.perDay).length, 171);
   for (const day of Object.values(report.perDay)) {
     assert.ok(['pass', 'fail'].includes(day.screening));
-    assert.equal(day.readiness, 'pending-independent-review');
+    assert.equal(day.readiness, 'conservative-direct-active');
   }
-  assert.match(report.readinessRule, /هیچ غربال خودکاری مجوز فعال‌سازی نیست/);
+  assert.match(report.readinessRule, /فقط طبقهٔ مستقیم محافظه‌کارانه پس از قبولی fresh20/);
+  assert.match(report.screeningRule, /تأیید مقصد یا صحت حقوقی نیست/);
 });
 
 
@@ -931,4 +932,28 @@ test('رأی وحدت رویه به محل آموزش همان روز می‌ر�
     assert.equal(r.target.day, 72);
     assert.match(r.target.heading, /۵\.۲/);
   }
+});
+
+test('فعال‌سازی مرحله‌ای: لینک مستقیم محافظه‌کارانه در هر ۱۷۸ روز مرئی است', () => {
+  const src = read('src/references.js');
+  // قفل روزهای نمونه از نمایش برداشته شده؛ PILOT_DAYS فقط استثنای تنزل است
+  assert.ok(!/if \(!PILOT_DAYS\.includes\(day\)/.test(src));
+  assert.match(src, /day >= 1 && day <= 178/);
+  // انتخاب احتمالی متمایز و با هشدار شفاف نشان داده می‌شود
+  assert.match(src, /ref-probable/);
+  assert.match(src, /مقصد احتمالی است و قطعی نیست/);
+  // شمارش مرئی هر ۱۷۸ روز: مستقیم + انتخاب؛ بدون مقصد بی‌لینک
+  let linked = 0, choices = 0, unresolved = 0, probable = 0;
+  for (let d = 1; d <= 178; d++) {
+    const { refs, counts } = analyzeDay(d);
+    linked += counts.linked; choices += counts.choices; unresolved += counts.unresolved;
+    probable += refs.filter(r => r.reason === 'conservative-unverified-law').length;
+    if (!P.PILOT_DAYS.includes(d)) {
+      for (const r of refs) {
+        if (r.status === 'linked') assert.ok(P.isTrustedDirectLink(r) || r.trustedBy === 'explicit-law-name',
+          'لینک مستقیم غیرمطمئن روز ' + d + ': ' + r.text);
+      }
+    }
+  }
+  assert.deepEqual([linked, choices, unresolved, probable], [5647, 9566, 330, 8704]);
 });

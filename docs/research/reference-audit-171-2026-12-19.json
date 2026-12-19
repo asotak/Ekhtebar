@@ -1,10 +1,10 @@
 {
  "generatedBy": "tools/build-reference-audit-171.js",
- "scope": "۱۷۱ روز غیرنمونه؛ لینک مرئی همچنان فقط روزهای ۱،۳۶،۶۲،۸۲،۱۱۱،۱۳۸،۱۶۳",
+ "scope": "۱۷۱ روز غیرنمونه؛ لینک مستقیم محافظه‌کارانه و انتخاب احتمالی هشدار‌دار در هر ۱۷۸ روز مرئی است",
  "conservativeRule": "لینک مستقیم فقط قانون صریح کنار ارجاع (explicit-* یا نام قانون منطبق)، بخش آموزشی همان روز با تطابق دقیق سرتیتر (same-day-heading-exact) و ارجاع صریح رأی/نظریه/روز؛ بقیهٔ حدس‌های بافتی به انتخاب شفاف conservative-unverified-law تنزل می‌کنند",
  "acceptance": "نمونهٔ مستقل تازه فقط روی لینک‌های مستقیم باقی‌مانده: ۴۲۰تایی طبقه‌ای هر درس ۶۰؛ خطای قطعی منفرد ≤۱٪ بدون خانوادهٔ قانون اشتباه؛ borderline جدا؛ نمونه تأیید تک‌تک همهٔ ارجاع‌ها نیست",
  "screeningRule": "pass فقط یعنی unresolved ≤۵٪ و ≤۵ و unknown/ambiguous ≤۲؛ این غربال کمی، تأیید مقصد یا صحت حقوقی نیست",
- "readinessRule": "همهٔ روزهای غیرنمونه تا ثبت ممیزی مستقل حقوقی در وضعیت pending-independent-review می‌مانند؛ هیچ غربال خودکاری مجوز فعال‌سازی نیست",
+ "readinessRule": "فعال‌سازی مرحله‌ای فقط طبقهٔ مستقیم محافظه‌کارانه پس از قبولی fresh20؛ انتخاب‌های تنزل‌یافته قطعی نیستند و لینک مستقیم نمی‌شوند",
  "temporal": "unknown/[حل‌نشده] بدون منبع رسمی؛ درستی مقصد آموزشی از تنقیح رسمی جداست",
  "totals": {
   "candidates": 14676,
@@ -690,8 +690,8 @@
     "list-spans-sections": 3
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "3": {
    "course": "civil",
@@ -705,8 +705,8 @@
     "conservative-unverified-law": 27
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "4": {
    "course": "civil",
@@ -720,8 +720,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "5": {
    "course": "civil",
@@ -735,8 +735,8 @@
     "range-spans-days": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "6": {
    "course": "civil",
@@ -750,8 +750,8 @@
     "conservative-unverified-law": 36
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "7": {
    "course": "civil",
@@ -765,8 +765,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "8": {
    "course": "civil",
@@ -781,8 +781,8 @@
     "repealed-article": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "9": {
    "course": "civil",
@@ -796,8 +796,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "10": {
    "course": "civil",
@@ -810,8 +810,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "11": {
    "course": "civil",
@@ -825,8 +825,8 @@
     "no-target": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "12": {
    "course": "civil",
@@ -841,8 +841,8 @@
     "list-spans-sections": 1
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "13": {
    "course": "civil",
@@ -856,8 +856,8 @@
     "repealed-article": 4
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "14": {
    "course": "civil",
@@ -870,8 +870,8 @@
     "multiple-targets": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "15": {
    "course": "civil",
@@ -884,8 +884,8 @@
     "conservative-unverified-law": 9
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "16": {
    "course": "civil",
@@ -898,8 +898,8 @@
     "list-spans-sections": 3
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "17": {
    "course": "civil",
@@ -913,8 +913,8 @@
     "conservative-unverified-law": 21
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "18": {
    "course": "civil",
@@ -928,8 +928,8 @@
     "no-target": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "19": {
    "course": "civil",
@@ -943,8 +943,8 @@
     "list-spans-sections": 3
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "20": {
    "course": "civil",
@@ -957,8 +957,8 @@
     "conservative-unverified-law": 17
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "21": {
    "course": "civil",
@@ -971,8 +971,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "22": {
    "course": "civil",
@@ -986,8 +986,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "23": {
    "course": "civil",
@@ -1000,8 +1000,8 @@
     "conservative-unverified-law": 25
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "24": {
    "course": "civil",
@@ -1014,8 +1014,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "25": {
    "course": "civil",
@@ -1027,8 +1027,8 @@
     "conservative-unverified-law": 44
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "26": {
    "course": "civil",
@@ -1040,8 +1040,8 @@
     "conservative-unverified-law": 25
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "27": {
    "course": "civil",
@@ -1054,8 +1054,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "28": {
    "course": "civil",
@@ -1067,8 +1067,8 @@
     "conservative-unverified-law": 37
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "29": {
    "course": "civil",
@@ -1080,8 +1080,8 @@
     "conservative-unverified-law": 25
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "30": {
    "course": "civil",
@@ -1094,8 +1094,8 @@
     "no-target": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "31": {
    "course": "civil",
@@ -1107,8 +1107,8 @@
     "conservative-unverified-law": 29
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "32": {
    "course": "civil",
@@ -1120,8 +1120,8 @@
     "conservative-unverified-law": 29
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "33": {
    "course": "civil",
@@ -1133,8 +1133,8 @@
     "conservative-unverified-law": 40
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "34": {
    "course": "civil",
@@ -1150,8 +1150,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "35": {
    "course": "acp",
@@ -1165,8 +1165,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "37": {
    "course": "acp",
@@ -1179,8 +1179,8 @@
     "conservative-unverified-law": 37
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "38": {
    "course": "acp",
@@ -1194,8 +1194,8 @@
     "range-spans-days": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "39": {
    "course": "acp",
@@ -1209,8 +1209,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "40": {
    "course": "acp",
@@ -1223,8 +1223,8 @@
     "list-spans-sections": 5
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "41": {
    "course": "acp",
@@ -1239,8 +1239,8 @@
     "range-spans-days": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "42": {
    "course": "acp",
@@ -1255,8 +1255,8 @@
     "multiple-targets": 1
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "43": {
    "course": "acp",
@@ -1270,8 +1270,8 @@
     "range-spans-days": 2
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "44": {
    "course": "acp",
@@ -1284,8 +1284,8 @@
     "no-target": 4
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "45": {
    "course": "acp",
@@ -1300,8 +1300,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "46": {
    "course": "acp",
@@ -1317,8 +1317,8 @@
     "no-target": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "47": {
    "course": "acp",
@@ -1332,8 +1332,8 @@
     "no-target": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "48": {
    "course": "acp",
@@ -1346,8 +1346,8 @@
     "no-target": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "49": {
    "course": "acp",
@@ -1359,8 +1359,8 @@
     "conservative-unverified-law": 39
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "50": {
    "course": "acp",
@@ -1372,8 +1372,8 @@
     "conservative-unverified-law": 41
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "51": {
    "course": "acp",
@@ -1387,8 +1387,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "52": {
    "course": "acp",
@@ -1402,8 +1402,8 @@
     "list-spans-sections": 2
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "53": {
    "course": "acp",
@@ -1419,8 +1419,8 @@
     "repealed-article": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "54": {
    "course": "acp",
@@ -1435,8 +1435,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "55": {
    "course": "acp",
@@ -1449,8 +1449,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "56": {
    "course": "acp",
@@ -1466,8 +1466,8 @@
     "repealed-article": 2
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "57": {
    "course": "acp",
@@ -1480,8 +1480,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "58": {
    "course": "acp",
@@ -1496,8 +1496,8 @@
     "list-spans-sections": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "59": {
    "course": "acp",
@@ -1511,8 +1511,8 @@
     "range-spans-days": 3
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "60": {
    "course": "acp",
@@ -1526,8 +1526,8 @@
     "range-spans-days": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "61": {
    "course": "acp",
@@ -1543,8 +1543,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "63": {
    "course": "comm",
@@ -1559,8 +1559,8 @@
     "no-target": 3
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "64": {
    "course": "comm",
@@ -1577,8 +1577,8 @@
     "range-spans-days": 1
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "65": {
    "course": "comm",
@@ -1597,8 +1597,8 @@
     "repealed-list": 3
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "66": {
    "course": "comm",
@@ -1615,8 +1615,8 @@
     "repealed-article": 12
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "67": {
    "course": "comm",
@@ -1631,8 +1631,8 @@
     "multiple-targets": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "68": {
    "course": "comm",
@@ -1649,8 +1649,8 @@
     "no-target": 1
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "69": {
    "course": "comm",
@@ -1668,8 +1668,8 @@
     "ambiguous-law": 1
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "70": {
    "course": "comm",
@@ -1686,8 +1686,8 @@
     "repealed-list": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "71": {
    "course": "comm",
@@ -1701,8 +1701,8 @@
     "list-spans-sections": 14
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "72": {
    "course": "comm",
@@ -1717,8 +1717,8 @@
     "list-member-no-target": 3
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "73": {
    "course": "comm",
@@ -1734,8 +1734,8 @@
     "multiple-targets": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "74": {
    "course": "comm",
@@ -1750,8 +1750,8 @@
     "multiple-targets": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "75": {
    "course": "comm",
@@ -1765,8 +1765,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "76": {
    "course": "comm",
@@ -1780,8 +1780,8 @@
     "no-target": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "77": {
    "course": "comm",
@@ -1794,8 +1794,8 @@
     "list-spans-sections": 5
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "78": {
    "course": "comm",
@@ -1810,8 +1810,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "79": {
    "course": "comm",
@@ -1827,8 +1827,8 @@
     "multiple-targets": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "80": {
    "course": "comm",
@@ -1843,8 +1843,8 @@
     "repealed-list": 3
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "81": {
    "course": "comm",
@@ -1862,8 +1862,8 @@
     "no-target": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "83": {
    "course": "pen",
@@ -1877,8 +1877,8 @@
     "range-spans-days": 3
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "84": {
    "course": "pen",
@@ -1893,8 +1893,8 @@
     "multiple-targets": 4
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "85": {
    "course": "pen",
@@ -1907,8 +1907,8 @@
     "conservative-unverified-law": 89
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "86": {
    "course": "pen",
@@ -1922,8 +1922,8 @@
     "list-spans-sections": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "87": {
    "course": "pen",
@@ -1938,8 +1938,8 @@
     "multiple-targets": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "88": {
    "course": "pen",
@@ -1954,8 +1954,8 @@
     "no-target": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "89": {
    "course": "pen",
@@ -1971,8 +1971,8 @@
     "former-law": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "90": {
    "course": "pen",
@@ -1989,8 +1989,8 @@
     "list-member-no-target": 1
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "91": {
    "course": "pen",
@@ -2004,8 +2004,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "92": {
    "course": "pen",
@@ -2018,8 +2018,8 @@
     "conservative-unverified-law": 23
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "93": {
    "course": "pen",
@@ -2033,8 +2033,8 @@
     "conservative-unverified-law": 12
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "94": {
    "course": "pen",
@@ -2048,8 +2048,8 @@
     "conservative-unverified-law": 17
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "95": {
    "course": "pen",
@@ -2062,8 +2062,8 @@
     "conservative-unverified-law": 5
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "96": {
    "course": "pen",
@@ -2076,8 +2076,8 @@
     "conservative-unverified-law": 21
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "97": {
    "course": "pen",
@@ -2092,8 +2092,8 @@
     "conservative-unverified-law": 11
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "98": {
    "course": "pen",
@@ -2106,8 +2106,8 @@
     "conservative-unverified-law": 8
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "99": {
    "course": "pen",
@@ -2121,8 +2121,8 @@
     "no-target": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "100": {
    "course": "pen",
@@ -2136,8 +2136,8 @@
     "conservative-unverified-law": 23
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "101": {
    "course": "pen",
@@ -2151,8 +2151,8 @@
     "former-law": 5
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "102": {
    "course": "pen",
@@ -2166,8 +2166,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "103": {
    "course": "pen",
@@ -2183,8 +2183,8 @@
     "repealed-section": 3
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "104": {
    "course": "pen",
@@ -2199,8 +2199,8 @@
     "repealed-section": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "105": {
    "course": "pen",
@@ -2213,8 +2213,8 @@
     "list-spans-sections": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "106": {
    "course": "pen",
@@ -2229,8 +2229,8 @@
     "no-target": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "107": {
    "course": "pen",
@@ -2244,8 +2244,8 @@
     "repealed-article": 8
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "108": {
    "course": "pen",
@@ -2261,8 +2261,8 @@
     "ambiguous-law": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "109": {
    "course": "pen",
@@ -2277,8 +2277,8 @@
     "repealed-article": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "110": {
    "course": "pen",
@@ -2294,8 +2294,8 @@
     "list-member-no-target": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "112": {
    "course": "cpp",
@@ -2308,8 +2308,8 @@
     "repealed-article": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "113": {
    "course": "cpp",
@@ -2322,8 +2322,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "114": {
    "course": "cpp",
@@ -2337,8 +2337,8 @@
     "multiple-targets": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "115": {
    "course": "cpp",
@@ -2350,8 +2350,8 @@
     "conservative-unverified-law": 58
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "116": {
    "course": "cpp",
@@ -2364,8 +2364,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "117": {
    "course": "cpp",
@@ -2377,8 +2377,8 @@
     "conservative-unverified-law": 59
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "118": {
    "course": "cpp",
@@ -2391,8 +2391,8 @@
     "list-spans-sections": 3
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "119": {
    "course": "cpp",
@@ -2405,8 +2405,8 @@
     "list-spans-sections": 8
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "120": {
    "course": "cpp",
@@ -2420,8 +2420,8 @@
     "list-spans-sections": 7
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "121": {
    "course": "cpp",
@@ -2435,8 +2435,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "122": {
    "course": "cpp",
@@ -2450,8 +2450,8 @@
     "list-spans-sections": 5
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "123": {
    "course": "cpp",
@@ -2466,8 +2466,8 @@
     "no-target": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "124": {
    "course": "cpp",
@@ -2481,8 +2481,8 @@
     "range-spans-days": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "125": {
    "course": "cpp",
@@ -2495,8 +2495,8 @@
     "list-spans-sections": 6
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "126": {
    "course": "cpp",
@@ -2511,8 +2511,8 @@
     "no-target": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "127": {
    "course": "cpp",
@@ -2526,8 +2526,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "128": {
    "course": "cpp",
@@ -2541,8 +2541,8 @@
     "list-spans-sections": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "129": {
    "course": "cpp",
@@ -2555,8 +2555,8 @@
     "list-spans-sections": 3
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "130": {
    "course": "cpp",
@@ -2570,8 +2570,8 @@
     "no-target": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "131": {
    "course": "cpp",
@@ -2585,8 +2585,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "132": {
    "course": "cpp",
@@ -2602,8 +2602,8 @@
     "former-law": 1
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "133": {
    "course": "cpp",
@@ -2619,8 +2619,8 @@
     "no-target": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "134": {
    "course": "cpp",
@@ -2634,8 +2634,8 @@
     "list-spans-sections": 5
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "135": {
    "course": "cpp",
@@ -2650,8 +2650,8 @@
     "list-spans-sections": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "136": {
    "course": "cpp",
@@ -2666,8 +2666,8 @@
     "range-spans-days": 7
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "137": {
    "course": "cpp",
@@ -2682,8 +2682,8 @@
     "range-too-wide": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "139": {
    "course": "reg",
@@ -2698,8 +2698,8 @@
     "unknown-law": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "140": {
    "course": "reg",
@@ -2714,8 +2714,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "141": {
    "course": "reg",
@@ -2730,8 +2730,8 @@
     "no-target": 8
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "142": {
    "course": "reg",
@@ -2745,8 +2745,8 @@
     "no-target": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "143": {
    "course": "reg",
@@ -2761,8 +2761,8 @@
     "repealed-article": 1
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "144": {
    "course": "reg",
@@ -2776,8 +2776,8 @@
     "no-target": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "145": {
    "course": "reg",
@@ -2792,8 +2792,8 @@
     "no-target": 4
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "146": {
    "course": "reg",
@@ -2807,8 +2807,8 @@
     "no-target": 10
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "147": {
    "course": "reg",
@@ -2822,8 +2822,8 @@
     "no-target": 4
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "148": {
    "course": "reg",
@@ -2837,8 +2837,8 @@
     "list-spans-sections": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "149": {
    "course": "reg",
@@ -2852,8 +2852,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "150": {
    "course": "reg",
@@ -2868,8 +2868,8 @@
     "no-target": 5
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "151": {
    "course": "reg",
@@ -2884,8 +2884,8 @@
     "no-target": 12
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "152": {
    "course": "reg",
@@ -2900,8 +2900,8 @@
     "no-target": 3
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "153": {
    "course": "reg",
@@ -2917,8 +2917,8 @@
     "no-target": 9
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "154": {
    "course": "reg",
@@ -2931,8 +2931,8 @@
     "range-too-wide": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "155": {
    "course": "reg",
@@ -2945,8 +2945,8 @@
     "range-too-wide": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "156": {
    "course": "reg",
@@ -2959,8 +2959,8 @@
     "range-too-wide": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "157": {
    "course": "reg",
@@ -2973,8 +2973,8 @@
     "range-too-wide": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "158": {
    "course": "reg",
@@ -2987,8 +2987,8 @@
     "range-too-wide": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "159": {
    "course": "reg",
@@ -3001,8 +3001,8 @@
     "range-too-wide": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "160": {
    "course": "reg",
@@ -3016,8 +3016,8 @@
     "no-target": 3
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "161": {
    "course": "reg",
@@ -3030,8 +3030,8 @@
     "list-spans-sections": 3
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "162": {
    "course": "reg",
@@ -3046,8 +3046,8 @@
     "ambiguous-law": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "164": {
    "course": "bar",
@@ -3062,8 +3062,8 @@
     "multiple-targets": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "165": {
    "course": "bar",
@@ -3076,8 +3076,8 @@
     "conservative-unverified-law": 42
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "166": {
    "course": "bar",
@@ -3090,8 +3090,8 @@
     "range-spans-days": 4
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "167": {
    "course": "bar",
@@ -3106,8 +3106,8 @@
     "range-spans-days": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "168": {
    "course": "bar",
@@ -3119,8 +3119,8 @@
     "conservative-unverified-law": 14
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "169": {
    "course": "bar",
@@ -3135,8 +3135,8 @@
     "no-target": 2
    },
    "screening": "fail",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "170": {
    "course": "bar",
@@ -3150,8 +3150,8 @@
     "range-spans-days": 2
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "171": {
    "course": "bar",
@@ -3165,8 +3165,8 @@
     "conservative-unverified-law": 67
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "172": {
    "course": "bar",
@@ -3180,8 +3180,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "173": {
    "course": "bar",
@@ -3195,8 +3195,8 @@
     "conservative-unverified-law": 35
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "174": {
    "course": "bar",
@@ -3210,8 +3210,8 @@
     "multiple-targets": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "175": {
    "course": "bar",
@@ -3226,8 +3226,8 @@
     "multiple-targets": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "176": {
    "course": "bar",
@@ -3241,8 +3241,8 @@
     "list-spans-sections": 1
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "177": {
    "course": "bar",
@@ -3254,8 +3254,8 @@
     "conservative-unverified-law": 17
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   },
   "178": {
    "course": "bar",
@@ -3268,8 +3268,8 @@
     "conservative-unverified-law": 45
    },
    "screening": "pass",
-   "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
   }
  }
 }

@@ -1,5 +1,5 @@
 'use strict';
-/* ممیزی ۱۷۱ روز غیرنمونه؛ بدون فعال‌سازی لینک تازه.
+/* ممیزی ۱۷۱ روز غیرنمونه؛ لینک مستقیم محافظه‌کارانه در هر ۱۷۸ روز مرئی است.
    اجرا: node tools/build-reference-audit-171.js [--check] */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -40,8 +40,8 @@ function audit() {
         course, candidates: counts.candidate, linked: counts.linked, choices: counts.choices,
         unresolved: counts.unresolved, reasons: dayReasons,
         screening: screeningPass ? 'pass' : 'fail',
-        readiness: 'pending-independent-review',
-        readinessReason: 'غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است',
+        readiness: 'conservative-direct-active',
+        readinessReason: 'فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند',
       };
       const c = perCourse[course]; c.days.push(day);
       c.candidates += counts.candidate; c.linked += counts.linked; c.choices += counts.choices; c.unresolved += counts.unresolved;
@@ -52,11 +52,11 @@ function audit() {
   }
   return {
     generatedBy: 'tools/build-reference-audit-171.js',
-    scope: '۱۷۱ روز غیرنمونه؛ لینک مرئی همچنان فقط روزهای ۱،۳۶،۶۲،۸۲،۱۱۱،۱۳۸،۱۶۳',
+    scope: '۱۷۱ روز غیرنمونه؛ لینک مستقیم محافظه‌کارانه و انتخاب احتمالی هشدار‌دار در هر ۱۷۸ روز مرئی است',
     conservativeRule: 'لینک مستقیم فقط قانون صریح کنار ارجاع (explicit-* یا نام قانون منطبق)، بخش آموزشی همان روز با تطابق دقیق سرتیتر (same-day-heading-exact) و ارجاع صریح رأی/نظریه/روز؛ بقیهٔ حدس‌های بافتی به انتخاب شفاف conservative-unverified-law تنزل می‌کنند',
     acceptance: 'نمونهٔ مستقل تازه فقط روی لینک‌های مستقیم باقی‌مانده: ۴۲۰تایی طبقه‌ای هر درس ۶۰؛ خطای قطعی منفرد ≤۱٪ بدون خانوادهٔ قانون اشتباه؛ borderline جدا؛ نمونه تأیید تک‌تک همهٔ ارجاع‌ها نیست',
     screeningRule: 'pass فقط یعنی unresolved ≤۵٪ و ≤۵ و unknown/ambiguous ≤۲؛ این غربال کمی، تأیید مقصد یا صحت حقوقی نیست',
-    readinessRule: 'همهٔ روزهای غیرنمونه تا ثبت ممیزی مستقل حقوقی در وضعیت pending-independent-review می‌مانند؛ هیچ غربال خودکاری مجوز فعال‌سازی نیست',
+    readinessRule: 'فعال‌سازی مرحله‌ای فقط طبقهٔ مستقیم محافظه‌کارانه پس از قبولی fresh20؛ انتخاب‌های تنزل‌یافته قطعی نیستند و لینک مستقیم نمی‌شوند',
     temporal: 'unknown/[حل‌نشده] بدون منبع رسمی؛ درستی مقصد آموزشی از تنقیح رسمی جداست',
     totals, conservative, reasons, lawSources, perCourse, perDay,
   };
