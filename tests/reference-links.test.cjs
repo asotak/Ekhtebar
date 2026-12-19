@@ -832,3 +832,27 @@ test('قانون‌های چندگانهٔ تجارت و چک به بخش مجا
   // مادهٔ ۳۱۵ همان بخش همچنان مادهٔ قانون تجارت است.
   assert.equal(has('comm', 72, 315, '۳.۲ تحلیل ماده به ماده'), true);
 });
+
+test('مادهٔ ۱۴۷ اصلاحی قانون ثبت با قانون جاری ثبت یا قانون تعیین تکلیف یکی نمی‌شود', () => {
+  assert.equal(P.detectLawIn('مادهٔ ۱۴۷ اصلاحی قانون ثبت'), 'former-sabt-147');
+  assert.equal(P.lawPlausible('former-sabt-147', 147), true);
+  assert.equal(P.lawPlausible('taeen-taklif', 147), false);
+
+  const historicalTargets = index.intervals.filter(x =>
+    x.day === 149 && x.from <= 147 && x.to >= 147 &&
+    x.heading.startsWith('۳-۱۶. مادهٔ ۱۶'));
+  assert.ok(historicalTargets.some(x => x.law === 'former-sabt-147'));
+  assert.equal(historicalTargets.some(x => x.law === 'taeen-taklif' || x.law === 'sabt'), false);
+
+  const paragraph = 'پرونده‌های مادهٔ ۱۴۷ سابق قانون ثبت، طبق مادهٔ ۱۶ قانون تعیین تکلیف رسیدگی می‌شوند.';
+  const refs = P.findReferences(paragraph, {
+    sourceDay: 149, paragraph, paragraphStart: 0,
+    headingTrail: ['مادهٔ ۱۶ قانون تعیین تکلیف'],
+  }, index);
+  const old147 = refs.find(r => r.article === 147);
+  assert.ok(old147);
+  assert.equal(old147.law, 'former-sabt-147');
+  assert.equal(old147.status, 'linked');
+  assert.equal(old147.target.day, 149);
+  assert.match(old147.target.heading, /مادهٔ ۱۶/);
+});
