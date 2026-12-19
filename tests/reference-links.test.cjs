@@ -795,3 +795,40 @@ test('ممیزی ۱۷۱ روز fresh18: خانواده‌های نظام‌من�
   assert.equal(at(64, 85).status, 'choices');
   assert.equal(at(65, 174).status, 'linked');
 });
+
+
+test('قانون‌های چندگانهٔ تجارت و چک به بخش مجاور نشت نمی‌کنند', () => {
+  assert.equal(P.detectLawIn('قانون توسعه ابزارها و نهادهای مالی جدید به منظور تسهیل اجرای سیاستهای کلی اصل ۴۴'), 'tosee-abzar');
+  assert.equal(P.lawPlausible('tosee-abzar', 18), true);
+  assert.equal(P.lawPlausible('tosee-abzar', 19), false);
+
+  const has = (law, day, article, heading) => index.intervals.some(x =>
+    x.law === law && x.day === day && x.from <= article && x.to >= article &&
+    x.heading.startsWith(heading));
+
+  // مادهٔ ۵ لایحهٔ اصلاحی تجارت است، نه مادهٔ ۵ قانون بازار اوراق بهادار.
+  assert.equal(has('bazar', 69, 5, '۴. انحلال شرکت سهامی'), false);
+  assert.equal(has('eslahi-tejarat', 69, 5, '۴. انحلال شرکت سهامی'), true);
+
+  // مواد ۱ و ۲ قانون توسعه ابزارها در بخش تعاریف/صندوق‌ها و مادهٔ ۵ در بخش داوری است.
+  assert.equal(has('tosee-abzar', 69, 1, '۸.۱ تعاریف مهم'), true);
+  assert.equal(has('tosee-abzar', 69, 2, '۸.۱ تعاریف مهم'), true);
+  assert.equal(has('tosee-abzar', 69, 5, '۸.۴ بازار ثانویه'), true);
+
+  // روز ۷۲ بخش ۳ قانون تجارت است؛ بخش‌های بعدی قانون صدور چک‌اند.
+  const chequeTargets = [
+    [2, '۵.۴ خسارت تأخیر در چک'],
+    [12, '۵.۴ خسارت تأخیر در چک'],
+    [3, '۴.۲ «چهار تکلیف» صادرکننده'],
+    [5, '۶.۳ ماده ۵'],
+    [7, '۶.۴ مجازات ماده ۷'],
+    [2, '۷.۱ دارنده کیست؟'],
+    [11, '۷.۴ رابطه ۳۱۵ و ماده ۱۱'],
+  ];
+  for (const [article, heading] of chequeTargets) {
+    assert.equal(has('sodoor-chek', 72, article, heading), true, heading + ' / ' + article);
+    assert.equal(has('comm', 72, article, heading), false, heading + ' / ' + article);
+  }
+  // مادهٔ ۳۱۵ همان بخش همچنان مادهٔ قانون تجارت است.
+  assert.equal(has('comm', 72, 315, '۳.۲ تحلیل ماده به ماده'), true);
+});
