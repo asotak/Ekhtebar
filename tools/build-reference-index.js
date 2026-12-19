@@ -141,7 +141,7 @@ function buildIndex() {
       if (day === 138) {
         const cadastreList = line.match(new RegExp('مواد\\\\s*(' + N + ')\\\\s*و\\\\s*(' + N + ')\\\\s*قانون جامع حدنگار'));
         if (cadastreList) addInterval('hadnegar', P.num(cadastreList[2]), P.num(cadastreList[2]),
-          day, heading, 40, line.trim().slice(0, 160));
+          day, heading, 40, line.trim().slice(0, 160), true);
       }
     }
   }
