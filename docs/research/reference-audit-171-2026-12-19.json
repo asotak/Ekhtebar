@@ -5,144 +5,299 @@
  "readinessRule": "ready-candidate فقط یعنی unresolved ≤۵٪ و ≤۵ و unknown/ambiguous ≤۲؛ فعال‌سازی هر دسته تصمیم جداگانه است",
  "temporal": "unknown/[حل‌نشده] بدون منبع رسمی؛ درستی مقصد آموزشی از تنقیح رسمی جداست",
  "totals": {
-  "candidates": 15317,
-  "linked": 13996,
-  "choices": 912,
-  "unresolved": 409
+  "candidates": 14677,
+  "linked": 13581,
+  "choices": 760,
+  "unresolved": 336
  },
  "reasons": {
-  "range-spans-days": 147,
-  "list-spans-sections": 535,
-  "list-member-no-target": 22,
-  "no-target": 240,
-  "repealed-article": 67,
-  "multiple-targets": 147,
-  "repealed-list": 63,
-  "former-law": 4,
-  "range-too-wide": 2,
-  "unknown-law": 12,
-  "ambiguous-law": 77,
-  "repealed-note": 1,
+  "range-spans-days": 134,
+  "list-spans-sections": 537,
+  "no-target": 190,
+  "repealed-article": 53,
+  "multiple-targets": 70,
+  "repealed-list": 42,
+  "range-too-wide": 20,
+  "former-law": 11,
+  "list-member-no-target": 13,
+  "ambiguous-law": 13,
+  "unknown-law": 7,
+  "repealed-note": 2,
   "repealed-section": 4
  },
  "lawSources": {
-  "same-day-teaching-section": 7674,
-  "day-default": 2390,
-  "explicit-near": 1534,
+  "same-day-teaching-section": 7264,
+  "day-default": 1801,
+  "explicit-near": 1102,
   "day": 323,
   "same-law-antecedent": 16,
-  "section-heading-law": 669,
-  "same-article-antecedent": 87,
-  "precedent": 382,
-  "section-heading": 150,
-  "explicit-law-after-list": 12,
+  "section-heading-law": 403,
+  "same-article-antecedent": 55,
+  "precedent": 378,
+  "section-heading": 112,
+  "context-former-family": 2,
   "advisory": 29,
-  "context-tazirat-book5": 43,
-  "parenthetical-sentence-law": 28,
-  "context-family-29": 5,
-  "paragraph-anaphora": 10,
-  "context-elzam-system": 12,
-  "context-acp-522": 32,
-  "context-elzam-parent": 117,
+  "context-former-family-1353": 2,
+  "explicit-law-after-list": 10,
+  "context-family-7-interim": 1,
+  "context-tazirat-book5": 29,
+  "context-davari-33": 5,
+  "context-family-list-29": 11,
+  "context-family-44": 3,
+  "paragraph-anaphora": 4,
+  "context-family-29": 2,
+  "parenthetical-sentence-law": 24,
+  "context-elzam-system": 8,
+  "context-acp-522": 31,
+  "context-elzam-parent": 60,
   "context-civil-682": 3,
-  "coverage-table-row": 44,
-  "context-rent-1376-cluster": 37,
+  "context-civil-17-farm": 4,
+  "coverage-table-row": 32,
+  "context-rent-1356-list": 8,
+  "context-civil-over-rent": 2,
+  "context-rent-1376-cluster": 36,
+  "context-rent-5": 2,
   "context-rent-1376-10": 3,
   "that-law-antecedent": 1,
+  "context-elzam-samane10": 19,
   "context-hesbi-will": 29,
-  "antecedent-that-law": 8,
+  "context-hesbi-294": 6,
+  "context-mahkumiyat-article": 31,
+  "context-mahkumiyat-mehrieh": 4,
+  "antecedent-that-law": 5,
   "context-afraz-antecedent": 6,
+  "context-hesbi-313": 17,
   "context-acp-forgery": 34,
   "context-ayin-dadrasi": 2,
-  "sources-antecedent": 14,
+  "sources-antecedent": 12,
+  "context-shora-12-tab5": 25,
   "context": 7,
   "context-shora-12-antecedent": 3,
-  "segment-law": 18,
-  "context-samane-13": 26,
-  "article": 118,
-  "context-pen-526": 8,
-  "that-antecedent": 13,
-  "repealed-list": 43,
+  "segment-law": 16,
+  "context-samane-13-f7": 17,
+  "context-shora-19-fee": 6,
+  "context-shora-13-fee": 5,
+  "shora-17-no-teaching": 15,
+  "context-mahkumiyat-24": 8,
+  "context-cheque-14-stop": 25,
+  "context-acp-326-repealed": 27,
+  "context-tarfe-11": 4,
+  "context-tarfe-4": 2,
+  "article": 44,
+  "context-samane-13": 8,
+  "context-pen-526": 4,
+  "repealed-tashkil-list": 3,
+  "that-antecedent": 10,
+  "context-comm-conditional-repeal": 3,
   "context-malekiyat-1403": 1,
-  "context-tazirat-number": 24,
-  "context-malekiyat-150": 4,
-  "context-eslahi-143": 23,
-  "context-eslahi-118": 9,
+  "context-cheque-12-forgiveness": 10,
+  "context-tazirat-number": 20,
+  "context-malekiyat-heading": 46,
+  "context-civil-2-effective": 4,
+  "context-malekiyat-150": 1,
+  "context-elzam-comm": 4,
+  "context-eslahi-143": 22,
+  "repealed-list": 16,
+  "context-comm-126": 7,
+  "context-eslahi-118": 8,
+  "context-comm-51-remaining": 5,
   "context-comm-127": 2,
-  "context-eslahi-repeal-list": 6,
-  "context-eslahi-section": 53,
-  "context-securities-1384": 5,
-  "repealed-comm-1311-list": 4,
+  "context-llc-94": 2,
+  "context-comm-143-mixed": 1,
+  "repealed-comm-list": 2,
+  "context-eslahi-repealed-list": 8,
+  "context-eslahi-129": 17,
+  "context-eslahi-repeal-list": 2,
+  "context-llc-day65": 67,
+  "context-eslahi-section": 27,
+  "context-comm-tazamoni-range": 4,
+  "context-eslahi-299": 3,
+  "former-unconfirmed": 6,
+  "context-securities-1384": 3,
+  "repealed-comm-1311-list": 3,
+  "context-eslahi-66": 22,
+  "repealed-eslahi-67-70": 2,
+  "context-eslahi-135": 6,
   "context-eslahi-1": 1,
-  "context-tazirat-648": 4,
+  "context-eslahi-268": 3,
+  "explicit-cheque": 15,
+  "context-eslahi-131": 3,
+  "context-tazirat-648": 3,
+  "context-tazirat-674": 6,
+  "context-cheque-article": 155,
+  "context-cheque-24": 12,
   "context-comm-310": 12,
-  "context-cheque-procedure": 147,
-  "context-comm-bill": 9,
-  "context-cheque": 149,
+  "context-comm-bill": 5,
+  "context-cheque-procedure": 58,
+  "context-pen-104": 93,
+  "context-cheque": 78,
   "context-comm-number": 21,
-  "context-pen-104-note": 55,
-  "context-cheque-19": 2,
-  "context-cheque-stop-payment": 11,
-  "context-cheque-12": 4,
-  "context-tasfiye-58": 3,
+  "context-cheque-7": 16,
+  "context-pen-104-note": 13,
+  "context-poolshooyi-article": 12,
+  "context-cheque-stop-payment": 2,
+  "context-cheque-12": 3,
+  "context-acp-21-bankruptcy": 2,
+  "context-comm-413": 10,
+  "context-mahkumiyat-15b": 16,
+  "context-comm-128": 4,
+  "context-acp-antecedent": 1,
+  "context-tasfiye": 23,
+  "context-comm-439": 4,
   "context-tasfiye-36": 3,
-  "context-mahkumiyat-1394": 3,
-  "context-tazirat-topic": 2,
-  "context-ecommerce": 28,
-  "context-masraf-1388": 3,
-  "context-arbitration": 46,
-  "context-masraf-repealed": 2,
-  "context-computer-crimes": 79,
-  "explicit-book5": 34,
-  "context-book5-wide": 22,
+  "context-comm-467": 2,
+  "context-comm-560": 1,
+  "context-mahkumiyat-1394": 2,
+  "context-ecommerce": 15,
+  "context-masraf-repealed": 46,
+  "context-ecommerce-15": 3,
+  "context-ecommerce-list": 8,
+  "context-masraf-19": 5,
+  "explicit-computer": 2,
+  "context-arbitration": 20,
+  "context-davari-6": 32,
+  "context-davari-article": 9,
+  "context-davari-11": 9,
+  "context-davari-29": 1,
+  "context-computer-crimes": 53,
+  "explicit-book5": 25,
+  "context-book5-wide": 21,
+  "context-tazirat-topic": 1,
   "context-atfal-short": 2,
-  "context-atfal-antecedent": 13,
-  "context-pen-37": 10,
-  "context-pen-57": 2,
-  "context-narcotics": 1,
-  "kahesh-table-target-general-part": 46,
+  "context-atfal-antecedent": 10,
+  "context-pen-92": 5,
+  "context-human-3b": 7,
+  "context-pen-20": 10,
+  "context-pen-1392-list": 34,
+  "context-pen-130": 4,
+  "context-pen-diyat-range": 18,
+  "context-pen-19": 27,
+  "context-pen-134": 17,
+  "context-pen-37": 4,
+  "context-pen-36": 13,
+  "former-pen-context": 2,
+  "former-note": 1,
+  "context-pen-27": 4,
+  "kahesh-table-target-general-part": 28,
   "kahesh-table-target-book5": 8,
   "explicit-tazirat": 11,
-  "kahesh-repeal-row": 1,
-  "context-tazirat-book5-number": 6,
-  "former-law-context": 2,
-  "context-tashdid-source-list": 1,
-  "explicit-1367": 3,
+  "kahesh-repeal-row": 2,
+  "context-tazirat-book5-number": 4,
+  "context-press": 2,
+  "context-pen-1392": 1,
+  "context-pen-57": 1,
+  "context-tashdid-1367-1": 10,
+  "context-tashdid": 20,
+  "explicit-1367": 13,
+  "former-law-context": 1,
   "repealed-range-756": 2,
   "explicit-repealed-section": 4,
-  "context-tashdid-107": 11,
-  "context-ekhlal": 9,
-  "context-ghachagh-2mokarrar": 2,
-  "explicit-narcotics": 14,
-  "context-narcotics-45": 41,
-  "context-pen-19": 2,
-  "context-securities": 9,
+  "context-comm-547": 1,
+  "context-tashdid-107": 8,
+  "tashdid-6-repealed": 1,
+  "context-ekhlal": 3,
+  "context-ekhlal-2": 7,
+  "context-ekhlal-note2": 2,
+  "context-gomrok": 2,
+  "context-ghachagh-2": 1,
+  "context-ghachagh-2mokarrar": 1,
+  "context-tazirat-703": 1,
+  "context-ghachagh-70": 1,
+  "context-ghachagh-73": 1,
+  "context-mokhadder-day109": 33,
+  "context-poolshooyi": 5,
+  "context-narcotics-45": 12,
+  "explicit-narcotics": 2,
+  "context-mokhadder-37": 2,
+  "context-human-trafficking-5": 5,
+  "context-mokhadder-8": 1,
+  "context-pen-47-explicit": 2,
+  "context-bazar-33-39": 1,
   "same-list-antecedent": 1,
-  "elzam-regulation-title-article": 29,
+  "context-bazar-48-50": 1,
+  "context-cheque-19": 1,
+  "context-securities": 3,
+  "context-cpp-13": 4,
+  "context-cpp-enate": 1,
+  "elzam-regulation-title-article": 22,
   "context-zabitan-regulation": 5,
+  "context-cpp-article": 23,
   "context-cpp-not-ejra-ayinname": 1,
-  "context-ayinname-557-unknown": 1,
+  "context-ayinname-557-6b": 1,
+  "repealed-1356-law": 1,
+  "context-sabt-14": 4,
+  "context-sabt-10-notice": 15,
+  "context-sabt-16": 6,
+  "context-elzam-tab4-1": 7,
   "context-sabt-supervisory-board": 10,
-  "context-hesbi-heading": 10,
+  "context-sabt-48": 3,
+  "context-hesbi-heading": 9,
+  "context-vahad-15": 12,
+  "context-ejra-ayin-85-97": 1,
+  "context-barname7-108b": 16,
+  "context-tamin-mali-note3": 5,
+  "ejra-no-teaching-section": 4,
+  "context-ejra-ayin-134": 4,
+  "context-ejra-132": 1,
   "context-ejra-73": 1,
+  "context-barname7-108": 2,
+  "context-ejra-ayinname-138": 1,
+  "context-afraz-4": 4,
+  "context-taeen-day149": 67,
+  "context-sabt-147-former": 2,
+  "explicit-elzam-ayin3": 8,
+  "context-elzam-map": 11,
+  "context-elzam-10-claim": 2,
   "context-elzam-parent-law": 1,
+  "pishforosh-deleted": 1,
+  "outside-programme-ayin7": 3,
   "context-shahrdari-99": 1,
-  "context-elzam-parent-article": 50,
+  "context-elzam-parent-article": 28,
+  "context-elzam-ayin10-30": 2,
+  "outside-programme": 1,
+  "heading-elzam-ayin3-own": 50,
+  "context-elzam-tab1": 3,
+  "context-elzam-ayin10-own": 41,
+  "context-elzam-11-parent": 1,
+  "context-elzam-ayin3-16": 1,
   "context-elzam-tab3-same": 3,
-  "context-elzam-tab10": 9,
-  "context-sabt-ahval-certificate": 10,
+  "context-elzam-14-tab3": 1,
+  "heading-elzam-tab3-own": 31,
+  "heading-elzam-tab3": 39,
+  "context-elzam-tab10-own": 33,
+  "heading-elzam-tab8": 20,
+  "context-elzam-tab3-2": 1,
+  "context-elzam-tab8-13": 1,
+  "context-hesbi-12": 1,
+  "context-sabt-ahval-certificate": 8,
+  "context-hesbi-16": 1,
+  "context-hesbi-21": 1,
+  "context-hesbi-44": 6,
+  "context-sabt-ahval-18": 1,
+  "context-sabt-18": 2,
   "context-eshtebahat-layehe": 2,
+  "context-elzam-2": 5,
   "context-sabt-ahval-list": 3,
   "context-sabt-11": 2,
-  "context-bar-layehe": 50,
-  "context-sandoogh": 6,
-  "context-bar-article-range": 195,
+  "context-eshtebahat-list": 2,
+  "context-bar-layehe": 42,
+  "context-bar-ayinname-article": 243,
+  "context-keyfiyat-2": 21,
+  "context-bar-election-articles": 1,
+  "context-bar-election-range": 1,
+  "context-bar-article-range": 98,
+  "context-layehe-antecedent-carry": 1,
   "context-layehe-18": 6,
+  "context-keyfiyat-4": 1,
+  "context-esteghlal-10": 8,
   "context-isar": 1,
+  "context-esteghlal-8": 3,
   "context-ayinname-54-table": 4,
   "context-ayinname-54": 6,
+  "context-vokala-35": 2,
   "context-civil-agency": 3,
   "law-range-correction": 5,
+  "context-sandoogh": 5,
   "context-negated-layehe": 1
  },
  "perCourse": {
@@ -184,16 +339,15 @@
     34
    ],
    "candidates": 2349,
-   "linked": 2211,
-   "choices": 88,
-   "unresolved": 50,
+   "linked": 2253,
+   "choices": 82,
+   "unresolved": 14,
    "reasons": {
-    "range-spans-days": 35,
-    "list-spans-sections": 44,
-    "list-member-no-target": 4,
-    "no-target": 44,
+    "range-spans-days": 36,
+    "list-spans-sections": 45,
+    "no-target": 8,
     "repealed-article": 5,
-    "multiple-targets": 5,
+    "multiple-targets": 1,
     "repealed-list": 1
    }
   },
@@ -228,17 +382,16 @@
     61
    ],
    "candidates": 2250,
-   "linked": 2107,
-   "choices": 77,
-   "unresolved": 66,
+   "linked": 2124,
+   "choices": 76,
+   "unresolved": 50,
    "reasons": {
     "range-spans-days": 30,
-    "list-spans-sections": 46,
-    "no-target": 36,
-    "repealed-article": 26,
-    "multiple-targets": 1,
-    "repealed-list": 3,
-    "former-law": 1
+    "list-spans-sections": 42,
+    "no-target": 29,
+    "multiple-targets": 4,
+    "repealed-article": 18,
+    "repealed-list": 3
    }
   },
   "comm": {
@@ -264,21 +417,22 @@
     80,
     81
    ],
-   "candidates": 3126,
-   "linked": 2686,
-   "choices": 284,
-   "unresolved": 156,
+   "candidates": 2895,
+   "linked": 2514,
+   "choices": 243,
+   "unresolved": 138,
    "reasons": {
-    "range-too-wide": 2,
-    "repealed-list": 57,
-    "no-target": 55,
-    "list-spans-sections": 152,
-    "multiple-targets": 84,
-    "repealed-article": 31,
-    "list-member-no-target": 8,
-    "range-spans-days": 18,
-    "unknown-law": 2,
-    "ambiguous-law": 31
+    "range-too-wide": 8,
+    "list-spans-sections": 171,
+    "no-target": 59,
+    "repealed-list": 33,
+    "repealed-article": 27,
+    "range-spans-days": 16,
+    "multiple-targets": 49,
+    "former-law": 6,
+    "list-member-no-target": 5,
+    "ambiguous-law": 6,
+    "unknown-law": 1
    }
   },
   "pen": {
@@ -313,23 +467,24 @@
     109,
     110
    ],
-   "candidates": 2266,
-   "linked": 2060,
-   "choices": 170,
-   "unresolved": 36,
+   "candidates": 1857,
+   "linked": 1690,
+   "choices": 140,
+   "unresolved": 27,
    "reasons": {
-    "list-spans-sections": 102,
-    "range-spans-days": 32,
-    "list-member-no-target": 7,
-    "no-target": 19,
-    "multiple-targets": 10,
-    "repealed-note": 1,
-    "unknown-law": 5,
-    "former-law": 2,
+    "list-spans-sections": 92,
+    "range-spans-days": 30,
+    "list-member-no-target": 8,
+    "multiple-targets": 7,
+    "former-law": 4,
+    "no-target": 9,
+    "repealed-note": 2,
+    "range-too-wide": 1,
+    "unknown-law": 4,
     "repealed-list": 1,
     "repealed-section": 4,
-    "ambiguous-law": 22,
-    "repealed-article": 1
+    "repealed-article": 2,
+    "ambiguous-law": 3
    }
   },
   "cpp": {
@@ -363,18 +518,17 @@
     137
    ],
    "candidates": 2525,
-   "linked": 2391,
-   "choices": 120,
-   "unresolved": 14,
+   "linked": 2402,
+   "choices": 110,
+   "unresolved": 13,
    "reasons": {
-    "list-spans-sections": 111,
-    "range-spans-days": 5,
-    "no-target": 7,
-    "repealed-article": 4,
-    "unknown-law": 1,
+    "list-spans-sections": 108,
+    "range-spans-days": 1,
+    "no-target": 5,
+    "repealed-list": 4,
     "former-law": 1,
-    "multiple-targets": 4,
-    "repealed-list": 1
+    "multiple-targets": 1,
+    "range-too-wide": 3
    }
   },
   "reg": {
@@ -406,16 +560,17 @@
     162
    ],
    "candidates": 1968,
-   "linked": 1789,
-   "choices": 95,
-   "unresolved": 84,
+   "linked": 1808,
+   "choices": 68,
+   "unresolved": 92,
    "reasons": {
-    "range-spans-days": 27,
-    "list-spans-sections": 47,
-    "unknown-law": 4,
-    "no-target": 76,
-    "ambiguous-law": 22,
-    "list-member-no-target": 3
+    "range-spans-days": 21,
+    "list-spans-sections": 46,
+    "range-too-wide": 8,
+    "unknown-law": 2,
+    "no-target": 78,
+    "repealed-article": 1,
+    "ambiguous-law": 4
    }
   },
   "bar": {
@@ -438,14 +593,13 @@
     178
    ],
    "candidates": 833,
-   "linked": 752,
-   "choices": 78,
-   "unresolved": 3,
+   "linked": 790,
+   "choices": 41,
+   "unresolved": 2,
    "reasons": {
     "list-spans-sections": 33,
-    "multiple-targets": 43,
-    "no-target": 3,
-    "ambiguous-law": 2
+    "multiple-targets": 8,
+    "no-target": 2
    }
   }
  },
@@ -458,8 +612,7 @@
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 3,
-    "list-spans-sections": 2,
-    "list-member-no-target": 1
+    "list-spans-sections": 3
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -480,13 +633,12 @@
   "4": {
    "course": "civil",
    "candidates": 113,
-   "linked": 109,
+   "linked": 110,
    "choices": 3,
-   "unresolved": 1,
+   "unresolved": 0,
    "reasons": {
     "list-spans-sections": 2,
-    "range-spans-days": 1,
-    "no-target": 1
+    "range-spans-days": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -494,13 +646,12 @@
   "5": {
    "course": "civil",
    "candidates": 88,
-   "linked": 83,
+   "linked": 84,
    "choices": 4,
-   "unresolved": 1,
+   "unresolved": 0,
    "reasons": {
     "list-spans-sections": 2,
-    "range-spans-days": 2,
-    "no-target": 1
+    "range-spans-days": 2
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -508,13 +659,12 @@
   "6": {
    "course": "civil",
    "candidates": 90,
-   "linked": 84,
+   "linked": 85,
    "choices": 5,
-   "unresolved": 1,
+   "unresolved": 0,
    "reasons": {
     "list-spans-sections": 3,
-    "range-spans-days": 2,
-    "no-target": 1
+    "range-spans-days": 2
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -522,13 +672,12 @@
   "7": {
    "course": "civil",
    "candidates": 86,
-   "linked": 83,
+   "linked": 84,
    "choices": 2,
-   "unresolved": 1,
+   "unresolved": 0,
    "reasons": {
     "range-spans-days": 1,
-    "no-target": 1,
-    "list-member-no-target": 1
+    "list-spans-sections": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -574,27 +723,26 @@
   "11": {
    "course": "civil",
    "candidates": 60,
-   "linked": 52,
+   "linked": 56,
    "choices": 3,
-   "unresolved": 5,
+   "unresolved": 1,
    "reasons": {
-    "range-spans-days": 2,
-    "no-target": 5,
-    "list-spans-sections": 1
+    "range-spans-days": 3,
+    "no-target": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "12": {
    "course": "civil",
    "candidates": 58,
-   "linked": 51,
-   "choices": 4,
+   "linked": 52,
+   "choices": 3,
    "unresolved": 3,
    "reasons": {
     "range-spans-days": 2,
     "no-target": 3,
-    "list-spans-sections": 2
+    "list-spans-sections": 1
    },
    "readiness": "not-ready",
    "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
@@ -620,7 +768,7 @@
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 2,
-    "list-spans-sections": 1
+    "multiple-targets": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -628,12 +776,11 @@
   "15": {
    "course": "civil",
    "candidates": 33,
-   "linked": 28,
-   "choices": 5,
+   "linked": 29,
+   "choices": 4,
    "unresolved": 0,
    "reasons": {
-    "range-spans-days": 4,
-    "list-spans-sections": 1
+    "range-spans-days": 4
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -641,12 +788,11 @@
   "16": {
    "course": "civil",
    "candidates": 50,
-   "linked": 46,
+   "linked": 47,
    "choices": 3,
-   "unresolved": 1,
+   "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 3,
-    "no-target": 1
+    "list-spans-sections": 3
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -654,11 +800,11 @@
   "17": {
    "course": "civil",
    "candidates": 50,
-   "linked": 47,
-   "choices": 3,
+   "linked": 46,
+   "choices": 4,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 1,
+    "list-spans-sections": 2,
     "range-spans-days": 2
    },
    "readiness": "ready-candidate",
@@ -672,8 +818,7 @@
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 1,
-    "list-spans-sections": 3,
-    "list-member-no-target": 1
+    "list-spans-sections": 4
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -681,12 +826,12 @@
   "19": {
    "course": "civil",
    "candidates": 58,
-   "linked": 53,
-   "choices": 5,
+   "linked": 52,
+   "choices": 6,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 3,
-    "list-spans-sections": 2
+    "list-spans-sections": 3
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -743,15 +888,14 @@
   "24": {
    "course": "civil",
    "candidates": 55,
-   "linked": 42,
+   "linked": 54,
    "choices": 1,
-   "unresolved": 12,
+   "unresolved": 0,
    "reasons": {
-    "no-target": 12,
     "range-spans-days": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "25": {
    "course": "civil",
@@ -766,15 +910,12 @@
   "26": {
    "course": "civil",
    "candidates": 86,
-   "linked": 75,
-   "choices": 5,
-   "unresolved": 6,
-   "reasons": {
-    "multiple-targets": 5,
-    "no-target": 6
-   },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "linked": 86,
+   "choices": 0,
+   "unresolved": 0,
+   "reasons": {},
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "27": {
    "course": "civil",
@@ -791,14 +932,12 @@
   "28": {
    "course": "civil",
    "candidates": 75,
-   "linked": 71,
+   "linked": 75,
    "choices": 0,
-   "unresolved": 4,
-   "reasons": {
-    "no-target": 4
-   },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "unresolved": 0,
+   "reasons": {},
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "29": {
    "course": "civil",
@@ -813,11 +952,11 @@
   "30": {
    "course": "civil",
    "candidates": 72,
-   "linked": 69,
+   "linked": 70,
    "choices": 0,
-   "unresolved": 3,
+   "unresolved": 2,
    "reasons": {
-    "no-target": 3
+    "no-target": 2
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -855,18 +994,17 @@
   "34": {
    "course": "civil",
    "candidates": 105,
-   "linked": 94,
-   "choices": 3,
-   "unresolved": 8,
+   "linked": 99,
+   "choices": 2,
+   "unresolved": 4,
    "reasons": {
-    "list-spans-sections": 2,
-    "no-target": 6,
     "repealed-list": 1,
     "repealed-article": 1,
-    "list-member-no-target": 1
+    "list-spans-sections": 2,
+    "no-target": 2
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "35": {
    "course": "acp",
@@ -922,15 +1060,14 @@
   "40": {
    "course": "acp",
    "candidates": 84,
-   "linked": 64,
+   "linked": 79,
    "choices": 5,
-   "unresolved": 15,
+   "unresolved": 0,
    "reasons": {
-    "no-target": 15,
     "list-spans-sections": 5
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "41": {
    "course": "acp",
@@ -948,35 +1085,37 @@
   "42": {
    "course": "acp",
    "candidates": 55,
-   "linked": 47,
+   "linked": 44,
    "choices": 8,
-   "unresolved": 0,
+   "unresolved": 3,
    "reasons": {
-    "list-spans-sections": 8
+    "list-spans-sections": 8,
+    "no-target": 3
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "not-ready",
+   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
   },
   "43": {
    "course": "acp",
    "candidates": 29,
-   "linked": 27,
+   "linked": 24,
    "choices": 2,
-   "unresolved": 0,
+   "unresolved": 3,
    "reasons": {
+    "no-target": 3,
     "range-spans-days": 2
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "not-ready",
+   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
   },
   "44": {
    "course": "acp",
    "candidates": 112,
-   "linked": 110,
+   "linked": 108,
    "choices": 0,
-   "unresolved": 2,
+   "unresolved": 4,
    "reasons": {
-    "no-target": 2
+    "no-target": 4
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -984,10 +1123,12 @@
   "45": {
    "course": "acp",
    "candidates": 70,
-   "linked": 69,
-   "choices": 1,
-   "unresolved": 0,
+   "linked": 63,
+   "choices": 5,
+   "unresolved": 2,
    "reasons": {
+    "no-target": 2,
+    "multiple-targets": 4,
     "list-spans-sections": 1
    },
    "readiness": "ready-candidate",
@@ -996,14 +1137,14 @@
   "46": {
    "course": "acp",
    "candidates": 108,
-   "linked": 100,
-   "choices": 6,
+   "linked": 101,
+   "choices": 5,
    "unresolved": 2,
    "reasons": {
     "list-spans-sections": 3,
     "range-spans-days": 2,
-    "repealed-article": 2,
-    "multiple-targets": 1
+    "repealed-article": 1,
+    "no-target": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -1011,13 +1152,12 @@
   "47": {
    "course": "acp",
    "candidates": 95,
-   "linked": 90,
-   "choices": 4,
-   "unresolved": 1,
+   "linked": 91,
+   "choices": 2,
+   "unresolved": 2,
    "reasons": {
-    "list-spans-sections": 2,
     "range-spans-days": 2,
-    "no-target": 1
+    "no-target": 2
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -1025,10 +1165,12 @@
   "48": {
    "course": "acp",
    "candidates": 61,
-   "linked": 61,
+   "linked": 59,
    "choices": 0,
-   "unresolved": 0,
-   "reasons": {},
+   "unresolved": 2,
+   "reasons": {
+    "no-target": 2
+   },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
@@ -1045,27 +1187,25 @@
   "50": {
    "course": "acp",
    "candidates": 73,
-   "linked": 72,
+   "linked": 73,
    "choices": 0,
-   "unresolved": 1,
-   "reasons": {
-    "no-target": 1
-   },
+   "unresolved": 0,
+   "reasons": {},
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "51": {
    "course": "acp",
    "candidates": 77,
-   "linked": 62,
+   "linked": 75,
    "choices": 1,
-   "unresolved": 14,
+   "unresolved": 1,
    "reasons": {
-    "no-target": 14,
+    "no-target": 1,
     "range-spans-days": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "52": {
    "course": "acp",
@@ -1088,8 +1228,9 @@
    "unresolved": 3,
    "reasons": {
     "range-spans-days": 2,
-    "repealed-article": 3,
-    "list-spans-sections": 1
+    "no-target": 2,
+    "list-spans-sections": 1,
+    "repealed-article": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -1123,14 +1264,14 @@
   "56": {
    "course": "acp",
    "candidates": 91,
-   "linked": 75,
+   "linked": 76,
    "choices": 4,
-   "unresolved": 12,
+   "unresolved": 11,
    "reasons": {
     "list-spans-sections": 4,
-    "repealed-list": 3,
-    "repealed-article": 7,
-    "no-target": 2
+    "repealed-list": 2,
+    "no-target": 7,
+    "repealed-article": 2
    },
    "readiness": "not-ready",
    "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
@@ -1150,12 +1291,13 @@
   "58": {
    "course": "acp",
    "candidates": 194,
-   "linked": 186,
-   "choices": 8,
-   "unresolved": 0,
+   "linked": 187,
+   "choices": 6,
+   "unresolved": 1,
    "reasons": {
     "range-spans-days": 4,
-    "list-spans-sections": 4
+    "no-target": 1,
+    "list-spans-sections": 2
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -1195,7 +1337,7 @@
    "reasons": {
     "repealed-article": 1,
     "no-target": 1,
-    "former-law": 1,
+    "repealed-list": 1,
     "range-spans-days": 1
    },
    "readiness": "ready-candidate",
@@ -1205,30 +1347,27 @@
    "course": "comm",
    "candidates": 213,
    "linked": 202,
-   "choices": 5,
-   "unresolved": 6,
+   "choices": 6,
+   "unresolved": 5,
    "reasons": {
     "range-too-wide": 2,
-    "repealed-list": 1,
-    "no-target": 3,
-    "list-spans-sections": 5
+    "list-spans-sections": 6,
+    "no-target": 3
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "64": {
    "course": "comm",
    "candidates": 113,
-   "linked": 89,
-   "choices": 7,
-   "unresolved": 17,
+   "linked": 92,
+   "choices": 6,
+   "unresolved": 15,
    "reasons": {
-    "list-spans-sections": 4,
-    "repealed-list": 8,
-    "multiple-targets": 2,
-    "no-target": 6,
-    "repealed-article": 3,
-    "list-member-no-target": 1
+    "list-spans-sections": 6,
+    "repealed-list": 4,
+    "no-target": 8,
+    "repealed-article": 3
    },
    "readiness": "not-ready",
    "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
@@ -1236,18 +1375,18 @@
   "65": {
    "course": "comm",
    "candidates": 226,
-   "linked": 181,
-   "choices": 21,
-   "unresolved": 24,
+   "linked": 180,
+   "choices": 23,
+   "unresolved": 23,
    "reasons": {
     "range-spans-days": 2,
-    "list-spans-sections": 12,
-    "multiple-targets": 6,
-    "no-target": 8,
-    "repealed-article": 4,
-    "repealed-list": 11,
-    "list-member-no-target": 1,
-    "unknown-law": 1
+    "list-spans-sections": 15,
+    "multiple-targets": 5,
+    "no-target": 14,
+    "repealed-article": 1,
+    "repealed-list": 2,
+    "former-law": 6,
+    "list-member-no-target": 1
    },
    "readiness": "not-ready",
    "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
@@ -1255,14 +1394,14 @@
   "66": {
    "course": "comm",
    "candidates": 196,
-   "linked": 168,
-   "choices": 6,
-   "unresolved": 22,
+   "linked": 165,
+   "choices": 10,
+   "unresolved": 21,
    "reasons": {
-    "list-spans-sections": 2,
+    "list-spans-sections": 6,
     "multiple-targets": 3,
-    "repealed-list": 12,
-    "repealed-article": 10,
+    "repealed-list": 9,
+    "repealed-article": 12,
     "range-spans-days": 1
    },
    "readiness": "not-ready",
@@ -1271,14 +1410,13 @@
   "67": {
    "course": "comm",
    "candidates": 101,
-   "linked": 75,
+   "linked": 77,
    "choices": 21,
-   "unresolved": 5,
+   "unresolved": 3,
    "reasons": {
     "list-spans-sections": 15,
     "repealed-list": 3,
-    "multiple-targets": 6,
-    "no-target": 2
+    "multiple-targets": 6
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -1286,13 +1424,14 @@
   "68": {
    "course": "comm",
    "candidates": 220,
-   "linked": 188,
-   "choices": 24,
-   "unresolved": 8,
+   "linked": 191,
+   "choices": 23,
+   "unresolved": 6,
    "reasons": {
     "range-spans-days": 2,
-    "list-spans-sections": 17,
-    "repealed-list": 7,
+    "list-spans-sections": 16,
+    "repealed-list": 4,
+    "range-too-wide": 1,
     "multiple-targets": 5,
     "no-target": 1
    },
@@ -1302,87 +1441,84 @@
   "69": {
    "course": "comm",
    "candidates": 299,
-   "linked": 255,
-   "choices": 18,
-   "unresolved": 26,
+   "linked": 263,
+   "choices": 15,
+   "unresolved": 21,
    "reasons": {
-    "list-spans-sections": 14,
-    "range-spans-days": 2,
+    "list-spans-sections": 13,
+    "range-too-wide": 3,
     "multiple-targets": 2,
-    "repealed-article": 13,
-    "repealed-list": 7,
-    "ambiguous-law": 2,
-    "no-target": 4
+    "repealed-article": 11,
+    "repealed-list": 6,
+    "ambiguous-law": 1
    },
    "readiness": "not-ready",
    "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
   },
   "70": {
    "course": "comm",
-   "candidates": 90,
-   "linked": 72,
-   "choices": 14,
-   "unresolved": 4,
+   "candidates": 85,
+   "linked": 67,
+   "choices": 13,
+   "unresolved": 5,
    "reasons": {
     "range-spans-days": 2,
-    "list-spans-sections": 6,
+    "list-spans-sections": 5,
     "multiple-targets": 6,
     "no-target": 3,
-    "repealed-list": 1
+    "repealed-list": 1,
+    "range-too-wide": 1
    },
-   "readiness": "ready-candidate",
-   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
+   "readiness": "not-ready",
+   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
   },
   "71": {
    "course": "comm",
-   "candidates": 112,
-   "linked": 94,
-   "choices": 16,
-   "unresolved": 2,
+   "candidates": 97,
+   "linked": 80,
+   "choices": 17,
+   "unresolved": 0,
    "reasons": {
     "range-spans-days": 3,
-    "list-spans-sections": 12,
-    "multiple-targets": 1,
-    "repealed-list": 2
+    "list-spans-sections": 14
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "72": {
    "course": "comm",
-   "candidates": 215,
-   "linked": 164,
-   "choices": 50,
+   "candidates": 193,
+   "linked": 159,
+   "choices": 33,
    "unresolved": 1,
    "reasons": {
     "list-spans-sections": 15,
-    "multiple-targets": 29,
+    "range-too-wide": 1,
     "list-member-no-target": 3,
     "range-spans-days": 3,
-    "no-target": 1
+    "multiple-targets": 12
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "73": {
    "course": "comm",
-   "candidates": 241,
-   "linked": 221,
-   "choices": 14,
-   "unresolved": 6,
+   "candidates": 225,
+   "linked": 206,
+   "choices": 15,
+   "unresolved": 4,
    "reasons": {
     "range-spans-days": 1,
-    "list-spans-sections": 12,
-    "no-target": 6,
-    "multiple-targets": 1
+    "list-spans-sections": 14,
+    "no-target": 4
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "74": {
    "course": "comm",
-   "candidates": 145,
-   "linked": 135,
+   "candidates": 130,
+   "linked": 120,
    "choices": 9,
    "unresolved": 1,
    "reasons": {
@@ -1395,36 +1531,35 @@
   },
   "75": {
    "course": "comm",
-   "candidates": 111,
-   "linked": 104,
-   "choices": 4,
-   "unresolved": 3,
+   "candidates": 80,
+   "linked": 77,
+   "choices": 2,
+   "unresolved": 1,
    "reasons": {
     "unknown-law": 1,
-    "multiple-targets": 4,
-    "no-target": 2
+    "multiple-targets": 1,
+    "list-spans-sections": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "76": {
    "course": "comm",
-   "candidates": 129,
-   "linked": 117,
-   "choices": 8,
-   "unresolved": 4,
+   "candidates": 103,
+   "linked": 95,
+   "choices": 7,
+   "unresolved": 1,
    "reasons": {
-    "list-spans-sections": 6,
-    "no-target": 4,
-    "multiple-targets": 2
+    "list-spans-sections": 7,
+    "no-target": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "77": {
    "course": "comm",
-   "candidates": 86,
-   "linked": 81,
+   "candidates": 69,
+   "linked": 64,
    "choices": 5,
    "unresolved": 0,
    "reasons": {
@@ -1435,13 +1570,13 @@
   },
   "78": {
    "course": "comm",
-   "candidates": 87,
-   "linked": 80,
+   "candidates": 67,
+   "linked": 62,
    "choices": 4,
-   "unresolved": 3,
+   "unresolved": 1,
    "reasons": {
     "list-spans-sections": 3,
-    "no-target": 3,
+    "no-target": 1,
     "range-spans-days": 1
    },
    "readiness": "ready-candidate",
@@ -1449,63 +1584,61 @@
   },
   "79": {
    "course": "comm",
-   "candidates": 147,
-   "linked": 119,
-   "choices": 16,
-   "unresolved": 12,
+   "candidates": 119,
+   "linked": 106,
+   "choices": 8,
+   "unresolved": 5,
    "reasons": {
     "list-spans-sections": 4,
-    "multiple-targets": 5,
-    "ambiguous-law": 13,
-    "no-target": 5,
-    "list-member-no-target": 1
+    "multiple-targets": 4,
+    "ambiguous-law": 3,
+    "no-target": 2
    },
    "readiness": "not-ready",
    "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
   },
   "80": {
    "course": "comm",
-   "candidates": 257,
-   "linked": 226,
-   "choices": 26,
-   "unresolved": 5,
+   "candidates": 239,
+   "linked": 203,
+   "choices": 16,
+   "unresolved": 20,
    "reasons": {
-    "ambiguous-law": 16,
-    "list-spans-sections": 10,
-    "repealed-list": 4,
-    "repealed-article": 1
+    "no-target": 17,
+    "ambiguous-law": 2,
+    "list-spans-sections": 14,
+    "repealed-list": 3
    },
    "readiness": "not-ready",
    "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
   },
   "81": {
    "course": "comm",
-   "candidates": 138,
-   "linked": 115,
-   "choices": 16,
-   "unresolved": 7,
+   "candidates": 120,
+   "linked": 105,
+   "choices": 10,
+   "unresolved": 5,
    "reasons": {
-    "multiple-targets": 10,
-    "list-spans-sections": 3,
-    "no-target": 6,
+    "list-spans-sections": 5,
+    "multiple-targets": 3,
+    "no-target": 4,
     "repealed-list": 1,
     "range-spans-days": 1,
-    "list-member-no-target": 2
+    "list-member-no-target": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "83": {
    "course": "pen",
    "candidates": 168,
-   "linked": 154,
+   "linked": 155,
    "choices": 13,
-   "unresolved": 1,
+   "unresolved": 0,
    "reasons": {
     "list-spans-sections": 10,
     "range-spans-days": 2,
-    "list-member-no-target": 1,
-    "no-target": 1
+    "list-member-no-target": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -1527,12 +1660,11 @@
   "85": {
    "course": "pen",
    "candidates": 116,
-   "linked": 113,
+   "linked": 114,
    "choices": 2,
-   "unresolved": 1,
+   "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 2,
-    "no-target": 1
+    "list-spans-sections": 2
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -1540,24 +1672,24 @@
   "86": {
    "course": "pen",
    "candidates": 93,
-   "linked": 88,
-   "choices": 5,
+   "linked": 89,
+   "choices": 4,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 2,
-    "list-spans-sections": 3
+    "list-spans-sections": 2
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "87": {
    "course": "pen",
-   "candidates": 108,
-   "linked": 99,
-   "choices": 9,
+   "candidates": 92,
+   "linked": 84,
+   "choices": 8,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 7,
+    "list-spans-sections": 6,
     "range-spans-days": 1,
     "multiple-targets": 1
    },
@@ -1566,41 +1698,42 @@
   },
   "88": {
    "course": "pen",
-   "candidates": 92,
-   "linked": 86,
+   "candidates": 78,
+   "linked": 70,
    "choices": 6,
-   "unresolved": 0,
+   "unresolved": 2,
    "reasons": {
-    "list-spans-sections": 6
+    "list-spans-sections": 6,
+    "former-law": 2
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "89": {
    "course": "pen",
-   "candidates": 103,
-   "linked": 95,
+   "candidates": 84,
+   "linked": 77,
    "choices": 6,
-   "unresolved": 2,
+   "unresolved": 1,
    "reasons": {
     "list-member-no-target": 1,
-    "no-target": 2,
-    "list-spans-sections": 4,
-    "multiple-targets": 1
+    "list-spans-sections": 3,
+    "multiple-targets": 2,
+    "former-law": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "90": {
    "course": "pen",
-   "candidates": 101,
-   "linked": 94,
+   "candidates": 77,
+   "linked": 69,
    "choices": 5,
-   "unresolved": 2,
+   "unresolved": 3,
    "reasons": {
     "list-spans-sections": 3,
     "no-target": 1,
-    "repealed-note": 1,
+    "repealed-note": 2,
     "list-member-no-target": 2
    },
    "readiness": "ready-candidate",
@@ -1608,8 +1741,8 @@
   },
   "91": {
    "course": "pen",
-   "candidates": 60,
-   "linked": 57,
+   "candidates": 45,
+   "linked": 42,
    "choices": 3,
    "unresolved": 0,
    "reasons": {
@@ -1621,8 +1754,8 @@
   },
   "92": {
    "course": "pen",
-   "candidates": 47,
-   "linked": 45,
+   "candidates": 34,
+   "linked": 32,
    "choices": 2,
    "unresolved": 0,
    "reasons": {
@@ -1633,8 +1766,8 @@
   },
   "93": {
    "course": "pen",
-   "candidates": 40,
-   "linked": 37,
+   "candidates": 21,
+   "linked": 18,
    "choices": 3,
    "unresolved": 0,
    "reasons": {
@@ -1646,8 +1779,8 @@
   },
   "94": {
    "course": "pen",
-   "candidates": 51,
-   "linked": 48,
+   "candidates": 25,
+   "linked": 22,
    "choices": 3,
    "unresolved": 0,
    "reasons": {
@@ -1659,38 +1792,39 @@
   },
   "95": {
    "course": "pen",
-   "candidates": 25,
-   "linked": 20,
-   "choices": 5,
+   "candidates": 13,
+   "linked": 9,
+   "choices": 4,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 4,
-    "range-spans-days": 1
+    "list-spans-sections": 4
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "96": {
    "course": "pen",
-   "candidates": 36,
-   "linked": 34,
-   "choices": 2,
-   "unresolved": 0,
+   "candidates": 34,
+   "linked": 32,
+   "choices": 1,
+   "unresolved": 1,
    "reasons": {
-    "list-spans-sections": 2
+    "range-too-wide": 1,
+    "list-spans-sections": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "97": {
    "course": "pen",
-   "candidates": 24,
-   "linked": 20,
-   "choices": 4,
+   "candidates": 21,
+   "linked": 18,
+   "choices": 3,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 2,
-    "range-spans-days": 2
+    "list-member-no-target": 1,
+    "list-spans-sections": 1,
+    "range-spans-days": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -1709,23 +1843,21 @@
   },
   "99": {
    "course": "pen",
-   "candidates": 45,
-   "linked": 37,
+   "candidates": 43,
+   "linked": 36,
    "choices": 4,
-   "unresolved": 4,
+   "unresolved": 3,
    "reasons": {
     "list-spans-sections": 4,
-    "no-target": 2,
-    "unknown-law": 1,
-    "former-law": 1
+    "no-target": 3
    },
    "readiness": "not-ready",
    "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
   },
   "100": {
    "course": "pen",
-   "candidates": 50,
-   "linked": 48,
+   "candidates": 40,
+   "linked": 38,
    "choices": 2,
    "unresolved": 0,
    "reasons": {
@@ -1737,13 +1869,12 @@
   },
   "101": {
    "course": "pen",
-   "candidates": 125,
-   "linked": 112,
-   "choices": 8,
+   "candidates": 97,
+   "linked": 88,
+   "choices": 4,
    "unresolved": 5,
    "reasons": {
-    "list-spans-sections": 7,
-    "range-spans-days": 1,
+    "list-spans-sections": 4,
     "unknown-law": 4,
     "former-law": 1
    },
@@ -1752,8 +1883,8 @@
   },
   "102": {
    "course": "pen",
-   "candidates": 70,
-   "linked": 67,
+   "candidates": 45,
+   "linked": 42,
    "choices": 3,
    "unresolved": 0,
    "reasons": {
@@ -1765,25 +1896,23 @@
   },
   "103": {
    "course": "pen",
-   "candidates": 69,
-   "linked": 53,
-   "choices": 8,
-   "unresolved": 8,
+   "candidates": 40,
+   "linked": 30,
+   "choices": 6,
+   "unresolved": 4,
    "reasons": {
     "list-spans-sections": 2,
-    "range-spans-days": 2,
+    "range-spans-days": 4,
     "repealed-list": 1,
-    "repealed-section": 3,
-    "multiple-targets": 4,
-    "no-target": 4
+    "repealed-section": 3
    },
    "readiness": "not-ready",
    "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
   },
   "104": {
    "course": "pen",
-   "candidates": 44,
-   "linked": 41,
+   "candidates": 27,
+   "linked": 24,
    "choices": 2,
    "unresolved": 1,
    "reasons": {
@@ -1795,8 +1924,8 @@
   },
   "105": {
    "course": "pen",
-   "candidates": 38,
-   "linked": 37,
+   "candidates": 25,
+   "linked": 24,
    "choices": 1,
    "unresolved": 0,
    "reasons": {
@@ -1807,55 +1936,55 @@
   },
   "106": {
    "course": "pen",
-   "candidates": 81,
-   "linked": 72,
-   "choices": 7,
-   "unresolved": 2,
+   "candidates": 63,
+   "linked": 56,
+   "choices": 6,
+   "unresolved": 1,
    "reasons": {
-    "range-spans-days": 4,
+    "range-spans-days": 3,
     "list-spans-sections": 3,
-    "no-target": 2
+    "no-target": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "107": {
    "course": "pen",
-   "candidates": 103,
-   "linked": 96,
-   "choices": 5,
-   "unresolved": 2,
+   "candidates": 84,
+   "linked": 79,
+   "choices": 4,
+   "unresolved": 1,
    "reasons": {
-    "list-spans-sections": 5,
-    "no-target": 2
+    "list-spans-sections": 4,
+    "repealed-article": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "108": {
    "course": "pen",
-   "candidates": 140,
-   "linked": 127,
-   "choices": 10,
-   "unresolved": 3,
+   "candidates": 119,
+   "linked": 112,
+   "choices": 5,
+   "unresolved": 2,
    "reasons": {
     "list-member-no-target": 2,
-    "list-spans-sections": 3,
-    "ambiguous-law": 8
+    "list-spans-sections": 2,
+    "no-target": 2,
+    "ambiguous-law": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "109": {
    "course": "pen",
-   "candidates": 137,
-   "linked": 121,
+   "candidates": 110,
+   "linked": 95,
    "choices": 14,
-   "unresolved": 2,
+   "unresolved": 1,
    "reasons": {
     "range-spans-days": 3,
     "list-spans-sections": 11,
-    "no-target": 1,
     "repealed-article": 1
    },
    "readiness": "ready-candidate",
@@ -1863,18 +1992,18 @@
   },
   "110": {
    "course": "pen",
-   "candidates": 176,
-   "linked": 151,
-   "choices": 22,
-   "unresolved": 3,
+   "candidates": 139,
+   "linked": 127,
+   "choices": 10,
+   "unresolved": 2,
    "reasons": {
     "list-spans-sections": 7,
-    "no-target": 3,
-    "ambiguous-law": 14,
+    "no-target": 2,
+    "ambiguous-law": 2,
     "list-member-no-target": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "112": {
    "course": "cpp",
@@ -1913,12 +2042,10 @@
   "115": {
    "course": "cpp",
    "candidates": 62,
-   "linked": 60,
-   "choices": 2,
+   "linked": 62,
+   "choices": 0,
    "unresolved": 0,
-   "reasons": {
-    "list-spans-sections": 2
-   },
+   "reasons": {},
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
@@ -2119,14 +2246,13 @@
   "132": {
    "course": "cpp",
    "candidates": 82,
-   "linked": 68,
-   "choices": 6,
-   "unresolved": 8,
+   "linked": 73,
+   "choices": 4,
+   "unresolved": 5,
    "reasons": {
-    "repealed-article": 3,
-    "list-spans-sections": 6,
-    "unknown-law": 1,
-    "no-target": 3,
+    "list-spans-sections": 4,
+    "repealed-list": 3,
+    "no-target": 1,
     "former-law": 1
    },
    "readiness": "not-ready",
@@ -2135,15 +2261,13 @@
   "133": {
    "course": "cpp",
    "candidates": 224,
-   "linked": 213,
-   "choices": 8,
-   "unresolved": 3,
+   "linked": 216,
+   "choices": 6,
+   "unresolved": 2,
    "reasons": {
-    "range-spans-days": 2,
     "list-spans-sections": 5,
     "multiple-targets": 1,
     "repealed-list": 1,
-    "repealed-article": 1,
     "no-target": 1
    },
    "readiness": "ready-candidate",
@@ -2156,8 +2280,7 @@
    "choices": 5,
    "unresolved": 0,
    "reasons": {
-    "multiple-targets": 1,
-    "list-spans-sections": 4
+    "list-spans-sections": 5
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -2166,10 +2289,10 @@
    "course": "cpp",
    "candidates": 92,
    "linked": 89,
-   "choices": 3,
-   "unresolved": 0,
+   "choices": 2,
+   "unresolved": 1,
    "reasons": {
-    "range-spans-days": 1,
+    "range-too-wide": 1,
     "list-spans-sections": 2
    },
    "readiness": "ready-candidate",
@@ -2178,12 +2301,11 @@
   "136": {
    "course": "cpp",
    "candidates": 67,
-   "linked": 61,
-   "choices": 6,
-   "unresolved": 0,
+   "linked": 62,
+   "choices": 4,
+   "unresolved": 1,
    "reasons": {
-    "range-spans-days": 1,
-    "multiple-targets": 1,
+    "range-too-wide": 1,
     "list-spans-sections": 4
    },
    "readiness": "ready-candidate",
@@ -2193,11 +2315,11 @@
    "course": "cpp",
    "candidates": 33,
    "linked": 24,
-   "choices": 9,
-   "unresolved": 0,
+   "choices": 8,
+   "unresolved": 1,
    "reasons": {
     "list-spans-sections": 8,
-    "multiple-targets": 1
+    "range-too-wide": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -2206,11 +2328,12 @@
    "course": "reg",
    "candidates": 79,
    "linked": 66,
-   "choices": 12,
-   "unresolved": 1,
+   "choices": 11,
+   "unresolved": 2,
    "reasons": {
-    "range-spans-days": 5,
+    "range-spans-days": 4,
     "list-spans-sections": 7,
+    "range-too-wide": 1,
     "unknown-law": 1
    },
    "readiness": "ready-candidate",
@@ -2312,13 +2435,12 @@
   "147": {
    "course": "reg",
    "candidates": 44,
-   "linked": 34,
+   "linked": 35,
    "choices": 5,
-   "unresolved": 5,
+   "unresolved": 4,
    "reasons": {
     "list-spans-sections": 5,
-    "no-target": 4,
-    "unknown-law": 1
+    "no-target": 4
    },
    "readiness": "not-ready",
    "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
@@ -2326,13 +2448,12 @@
   "148": {
    "course": "reg",
    "candidates": 47,
-   "linked": 42,
-   "choices": 3,
+   "linked": 43,
+   "choices": 2,
    "unresolved": 2,
    "reasons": {
     "no-target": 2,
-    "list-spans-sections": 2,
-    "ambiguous-law": 1
+    "list-spans-sections": 2
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -2341,13 +2462,12 @@
    "course": "reg",
    "candidates": 70,
    "linked": 60,
-   "choices": 9,
-   "unresolved": 1,
+   "choices": 8,
+   "unresolved": 2,
    "reasons": {
     "list-spans-sections": 7,
     "range-spans-days": 1,
-    "ambiguous-law": 1,
-    "no-target": 1
+    "no-target": 2
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -2355,11 +2475,13 @@
   "150": {
    "course": "reg",
    "candidates": 101,
-   "linked": 94,
-   "choices": 0,
-   "unresolved": 7,
+   "linked": 93,
+   "choices": 2,
+   "unresolved": 6,
    "reasons": {
-    "no-target": 7
+    "range-spans-days": 2,
+    "no-target": 5,
+    "repealed-article": 1
    },
    "readiness": "not-ready",
    "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
@@ -2367,13 +2489,13 @@
   "151": {
    "course": "reg",
    "candidates": 71,
-   "linked": 55,
+   "linked": 54,
    "choices": 4,
-   "unresolved": 12,
+   "unresolved": 13,
    "reasons": {
     "list-spans-sections": 3,
     "range-spans-days": 1,
-    "no-target": 11,
+    "no-target": 12,
     "unknown-law": 1
    },
    "readiness": "not-ready",
@@ -2382,29 +2504,27 @@
   "152": {
    "course": "reg",
    "candidates": 166,
-   "linked": 151,
-   "choices": 11,
+   "linked": 158,
+   "choices": 4,
    "unresolved": 4,
    "reasons": {
     "range-spans-days": 1,
     "list-spans-sections": 3,
-    "ambiguous-law": 7,
     "no-target": 4
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "153": {
    "course": "reg",
    "candidates": 182,
-   "linked": 163,
-   "choices": 5,
-   "unresolved": 14,
+   "linked": 164,
+   "choices": 3,
+   "unresolved": 15,
    "reasons": {
     "range-spans-days": 2,
-    "ambiguous-law": 5,
-    "no-target": 11,
-    "unknown-law": 1
+    "no-target": 13,
+    "ambiguous-law": 3
    },
    "readiness": "not-ready",
    "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
@@ -2413,10 +2533,10 @@
    "course": "reg",
    "candidates": 96,
    "linked": 95,
-   "choices": 1,
-   "unresolved": 0,
+   "choices": 0,
+   "unresolved": 1,
    "reasons": {
-    "range-spans-days": 1
+    "range-too-wide": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -2425,10 +2545,10 @@
    "course": "reg",
    "candidates": 44,
    "linked": 43,
-   "choices": 1,
-   "unresolved": 0,
+   "choices": 0,
+   "unresolved": 1,
    "reasons": {
-    "range-spans-days": 1
+    "range-too-wide": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -2437,10 +2557,10 @@
    "course": "reg",
    "candidates": 70,
    "linked": 69,
-   "choices": 1,
-   "unresolved": 0,
+   "choices": 0,
+   "unresolved": 1,
    "reasons": {
-    "range-spans-days": 1
+    "range-too-wide": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -2449,10 +2569,10 @@
    "course": "reg",
    "candidates": 63,
    "linked": 62,
-   "choices": 1,
-   "unresolved": 0,
+   "choices": 0,
+   "unresolved": 1,
    "reasons": {
-    "range-spans-days": 1
+    "range-too-wide": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -2461,10 +2581,10 @@
    "course": "reg",
    "candidates": 86,
    "linked": 85,
-   "choices": 1,
-   "unresolved": 0,
+   "choices": 0,
+   "unresolved": 1,
    "reasons": {
-    "range-spans-days": 1
+    "range-too-wide": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -2473,10 +2593,10 @@
    "course": "reg",
    "candidates": 71,
    "linked": 70,
-   "choices": 1,
-   "unresolved": 0,
+   "choices": 0,
+   "unresolved": 1,
    "reasons": {
-    "range-spans-days": 1
+    "range-too-wide": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -2485,10 +2605,10 @@
    "course": "reg",
    "candidates": 161,
    "linked": 157,
-   "choices": 1,
-   "unresolved": 3,
+   "choices": 0,
+   "unresolved": 4,
    "reasons": {
-    "range-spans-days": 1,
+    "range-too-wide": 1,
     "no-target": 3
    },
    "readiness": "ready-candidate",
@@ -2497,42 +2617,38 @@
   "161": {
    "course": "reg",
    "candidates": 112,
-   "linked": 101,
-   "choices": 11,
+   "linked": 109,
+   "choices": 3,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 3,
-    "ambiguous-law": 6,
-    "list-member-no-target": 2
+    "list-spans-sections": 3
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "162": {
    "course": "reg",
    "candidates": 33,
-   "linked": 23,
-   "choices": 8,
-   "unresolved": 2,
+   "linked": 26,
+   "choices": 6,
+   "unresolved": 1,
    "reasons": {
-    "list-spans-sections": 6,
+    "list-spans-sections": 5,
     "range-spans-days": 1,
-    "list-member-no-target": 1,
-    "ambiguous-law": 2
+    "ambiguous-law": 1
    },
-   "readiness": "not-ready",
-   "readinessReason": "unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است"
+   "readiness": "ready-candidate",
+   "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
   "164": {
    "course": "bar",
    "candidates": 70,
-   "linked": 63,
-   "choices": 6,
-   "unresolved": 1,
+   "linked": 65,
+   "choices": 5,
+   "unresolved": 0,
    "reasons": {
     "list-spans-sections": 4,
-    "multiple-targets": 2,
-    "no-target": 1
+    "multiple-targets": 1
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -2540,12 +2656,10 @@
   "165": {
    "course": "bar",
    "candidates": 83,
-   "linked": 81,
-   "choices": 2,
+   "linked": 83,
+   "choices": 0,
    "unresolved": 0,
-   "reasons": {
-    "ambiguous-law": 2
-   },
+   "reasons": {},
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
   },
@@ -2608,12 +2722,11 @@
   "171": {
    "course": "bar",
    "candidates": 79,
-   "linked": 43,
-   "choices": 36,
+   "linked": 76,
+   "choices": 3,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 3,
-    "multiple-targets": 33
+    "list-spans-sections": 3
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
@@ -2633,12 +2746,11 @@
   "173": {
    "course": "bar",
    "candidates": 53,
-   "linked": 46,
-   "choices": 7,
+   "linked": 47,
+   "choices": 6,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 6,
-    "multiple-targets": 1
+    "list-spans-sections": 6
    },
    "readiness": "ready-candidate",
    "readinessReason": "unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲"
