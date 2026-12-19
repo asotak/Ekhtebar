@@ -139,7 +139,7 @@ function buildIndex() {
       // فهرست مواد ۱ و ۲ قانون جامع حدنگار در جدول پوشش روز ۱۳۸
       // با EXPLICIT_RE عمومی استخراج نمی‌شود؛ مادهٔ دوم را صریحاً ثبت کن.
       if (day === 138) {
-        const cadastreList = line.match(new RegExp('مواد\\\\s*(' + N + ')\\\\s*و\\\\s*(' + N + ')\\\\s*قانون جامع حدنگار'));
+        const cadastreList = line.match(new RegExp('مواد\\s*(' + N + ')\\s*و\\s*(' + N + ')\\s*قانون جامع حدنگار'));
         if (cadastreList) addInterval('hadnegar', P.num(cadastreList[2]), P.num(cadastreList[2]),
           day, heading, 40, line.trim().slice(0, 160), true);
       }
