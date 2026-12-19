@@ -887,7 +887,7 @@
       else if (ref.article === 47 && /قانون مجازات اسلامی/.test(aroundF) && law !== 'bazar' && !/قانون بازار/.test(paragraph.slice(pEnd, pEnd + 30))) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-47-explicit'; }
       else if (ref.article === 7 && /چک بی‌محل|مجازات ماده ۷|چک بلامحل/.test(aroundF)) { law = 'sodoor-chek'; explicitLaw = true; lawSource = 'context-cheque-7'; }
       else if (ref.article === 471 && /آیین دادرسی مدنی/.test(aroundF)) { law = 'acp'; explicitLaw = true; lawSource = 'context-acp-471'; }
-      else if (/اداره تصفیه|عضو ناظر|طبقات ماده/.test(paragraph.slice(Math.max(0, pStart - 90), pEnd + 90) + ' ' + (ctx.headingTrail || []).slice(-1).join(' ')) && [1,58].includes(ref.article)) { law = 'tasfiye'; explicitLaw = true; lawSource = 'context-tasfiye'; }
+      else if (/اداره تصفیه|عضو ناظر|طبقات ماده/.test(clause + ' ' + (ctx.headingTrail || []).slice(-1).join(' ')) && [1,58].includes(ref.article)) { law = 'tasfiye'; explicitLaw = true; lawSource = 'context-tasfiye'; }
       else if (/داوری/.test(aroundF) && [7,16].includes(ref.article)) { law = 'davari'; explicitLaw = true; lawSource = 'context-davari-article'; }
       else if (/محکومیت‌های مالی|فرار از دین|اختفا/.test(aroundF) && ref.article <= 26) { law = 'mahkumiyat'; explicitLaw = true; lawSource = 'context-mahkumiyat-article'; }
       else if (courseOfDay(ctx.sourceDay) === 'comm' && ref.list && ref.list.every(a => [67,70].includes(a)) && /منسوخ/.test(paragraph + ' ' + trailF)) {
@@ -1024,7 +1024,7 @@
       else if (weakLaw && ref.article <= 30 && /چک/.test(paragraph) && /قرار موقوفی|اجراییه|تعقیب کیفری/.test(paragraph)) { law = 'sodoor-chek'; explicitLaw = true; lawSource = 'context-cheque-procedure'; }
       else if (weakLaw && ref.article === 522 && /خسارت|اعسار|توانایی پرداخت/.test(paragraph)) { law = 'acp'; explicitLaw = true; lawSource = 'context-acp-522'; }
       else if (weakLaw && ref.article === 143 && /تقصیر|مدیر|ورشکستگی/.test(paragraph + ' ' + paraHead) && courseOfDay(ctx.sourceDay) === 'comm') { law = 'eslahi-tejarat'; explicitLaw = true; lawSource = 'context-eslahi-143'; }
-      else if (weakLaw && ref.article === 58 && /اداره تصفیه|قانون ۱۳۱۸/.test(paragraph.slice(Math.max(0, pStart - 90), pEnd + 90) + ' ' + (ctx.headingTrail || []).slice(-1).join(' '))) { law = 'tasfiye'; explicitLaw = true; lawSource = 'context-tasfiye-58'; }
+      else if (weakLaw && ref.article === 58 && /اداره تصفیه|قانون ۱۳۱۸/.test(clause + ' ' + (ctx.headingTrail || []).slice(-1).join(' '))) { law = 'tasfiye'; explicitLaw = true; lawSource = 'context-tasfiye-58'; }
       else if (weakLaw && ref.article === 29 && /نحله|اجرت‌المثل|اجرت المثل/.test(paragraph)) { law = 'family'; explicitLaw = true; lawSource = 'context-family-29'; }
       else if (weakLaw && ref.article === 4 && /قانون افراز/.test(paragraph.slice(0, pStart))) { law = 'afraz'; explicitLaw = true; lawSource = 'context-afraz-antecedent'; }
       else if (weakLaw && ref.article >= 217 && ref.article <= 228 && /ادعای جعل|انکار و تردید/.test(paragraph)) { law = 'acp'; explicitLaw = true; lawSource = 'context-acp-forgery'; }
@@ -1057,7 +1057,7 @@
       else if (weakLaw && /متن ۱۳۹۴|قانون ۱۳۹۴/.test(paragraph) && ref.article <= 30 && courseOfDay(ctx.sourceDay) === 'comm') { law = 'mahkumiyat'; explicitLaw = true; lawSource = 'context-mahkumiyat-1394'; }
       else if (weakLaw && [52, 262].includes(ref.article) && /لایحه|اوراق قرضه/.test(paragraph + ' ' + paraHead)) { law = 'eslahi-tejarat'; explicitLaw = true; lawSource = 'context-eslahi-repeal-list'; }
       else if (weakLaw && ref.article >= 310 && ref.article <= 319 && /قانون تجارت/.test(paragraph)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-310'; }
-      else if (weakLaw && ref.article === 36 && /اداره تصفیه|تصفیه امور ورشکستگی/.test(paragraph.slice(Math.max(0, pStart - 90), pEnd + 90) + ' ' + (ctx.headingTrail || []).slice(-1).join(' '))) { law = 'tasfiye'; explicitLaw = true; lawSource = 'context-tasfiye-36'; }
+      else if (weakLaw && ref.article === 36 && /اداره تصفیه|تصفیه امور ورشکستگی/.test(clause + ' ' + (ctx.headingTrail || []).slice(-1).join(' '))) { law = 'tasfiye'; explicitLaw = true; lawSource = 'context-tasfiye-36'; }
       else if (weakLaw && ref.list && ref.list.every(a => [14, 15, 17].includes(a)) && /مصرف‌کننده|قانون ۱۳۸۸|حمایت از حقوق مصرف/.test(paragraph + ' ' + paraHead)) { law = 'masraf'; explicitLaw = true; lawSource = 'context-masraf-repealed'; }
       else if (weakLaw && ref.article >= 73 && ref.article <= 75 && /قانون اجرای احکام/.test(paragraph)) { law = 'ejra'; explicitLaw = true; lawSource = 'context-ejra-73'; }
       else if (weakLaw && ctx.sourceDay === 153 && ref.article === 15 && /نسخ|پیش‌فروش/.test(paragraph + ' ' + paraHead)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-15'; }
