@@ -871,10 +871,16 @@ test('غربال کمی هرگز روز را آمادهٔ فعال‌سازی ا
 
 test('مواد ۵۱ تا ۵۷ قانون اداره تصفیه به بخش صندوق‌ها می‌روند، نه ماده ۵۸', () => {
   const refs = analyzeDay(79).refs.filter(r => r.law === 'tasfiye');
-  for (const article of [51, 53, 56, 57]) {
+  for (const article of [51, 52, 55, 57, 59]) {
     const ref = refs.find(r => r.article === article);
     assert.ok(ref, 'ماده ' + article + ' باید نمایه شود');
     assert.match(ref.target.heading, /7\.6 صندوق‌ها/);
+  }
+  for (const article of [53, 56]) {
+    const ref = refs.find(r => r.article === article);
+    assert.ok(ref);
+    assert.equal(ref.status, 'unresolved');
+    assert.match(ref.reason, /repealed/);
   }
   const article58 = refs.find(r => r.article === 58 && r.target.day === 79);
   assert.ok(article58);
