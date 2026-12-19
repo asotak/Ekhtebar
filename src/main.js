@@ -86,6 +86,8 @@
       if (location.hash !== App.examLockedHash) history.replaceState(null, '', App.examLockedHash);
       return;
     }
+    // جلوگیری از بازنویسی نمای جدید توسط پاسخ async مسیر قبلی.
+    App.routeVersion = (App.routeVersion || 0) + 1;
     const el = view(); const { name, params } = parseHash();
     // پس از بازبارگذاری هم جلسهٔ تمام‌نشده اول برمی‌گردد تا جست‌وجو و یادداشت وسط جلسه باز نشود.
     const activeExam = App.S && App.S.exam && App.S.exam.activeWritten;
