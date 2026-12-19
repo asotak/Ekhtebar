@@ -10,6 +10,7 @@ const { chromium } = require('playwright');
     cwd: process.cwd(), stdio: 'ignore'
   });
   let browser;
+  let pageErrors = [];
   try {
     let ready = false;
     for (let i = 0; i < 50; i++) {
@@ -21,7 +22,7 @@ const { chromium } = require('playwright');
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ acceptDownloads: true });
     const page = await context.newPage();
-    const pageErrors = [];
+    pageErrors = [];
     page.on('pageerror', e => pageErrors.push(e.message));
     page.on('console', m => { if (m.type() === 'error') pageErrors.push(m.text()); });
 
@@ -286,7 +287,7 @@ const { chromium } = require('playwright');
     assert.deepEqual(pageErrors, [], 'Browser console/page errors: ' + pageErrors.join(' | '));
     console.log('WEB SMOKE PASS: topic list, topic quiz, answer recording, reload persistence, backup export and restore.');
   } catch (error) {
-    console.log('::error::WEB SMOKE FAILURE: ' + String(error && error.message || error).replace(/\n/g, ' | ').slice(0, 900));
+    console.log('::error title=WEBSMOKE::' + String(error && error.stack || error).replace(/\n/g, ' | ').slice(0, 900) + ' PAGEERRORS=' + pageErrors.join(' || ').slice(0, 600));
     if (browser) {
       try {
         const pages = browser.contexts().flatMap(c => c.pages());
