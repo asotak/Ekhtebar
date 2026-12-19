@@ -189,7 +189,7 @@
       },
       {
         "url": "src/reference-index.js",
-        "sha256": "207f3953ab4e96d1bbfeb7d0e040b97623f05c259699091e168d0bc7ae3baccd",
+        "sha256": "085fa7ce987a55b1a9b69ed753f8be32f19164439e8e93553603210c158c4a2d",
         "size": 1451515
       },
       {
