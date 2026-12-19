@@ -136,12 +136,9 @@ function buildIndex() {
         seenSecondary.add(skey);
         addInterval(law, from, to, day, heading, 40, line.trim().slice(0, 160));
       }
-      // فهرست مواد ۱ و ۲ قانون جامع حدنگار در جدول پوشش روز ۱۳۸
-      // با EXPLICIT_RE عمومی استخراج نمی‌شود؛ مادهٔ دوم را صریحاً ثبت کن.
-      if (day === 138) {
-        const cadastreList = line.match(new RegExp('مواد\\s*(' + N + ')\\s*و\\s*(' + N + ')\\s*قانون جامع حدنگار'));
-        if (cadastreList) addInterval('hadnegar', P.num(cadastreList[2]), P.num(cadastreList[2]),
-          day, heading, 40, line.trim().slice(0, 160), true);
+      // مادهٔ ۲ قانون جامع حدنگار در بخش اختصاصی ۳-۸ روز ۱۳۸ تدریس شده است.
+      if (day === 138 && /حدنگار/.test(heading) && /سازمان ثبت.*مادهٔ?\\s*۲/.test(line)) {
+        addInterval('hadnegar', 2, 2, day, heading, 95, heading, true);
       }
     }
   }
