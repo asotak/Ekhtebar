@@ -136,7 +136,7 @@ function buildIndex() {
           seenSecondary.add(skey);
           addInterval(law, from, to, day, heading, 40, line.trim().slice(0, 160));
         }
-        if (em[3]) {
+        if (em[3] && law === 'hadnegar' && day === 138 && from === 1 && /حدنگار/.test(line)) {
           const extra = P.num(em[3]);
           const extraKey = law + '|' + extra + '|' + extra + '|' + day;
           if (!seenSecondary.has(extraKey)) {
