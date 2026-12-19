@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const registryPath = path.join(root, 'data', 'real-questions', 'registry.json');
 const ATTRIBUTION = new Set(['official', 'original', 'republication-complete', 'attributed-unverified']);
 const TEXT_STATUS = new Set(['full', 'partial', 'needs-transcription', 'not-extracted']);
-const MAPPING = new Set(['suggested', 'needs-topic-review', 'lesson-range-only']);
+const MAPPING = new Set(['suggested', 'needs-topic-review', 'lesson-range-only', 'entered-main-day']);
 const LESSONS = new Set(['civil', 'civil-procedure', 'commercial', 'criminal', 'criminal-procedure', 'registration-estates', 'bar-regulations']);
 
 function validateRegistry(data) {
@@ -37,6 +37,12 @@ function validateRegistry(data) {
     }
     if (r.mappingStatus === 'suggested' && (!Array.isArray(r.suggestedAppDays) || !r.suggestedAppDays.length)) {
       errors.push(at + ': suggested mapping needs suggestedAppDays');
+    }
+    if (r.entryStatus === 'entered' && (!Number.isInteger(r.enteredDay) || r.enteredDay < 1 || r.enteredDay > 178)) {
+      errors.push(at + ': entered record needs enteredDay 1-178');
+    }
+    if (r.entryStatus === 'entered' && r.textStatus !== 'full') {
+      errors.push(at + ': only full text may be entered');
     }
     if (r.textFile) {
       const file = path.join(root, 'data', 'real-questions', r.textFile);

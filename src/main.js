@@ -388,14 +388,15 @@
     // پشتیبان
     const bfile = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', onchange: ev => importBackup(ev.target.files[0]) });
     el.append(h('div', { class: 'card' }, h('b', null, 'پشتیبان‌گیری'), h('p', { class: 'mut' }, 'همهٔ پیشرفت، یادداشت، مرور، جلسه‌های تمرینی، کارنامه و روزهای واردشده فقط روی همین دستگاه ذخیره است. برنامه هر هفت روز یادآوری می‌کند؛ برای انتقال به دستگاه دیگر هم از همین استفاده کن.' + (App.examState().backup.lastBackupAt ? ' آخرین پشتیبان ثبت‌شده: ' + App.jal(App.dateOfTs(App.examState().backup.lastBackupAt), true) + '.' : ' هنوز پشتیبانی ثبت نشده است.')),
-      h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: async () => { try { await exportBackup(); } catch (e) { App.toast('پشتیبان‌گیری انجام نشد: ' + e.message); } } }, 'دریافت فایل پشتیبان'), h('button', { class: 'btn', onclick: () => bfile.click() }, 'بازیابی از فایل'), bfile)));
+      h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: async () => { try { await exportBackup(); } catch (e) { App.toast('پشتیبان‌گیری انجام نشد: ' + e.message); } } }, 'دریافت فایل پشتیبان'), h('button', { class: 'btn', onclick: () => bfile.click() }, 'بازیابی از فایل'), bfile),
+      h('p', { class: 'mut c' }, 'نسخه برنامه ' + ((window.AppVersion || {}).app || 'v28') + ' | قالب پشتیبان ' + fa((window.AppVersion || {}).backupFormat || 1))));
 
     if (deferredInstall) el.append(h('div', { class: 'card' }, h('b', null, 'نصب روی صفحهٔ اصلی'), h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: async () => { deferredInstall.prompt(); deferredInstall = null; } }, 'نصب برنامه'))));
     else el.append(h('p', { class: 'mut' }, 'برای نصب: در Chrome گزینهٔ «افزودن به صفحهٔ اصلی» و در Safari گزینهٔ Share ← «Add to Home Screen».'));
 
     el.append(h('div', { class: 'card' }, h('b', null, 'پاک‌کردن'), h('p', { class: 'mut' }, 'پاک‌کردن پیشرفت، یادداشت و مرور (روزهای واردشده باقی می‌ماند).'), h('button', { class: 'btn bad', onclick: async () => { if (confirm('همهٔ پیشرفت و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.') && confirm('مطمئنی؟ بهتر است اول پشتیبان بگیری.')) { const ex = App.S.extra; App.S = Object.assign({}, App.S, { read: {}, study: {}, att: {}, rev: {}, ann: [], wr: {}, marks: {}, act: {}, last: null, final: {}, holiday: null, learning: { v: 1, sessions: {}, reviewLog: [], wellbeing: {}, minimumDays: {}, reserveOverrides: {}, mixed: [] }, exam: window.ExamPure.emptyExam() }); App.S.extra = ex; App.topicState = { schemaVersion: 1, topics: {} }; await Promise.all([App.flush(), App.saveTopicState(), App.clearPlan()]); location.hash = '#/'; location.reload(); } } }, 'پاک‌کردن پیشرفت')));
     const tot = App.idx.reduce((s, m) => s + ((m.counts && m.counts.tests) || 0), 0);
-    el.append(h('p', { class: 'mut c' }, 'نسخهٔ ۱ · ' + fa(App.idx.length) + ' روز · ' + fa(tot) + ' تست'));
+    el.append(h('p', { class: 'mut c' }, 'نسخه برنامه ' + ((window.AppVersion || {}).app || 'v28') + ' · ' + fa(App.idx.length) + ' روز · ' + fa(tot) + ' تست'));
   }
 
   function download(name, blob) {
@@ -408,7 +409,7 @@
       await Promise.all([App.flush(), App.saveTopicState()]);
       const keys = (await App.idb.keys()).filter(k => String(k).startsWith('x:')); const extra = {};
       for (const k of keys) extra[k] = await App.idb.get(k);
-      const payload = window.ExamPure.backupPayload({ state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra, contentVersion: 'ek-v27-core-test-quality' });
+      const payload = window.ExamPure.backupPayload({ state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra, contentVersion: (window.AppVersion || {}).cache || null });
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       download('ekhtebar-backup-' + App.today() + '.json', blob);
       // زمان پشتیبان فقط پس از ساخته شدن فایل و شروع دانلود ثبت می‌شود، نه پیش از آن.

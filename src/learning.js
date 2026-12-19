@@ -94,8 +94,15 @@
   }
   function splitCoreReserve(items, day, kind) {
     const list = (items || []).slice();
+    if (kind === 'written') {
+      // سؤال واقعی نه هستهٔ چرخهٔ اول را سنگین می‌کند و نه ذخیرهٔ چرخهٔ دوم را مصرف.
+      const real = list.filter(x => x && x.kind === 'real');
+      const ordinary = list.filter(x => !x || x.kind !== 'real');
+      const n = coreCount(day, ordinary.length, kind);
+      return { core: ordinary.slice(0, n), reserve: ordinary.slice(n), real, coreCount: n };
+    }
     const n = coreCount(day, list.length, kind);
-    return { core: list.slice(0, n), reserve: list.slice(n), coreCount: n };
+    return { core: list.slice(0, n), reserve: list.slice(n), real: [], coreCount: n };
   }
   function normalizeConfidence(value) {
     if (value === true) return 'hesitant';
@@ -284,10 +291,12 @@
       const split = splitCoreReserve((parsed && parsed.tests) || [], day, 'test');
       const wSplit = splitCoreReserve((parsed && parsed.written) || [], day, 'written');
       box.append(h('p', { class: 'mut' }, 'هستهٔ چرخهٔ اول: تست‌های ۱ تا ' + fa(split.coreCount) + ' و پروندهٔ اول. ' +
-        fa(split.reserve.length) + ' تست و ' + fa(wSplit.reserve.length) + ' پرونده ذخیره‌اند تا سنجش چرخهٔ دوم واقعی بماند؛ استفاده از ذخیره فقط با انتخاب آگاهانه.'),
+        fa(split.reserve.length) + ' تست و ' + fa(wSplit.reserve.length) + ' پرونده ذخیره‌اند تا سنجش چرخهٔ دوم واقعی بماند؛ استفاده از ذخیره فقط با انتخاب آگاهانه.' +
+        (wSplit.real.length ? ' ' + fa(wSplit.real.length) + ' سؤال واقعی جدا از هسته و ذخیره است.' : '')),
         h('div', { class: 'row' },
           split.core.length ? h('a', { class: 'btn pri sm', href: '#/quiz/day/' + day + '?scope=core&cycle=' + (cycle || 1) }, 'تست‌های هسته') : null,
           wSplit.core.length ? h('a', { class: 'btn sm', href: '#/write?day=' + day + '&scope=core' }, 'پروندهٔ هسته') : null,
+          wSplit.real.length ? h('a', { class: 'btn sm', href: '#/write?day=' + day + '&scope=real' }, 'سؤال واقعی') : null,
           h('a', { class: 'btn ghost sm', href: '#/tests?mixed=1' }, 'مسئلهٔ مخلوط بدون برچسب')));
     }
     draw();

@@ -30,10 +30,11 @@ test('upgraded civil and civil-procedure days keep positional test and written I
       'day ' + day + ' stable IDs are additive');
     const dist = [1, 2, 3, 4].map(a => parsed.tests.filter(q => q.ans === a).length);
     assert.deepEqual(dist, Array(4).fill(expectedTests / 4), 'day ' + day + ' balanced key');
-    assert.equal(parsed.counts.written, 3, 'day ' + day + ' written count');
-    assert.deepEqual(parsed.written.map(w => w.id), [day + ':w0', day + ':w1', day + ':w2'],
-      'day ' + day + ' written IDs');
-    assert.ok(parsed.written.every(w => w.answer), 'day ' + day + ' written answers attached');
+    const cases = parsed.written.filter(w => w.kind !== 'real');
+    assert.equal(cases.length, 3, 'day ' + day + ' hypothetical case count');
+    assert.deepEqual(cases.map(w => w.id), [day + ':w0', day + ':w1', day + ':w2'],
+      'day ' + day + ' written IDs preserved before appended real questions');
+    assert.ok(cases.every(w => w.answer), 'day ' + day + ' written answers attached');
     assert.ok(parsed.counts.cards >= 7, 'day ' + day + ' flashcards');
     assert.equal(parsed.counts.golds, 7, 'day ' + day + ' golden points');
     assert.deepEqual(parsed.issues, [], 'day ' + day + ' parser issues');

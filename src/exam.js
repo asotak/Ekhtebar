@@ -351,8 +351,10 @@
   }
   function backupPayload(parts, at) {
     parts = parts || {};
+    const version = (typeof root !== 'undefined' && root.AppVersion) || {};
     return {
-      app: 'ekhtebar', v: 2, at: at || Date.now(), contentVersion: parts.contentVersion || null,
+      app: 'ekhtebar', v: 2, backupFormat: version.backupFormat || 1,
+      appVersion: version.app || null, at: at || Date.now(), contentVersion: parts.contentVersion || null,
       state: parts.state, topicState: parts.topicState,
       studyPlan: parts.studyPlan, extra: parts.extra || {},
     };
@@ -363,6 +365,10 @@
   function restoreBackupData(j) {
     if (!j || j.app !== 'ekhtebar' || !j.state || typeof j.state !== 'object' || Array.isArray(j.state)) {
       throw new Error('فایل پشتیبان معتبر نیست');
+    }
+    const currentFormat = ((typeof root !== 'undefined' && root.AppVersion) || {}).backupFormat || 1;
+    if (j.backupFormat != null && (!Number.isInteger(j.backupFormat) || j.backupFormat < 1 || j.backupFormat > currentFormat)) {
+      throw new Error('قالب این پشتیبان از نسخهٔ فعلی برنامه تازه‌تر است؛ اول برنامه را به‌روز کن');
     }
     const clone = v => v == null ? v : JSON.parse(JSON.stringify(v));
     const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
@@ -396,6 +402,9 @@
         ? clone(j.topicState) : null,
       studyPlan: isObj(j.studyPlan) ? clone(j.studyPlan) : null,
       extra,
+      // پشتیبان قدیمی backupFormat ندارد و v آن ۱ یا ۲ است؛ هر دو پذیرفته می‌شوند.
+      backupFormat: j.backupFormat || null,
+      appVersion: j.appVersion || null,
       contentVersion: j.contentVersion || null,
       at: j.at || null,
     };
