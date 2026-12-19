@@ -42,7 +42,7 @@ function articleMentions(text) {
 function lawForMention(text, mention, day, fallback) {
   const beforeMention = text.slice(Math.max(0, mention.index - 90), mention.index);
   const localMention = text.slice(Math.max(0, mention.index - 70), mention.index + mention.length + 70);
-  if ([147, 148].includes(mention.from) && /اصلاحی قانون ثبت|مواد ۱۴۷ و ۱۴۸|پرونده‌های ماده.{0,12}سابق|ماده.{0,10}سابق/.test(localMention)) return 'former-sabt-147';
+  if ([147, 148].includes(mention.from) && /اصلاحی قانون ثبت|مواد ۱۴۷ و ۱۴۸|پرونده‌های ماده.{0,12}سابق|ماده.{0,10}سابق/.test(localMention)) return 'sabt';
   // مادهٔ قانون مادر در عنوان آیین‌نامه، مادهٔ خود آیین‌نامه نیست.
   if (/آیین‌نامهٔ?\s*$/.test(beforeMention) && [3, 7, 10].includes(mention.from) && P.courseOfDay(day) === 'reg') return 'elzam-sabt';
   if (/آیین‌نامهٔ?\s+(?:مادهٔ?\s*۱۰|تبصرهٔ?\s*(?:۳|۸|۱۰))\s*$/.test(beforeMention) && mention.from === 10) return 'elzam-sabt';
@@ -282,7 +282,8 @@ function buildIndex() {
       // در روز صلاحیت پیدا شوند، حتی اگر سرتیتر مستقلی ندارند.
       let em; EXPLICIT_RE.lastIndex = 0;
       while ((em = EXPLICIT_RE.exec(line))) {
-        const law = P.detectExplicitLaw(line, em.index, em.index + em[0].length);
+        let law = P.detectExplicitLaw(line, em.index, em.index + em[0].length);
+        if (day === 149 && [147, 148].includes(P.num(em[1])) && /اصلاحی قانون ثبت|پرونده‌های ماده.{0,12}سابق/.test(line)) law = 'sabt';
         if (!law || law === primary || ['barname-sheshom','tashil','taeen-taklif','afraz','bazresi'].includes(law) || /شرح ماده‌به‌ماده|جدول پوشش|پاسخ پرونده|دام‌های|شرح قیدمحور|رویه و نظریات|مبنا از صفر|جدول مرور/.test(heading)) continue;
         const from = P.num(em[1]);
         const to = em[2] ? P.num(em[2]) : from;
