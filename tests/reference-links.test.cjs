@@ -503,7 +503,7 @@ test('ممیزی ۱۷۱ روز fresh7: خانواده‌های نظام‌مند
   assert.equal(at(136, 1).status, 'unresolved'); assert.equal(at(137, 20).status, 'linked');
   assert.equal(at(165, 64).law, 'bar-keyfiyat');
   assert.equal(at(146, 68).law, 'barname-haftom'); assert.equal(at(156, 1).target.day, 156);
-  assert.equal(at(160, 115).law, 'sabt-ahval-ayinname'); assert.equal(at(149, 14).law, 'former-sabt-147');
+  assert.equal(at(160, 115).law, 'sabt-ahval-ayinname'); assert.equal(at(149, 14).law, 'sabt');
   assert.equal(at(152, 156).law, 'elzam-ayinname-3'); assert.equal(at(153, 178).law, 'elzam-ayinname-tab8');
   assert.equal(at(146, 115).law, 'ejra');
 });
@@ -833,16 +833,16 @@ test('قانون‌های چندگانهٔ تجارت و چک به بخش مجا
   assert.equal(has('comm', 72, 315, '۳.۲ تحلیل ماده به ماده'), true);
 });
 
-test('مادهٔ ۱۴۷ اصلاحی قانون ثبت با قانون جاری ثبت یا قانون تعیین تکلیف یکی نمی‌شود', () => {
-  assert.equal(P.detectLawIn('مادهٔ ۱۴۷ اصلاحی قانون ثبت'), 'former-sabt-147');
-  assert.equal(P.lawPlausible('former-sabt-147', 147), true);
+test('مادهٔ ۱۴۷ اصلاحی قانون ثبت به بخش انتقالی درست پیوند می‌خورد', () => {
+  assert.equal(P.detectLawIn('مادهٔ ۱۴۷ اصلاحی قانون ثبت'), 'sabt');
+  assert.equal(P.lawPlausible('sabt', 147), true);
   assert.equal(P.lawPlausible('taeen-taklif', 147), false);
 
   const historicalTargets = index.intervals.filter(x =>
     x.day === 149 && x.from <= 147 && x.to >= 147 &&
     x.heading.startsWith('۳-۱۶. مادهٔ ۱۶'));
-  assert.ok(historicalTargets.some(x => x.law === 'former-sabt-147'));
-  assert.equal(historicalTargets.some(x => x.law === 'taeen-taklif' || x.law === 'sabt'), false);
+  assert.ok(historicalTargets.some(x => x.law === 'sabt'));
+  assert.equal(historicalTargets.some(x => x.law === 'taeen-taklif'), false);
 
   const paragraph = 'پرونده‌های مادهٔ ۱۴۷ سابق قانون ثبت، طبق مادهٔ ۱۶ قانون تعیین تکلیف رسیدگی می‌شوند.';
   const refs = P.findReferences(paragraph, {
@@ -851,7 +851,7 @@ test('مادهٔ ۱۴۷ اصلاحی قانون ثبت با قانون جاری 
   }, index);
   const old147 = refs.find(r => r.article === 147);
   assert.ok(old147);
-  assert.equal(old147.law, 'former-sabt-147');
+  assert.equal(old147.law, 'sabt');
   assert.equal(old147.status, 'linked');
   assert.equal(old147.target.day, 149);
   assert.match(old147.target.heading, /مادهٔ ۱۶/);
