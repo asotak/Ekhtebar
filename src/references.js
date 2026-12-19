@@ -220,7 +220,7 @@
     for (const { id: lawId, a } of LAW_ALIASES) {
       { const law = { id: lawId };
         const ai = after.indexOf(a);
-        if (ai >= 0 && ai <= 20 && /^[\s،:()\-–—]*(?:اصلاحی|الحاقی)?[\s،:()\-–—]*(?:در|طبق)?[\s،:()\-–—]*$/.test(after.slice(0, ai))) consider(law.id, ai, a.length);
+        if (ai >= 0 && ai <= 20 && /^[\s،:()\-–—]*(?:مکرر)?[\s،:()\-–—]*(?:اصلاحی|الحاقی)?[\s،:()\-–—]*(?:در|طبق)?[\s،:()\-–—]*$/.test(after.slice(0, ai))) consider(law.id, ai, a.length);
         const bi = before.lastIndexOf(a);
         if (a === 'مدنی' && bi >= 0 && /(?:مسؤولیت|مسئولیت)\s*$/.test(before.slice(0, bi))) continue;
         if (bi >= 0) {
@@ -381,7 +381,7 @@
     if (/جدول پوشش|پوشش روز|پوشش برنامه|فهرست منابع|منابع روز|نقشه راه|آرایی که به روزهای بعد|راهنمای برچسب‌ها/.test(t.heading || '')) s -= 90;
     if (/جدول پوشش|پوشش روز|پوشش برنامه|فهرست منابع|منابع روز|جدول مرور|مرور سریع/.test(t.heading || '')) s -= 55;
     if (ref && (ref.kind === 'advisory' || ref.kind === 'precedent') && /نظری[هات]|رویه|رأی وحدت|وحدت رویه/.test(t.heading || '')) s += 45;
-    if (ref && (ref.kind === 'advisory' || ref.kind === 'precedent') && t.day === ctx.sourceDay) s += 35;
+    if (ref && (ref.kind === 'advisory' || ref.kind === 'precedent') && t.day === ctx.sourceDay) s += 75;
     if (ref && ref.kind === 'article' && /مکرر/.test(ref.text || '')) s += /مکرر/.test((t.heading || '') + ' ' + (t.anchor || '')) ? 90 : -60;
     if (t.from != null && t.to != null) {
       const width = t.to - t.from;
@@ -465,7 +465,6 @@
     const teaching = scored.filter(t => !/جدول پوشش|پوشش روز|پوشش برنامه|فهرست منابع|منابع روز|نقشه راه/.test(t.heading || '') && !/^روز \d+/.test(t.heading || ''));
     if (teaching.length) scored = teaching;
     const nonGeneric = scored.filter(t => {
-      if (ref.kind === 'precedent' || ref.kind === 'advisory') return true;
       if (/جدول ماده‌ها/.test(t.heading || '') && (t.priority || 0) >= 85) return true;
       return !/نکات مقایسه‌ای|رویه و منبع|رویه، منبع/.test(t.heading || '') && !(/جدول ماده‌ها/.test(t.heading || '') && t.day !== ctx.sourceDay);
     });
@@ -491,7 +490,8 @@
       const narrow = scored.filter(t => t.from === ref.article && t.to === ref.article && t.priority >= 85);
       if (narrow.length) scored = scored.filter(t => t === narrow[0] || !(narrow.some(n => n.day === t.day && n.from >= t.from && n.to <= t.to) && !(t.from === ref.article && t.to === ref.article && t.priority >= 85)));
     }
-    if (scored.some(t => (t.priority || 0) >= 80)) scored = scored.filter(t => (t.priority || 0) > 40);
+    if (scored.some(t => (t.priority || 0) >= 80)) scored = scored.filter(t => (t.priority || 0) > 40 ||
+      ((ref.kind === 'precedent' || ref.kind === 'advisory') && t.day === ctx.sourceDay));
     if (ref.kind === 'article') {
       const exactStrong = scored.filter(t => (t.priority || 0) >= 85 && (t.to - t.from) <= (ref.to ? ref.to - ref.article + 4 : 12));
       if (exactStrong.length) scored = scored.filter(t => !((t.to - t.from) >= 20 && t.from <= ref.article && !exactStrong.includes(t)));
@@ -499,7 +499,7 @@
     if ((ref.kind === 'precedent' || ref.kind === 'advisory') && scored.some(t => (t.priority || 0) >= 90)) {
       scored = scored.filter(t => (t.priority || 0) >= 90 || t.day === ctx.sourceDay);
     } else if ((ref.kind === 'precedent' || ref.kind === 'advisory') && scored.some(t => (t.priority || 0) >= 80)) {
-      scored = scored.filter(t => (t.priority || 0) > 45);
+      scored = scored.filter(t => (t.priority || 0) > 45 || t.day === ctx.sourceDay);
     }
     // والدِ هم‌روز/هم‌قانون کنار فرزند دقیق، و مقصد گذرا کنار مقصد آموزشی، choice نمی‌سازد.
     if (ref.kind === 'article' && scored.length > 1) {
@@ -1015,7 +1015,7 @@
       }
     }
     {
-      const weakLaw = !law || ['day-default', 'section-heading', 'section-heading-law', 'same-day-teaching-section'].includes(lawSource);
+      const weakLaw = !law || ['day-default', 'section-heading', 'section-heading-law', 'same-day-heading-exact', 'same-day-single-law'].includes(lawSource);
       const paraHead = (ctx.headingTrail || []).join(' ');
       if (weakLaw && courseOfDay(ctx.sourceDay) === 'bar' && ref.article <= 26 && /(?:مادهٔ?\s*[0-9۰-۹]+\s+لایحه|لایحهٔ استقلال)/.test(paragraph.slice(Math.max(0, pStart - 260), pStart)) && !/آیین‌نامه/.test(paragraph.slice(Math.max(0, pStart - 260), pStart))) { law = 'bar-esteghlal'; explicitLaw = true; lawSource = 'context-layehe-antecedent-carry'; }
       else if (weakLaw && [152, 153].includes(ctx.sourceDay) && ref.article === 11 && /ضمانت اجرای مادهٔ?\s*۱۱\s+قانون|مادهٔ?\s*۱۱\s+قانون الزام/.test(paragraph)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-11-parent'; }
@@ -1163,12 +1163,12 @@
       const nearest = (ctx.headingTrail || []).filter(Boolean).pop();
       const headingIntervals = byDay.get('day:' + ctx.sourceDay).filter(t => norm(t.heading || '') === norm(nearest || '') && t.from <= ref.article && t.to >= (ref.to || ref.article));
       if (headingIntervals.length && new Set(headingIntervals.map(t => t.law)).size === 1 && lawPlausible(headingIntervals[0].law, ref.article)) {
-        law = headingIntervals[0].law; explicitLaw = true; lawSource = 'same-day-teaching-section';
+        law = headingIntervals[0].law; explicitLaw = true; lawSource = 'same-day-heading-exact';
       }
       const exactHeading = same.filter(t => norm(t.heading || '') === norm(nearest || ''));
       const pool = exactHeading.length ? exactHeading : same;
       const laws0 = new Set(pool.map(t => t.law));
-      if (!law && pool.length && laws0.size === 1 && (ctx.headingTrail || []).length) { law = pool[0].law; explicitLaw = true; lawSource = 'same-day-teaching-section'; }
+      if (!law && pool.length && laws0.size === 1 && (ctx.headingTrail || []).length) { law = pool[0].law; explicitLaw = true; lawSource = exactHeading.length ? 'same-day-heading-exact' : 'same-day-single-law'; }
     }
     if (!law && courseOfDay(ctx.sourceDay) === 'bar' && ref.article > 58 && ref.article <= 164) { law = 'bar-ayinname'; explicitLaw = true; lawSource = 'context-bar-article-range'; }
     if (law === 'ejra-ayinname' && courseOfDay(ctx.sourceDay) === 'cpp' && ref.article > 60) { law = 'cpp'; lawSource = 'context-cpp-not-ejra-ayinname'; }
@@ -1499,6 +1499,40 @@
     return out;
   }
 
+  /* طبقهٔ مطمئن لینک مستقیم در روزهای غیرنمونه (طرح محافظه‌کارانه):
+     فقط قانونی که صریح کنار ارجاع آمده (explicit-*)، یا بخش آموزشی همان روز
+     با تطابق دقیق سرتیتر، یا ارجاع صریح رأی/نظریه/روز. بقیهٔ حدس‌های بافتی
+     (day-default، context-*، سرتیتر قانون‌دار و مشابه) لینک مستقیم نمی‌شوند
+     و به انتخاب شفاف تنزل می‌کنند؛ لینک اشتباه از بی‌لینکی بدتر است.
+     روزهای نمونهٔ بازبینی‌شده از این تنزل مستثنا هستند. */
+  function isTrustedDirectLink(ref) {
+    if (!ref || ref.status !== 'linked') return false;
+    if (ref.kind === 'precedent' || ref.kind === 'advisory' || ref.kind === 'day') return true;
+    const src = ref.lawSource || '';
+    return src === 'same-day-heading-exact' || /^explicit(-|$)/.test(src);
+  }
+  function applyConservativeDemotion(ref, ctx) {
+    if (!ref || ref.status !== 'linked') return ref;
+    const sourceDay = ctx && typeof ctx === 'object' ? ctx.sourceDay : ctx;
+    if (PILOT_DAYS.includes(sourceDay)) return ref;
+    if (isTrustedDirectLink(ref)) return ref;
+    // نام قانون صریح کنار ارجاع، حتی اگر برچسب داخلی context-* باشد، مطمئن است.
+    if (ctx && ctx.paragraph && ref.kind === 'article') {
+      const pStart = ctx.paragraphStart != null ? ctx.paragraphStart + ref.start : ctx.paragraph.indexOf(ref.text);
+      if (pStart >= 0) {
+        const named = detectExplicitLaw(ctx.paragraph, pStart, pStart + ref.text.length);
+        if (named && named === ref.law) { ref.trustedBy = 'explicit-law-name'; return ref; }
+      }
+    }
+    ref.demotedFrom = ref.lawSource || ref.kind;
+    // مقصد احتمالی در choices می‌ماند؛ target فقط برای اثبات/ممیزی حفظ می‌شود
+    // و وضعیت choices یعنی هیچ‌جا لینک مستقیم قطعی ساخته نمی‌شود.
+    ref.choices = ref.target ? [ref.target] : [];
+    ref.status = 'choices';
+    ref.reason = 'conservative-unverified-law';
+    return ref;
+  }
+
   function findReferences(text, ctx, index) {
     ctx = Object.assign({}, ctx || {});
     if (!ctx.paragraph) ctx.paragraph = text;
@@ -1511,7 +1545,7 @@
       const before = text[ref.start - 1] || '', after = text[ref.end] || '';
       if (before === '/' || after === '/') continue;
       if (ref.kind === 'article' && ref.article >= 1200 && ref.article <= 1410 && /^مواد/.test(ref.text) && /جدول/.test(text.slice(Math.max(0, ref.start - 30), ref.start)) && !/قانون مدنی/.test(text.slice(Math.max(0, ref.start - 80), ref.end + 80))) continue;
-      const resolved = resolveReference(ref, ctx, index);
+      const resolved = applyConservativeDemotion(resolveReference(ref, ctx, index), ctx);
       resolved.documentId = documentId(resolved);
       resolved.registryStatus = registryStatus(resolved);
       resolved.sourceDay = ctx.sourceDay || null;
@@ -1624,6 +1658,7 @@
     PILOT_DAYS, LAWS, LAW_BY_ID, courseOfDay, toEn, num, norm, lawLabel,
     detectLawNear, detectLawIn, detectExplicitLaw, defaultLawForDay, lawPlausible, headingLawForArticle, isExcludedSection, findReferences, resolveReference,
     analyzeMarkdown, stripMd, extractSection, excerptFor, confidenceTags, documentId, registryStatus, lawSlug, lastLawBefore,
+    isTrustedDirectLink, applyConservativeDemotion,
   };
   root.ReferencePure = pure;
   if (typeof module !== 'undefined' && module.exports) module.exports = pure;
@@ -1818,7 +1853,9 @@
 
     if (ref.status === 'choices') {
       content.append(h('p', { class: 'ref-warn' },
-        'برای این ارجاع چند مقصد محتمل است؛ مقصد قطعی ساخته نشده است. یکی را انتخاب کنید:'));
+        ref.reason === 'conservative-unverified-law'
+          ? 'قانون این ارجاع در متن صریح نیامده است؛ مقصد زیر احتمالی است و قطعی نیست:'
+          : 'برای این ارجاع چند مقصد محتمل است؛ مقصد قطعی ساخته نشده است. یکی را انتخاب کنید:'));
       ref.choices.forEach(t => {
         content.append(h('button', {
           class: 'btn ref-choice', type: 'button', onclick: () => renderTarget(t),

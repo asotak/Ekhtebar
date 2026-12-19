@@ -1,40 +1,67 @@
 {
  "generatedBy": "tools/build-reference-audit-171.js",
  "scope": "۱۷۱ روز غیرنمونه؛ لینک مرئی همچنان فقط روزهای ۱،۳۶،۶۲،۸۲،۱۱۱،۱۳۸،۱۶۳",
- "acceptance": "نمونهٔ مستقل طبقه‌ای ۴۲۰تایی (هر درس ۶۰: linked۳۶+choices۱۲+unresolved۱۲)؛ خطای قطعی نظام‌مند یعنی توقف همان دسته، اصلاح علت، رگرسیون و نمونهٔ تازه؛ borderline جدا؛ نمونه تأیید تک‌تک همهٔ ارجاع‌ها نیست",
+ "conservativeRule": "لینک مستقیم فقط قانون صریح کنار ارجاع (explicit-* یا نام قانون منطبق)، بخش آموزشی همان روز با تطابق دقیق سرتیتر (same-day-heading-exact) و ارجاع صریح رأی/نظریه/روز؛ بقیهٔ حدس‌های بافتی به انتخاب شفاف conservative-unverified-law تنزل می‌کنند",
+ "acceptance": "نمونهٔ مستقل تازه فقط روی لینک‌های مستقیم باقی‌مانده: ۴۲۰تایی طبقه‌ای هر درس ۶۰؛ خطای قطعی منفرد ≤۱٪ بدون خانوادهٔ قانون اشتباه؛ borderline جدا؛ نمونه تأیید تک‌تک همهٔ ارجاع‌ها نیست",
+ "screeningRule": "pass فقط یعنی unresolved ≤۵٪ و ≤۵ و unknown/ambiguous ≤۲؛ این غربال کمی، تأیید مقصد یا صحت حقوقی نیست",
  "readinessRule": "همهٔ روزهای غیرنمونه تا ثبت ممیزی مستقل حقوقی در وضعیت pending-independent-review می‌مانند؛ هیچ غربال خودکاری مجوز فعال‌سازی نیست",
  "temporal": "unknown/[حل‌نشده] بدون منبع رسمی؛ درستی مقصد آموزشی از تنقیح رسمی جداست",
  "totals": {
   "candidates": 14676,
-  "linked": 13528,
-  "choices": 836,
-  "unresolved": 312
+  "linked": 4833,
+  "choices": 9532,
+  "unresolved": 311
+ },
+ "conservative": {
+  "directLinked": 4833,
+  "demoted": 8704,
+  "trustedBy": {
+   "day": 323,
+   "same-day-heading-exact": 2892,
+   "explicit-near": 954,
+   "precedent": 352,
+   "advisory": 29,
+   "explicit-law-after-list": 7,
+   "explicit-law-name": 200,
+   "explicit-cheque": 13,
+   "explicit-book5": 24,
+   "explicit-tazirat": 9,
+   "explicit-1367": 13,
+   "explicit-narcotics": 2,
+   "explicit-elzam-10": 3,
+   "explicit-elzam-ayin3": 8,
+   "explicit-elzam-ayin10-range": 1,
+   "explicit-elzam-ayin10-article": 2,
+   "explicit-elzam-tab8-article": 1
+  }
  },
  "reasons": {
+  "conservative-unverified-law": 8704,
   "range-spans-days": 212,
   "list-spans-sections": 534,
   "repealed-article": 65,
-  "no-target": 162,
-  "multiple-targets": 72,
+  "no-target": 161,
+  "multiple-targets": 63,
   "repealed-list": 47,
   "range-too-wide": 12,
   "former-law": 13,
   "ambiguous-law": 14,
-  "list-member-no-target": 10,
+  "list-member-no-target": 11,
   "repealed-note": 2,
   "repealed-section": 4,
   "unknown-law": 1
  },
  "lawSources": {
-  "same-day-teaching-section": 7234,
-  "day-default": 1787,
-  "explicit-near": 1100,
+  "same-day-single-law": 4300,
+  "day-default": 1789,
+  "explicit-near": 1106,
   "day": 323,
+  "same-day-heading-exact": 2932,
   "same-law-antecedent": 15,
-  "section-heading-law": 397,
-  "same-article-antecedent": 58,
+  "section-heading-law": 396,
+  "same-article-antecedent": 60,
   "precedent": 378,
-  "section-heading": 113,
+  "section-heading": 114,
   "context-former-family": 2,
   "advisory": 29,
   "context-former-family-1353": 2,
@@ -64,7 +91,7 @@
   "context-elzam-samane10": 20,
   "context-hesbi-will": 29,
   "context-hesbi-294": 6,
-  "context-mahkumiyat-article": 31,
+  "context-mahkumiyat-article": 32,
   "context-mahkumiyat-mehrieh": 4,
   "antecedent-that-law": 5,
   "context-afraz-antecedent": 6,
@@ -112,7 +139,7 @@
   "context-eslahi-repeal-list": 2,
   "former-numbering": 1,
   "context-llc-day65": 68,
-  "context-eslahi-section": 27,
+  "context-eslahi-section": 28,
   "context-comm-tazamoni-range": 4,
   "context-eslahi-299": 3,
   "former-unconfirmed": 2,
@@ -151,10 +178,10 @@
   "context-comm-128": 4,
   "context-acp-antecedent": 1,
   "context-comm-522-bankruptcy": 8,
-  "context-tasfiye": 23,
+  "context-tasfiye": 14,
   "context-comm-439": 4,
-  "context-tasfiye-36": 3,
   "context-comm-467": 2,
+  "context-tasfiye-36": 1,
   "context-comm-560": 1,
   "context-mahkumiyat-1394": 2,
   "context-ecommerce": 17,
@@ -270,7 +297,7 @@
   "context-ejra-ayinname-138": 1,
   "context-afraz-4": 4,
   "context-taeen-day149": 63,
-  "context-sabt-147-former": 2,
+  "context-sabt-147-transitional": 3,
   "explicit-elzam-10": 3,
   "explicit-elzam-ayin3": 8,
   "context-elzam-map": 11,
@@ -371,10 +398,12 @@
     34
    ],
    "candidates": 2349,
-   "linked": 2254,
-   "choices": 77,
+   "linked": 1241,
+   "choices": 1090,
    "unresolved": 18,
+   "demoted": 1013,
    "reasons": {
+    "conservative-unverified-law": 1013,
     "range-spans-days": 32,
     "list-spans-sections": 44,
     "repealed-article": 6,
@@ -414,10 +443,12 @@
     61
    ],
    "candidates": 2250,
-   "linked": 2113,
-   "choices": 87,
+   "linked": 831,
+   "choices": 1369,
    "unresolved": 50,
+   "demoted": 1282,
    "reasons": {
+    "conservative-unverified-law": 1282,
     "range-spans-days": 30,
     "list-spans-sections": 42,
     "multiple-targets": 15,
@@ -450,18 +481,20 @@
     81
    ],
    "candidates": 2895,
-   "linked": 2537,
-   "choices": 247,
-   "unresolved": 111,
+   "linked": 766,
+   "choices": 2016,
+   "unresolved": 113,
+   "demoted": 1779,
    "reasons": {
     "range-too-wide": 2,
     "list-spans-sections": 169,
-    "no-target": 38,
+    "conservative-unverified-law": 1779,
+    "no-target": 40,
     "repealed-list": 38,
     "repealed-article": 27,
     "range-spans-days": 29,
     "former-law": 3,
-    "multiple-targets": 39,
+    "multiple-targets": 29,
     "ambiguous-law": 9,
     "list-member-no-target": 4
    }
@@ -499,10 +532,12 @@
     110
    ],
    "candidates": 1856,
-   "linked": 1682,
-   "choices": 142,
+   "linked": 485,
+   "choices": 1339,
    "unresolved": 32,
+   "demoted": 1197,
    "reasons": {
+    "conservative-unverified-law": 1197,
     "list-spans-sections": 94,
     "range-spans-days": 34,
     "multiple-targets": 6,
@@ -547,17 +582,19 @@
     137
    ],
    "candidates": 2525,
-   "linked": 2358,
-   "choices": 153,
+   "linked": 531,
+   "choices": 1980,
    "unresolved": 14,
+   "demoted": 1826,
    "reasons": {
+    "conservative-unverified-law": 1826,
     "repealed-article": 1,
     "list-spans-sections": 108,
+    "multiple-targets": 2,
     "range-spans-days": 44,
     "no-target": 5,
     "repealed-list": 4,
     "former-law": 1,
-    "multiple-targets": 1,
     "range-too-wide": 3
    }
   },
@@ -590,16 +627,19 @@
     162
    ],
    "candidates": 1968,
-   "linked": 1817,
-   "choices": 67,
-   "unresolved": 84,
+   "linked": 733,
+   "choices": 1154,
+   "unresolved": 81,
+   "demoted": 1086,
    "reasons": {
+    "conservative-unverified-law": 1086,
     "range-spans-days": 22,
     "list-spans-sections": 45,
     "unknown-law": 1,
-    "no-target": 69,
+    "no-target": 66,
     "former-law": 1,
     "repealed-article": 3,
+    "list-member-no-target": 1,
     "ambiguous-law": 3,
     "range-too-wide": 7
    }
@@ -624,10 +664,12 @@
     178
    ],
    "candidates": 833,
-   "linked": 767,
-   "choices": 63,
+   "linked": 246,
+   "choices": 584,
    "unresolved": 3,
+   "demoted": 521,
    "reasons": {
+    "conservative-unverified-law": 521,
     "list-spans-sections": 32,
     "range-spans-days": 21,
     "multiple-targets": 10,
@@ -639,843 +681,914 @@
   "2": {
    "course": "civil",
    "candidates": 94,
-   "linked": 87,
-   "choices": 7,
+   "linked": 55,
+   "choices": 39,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 32,
     "range-spans-days": 4,
     "list-spans-sections": 3
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "3": {
    "course": "civil",
    "candidates": 45,
-   "linked": 43,
-   "choices": 2,
+   "linked": 16,
+   "choices": 29,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 1,
-    "list-spans-sections": 1
+    "list-spans-sections": 1,
+    "conservative-unverified-law": 27
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "4": {
    "course": "civil",
    "candidates": 113,
-   "linked": 110,
-   "choices": 3,
+   "linked": 62,
+   "choices": 51,
    "unresolved": 0,
    "reasons": {
     "list-spans-sections": 2,
+    "conservative-unverified-law": 48,
     "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "5": {
    "course": "civil",
    "candidates": 88,
-   "linked": 84,
-   "choices": 4,
+   "linked": 49,
+   "choices": 39,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 35,
     "list-spans-sections": 2,
     "range-spans-days": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "6": {
    "course": "civil",
    "candidates": 90,
-   "linked": 85,
-   "choices": 5,
+   "linked": 49,
+   "choices": 41,
    "unresolved": 0,
    "reasons": {
     "list-spans-sections": 3,
-    "range-spans-days": 2
+    "range-spans-days": 2,
+    "conservative-unverified-law": 36
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "7": {
    "course": "civil",
    "candidates": 86,
-   "linked": 84,
-   "choices": 2,
+   "linked": 42,
+   "choices": 44,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 1,
+    "conservative-unverified-law": 42,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "8": {
    "course": "civil",
    "candidates": 125,
-   "linked": 117,
-   "choices": 7,
+   "linked": 77,
+   "choices": 47,
    "unresolved": 1,
    "reasons": {
     "range-spans-days": 1,
+    "conservative-unverified-law": 40,
     "list-spans-sections": 6,
     "repealed-article": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "9": {
    "course": "civil",
    "candidates": 61,
-   "linked": 54,
-   "choices": 7,
+   "linked": 25,
+   "choices": 36,
    "unresolved": 0,
    "reasons": {
     "list-spans-sections": 6,
+    "conservative-unverified-law": 29,
     "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "10": {
    "course": "civil",
    "candidates": 49,
-   "linked": 48,
-   "choices": 1,
+   "linked": 22,
+   "choices": 27,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 26,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "11": {
    "course": "civil",
    "candidates": 60,
-   "linked": 56,
-   "choices": 3,
+   "linked": 30,
+   "choices": 29,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 26,
     "range-spans-days": 3,
     "no-target": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "12": {
    "course": "civil",
    "candidates": 58,
-   "linked": 53,
-   "choices": 2,
+   "linked": 39,
+   "choices": 16,
    "unresolved": 3,
    "reasons": {
+    "conservative-unverified-law": 14,
     "range-spans-days": 1,
     "no-target": 3,
     "list-spans-sections": 1
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "13": {
    "course": "civil",
    "candidates": 70,
-   "linked": 65,
-   "choices": 1,
+   "linked": 48,
+   "choices": 18,
    "unresolved": 4,
    "reasons": {
     "range-spans-days": 1,
+    "conservative-unverified-law": 17,
     "repealed-article": 4
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "14": {
    "course": "civil",
    "candidates": 59,
-   "linked": 58,
-   "choices": 1,
+   "linked": 35,
+   "choices": 24,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 23,
     "multiple-targets": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "15": {
    "course": "civil",
    "candidates": 33,
-   "linked": 29,
-   "choices": 4,
+   "linked": 20,
+   "choices": 13,
    "unresolved": 0,
    "reasons": {
-    "range-spans-days": 4
+    "range-spans-days": 4,
+    "conservative-unverified-law": 9
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "16": {
    "course": "civil",
    "candidates": 50,
-   "linked": 47,
-   "choices": 3,
+   "linked": 18,
+   "choices": 32,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 29,
     "list-spans-sections": 3
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "17": {
    "course": "civil",
    "candidates": 50,
-   "linked": 46,
-   "choices": 4,
+   "linked": 25,
+   "choices": 25,
    "unresolved": 0,
    "reasons": {
     "list-spans-sections": 2,
-    "range-spans-days": 2
+    "range-spans-days": 2,
+    "conservative-unverified-law": 21
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "18": {
    "course": "civil",
    "candidates": 109,
-   "linked": 103,
-   "choices": 4,
+   "linked": 30,
+   "choices": 77,
    "unresolved": 2,
    "reasons": {
+    "conservative-unverified-law": 73,
     "list-spans-sections": 4,
     "no-target": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "19": {
    "course": "civil",
    "candidates": 58,
-   "linked": 52,
-   "choices": 6,
+   "linked": 27,
+   "choices": 31,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 3,
+    "conservative-unverified-law": 25,
     "list-spans-sections": 3
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "20": {
    "course": "civil",
    "candidates": 46,
-   "linked": 43,
-   "choices": 3,
+   "linked": 26,
+   "choices": 20,
    "unresolved": 0,
    "reasons": {
-    "range-spans-days": 3
+    "range-spans-days": 3,
+    "conservative-unverified-law": 17
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "21": {
    "course": "civil",
    "candidates": 67,
-   "linked": 66,
-   "choices": 1,
+   "linked": 20,
+   "choices": 47,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 46,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "22": {
    "course": "civil",
    "candidates": 46,
-   "linked": 44,
-   "choices": 2,
+   "linked": 22,
+   "choices": 24,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 22,
     "range-spans-days": 1,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "23": {
    "course": "civil",
    "candidates": 75,
-   "linked": 73,
-   "choices": 2,
+   "linked": 48,
+   "choices": 27,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 2
+    "list-spans-sections": 2,
+    "conservative-unverified-law": 25
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "24": {
    "course": "civil",
    "candidates": 55,
-   "linked": 54,
-   "choices": 1,
+   "linked": 32,
+   "choices": 23,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 22,
     "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "25": {
    "course": "civil",
    "candidates": 92,
-   "linked": 92,
-   "choices": 0,
+   "linked": 48,
+   "choices": 44,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 44
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "26": {
    "course": "civil",
    "candidates": 86,
-   "linked": 86,
-   "choices": 0,
+   "linked": 61,
+   "choices": 25,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 25
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "27": {
    "course": "civil",
    "candidates": 49,
-   "linked": 48,
-   "choices": 1,
+   "linked": 15,
+   "choices": 34,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 33,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "28": {
    "course": "civil",
    "candidates": 75,
-   "linked": 75,
-   "choices": 0,
+   "linked": 38,
+   "choices": 37,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 37
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "29": {
    "course": "civil",
    "candidates": 84,
-   "linked": 84,
-   "choices": 0,
+   "linked": 59,
+   "choices": 25,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 25
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "30": {
    "course": "civil",
    "candidates": 72,
-   "linked": 70,
-   "choices": 0,
+   "linked": 44,
+   "choices": 26,
    "unresolved": 2,
    "reasons": {
+    "conservative-unverified-law": 26,
     "no-target": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "31": {
    "course": "civil",
    "candidates": 58,
-   "linked": 58,
-   "choices": 0,
+   "linked": 29,
+   "choices": 29,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 29
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "32": {
    "course": "civil",
    "candidates": 60,
-   "linked": 60,
-   "choices": 0,
+   "linked": 31,
+   "choices": 29,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 29
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "33": {
    "course": "civil",
    "candidates": 81,
-   "linked": 81,
-   "choices": 0,
+   "linked": 41,
+   "choices": 40,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 40
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "34": {
    "course": "civil",
    "candidates": 105,
-   "linked": 99,
-   "choices": 1,
+   "linked": 58,
+   "choices": 42,
    "unresolved": 5,
    "reasons": {
+    "conservative-unverified-law": 41,
     "repealed-list": 1,
     "repealed-article": 1,
     "no-target": 3,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "35": {
    "course": "acp",
    "candidates": 49,
-   "linked": 45,
-   "choices": 4,
+   "linked": 7,
+   "choices": 42,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 38,
     "range-spans-days": 3,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "37": {
    "course": "acp",
    "candidates": 85,
-   "linked": 82,
-   "choices": 3,
+   "linked": 45,
+   "choices": 40,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 3
+    "list-spans-sections": 3,
+    "conservative-unverified-law": 37
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "38": {
    "course": "acp",
    "candidates": 36,
-   "linked": 32,
-   "choices": 4,
+   "linked": 16,
+   "choices": 20,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 16,
     "list-spans-sections": 2,
     "range-spans-days": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "39": {
    "course": "acp",
    "candidates": 64,
-   "linked": 61,
-   "choices": 3,
+   "linked": 9,
+   "choices": 55,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 52,
     "range-spans-days": 2,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "40": {
    "course": "acp",
    "candidates": 84,
-   "linked": 79,
-   "choices": 5,
+   "linked": 37,
+   "choices": 47,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 42,
     "list-spans-sections": 5
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "41": {
    "course": "acp",
    "candidates": 81,
-   "linked": 67,
-   "choices": 14,
+   "linked": 13,
+   "choices": 68,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 54,
     "multiple-targets": 10,
     "list-spans-sections": 2,
     "range-spans-days": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "42": {
    "course": "acp",
    "candidates": 55,
-   "linked": 43,
-   "choices": 9,
+   "linked": 15,
+   "choices": 37,
    "unresolved": 3,
    "reasons": {
+    "conservative-unverified-law": 28,
     "list-spans-sections": 8,
     "no-target": 3,
     "multiple-targets": 1
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "43": {
    "course": "acp",
    "candidates": 29,
-   "linked": 24,
-   "choices": 2,
+   "linked": 2,
+   "choices": 24,
    "unresolved": 3,
    "reasons": {
+    "conservative-unverified-law": 22,
     "no-target": 3,
     "range-spans-days": 2
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "44": {
    "course": "acp",
    "candidates": 112,
-   "linked": 108,
-   "choices": 0,
+   "linked": 54,
+   "choices": 54,
    "unresolved": 4,
    "reasons": {
+    "conservative-unverified-law": 54,
     "no-target": 4
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "45": {
    "course": "acp",
    "candidates": 70,
-   "linked": 63,
-   "choices": 5,
+   "linked": 30,
+   "choices": 38,
    "unresolved": 2,
    "reasons": {
+    "conservative-unverified-law": 33,
     "no-target": 2,
     "multiple-targets": 4,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "46": {
    "course": "acp",
    "candidates": 108,
-   "linked": 101,
-   "choices": 5,
+   "linked": 52,
+   "choices": 54,
    "unresolved": 2,
    "reasons": {
     "list-spans-sections": 3,
     "range-spans-days": 2,
+    "conservative-unverified-law": 49,
     "repealed-article": 1,
     "no-target": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "47": {
    "course": "acp",
    "candidates": 95,
-   "linked": 91,
-   "choices": 2,
+   "linked": 49,
+   "choices": 44,
    "unresolved": 2,
    "reasons": {
     "range-spans-days": 2,
+    "conservative-unverified-law": 42,
     "no-target": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "48": {
    "course": "acp",
    "candidates": 61,
-   "linked": 59,
-   "choices": 0,
+   "linked": 21,
+   "choices": 38,
    "unresolved": 2,
    "reasons": {
+    "conservative-unverified-law": 38,
     "no-target": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "49": {
    "course": "acp",
    "candidates": 59,
-   "linked": 59,
-   "choices": 0,
+   "linked": 20,
+   "choices": 39,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 39
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "50": {
    "course": "acp",
    "candidates": 73,
-   "linked": 73,
-   "choices": 0,
+   "linked": 32,
+   "choices": 41,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 41
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "51": {
    "course": "acp",
    "candidates": 77,
-   "linked": 75,
-   "choices": 1,
+   "linked": 30,
+   "choices": 46,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 45,
     "no-target": 1,
     "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "52": {
    "course": "acp",
    "candidates": 97,
-   "linked": 86,
-   "choices": 2,
+   "linked": 44,
+   "choices": 44,
    "unresolved": 9,
    "reasons": {
+    "conservative-unverified-law": 42,
     "repealed-article": 9,
     "list-spans-sections": 2
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "53": {
    "course": "acp",
    "candidates": 102,
-   "linked": 96,
-   "choices": 3,
+   "linked": 18,
+   "choices": 81,
    "unresolved": 3,
    "reasons": {
+    "conservative-unverified-law": 78,
     "range-spans-days": 2,
     "no-target": 2,
     "list-spans-sections": 1,
     "repealed-article": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "54": {
    "course": "acp",
    "candidates": 97,
-   "linked": 90,
-   "choices": 3,
+   "linked": 33,
+   "choices": 60,
    "unresolved": 4,
    "reasons": {
+    "conservative-unverified-law": 57,
     "list-spans-sections": 2,
     "repealed-article": 4,
     "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "55": {
    "course": "acp",
    "candidates": 112,
-   "linked": 111,
-   "choices": 1,
+   "linked": 56,
+   "choices": 56,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 55,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "56": {
    "course": "acp",
    "candidates": 91,
-   "linked": 76,
-   "choices": 4,
+   "linked": 34,
+   "choices": 46,
    "unresolved": 11,
    "reasons": {
+    "conservative-unverified-law": 42,
     "list-spans-sections": 4,
     "repealed-list": 2,
     "no-target": 7,
     "repealed-article": 2
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "57": {
    "course": "acp",
    "candidates": 82,
-   "linked": 81,
-   "choices": 1,
+   "linked": 32,
+   "choices": 50,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 49,
     "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "58": {
    "course": "acp",
    "candidates": 194,
-   "linked": 187,
-   "choices": 6,
+   "linked": 73,
+   "choices": 120,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 114,
     "range-spans-days": 4,
     "no-target": 1,
     "list-spans-sections": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "59": {
    "course": "acp",
    "candidates": 94,
-   "linked": 89,
-   "choices": 5,
+   "linked": 23,
+   "choices": 71,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 66,
     "list-spans-sections": 2,
     "range-spans-days": 3
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "60": {
    "course": "acp",
    "candidates": 119,
-   "linked": 115,
-   "choices": 4,
+   "linked": 38,
+   "choices": 81,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 77,
     "list-spans-sections": 2,
     "range-spans-days": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "61": {
    "course": "acp",
    "candidates": 124,
-   "linked": 120,
-   "choices": 1,
+   "linked": 48,
+   "choices": 73,
    "unresolved": 3,
    "reasons": {
+    "conservative-unverified-law": 72,
     "repealed-article": 1,
     "no-target": 1,
     "repealed-list": 1,
     "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "63": {
    "course": "comm",
    "candidates": 213,
-   "linked": 202,
-   "choices": 6,
+   "linked": 25,
+   "choices": 183,
    "unresolved": 5,
    "reasons": {
     "range-too-wide": 2,
     "list-spans-sections": 6,
+    "conservative-unverified-law": 177,
     "no-target": 3
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "64": {
    "course": "comm",
    "candidates": 113,
-   "linked": 91,
-   "choices": 6,
+   "linked": 32,
+   "choices": 65,
    "unresolved": 16,
    "reasons": {
+    "conservative-unverified-law": 59,
     "list-spans-sections": 5,
     "repealed-list": 6,
     "no-target": 7,
     "repealed-article": 3,
     "range-spans-days": 1
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "65": {
    "course": "comm",
    "candidates": 226,
-   "linked": 180,
-   "choices": 25,
+   "linked": 62,
+   "choices": 143,
    "unresolved": 21,
    "reasons": {
     "former-law": 3,
+    "conservative-unverified-law": 118,
     "list-spans-sections": 15,
     "multiple-targets": 2,
     "no-target": 14,
@@ -1483,1567 +1596,1680 @@
     "range-spans-days": 8,
     "repealed-list": 3
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "66": {
    "course": "comm",
    "candidates": 196,
-   "linked": 164,
-   "choices": 11,
+   "linked": 77,
+   "choices": 98,
    "unresolved": 21,
    "reasons": {
+    "conservative-unverified-law": 87,
     "list-spans-sections": 6,
     "multiple-targets": 3,
     "repealed-list": 9,
     "range-spans-days": 2,
     "repealed-article": 12
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "67": {
    "course": "comm",
    "candidates": 101,
-   "linked": 82,
-   "choices": 15,
+   "linked": 39,
+   "choices": 58,
    "unresolved": 4,
    "reasons": {
     "list-spans-sections": 14,
+    "conservative-unverified-law": 43,
     "repealed-list": 4,
     "multiple-targets": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "68": {
    "course": "comm",
    "candidates": 220,
-   "linked": 191,
-   "choices": 23,
+   "linked": 58,
+   "choices": 156,
    "unresolved": 6,
    "reasons": {
+    "conservative-unverified-law": 133,
     "range-spans-days": 2,
     "list-spans-sections": 16,
     "repealed-list": 5,
     "multiple-targets": 5,
     "no-target": 1
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "69": {
    "course": "comm",
    "candidates": 299,
-   "linked": 261,
-   "choices": 20,
+   "linked": 104,
+   "choices": 177,
    "unresolved": 18,
    "reasons": {
     "list-spans-sections": 14,
+    "conservative-unverified-law": 157,
     "range-spans-days": 4,
     "multiple-targets": 2,
     "repealed-article": 11,
     "repealed-list": 6,
     "ambiguous-law": 1
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "70": {
    "course": "comm",
    "candidates": 85,
-   "linked": 67,
-   "choices": 14,
+   "linked": 19,
+   "choices": 62,
    "unresolved": 4,
    "reasons": {
     "range-spans-days": 2,
+    "conservative-unverified-law": 48,
     "list-spans-sections": 6,
     "multiple-targets": 6,
     "no-target": 3,
     "repealed-list": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "71": {
    "course": "comm",
    "candidates": 97,
-   "linked": 80,
-   "choices": 17,
+   "linked": 25,
+   "choices": 72,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 3,
+    "conservative-unverified-law": 55,
     "list-spans-sections": 14
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "72": {
    "course": "comm",
    "candidates": 193,
-   "linked": 159,
-   "choices": 34,
+   "linked": 30,
+   "choices": 163,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 141,
     "list-spans-sections": 15,
     "range-spans-days": 4,
-    "list-member-no-target": 3,
-    "multiple-targets": 12
+    "list-member-no-target": 3
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "73": {
    "course": "comm",
    "candidates": 225,
-   "linked": 206,
-   "choices": 15,
+   "linked": 38,
+   "choices": 183,
    "unresolved": 4,
    "reasons": {
     "range-spans-days": 1,
+    "conservative-unverified-law": 166,
     "list-spans-sections": 14,
-    "no-target": 4
+    "no-target": 4,
+    "multiple-targets": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "74": {
    "course": "comm",
    "candidates": 130,
-   "linked": 120,
-   "choices": 9,
+   "linked": 23,
+   "choices": 106,
    "unresolved": 1,
    "reasons": {
     "list-spans-sections": 7,
+    "conservative-unverified-law": 97,
     "no-target": 1,
     "multiple-targets": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "75": {
    "course": "comm",
    "candidates": 80,
-   "linked": 78,
-   "choices": 2,
+   "linked": 42,
+   "choices": 38,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 36,
     "multiple-targets": 1,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "76": {
    "course": "comm",
    "candidates": 103,
-   "linked": 95,
-   "choices": 7,
+   "linked": 19,
+   "choices": 83,
    "unresolved": 1,
    "reasons": {
     "list-spans-sections": 7,
+    "conservative-unverified-law": 76,
     "no-target": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "77": {
    "course": "comm",
    "candidates": 69,
-   "linked": 64,
-   "choices": 5,
+   "linked": 31,
+   "choices": 38,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 33,
     "list-spans-sections": 5
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "78": {
    "course": "comm",
    "candidates": 67,
-   "linked": 62,
-   "choices": 4,
-   "unresolved": 1,
+   "linked": 20,
+   "choices": 45,
+   "unresolved": 2,
    "reasons": {
     "list-spans-sections": 3,
-    "no-target": 1,
+    "conservative-unverified-law": 41,
+    "no-target": 2,
     "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "79": {
    "course": "comm",
    "candidates": 119,
-   "linked": 109,
-   "choices": 6,
+   "linked": 62,
+   "choices": 53,
    "unresolved": 4,
    "reasons": {
     "list-spans-sections": 4,
+    "conservative-unverified-law": 47,
     "ambiguous-law": 2,
     "no-target": 2,
     "multiple-targets": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "80": {
    "course": "comm",
    "candidates": 239,
-   "linked": 218,
-   "choices": 18,
+   "linked": 25,
+   "choices": 211,
    "unresolved": 3,
    "reasons": {
+    "conservative-unverified-law": 193,
     "ambiguous-law": 6,
     "list-spans-sections": 12,
     "repealed-list": 3
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "81": {
    "course": "comm",
    "candidates": 120,
-   "linked": 108,
-   "choices": 10,
-   "unresolved": 2,
+   "linked": 35,
+   "choices": 82,
+   "unresolved": 3,
    "reasons": {
     "list-spans-sections": 5,
+    "conservative-unverified-law": 72,
     "multiple-targets": 3,
     "repealed-list": 1,
     "range-spans-days": 1,
     "list-member-no-target": 1,
-    "no-target": 1
+    "no-target": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "83": {
    "course": "pen",
    "candidates": 168,
-   "linked": 154,
-   "choices": 14,
+   "linked": 38,
+   "choices": 130,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 116,
     "list-spans-sections": 11,
     "range-spans-days": 3
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "84": {
    "course": "pen",
    "candidates": 101,
-   "linked": 89,
-   "choices": 12,
+   "linked": 20,
+   "choices": 81,
    "unresolved": 0,
    "reasons": {
     "list-spans-sections": 5,
+    "conservative-unverified-law": 69,
     "range-spans-days": 3,
     "multiple-targets": 4
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "85": {
    "course": "pen",
    "candidates": 116,
-   "linked": 114,
-   "choices": 2,
+   "linked": 25,
+   "choices": 91,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 2
+    "list-spans-sections": 2,
+    "conservative-unverified-law": 89
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "86": {
    "course": "pen",
    "candidates": 93,
-   "linked": 89,
-   "choices": 4,
+   "linked": 20,
+   "choices": 73,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 69,
     "range-spans-days": 2,
     "list-spans-sections": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "87": {
    "course": "pen",
    "candidates": 92,
-   "linked": 84,
-   "choices": 8,
+   "linked": 48,
+   "choices": 44,
    "unresolved": 0,
    "reasons": {
     "list-spans-sections": 6,
     "range-spans-days": 1,
+    "conservative-unverified-law": 36,
     "multiple-targets": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "88": {
    "course": "pen",
    "candidates": 78,
-   "linked": 69,
-   "choices": 6,
+   "linked": 36,
+   "choices": 39,
    "unresolved": 3,
    "reasons": {
     "list-spans-sections": 6,
+    "conservative-unverified-law": 33,
     "former-law": 2,
     "no-target": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "89": {
    "course": "pen",
    "candidates": 84,
-   "linked": 78,
-   "choices": 5,
+   "linked": 18,
+   "choices": 65,
    "unresolved": 1,
    "reasons": {
     "list-member-no-target": 1,
+    "conservative-unverified-law": 60,
     "list-spans-sections": 3,
     "multiple-targets": 1,
     "former-law": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "90": {
    "course": "pen",
    "candidates": 77,
-   "linked": 68,
-   "choices": 5,
+   "linked": 13,
+   "choices": 60,
    "unresolved": 4,
    "reasons": {
+    "conservative-unverified-law": 55,
     "list-spans-sections": 4,
     "repealed-article": 1,
     "no-target": 1,
     "repealed-note": 2,
     "list-member-no-target": 1
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "91": {
    "course": "pen",
    "candidates": 45,
-   "linked": 42,
-   "choices": 3,
+   "linked": 6,
+   "choices": 39,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 2,
+    "conservative-unverified-law": 36,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "92": {
    "course": "pen",
    "candidates": 34,
-   "linked": 32,
-   "choices": 2,
+   "linked": 9,
+   "choices": 25,
    "unresolved": 0,
    "reasons": {
-    "range-spans-days": 2
+    "range-spans-days": 2,
+    "conservative-unverified-law": 23
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "93": {
    "course": "pen",
    "candidates": 21,
-   "linked": 18,
-   "choices": 3,
+   "linked": 6,
+   "choices": 15,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 2,
-    "list-spans-sections": 1
+    "list-spans-sections": 1,
+    "conservative-unverified-law": 12
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "94": {
    "course": "pen",
    "candidates": 25,
-   "linked": 22,
-   "choices": 3,
+   "linked": 5,
+   "choices": 20,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 2,
-    "list-spans-sections": 1
+    "list-spans-sections": 1,
+    "conservative-unverified-law": 17
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "95": {
    "course": "pen",
    "candidates": 13,
-   "linked": 9,
-   "choices": 4,
+   "linked": 4,
+   "choices": 9,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 4
+    "list-spans-sections": 4,
+    "conservative-unverified-law": 5
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "96": {
    "course": "pen",
    "candidates": 34,
-   "linked": 32,
-   "choices": 2,
+   "linked": 11,
+   "choices": 23,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 2
+    "list-spans-sections": 2,
+    "conservative-unverified-law": 21
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "97": {
    "course": "pen",
    "candidates": 21,
-   "linked": 17,
-   "choices": 4,
+   "linked": 6,
+   "choices": 15,
    "unresolved": 0,
    "reasons": {
     "list-member-no-target": 1,
     "list-spans-sections": 1,
-    "range-spans-days": 2
+    "range-spans-days": 2,
+    "conservative-unverified-law": 11
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "98": {
    "course": "pen",
    "candidates": 23,
-   "linked": 20,
-   "choices": 3,
+   "linked": 12,
+   "choices": 11,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 3
+    "list-spans-sections": 3,
+    "conservative-unverified-law": 8
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "99": {
    "course": "pen",
    "candidates": 42,
-   "linked": 36,
-   "choices": 4,
+   "linked": 8,
+   "choices": 32,
    "unresolved": 2,
    "reasons": {
     "list-spans-sections": 4,
+    "conservative-unverified-law": 28,
     "no-target": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "100": {
    "course": "pen",
    "candidates": 40,
-   "linked": 38,
-   "choices": 2,
+   "linked": 15,
+   "choices": 25,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 1,
-    "list-spans-sections": 1
+    "list-spans-sections": 1,
+    "conservative-unverified-law": 23
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "101": {
    "course": "pen",
    "candidates": 97,
-   "linked": 88,
-   "choices": 4,
+   "linked": 31,
+   "choices": 61,
    "unresolved": 5,
    "reasons": {
     "list-spans-sections": 4,
+    "conservative-unverified-law": 57,
     "former-law": 5
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "102": {
    "course": "pen",
    "candidates": 45,
-   "linked": 42,
-   "choices": 3,
+   "linked": 14,
+   "choices": 31,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 2,
+    "conservative-unverified-law": 28,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "103": {
    "course": "pen",
    "candidates": 40,
-   "linked": 30,
-   "choices": 6,
+   "linked": 8,
+   "choices": 28,
    "unresolved": 4,
    "reasons": {
     "list-spans-sections": 2,
+    "conservative-unverified-law": 22,
     "range-spans-days": 4,
     "repealed-list": 1,
     "repealed-section": 3
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "104": {
    "course": "pen",
    "candidates": 27,
-   "linked": 23,
-   "choices": 3,
+   "linked": 2,
+   "choices": 24,
    "unresolved": 1,
    "reasons": {
     "range-spans-days": 1,
+    "conservative-unverified-law": 21,
     "list-spans-sections": 2,
     "repealed-section": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "105": {
    "course": "pen",
    "candidates": 25,
-   "linked": 23,
-   "choices": 2,
+   "linked": 6,
+   "choices": 19,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 17,
     "list-spans-sections": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "106": {
    "course": "pen",
    "candidates": 63,
-   "linked": 56,
-   "choices": 6,
+   "linked": 31,
+   "choices": 31,
    "unresolved": 1,
    "reasons": {
     "range-spans-days": 3,
+    "conservative-unverified-law": 25,
     "list-spans-sections": 3,
     "no-target": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "107": {
    "course": "pen",
    "candidates": 84,
-   "linked": 73,
-   "choices": 3,
+   "linked": 34,
+   "choices": 42,
    "unresolved": 8,
    "reasons": {
+    "conservative-unverified-law": 39,
     "list-spans-sections": 3,
     "repealed-article": 8
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "108": {
    "course": "pen",
    "candidates": 119,
-   "linked": 112,
-   "choices": 5,
+   "linked": 31,
+   "choices": 86,
    "unresolved": 2,
    "reasons": {
+    "conservative-unverified-law": 81,
     "list-member-no-target": 2,
     "list-spans-sections": 2,
     "no-target": 2,
     "ambiguous-law": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "109": {
    "course": "pen",
    "candidates": 110,
-   "linked": 95,
-   "choices": 14,
+   "linked": 11,
+   "choices": 98,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 84,
     "range-spans-days": 3,
     "list-spans-sections": 11,
     "repealed-article": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "110": {
    "course": "pen",
    "candidates": 139,
-   "linked": 129,
-   "choices": 10,
+   "linked": 17,
+   "choices": 122,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 112,
     "list-spans-sections": 7,
     "range-spans-days": 1,
     "ambiguous-law": 1,
     "list-member-no-target": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "112": {
    "course": "cpp",
    "candidates": 94,
-   "linked": 93,
-   "choices": 0,
+   "linked": 10,
+   "choices": 83,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 83,
     "repealed-article": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "113": {
    "course": "cpp",
    "candidates": 75,
-   "linked": 74,
-   "choices": 1,
+   "linked": 13,
+   "choices": 62,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 61,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "114": {
    "course": "cpp",
    "candidates": 107,
-   "linked": 106,
-   "choices": 1,
+   "linked": 14,
+   "choices": 93,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 1
+    "conservative-unverified-law": 91,
+    "list-spans-sections": 1,
+    "multiple-targets": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "115": {
    "course": "cpp",
    "candidates": 62,
-   "linked": 62,
-   "choices": 0,
+   "linked": 4,
+   "choices": 58,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 58
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "116": {
    "course": "cpp",
    "candidates": 80,
-   "linked": 79,
-   "choices": 1,
+   "linked": 9,
+   "choices": 71,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 70,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "117": {
    "course": "cpp",
    "candidates": 62,
-   "linked": 62,
-   "choices": 0,
+   "linked": 3,
+   "choices": 59,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 59
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "118": {
    "course": "cpp",
    "candidates": 75,
-   "linked": 72,
-   "choices": 3,
+   "linked": 2,
+   "choices": 73,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 70,
     "list-spans-sections": 3
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "119": {
    "course": "cpp",
    "candidates": 135,
-   "linked": 127,
-   "choices": 8,
+   "linked": 37,
+   "choices": 98,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 90,
     "list-spans-sections": 8
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "120": {
    "course": "cpp",
    "candidates": 113,
-   "linked": 105,
-   "choices": 8,
+   "linked": 20,
+   "choices": 93,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 85,
     "range-spans-days": 1,
     "list-spans-sections": 7
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "121": {
    "course": "cpp",
    "candidates": 102,
-   "linked": 83,
-   "choices": 19,
+   "linked": 10,
+   "choices": 92,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 73,
     "list-spans-sections": 18,
     "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "122": {
    "course": "cpp",
    "candidates": 109,
-   "linked": 103,
-   "choices": 6,
+   "linked": 35,
+   "choices": 74,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 68,
     "range-spans-days": 1,
     "list-spans-sections": 5
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "123": {
    "course": "cpp",
    "candidates": 94,
-   "linked": 90,
-   "choices": 3,
+   "linked": 11,
+   "choices": 82,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 79,
     "range-spans-days": 2,
     "list-spans-sections": 1,
     "no-target": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "124": {
    "course": "cpp",
    "candidates": 122,
-   "linked": 117,
-   "choices": 5,
+   "linked": 29,
+   "choices": 93,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 88,
     "list-spans-sections": 3,
     "range-spans-days": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "125": {
    "course": "cpp",
    "candidates": 113,
-   "linked": 107,
-   "choices": 6,
+   "linked": 21,
+   "choices": 92,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 86,
     "list-spans-sections": 6
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "126": {
    "course": "cpp",
    "candidates": 88,
-   "linked": 82,
-   "choices": 5,
+   "linked": 22,
+   "choices": 65,
    "unresolved": 1,
    "reasons": {
     "list-spans-sections": 4,
+    "conservative-unverified-law": 60,
     "range-spans-days": 1,
     "no-target": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "127": {
    "course": "cpp",
    "candidates": 106,
-   "linked": 104,
-   "choices": 2,
+   "linked": 26,
+   "choices": 80,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 78,
     "range-spans-days": 1,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "128": {
    "course": "cpp",
    "candidates": 76,
-   "linked": 73,
-   "choices": 3,
+   "linked": 6,
+   "choices": 70,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 67,
     "range-spans-days": 1,
     "list-spans-sections": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "129": {
    "course": "cpp",
    "candidates": 114,
-   "linked": 111,
-   "choices": 3,
+   "linked": 33,
+   "choices": 81,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 78,
     "list-spans-sections": 3
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "130": {
    "course": "cpp",
    "candidates": 115,
-   "linked": 107,
-   "choices": 7,
+   "linked": 31,
+   "choices": 83,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 76,
     "list-spans-sections": 7,
     "no-target": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "131": {
    "course": "cpp",
    "candidates": 75,
-   "linked": 65,
-   "choices": 10,
+   "linked": 22,
+   "choices": 53,
    "unresolved": 0,
    "reasons": {
     "list-spans-sections": 9,
+    "conservative-unverified-law": 43,
     "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "132": {
    "course": "cpp",
    "candidates": 82,
-   "linked": 73,
-   "choices": 4,
+   "linked": 9,
+   "choices": 68,
    "unresolved": 5,
    "reasons": {
+    "conservative-unverified-law": 64,
     "list-spans-sections": 4,
     "repealed-list": 3,
     "no-target": 1,
     "former-law": 1
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "133": {
    "course": "cpp",
    "candidates": 224,
-   "linked": 216,
-   "choices": 6,
+   "linked": 156,
+   "choices": 66,
    "unresolved": 2,
    "reasons": {
+    "conservative-unverified-law": 60,
     "list-spans-sections": 5,
     "multiple-targets": 1,
     "repealed-list": 1,
     "no-target": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "134": {
    "course": "cpp",
    "candidates": 110,
-   "linked": 87,
-   "choices": 23,
+   "linked": 1,
+   "choices": 109,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 86,
     "range-spans-days": 18,
     "list-spans-sections": 5
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "135": {
    "course": "cpp",
    "candidates": 92,
-   "linked": 82,
-   "choices": 9,
+   "linked": 0,
+   "choices": 91,
    "unresolved": 1,
    "reasons": {
     "range-too-wide": 1,
+    "conservative-unverified-law": 82,
     "range-spans-days": 7,
     "list-spans-sections": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "136": {
    "course": "cpp",
    "candidates": 67,
-   "linked": 55,
-   "choices": 11,
+   "linked": 6,
+   "choices": 60,
    "unresolved": 1,
    "reasons": {
     "range-too-wide": 1,
+    "conservative-unverified-law": 49,
     "list-spans-sections": 4,
     "range-spans-days": 7
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "137": {
    "course": "cpp",
    "candidates": 33,
-   "linked": 23,
-   "choices": 9,
+   "linked": 1,
+   "choices": 31,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 22,
     "list-spans-sections": 8,
     "range-spans-days": 1,
     "range-too-wide": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "139": {
    "course": "reg",
    "candidates": 79,
-   "linked": 66,
-   "choices": 12,
+   "linked": 15,
+   "choices": 63,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 51,
     "range-spans-days": 5,
     "list-spans-sections": 7,
     "unknown-law": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "140": {
    "course": "reg",
    "candidates": 41,
-   "linked": 34,
-   "choices": 6,
+   "linked": 6,
+   "choices": 34,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 28,
     "list-spans-sections": 5,
     "no-target": 1,
     "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "141": {
    "course": "reg",
    "candidates": 62,
-   "linked": 49,
-   "choices": 5,
+   "linked": 16,
+   "choices": 38,
    "unresolved": 8,
    "reasons": {
+    "conservative-unverified-law": 33,
     "range-spans-days": 2,
     "list-spans-sections": 3,
     "no-target": 8
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "142": {
    "course": "reg",
    "candidates": 35,
-   "linked": 32,
-   "choices": 2,
+   "linked": 6,
+   "choices": 28,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 26,
     "list-spans-sections": 2,
     "no-target": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "143": {
    "course": "reg",
    "candidates": 79,
-   "linked": 75,
-   "choices": 0,
+   "linked": 32,
+   "choices": 43,
    "unresolved": 4,
    "reasons": {
+    "conservative-unverified-law": 43,
     "no-target": 2,
     "former-law": 1,
     "repealed-article": 1
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "144": {
    "course": "reg",
    "candidates": 59,
-   "linked": 55,
-   "choices": 2,
+   "linked": 25,
+   "choices": 32,
    "unresolved": 2,
    "reasons": {
     "range-spans-days": 2,
+    "conservative-unverified-law": 30,
     "no-target": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "145": {
    "course": "reg",
    "candidates": 59,
-   "linked": 53,
-   "choices": 2,
+   "linked": 21,
+   "choices": 34,
    "unresolved": 4,
    "reasons": {
+    "conservative-unverified-law": 32,
     "range-spans-days": 1,
     "list-spans-sections": 1,
     "no-target": 4
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "146": {
    "course": "reg",
    "candidates": 137,
-   "linked": 124,
-   "choices": 3,
+   "linked": 33,
+   "choices": 94,
    "unresolved": 10,
    "reasons": {
     "range-spans-days": 3,
+    "conservative-unverified-law": 91,
     "no-target": 10
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "147": {
    "course": "reg",
    "candidates": 44,
-   "linked": 35,
-   "choices": 5,
+   "linked": 16,
+   "choices": 24,
    "unresolved": 4,
    "reasons": {
     "list-spans-sections": 5,
+    "conservative-unverified-law": 19,
     "no-target": 4
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "148": {
    "course": "reg",
    "candidates": 47,
-   "linked": 43,
-   "choices": 2,
+   "linked": 16,
+   "choices": 29,
    "unresolved": 2,
    "reasons": {
+    "conservative-unverified-law": 27,
     "no-target": 2,
     "list-spans-sections": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "149": {
    "course": "reg",
    "candidates": 70,
-   "linked": 60,
-   "choices": 8,
-   "unresolved": 2,
+   "linked": 5,
+   "choices": 65,
+   "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 57,
     "list-spans-sections": 7,
-    "range-spans-days": 1,
-    "no-target": 2
+    "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "150": {
    "course": "reg",
    "candidates": 101,
-   "linked": 92,
-   "choices": 2,
+   "linked": 22,
+   "choices": 72,
    "unresolved": 7,
    "reasons": {
+    "conservative-unverified-law": 70,
     "repealed-article": 2,
     "range-spans-days": 2,
     "no-target": 5
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "151": {
    "course": "reg",
    "candidates": 71,
-   "linked": 55,
-   "choices": 4,
+   "linked": 9,
+   "choices": 50,
    "unresolved": 12,
    "reasons": {
+    "conservative-unverified-law": 46,
     "list-spans-sections": 3,
     "range-spans-days": 1,
     "no-target": 12
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "152": {
    "course": "reg",
    "candidates": 166,
-   "linked": 160,
-   "choices": 3,
+   "linked": 14,
+   "choices": 149,
    "unresolved": 3,
    "reasons": {
+    "conservative-unverified-law": 146,
     "range-spans-days": 1,
     "list-spans-sections": 2,
     "no-target": 3
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "153": {
    "course": "reg",
    "candidates": 182,
-   "linked": 168,
-   "choices": 2,
-   "unresolved": 12,
+   "linked": 13,
+   "choices": 158,
+   "unresolved": 11,
    "reasons": {
+    "conservative-unverified-law": 155,
     "range-spans-days": 2,
-    "no-target": 10,
-    "ambiguous-law": 2
+    "list-member-no-target": 1,
+    "ambiguous-law": 2,
+    "no-target": 9
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "154": {
    "course": "reg",
    "candidates": 96,
-   "linked": 95,
-   "choices": 0,
+   "linked": 60,
+   "choices": 35,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 35,
     "range-too-wide": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "155": {
    "course": "reg",
    "candidates": 44,
-   "linked": 43,
-   "choices": 0,
+   "linked": 21,
+   "choices": 22,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 22,
     "range-too-wide": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "156": {
    "course": "reg",
    "candidates": 70,
-   "linked": 69,
-   "choices": 0,
+   "linked": 51,
+   "choices": 18,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 18,
     "range-too-wide": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "157": {
    "course": "reg",
    "candidates": 63,
-   "linked": 62,
-   "choices": 0,
+   "linked": 40,
+   "choices": 22,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 22,
     "range-too-wide": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "158": {
    "course": "reg",
    "candidates": 86,
-   "linked": 85,
-   "choices": 0,
+   "linked": 70,
+   "choices": 15,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 15,
     "range-too-wide": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "159": {
    "course": "reg",
    "candidates": 71,
-   "linked": 70,
-   "choices": 0,
+   "linked": 53,
+   "choices": 17,
    "unresolved": 1,
    "reasons": {
+    "conservative-unverified-law": 17,
     "range-too-wide": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "160": {
    "course": "reg",
    "candidates": 161,
-   "linked": 157,
-   "choices": 0,
+   "linked": 111,
+   "choices": 46,
    "unresolved": 4,
    "reasons": {
+    "conservative-unverified-law": 46,
     "range-too-wide": 1,
     "no-target": 3
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "161": {
    "course": "reg",
    "candidates": 112,
-   "linked": 109,
-   "choices": 3,
+   "linked": 62,
+   "choices": 50,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 47,
     "list-spans-sections": 3
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "162": {
    "course": "reg",
    "candidates": 33,
-   "linked": 26,
-   "choices": 6,
+   "linked": 16,
+   "choices": 16,
    "unresolved": 1,
    "reasons": {
     "list-spans-sections": 5,
+    "conservative-unverified-law": 10,
     "range-spans-days": 1,
     "ambiguous-law": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "164": {
    "course": "bar",
    "candidates": 70,
-   "linked": 64,
-   "choices": 6,
+   "linked": 21,
+   "choices": 49,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 43,
     "list-spans-sections": 4,
     "range-spans-days": 1,
     "multiple-targets": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "165": {
    "course": "bar",
    "candidates": 83,
-   "linked": 82,
-   "choices": 1,
+   "linked": 40,
+   "choices": 43,
    "unresolved": 0,
    "reasons": {
-    "range-spans-days": 1
+    "range-spans-days": 1,
+    "conservative-unverified-law": 42
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "166": {
    "course": "bar",
    "candidates": 80,
-   "linked": 76,
-   "choices": 4,
+   "linked": 37,
+   "choices": 43,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 39,
     "range-spans-days": 4
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "167": {
    "course": "bar",
    "candidates": 65,
-   "linked": 57,
-   "choices": 7,
+   "linked": 14,
+   "choices": 50,
    "unresolved": 1,
    "reasons": {
     "list-spans-sections": 6,
+    "conservative-unverified-law": 43,
     "no-target": 1,
     "range-spans-days": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "168": {
    "course": "bar",
    "candidates": 24,
-   "linked": 24,
-   "choices": 0,
+   "linked": 10,
+   "choices": 14,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 14
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "169": {
    "course": "bar",
    "candidates": 37,
-   "linked": 32,
-   "choices": 3,
+   "linked": 22,
+   "choices": 13,
    "unresolved": 2,
    "reasons": {
     "range-spans-days": 1,
+    "conservative-unverified-law": 10,
     "list-spans-sections": 2,
     "no-target": 2
    },
+   "screening": "fail",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "fail"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "170": {
    "course": "bar",
    "candidates": 55,
-   "linked": 46,
-   "choices": 9,
+   "linked": 18,
+   "choices": 37,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 28,
     "multiple-targets": 7,
     "range-spans-days": 2
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "171": {
    "course": "bar",
    "candidates": 79,
-   "linked": 72,
-   "choices": 7,
+   "linked": 5,
+   "choices": 74,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 4,
-    "list-spans-sections": 3
+    "list-spans-sections": 3,
+    "conservative-unverified-law": 67
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "172": {
    "course": "bar",
    "candidates": 54,
-   "linked": 52,
-   "choices": 2,
+   "linked": 4,
+   "choices": 50,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 48,
     "range-spans-days": 1,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "173": {
    "course": "bar",
    "candidates": 53,
-   "linked": 45,
-   "choices": 8,
+   "linked": 10,
+   "choices": 43,
    "unresolved": 0,
    "reasons": {
     "list-spans-sections": 6,
-    "range-spans-days": 2
+    "range-spans-days": 2,
+    "conservative-unverified-law": 35
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "174": {
    "course": "bar",
    "candidates": 51,
-   "linked": 49,
-   "choices": 2,
+   "linked": 18,
+   "choices": 33,
    "unresolved": 0,
    "reasons": {
+    "conservative-unverified-law": 31,
     "list-spans-sections": 1,
     "multiple-targets": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "175": {
    "course": "bar",
    "candidates": 55,
-   "linked": 46,
-   "choices": 9,
+   "linked": 6,
+   "choices": 49,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 2,
+    "conservative-unverified-law": 40,
     "list-spans-sections": 6,
     "multiple-targets": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "176": {
    "course": "bar",
    "candidates": 31,
-   "linked": 28,
-   "choices": 3,
+   "linked": 9,
+   "choices": 22,
    "unresolved": 0,
    "reasons": {
     "range-spans-days": 2,
+    "conservative-unverified-law": 19,
     "list-spans-sections": 1
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "177": {
    "course": "bar",
    "candidates": 25,
-   "linked": 25,
-   "choices": 0,
+   "linked": 8,
+   "choices": 17,
    "unresolved": 0,
-   "reasons": {},
+   "reasons": {
+    "conservative-unverified-law": 17
+   },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   },
   "178": {
    "course": "bar",
    "candidates": 71,
-   "linked": 69,
-   "choices": 2,
+   "linked": 24,
+   "choices": 47,
    "unresolved": 0,
    "reasons": {
-    "list-spans-sections": 2
+    "list-spans-sections": 2,
+    "conservative-unverified-law": 45
    },
+   "screening": "pass",
    "readiness": "pending-independent-review",
-   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است",
-   "screening": "pass"
+   "readinessReason": "غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است"
   }
- },
- "screeningRule": "pass فقط یعنی unresolved ≤۵٪ و ≤۵ و unknown/ambiguous ≤۲؛ این غربال کمی، تأیید مقصد یا صحت حقوقی نیست"
+ }
 }

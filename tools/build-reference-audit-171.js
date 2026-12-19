@@ -15,8 +15,9 @@ function audit() {
   const pilot = new Set(P.PILOT_DAYS);
   const perDay = {}; const perCourse = {}; const reasons = {}; const lawSources = {};
   const totals = { candidates: 0, linked: 0, choices: 0, unresolved: 0 };
+  const conservative = { directLinked: 0, demoted: 0, trustedBy: {} };
   for (const [course, [from, to, label]] of Object.entries(COURSES)) {
-    perCourse[course] = { label, days: [], candidates: 0, linked: 0, choices: 0, unresolved: 0, reasons: {} };
+    perCourse[course] = { label, days: [], candidates: 0, linked: 0, choices: 0, unresolved: 0, demoted: 0, reasons: {} };
     for (let day = from; day <= to; day++) {
       if (pilot.has(day)) continue;
       const md = fs.readFileSync(path.join(root, 'content-src/days/day-' + String(day).padStart(3, '0') + '.md'), 'utf8');
@@ -25,6 +26,12 @@ function audit() {
       for (const r of refs) {
         if (r.reason) { dayReasons[r.reason] = (dayReasons[r.reason] || 0) + 1; reasons[r.reason] = (reasons[r.reason] || 0) + 1; }
         const src = r.lawSource || r.kind; lawSources[src] = (lawSources[src] || 0) + 1;
+        if (r.status === 'linked') {
+          conservative.directLinked++;
+          const t = r.trustedBy || (r.kind !== 'article' ? r.kind : src);
+          conservative.trustedBy[t] = (conservative.trustedBy[t] || 0) + 1;
+        }
+        if (r.reason === 'conservative-unverified-law') { conservative.demoted++; perCourse[course].demoted++; }
       }
       const unresolvedRate = counts.candidate ? counts.unresolved / counts.candidate : 0;
       const screeningPass = unresolvedRate <= 0.05 && counts.unresolved <= 5 &&
@@ -46,11 +53,12 @@ function audit() {
   return {
     generatedBy: 'tools/build-reference-audit-171.js',
     scope: '۱۷۱ روز غیرنمونه؛ لینک مرئی همچنان فقط روزهای ۱،۳۶،۶۲،۸۲،۱۱۱،۱۳۸،۱۶۳',
-    acceptance: 'نمونهٔ مستقل طبقه‌ای ۴۲۰تایی (هر درس ۶۰: linked۳۶+choices۱۲+unresolved۱۲)؛ خطای قطعی نظام‌مند یعنی توقف همان دسته، اصلاح علت، رگرسیون و نمونهٔ تازه؛ borderline جدا؛ نمونه تأیید تک‌تک همهٔ ارجاع‌ها نیست',
+    conservativeRule: 'لینک مستقیم فقط قانون صریح کنار ارجاع (explicit-* یا نام قانون منطبق)، بخش آموزشی همان روز با تطابق دقیق سرتیتر (same-day-heading-exact) و ارجاع صریح رأی/نظریه/روز؛ بقیهٔ حدس‌های بافتی به انتخاب شفاف conservative-unverified-law تنزل می‌کنند',
+    acceptance: 'نمونهٔ مستقل تازه فقط روی لینک‌های مستقیم باقی‌مانده: ۴۲۰تایی طبقه‌ای هر درس ۶۰؛ خطای قطعی منفرد ≤۱٪ بدون خانوادهٔ قانون اشتباه؛ borderline جدا؛ نمونه تأیید تک‌تک همهٔ ارجاع‌ها نیست',
     screeningRule: 'pass فقط یعنی unresolved ≤۵٪ و ≤۵ و unknown/ambiguous ≤۲؛ این غربال کمی، تأیید مقصد یا صحت حقوقی نیست',
     readinessRule: 'همهٔ روزهای غیرنمونه تا ثبت ممیزی مستقل حقوقی در وضعیت pending-independent-review می‌مانند؛ هیچ غربال خودکاری مجوز فعال‌سازی نیست',
     temporal: 'unknown/[حل‌نشده] بدون منبع رسمی؛ درستی مقصد آموزشی از تنقیح رسمی جداست',
-    totals, reasons, lawSources, perCourse, perDay,
+    totals, conservative, reasons, lawSources, perCourse, perDay,
   };
 }
 if (require.main === module) {
