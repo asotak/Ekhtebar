@@ -288,6 +288,7 @@ const { chromium } = require('playwright');
     assert.deepEqual(pageErrors, [], 'Browser console/page errors: ' + pageErrors.join(' | '));
     console.log('WEB SMOKE PASS: topic list, topic quiz, answer recording, reload persistence, backup export and restore.');
   } catch (error) {
+    try { if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## WEB SMOKE FAILURE\n```\n' + String(error && error.stack || error).slice(0, 2000) + '\nPAGEERRORS=' + pageErrors.join(' || ').slice(0, 1000) + '\n```\n'); } catch {}
     console.log('::error title=WEBSMOKE::' + String(error && error.stack || error).replace(/\n/g, ' | ').slice(0, 900) + ' PAGEERRORS=' + pageErrors.join(' || ').slice(0, 600));
     if (browser) {
       try {
