@@ -761,6 +761,24 @@ test('قانون اداره تصفیه فقط با قرینهٔ نزدیک به 
   }, index).find(r => r.article === 58);
   assert.ok(nearRef);
   assert.equal(nearRef.law, 'tasfiye');
+
+  const distant36 = 'مادهٔ ۳۶ در این بحث آمده است. ' +
+    'این توضیح مستقل دربارهٔ ورشکستگی و تشریفات آن است. '.repeat(8) +
+    'در حوزه‌ای دیگر ادارهٔ تصفیهٔ امور ورشکستگی تشکیل می‌شود.';
+  const farRef36 = P.findReferences(distant36, {
+    sourceDay: 0, paragraph: distant36, paragraphStart: 0,
+    headingTrail: ['ورشکستگی و مسئولیت مدیران'],
+  }, index).find(r => r.article === 36);
+  assert.ok(farRef36);
+  assert.notEqual(farRef36.law, 'tasfiye', JSON.stringify(farRef36));
+
+  const near36 = 'در قانون ادارهٔ تصفیهٔ امور ورشکستگی، مادهٔ ۳۶ دربارهٔ ادارهٔ امور است.';
+  const nearRef36 = P.findReferences(near36, {
+    sourceDay: 0, paragraph: near36, paragraphStart: 0,
+    headingTrail: ['قانون ادارهٔ تصفیهٔ امور ورشکستگی'],
+  }, index).find(r => r.article === 36);
+  assert.ok(nearRef36);
+  assert.equal(nearRef36.law, 'tasfiye');
 });
 
 test('ممیزی ۱۷۱ روز fresh18: خانواده‌های نظام‌مند', () => {
