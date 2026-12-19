@@ -234,8 +234,8 @@
       },
       {
         "url": "src/main.js",
-        "sha256": "e600c34e52a11a59345431fa9cd410596ea5c00e7d79efafabebc033398b384b",
-        "size": 52398
+        "sha256": "c29aee3f132a5fab817fec4da4920a53a3ffbfcec798b13c4411cf0013e11d92",
+        "size": 52420
       }
     ]
   };
