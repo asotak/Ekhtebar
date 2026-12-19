@@ -106,6 +106,46 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
         'Clicking a test option opened a reference sheet');
       await tabRef.evaluate(el => el.scrollIntoView({ block: 'center' })); await page.waitForTimeout(120);
     }
+    // دسترس‌پذیری صفحه‌کلید: Enter و Space باید همان برگهٔ ارجاع را باز کنند.
+    checkpoint('ref keyboard activation');
+    const keyboardRefs = page.locator('#view article.md .ref-link');
+    const keyboardCount = await keyboardRefs.count();
+    assert.ok(keyboardCount >= 2, 'Not enough reference links for keyboard activation checks');
+    for (const [index, key] of [[0, 'Enter'], [1, ' ']]) {
+      const link = keyboardRefs.nth(index);
+      await link.evaluate(el => el.scrollIntoView({ block: 'center' }));
+      await link.focus();
+      await page.keyboard.press(key);
+      await page.locator('.ref-sheet').waitFor();
+      assert.ok(await page.locator('.ref-sheet').innerText().then(t => t.trim().length > 20),
+        'Keyboard activation opened an empty reference sheet: ' + key);
+      await page.locator('.ref-sheet').getByRole('button', { name: 'بستن' }).click();
+    }
+
+    // ارجاع چندمقصدی باید گزینه‌ها را نشان دهد و با انتخاب کاربر مقصد منتخب را باز کند.
+    checkpoint('ref multi-target choice');
+    const choiceId = await page.locator('#view article.md .ref-link').evaluateAll(els => {
+      const article = document.querySelector('#view article.md');
+      const payloads = article && article._refPayloads || [];
+      const el = els.find(node => payloads[+node.dataset.refId]?.ref?.status === 'choices');
+      return el ? el.dataset.refId : null;
+    });
+    assert.notEqual(choiceId, null, 'Pilot day 1 has no browser-visible multi-target reference');
+    const choiceLink = page.locator('#view article.md .ref-link[data-ref-id="' + choiceId + '"]');
+    await choiceLink.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await choiceLink.click();
+    await page.locator('.ref-sheet').waitFor();
+    const choiceButtons = page.locator('.ref-sheet .ref-choice');
+    assert.ok(await choiceButtons.count() >= 2, 'Ambiguous reference did not present multiple choices');
+    const selectedChoice = await choiceButtons.first().innerText();
+    await choiceButtons.first().click();
+    await page.locator('.ref-sheet .ref-dest').waitFor();
+    assert.match(await page.locator('.ref-sheet .ref-dest').innerText(), /روز/,
+      'Selecting a reference choice did not render its destination');
+    assert.ok((await page.locator('.ref-sheet').innerText()).includes(selectedChoice.split(' · ')[0]),
+      'Selected destination day is not reflected in the reference sheet');
+    await page.locator('.ref-sheet').getByRole('button', { name: 'بستن' }).click();
+
     checkpoint('ref same-day go/return');
     await tabRef.click();
     await page.locator('.ref-sheet').getByRole('button', { name: 'رفتن به مبحث کامل' }).click();
