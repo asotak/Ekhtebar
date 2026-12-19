@@ -885,12 +885,17 @@ test('مواد ۵۱ تا ۵۷ قانون اداره تصفیه به بخش صن�
 });
 
 
-test('مواد ۸ و ۹ پولشویی به بخش مجازات و آیین می‌روند، نه بخش مواد ۴ تا ۷ مکرر', () => {
-  const refs = analyzeDay(109).refs.filter(r => r.law === 'poolshooyi' && r.target && r.target.day === 109);
-  const firstRange = refs.find(r => r.article === 4 && r.to === 7);
-  assert.ok(firstRange, 'بازهٔ مواد ۴ تا ۷ مکرر');
+test('بازه‌های قانون مبارزه با پولشویی به دو بخش درست هدایت می‌شوند', () => {
+  const find = text => P.findReferences(text, {
+    sourceDay: 109, paragraph: text, paragraphStart: 0,
+    headingTrail: ['قانون مبارزه با پولشویی ۱۳۸۶'],
+  }, index)[0];
+  const firstRange = find('مواد ۴ تا ۷ مکرر قانون مبارزه با پولشویی');
+  assert.equal(firstRange.law, 'poolshooyi');
+  assert.equal(firstRange.status, 'linked');
   assert.match(firstRange.target.heading, /ماده ۴ تا ۷ مکرر/);
-  const secondRange = refs.find(r => r.article === 8 && r.to === 14);
-  assert.ok(secondRange, 'بازهٔ مواد ۸ تا ۱۴');
+  const secondRange = find('مواد ۸ تا ۱۴ قانون مبارزه با پولشویی');
+  assert.equal(secondRange.law, 'poolshooyi');
+  assert.equal(secondRange.status, 'linked');
   assert.match(secondRange.target.heading, /مواد ۸ تا ۱۴/);
 });
