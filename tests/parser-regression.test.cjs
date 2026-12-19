@@ -12,7 +12,7 @@ function hash(s) {
   return (h >>> 0).toString(36);
 }
 
-test('parseDay regression: days 1-110 match the full-178-day legal-audit baseline fixture', () => {
+test('parseDay regression: days 1-110 match the core-test-quality baseline fixture', () => {
   const baseline = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/parser-regression-1-110.json'), 'utf8'));
   const window = { __EK: { md: {} } };
   const dir = path.join(__dirname, '../src/content');

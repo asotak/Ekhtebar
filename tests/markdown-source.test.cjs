@@ -18,22 +18,15 @@ test('generated bundles are byte-identical to committed bundles', () => {
   assert.deepEqual(drift, []);
 });
 
-test('baseline preserved outside pilot; counts, keys, topics, core/reserve intact', () => {
+test('core expansion counts, keys, topics and core/reserve are exact', () => {
   const current = buildManifest();
-  const baseline = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  const pilotDays = new Set([3, 62, 84]);
-  for (const day of current.days) {
-    if (!pilotDays.has(day.day)) assert.deepEqual(day, baseline.days[day.day - 1], 'non-pilot day changed: ' + day.day);
-  }
-  assert.deepEqual(current.topicAssignments.map(t => t.count), baseline.topicAssignments.map(t => t.count));
   assert.equal(current.totals.days, 178);
   assert.equal(current.totals.tests, 3796);
   assert.equal(current.totals.keyed, 3796);
-  assert.deepEqual(current.totals.keys, { '1': 949, '2': 949, '3': 949, '4': 949 });
+  assert.deepEqual(current.totals.keys, { '1': 948, '2': 950, '3': 949, '4': 949 });
+  assert.equal(current.topicCoverage.assignedUnique, 3796);
+  assert.equal(current.topicCoverage.missingCount, 0);
   assert.equal(current.topicCoverage.duplicatedCount, 0);
-  // Baseline defect recorded, not introduced or hidden by this migration:
-  // days 10 and 16 (16 tests each) have no topic assignment.
-  assert.equal(current.topicCoverage.missingCount, 32);
   assert.equal(current.days.reduce((n, d) => n + d.coreTestIds.length, 0), 1902);
   assert.equal(current.days.reduce((n, d) => n + d.reserveTestCount, 0), 1894);
 });

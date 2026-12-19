@@ -154,7 +154,7 @@
         "title": "مرور آمیخته و آزمون جامع (روزهای ۱ تا ۹)",
         "courseId": "civil",
         "parentId": "course.civil",
-        "kind": "review",
+        "kind": "topic",
         "sources": [
           {
             "day": 10,
@@ -232,7 +232,7 @@
         "title": "مرور کامل از ابتدا + طبقه‌بندی‌های درختی + آزمون جامع",
         "courseId": "civil",
         "parentId": "course.civil",
-        "kind": "review",
+        "kind": "topic",
         "sources": [
           {
             "day": 16,
