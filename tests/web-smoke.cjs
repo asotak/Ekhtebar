@@ -51,6 +51,10 @@ const { chromium } = require('playwright');
     assert.ok(resumedY > 0, 'Resume link did not restore the saved reading position');
 
     console.log('SMOKE STEP: reference pilot');
+    const waitScroll = async (y, tol) => {
+      await page.waitForFunction(([yy, tt]) => Math.abs(window.scrollY - yy) < tt, [y, tol], { timeout: 4000 }).catch(() => {});
+      return page.evaluate(() => window.scrollY);
+    };
     // ارجاع‌های قابل‌لمس نمونهٔ روز ۱: برگه، بستن بدون جابه‌جایی، رفتن و برگشت دقیق
     await page.goto('http://127.0.0.1:4173/#/day/1?top=1', { waitUntil: 'networkidle' });
     await page.locator('#view article.md .ref-link').first().waitFor();
@@ -80,8 +84,7 @@ const { chromium } = require('playwright');
     assert.match(await page.locator('.ref-sheet').innerText(), /روز ۱/);
     assert.match(await page.locator('.ref-sheet').innerText(), /۱۲۰۷ تا ۱۲۱۰/);
     await page.locator('.ref-sheet').getByRole('button', { name: 'بستن' }).click();
-    await page.waitForTimeout(100);
-    assert.ok(Math.abs(await page.evaluate(() => window.scrollY) - originY) < 3,
+    assert.ok(Math.abs(await waitScroll(originY, 3) - originY) < 3,
       'Closing reference sheet moved the page');
     assert.equal(await page.evaluate(() => sessionStorage.getItem('ek:ref-stack')), null,
       'Closing reference preview must not touch the return stack');
@@ -98,8 +101,7 @@ const { chromium } = require('playwright');
     await page.locator('.ref-sheet').getByRole('button', { name: 'رفتن به مبحث کامل' }).click();
     await page.locator('.ref-return').waitFor();
     await page.locator('.ref-return').click();
-    await page.waitForTimeout(100);
-    assert.ok(Math.abs(await page.evaluate(() => window.scrollY) - originY) < 3,
+    assert.ok(Math.abs(await waitScroll(originY, 3) - originY) < 3,
       'Same-day reference return did not restore exact scroll');
     // رفتن به روز دیگر (صلاحیت)، زنجیرهٔ ارجاع و برگشت پله‌ای بدون جلسهٔ جعلی
     const shoraRef = page.locator('#view .ref-link', { hasText: 'بند ۱۱ مادهٔ ۱۲' }).first();
@@ -128,8 +130,7 @@ const { chromium } = require('playwright');
     await page.locator('.ref-return').waitFor();
     await page.locator('.ref-return').click();
     await page.waitForFunction(() => location.hash.startsWith('#/day/1'));
-    await page.waitForTimeout(250);
-    assert.ok(Math.abs(await page.evaluate(() => window.scrollY) - originY2) < 5,
+    assert.ok(Math.abs(await waitScroll(originY2, 5) - originY2) < 5,
       'Cross-day reference return did not restore exact scroll');
     const fakeSessions = await page.evaluate(() => ({
       d1: App.S.study[1].sessions.length,
