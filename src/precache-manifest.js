@@ -204,8 +204,8 @@
       },
       {
         "url": "src/reader.js",
-        "sha256": "9b9ed2f69a70082668d0f584e8b7eb531dcf31f77692be4d56ce9c6f7534fa6e",
-        "size": 25634
+        "sha256": "09cd081ef54e5c5e2e684f504330fb1a9e9c2e1896ebf0512a4209619b5b263f",
+        "size": 25950
       },
       {
         "url": "src/quiz.js",
@@ -234,8 +234,8 @@
       },
       {
         "url": "src/main.js",
-        "sha256": "c29aee3f132a5fab817fec4da4920a53a3ffbfcec798b13c4411cf0013e11d92",
-        "size": 52420
+        "sha256": "49978b02896fa1e4551504f5551eaa56303808f04a13d4016673ac155409d588",
+        "size": 52634
       }
     ]
   };
