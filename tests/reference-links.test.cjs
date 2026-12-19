@@ -73,9 +73,9 @@ test('بخش تست، سؤال واقعی و پاسخنامهٔ خام از شم
 
 test('شمارش روزهای نمونه: نامزد، لینک مطمئن، انتخاب و بدون مقصد', () => {
   const expected = {
-    1: [107, 98, 8, 1], 36: [111, 110, 1, 0], 62: [147, 139, 5, 3],
-    82: [190, 172, 8, 10], 111: [94, 92, 0, 2], 138: [68, 62, 6, 0],
-    163: [150, 140, 2, 8],
+    1: [107, 98, 8, 1], 36: [111, 109, 2, 0], 62: [147, 138, 5, 4],
+    82: [190, 172, 8, 10], 111: [94, 91, 0, 3], 138: [68, 58, 9, 1],
+    163: [150, 136, 6, 8],
   };
   for (const day of P.PILOT_DAYS) {
     const { counts } = P.analyzeMarkdown(dayMd(day), day, index);
@@ -329,4 +329,31 @@ test('مادهٔ ۱ آن قانون پس از قانون الزام در جدو�
   assert.equal(ref.article, 1);
   assert.equal(ref.law, 'elzam-sabt');
   assert.equal(ref.target.day, 150);
+});
+
+test('ممیزی ۱۷۱ روز: رگرسیون خانواده‌های نظام‌مند', () => {
+  const find = (text, day, trail) => P.findReferences(text, { sourceDay: day, paragraph: text, paragraphStart: 0, headingTrail: trail || [] }, index);
+  // «۳۰ دقیقه» عضو فهرست ماده نیست
+  assert.deepEqual(find('مواد ۵ و ۳۰ دقیقه مهلت', 36)[0].list, [5]);
+  // خط منابع: نام کامل آیین دادرسی مدنی زیر «مدنی» گم نمی‌شود
+  const src = find('منابع: قانون آیین دادرسی مدنی، مادهٔ ۵۱', 36)[0];
+  assert.equal(src.law, 'acp');
+  // جفت ماده–قانون در یک سرتیتر
+  assert.equal(P.headingLawForArticle('مادهٔ ۱ لایحهٔ استقلال و مادهٔ ۲ آیین‌نامه', 1, 164), 'bar-esteghlal');
+  assert.equal(P.headingLawForArticle('مادهٔ ۱ لایحهٔ استقلال و مادهٔ ۲ آیین‌نامه', 2, 164), 'bar-ayinname');
+  // قانون‌های خاص روزهای چندقانونی
+  assert.equal(find('مادهٔ ۱۰ قانون داوری', 80)[0].law, 'davari');
+  assert.equal(find('مادهٔ ۵ قانون حمایت ۱۳۹۹', 85)[0].law, 'atfal');
+  assert.equal(find('مادهٔ ۲ قانون قاچاق کالا و ارز', 108)[0].law, 'ghachagh');
+  assert.equal(find('مادهٔ ۷ قانون صدور چک', 110)[0].law, 'sodoor-chek');
+  // منسوخ/سابق لینک جاری نمی‌گیرد
+  assert.equal(find('مادهٔ ۷۰۶ قانون مدنی منسوخ است', 20)[0].reason, 'repealed-article');
+  assert.equal(find('مادهٔ ۳۲۶ قانون آیین دادرسی مدنی منسوخ است', 50)[0].reason, 'repealed-article');
+  // فهرست چندبخشی انتخاب شفاف می‌ماند و همهٔ عضوها مقصد دارند
+  const list = find('مواد ۷ و ۸ قانون ثبت', 138)[0];
+  assert.equal(list.status, 'choices'); assert.equal(list.choices.length, 2);
+  // تعزیرات کتاب پنجم از شمارهٔ ماده شناخته می‌شود
+  assert.equal(find('مادهٔ ۶۶۶', 102)[0].law, 'tazirat');
+  // عنوان آیین‌نامهٔ مادهٔ ۳: خود مادهٔ ۳ قانون الزام است
+  assert.equal(find('آیین‌نامهٔ مادهٔ ۳', 152)[0].law, 'elzam-sabt');
 });

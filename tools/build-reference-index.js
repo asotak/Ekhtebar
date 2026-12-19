@@ -8,24 +8,10 @@ const P = require('../src/references.js');
 
 const root = path.join(__dirname, '..');
 const COURSE_LAW = { civil: 'civil', acp: 'acp', comm: 'comm', pen: 'pen', cpp: 'cpp' };
+const DAY_PRIMARY = { 66:'eslahi-tejarat',67:'eslahi-tejarat',68:'eslahi-tejarat',69:'eslahi-tejarat',72:'sodoor-chek',73:'sodoor-chek',74:'sodoor-chek',80:null,152:null,153:null };
 
 function dayPrimaryLaw(day, title, md) {
-  const head = String(md || '').split(/\n/).slice(0, 8).join('\n');
-  if (/لایحه‌ی قانونی اصلاح قسمتی|لایحهٔ قانونی اصلاح قسمتی|قانون مبنا:.*لایحه/.test(head)) return 'eslahi-tejarat';
-  const course = P.courseOfDay(day);
-  if (COURSE_LAW[course]) return COURSE_LAW[course];
-  if (course === 'reg') {
-    if (day >= 154 && day <= 160) return 'hesbi';
-    if (day === 143 || day === 144) return 'dafatir';
-    if (day >= 145 && day <= 147) return 'ejra-ayinname';
-    if (day === 148) return 'afraz';
-    if (day === 149) return 'taeen-taklif';
-    if (day === 150 || day === 151) return 'elzam-sabt';
-    if (day === 152 || day === 153 || day === 161 || day === 162) return null;
-    return 'sabt';
-  }
-  if (course === 'bar' && day >= 166 && day <= 173) return 'bar-ayinname';
-  return null; // مقررات وکالت چند قانون دارد؛ قانون از سرتیتر/متن گرفته می‌شود.
+  return P.defaultLawForDay(day);
 }
 
 const N = '[0-9۰-۹٠-٩]+';
@@ -33,6 +19,46 @@ const HEAD_ART_RE = new RegExp('(?:مواد|مادهٔ?|ماده)\\s*(' + N + ')
 const EXPLICIT_RE = new RegExp('(?:بند\\s*' + N + '\\s+)?(?:تبصرهٔ?\\s*(?:' + N + ')?\\s*)?(?:مواد|مادهٔ?|ماده)\\s*(' + N + ')(?:\\s*(?:تا|-|–)\\s*(' + N + '))?', 'g');
 const PREC_RE = new RegExp('رأی\\s+وحدت\\s+رویه(?:ٔ|ی)?\\s*(?:شمارهٔ?\\s*)?(' + N + ')', 'g');
 const ADV_RE = new RegExp('نظریهٔ?\\s+(?:مشورتی\\s+)?(?:شمارهٔ?\\s*)?(' + N + '\\s*/\\s*' + N + '\\s*/\\s*' + N + ')', 'g');
+
+
+/* همهٔ عضوهای «مواد ۱، ۲ و ۵ تا ۷»؛ عضو دوم فهرست مقصد جدا دارد. */
+function articleMentions(text) {
+  const out = [];
+  const re = new RegExp('(?:مواد|مادهٔ?|ماده)\\s*(' + N + ')(?:\\s*(?:تا|-|–)\\s*(' + N + '))?((?:\\s*[،,]\\s*' + N + '(?:\\s*(?:تا|-|–)\\s*' + N + ')?|\\s+و\\s*' + N + '(?:\\s*(?:تا|-|–)\\s*' + N + ')?)*)', 'g');
+  let m;
+  while ((m = re.exec(text))) {
+    const from = P.num(m[1]), to = m[2] ? P.num(m[2]) : from;
+    out.push({ from, to, index: m.index, length: m[0].length, text: m[0] });
+    const tail = m[3] || '';
+    const tre = new RegExp('(' + N + ')(?:\\s*(?:تا|-|–)\\s*(' + N + '))?', 'g');
+    let tm;
+    while ((tm = tre.exec(tail))) {
+      const f = P.num(tm[1]), t = tm[2] ? P.num(tm[2]) : f;
+      if (f && t && t >= f && t - f <= 160) out.push({ from: f, to: t, index: m.index, length: m[0].length, text: m[0] });
+    }
+  }
+  return out;
+}
+function lawForMention(text, mention, day, fallback) {
+  let law = P.detectExplicitLaw(text, mention.index, mention.index + mention.length);
+  const tail = text.slice(mention.index + mention.length, mention.index + mention.length + 70);
+  if (!law && P.courseOfDay(day) === 'bar' && /^\s*آیین‌نامه/.test(tail)) law = 'bar-ayinname';
+  if (!law && P.courseOfDay(day) === 'bar' && /^\s*لایحه/.test(tail)) law = 'bar-esteghlal';
+  if (!law) {
+    const segStart = Math.max(text.lastIndexOf('|', mention.index - 1), text.lastIndexOf('؛', mention.index - 1), text.lastIndexOf('.', mention.index - 1)) + 1;
+    const segment = text.slice(segStart, mention.index);
+    if (segment.length <= 190 && /(?:قانون|لایحه|آیین‌نامه)/.test(segment)) law = P.lastLawBefore(segment, segment.length);
+  }
+  if (!law) law = fallback;
+  if (law === 'pen' && mention.from >= 498 && day >= 99 && day <= 110) law = 'tazirat';
+  if (law && !P.lawPlausible(law, mention.from)) {
+    const primary = P.defaultLawForDay(day);
+    law = fallback && P.lawPlausible(fallback, mention.from) ? fallback
+      : primary && P.lawPlausible(primary, mention.from) ? primary
+      : (mention.from >= 498 && day >= 99 && day <= 110 ? 'tazirat' : null);
+  }
+  return law;
+}
 
 function buildIndex() {
   const intervals = [];
@@ -82,46 +108,41 @@ function buildIndex() {
         if (lvl === 2) seenH2 = true;
         trail = trail.slice(0, lvl - 1); trail[lvl - 1] = heading;
         if (lvl === 1) currentLaw = null;
-        else if (/^(?:[0-9۰-۹]+[-.]\s*){0,2}(?:قانون|لایحه|آیین‌نامه)/.test(heading) && (heading.match(/مواد|ماده/g) || []).length <= 1) {
-          const hl = P.detectLawIn(heading); if (hl) currentLaw = hl;
+        if (lvl === 2 && /جدول پوشش|مبنا|دام|پرونده|تست|رویه|مقایسه|جمع‌بندی|تقابل|نکته طلایی|آزمون/.test(heading) && !P.detectLawIn(heading)) currentLaw = null;
+        if (lvl > 1) {
+          const hl = P.detectLawIn(heading);
+          if (hl) currentLaw = hl;
+          else if (P.courseOfDay(day) === 'bar' && /آیین‌نامه/.test(heading) && !/لایحه/.test(heading)) currentLaw = 'bar-ayinname';
+          else if (P.courseOfDay(day) === 'bar' && /لایحه/.test(heading) && !/آیین‌نامه/.test(heading)) currentLaw = 'bar-esteghlal';
+          else if (/آیین‌نامهٔ مادهٔ ۳/.test(heading)) currentLaw = 'elzam-ayinname-3';
+          else if (/آیین‌نامهٔ مادهٔ ۱۰/.test(heading)) currentLaw = 'elzam-ayinname-10';
+          else if (/آیین‌نامهٔ تبصرهٔ ۳/.test(heading)) currentLaw = 'elzam-ayinname-tab3';
+          else if (/آیین‌نامهٔ تبصرهٔ ۱۰/.test(heading)) currentLaw = 'elzam-ayinname-tab10';
+          else if (/آیین‌نامهٔ تبصرهٔ ۸/.test(heading)) currentLaw = 'elzam-ayinname-tab8';
         }
-        // بازه‌های سرتیتر: مقصد اصلی ماده‌ها
-        let m; HEAD_ART_RE.lastIndex = 0;
-        while ((m = HEAD_ART_RE.exec(heading))) {
-          const from = P.num(m[1]);
-          const to = m[2] ? P.num(m[2]) : from;
-          if (/سابق/.test(heading.slice(m.index, m.index + m[0].length + 24))) continue;
-          const lawNear = P.detectExplicitLaw(heading, m.index, m.index + m[0].length);
+        if (lvl >= 2 && /(?:مواد|ماده)/.test(heading) && !P.detectLawIn(heading) && !/آیین‌نامه|لایحه/.test(heading) && primary && currentLaw && currentLaw !== primary) currentLaw = null;
+        // بازه‌های سرتیتر: مقصد اصلی ماده‌ها؛ هر عضو فهرست جدا نمایه می‌شود.
+        for (const mention of articleMentions(heading)) {
+          const from = mention.from, to = mention.to;
+          if (/سابق/.test(heading.slice(mention.index, mention.index + mention.length + 24))) continue;
           let parentLaw = null; for (let i = lvl - 2; i >= 1 && !parentLaw; i--) parentLaw = P.detectLawIn(trail[i] || '');
-          let law = lawNear || parentLaw || currentLaw || primary;
-          if (law === 'pen' && from >= 498) law = 'tazirat';
-          // سرتیتر آیین‌نامه‌ای بدون نام قانون، قانون اصلی روز نیست.
-          if (!lawNear && /آیین‌نامه/.test(heading) && !/قانون ثبت|لایحهٔ استقلال|لایحه استقلال/.test(heading)) law = null;
-          if (/آیین‌نامه/.test(heading) && !/آیین‌نامهٔ اجرایی لایحه|آیین‌نامه اجرایی لایحه|آیین‌نامهٔ اجرا|آیین‌نامه اجرا/.test(heading)) law = null;
-          else if (/آیین‌نامهٔ اجرا|آیین‌نامه اجرا/.test(heading) && heading.indexOf('آیین‌نامه') < m.index) law = 'ejra-ayinname';
+          let law = lawForMention(heading, mention, day, parentLaw || currentLaw || primary);
+          if (law === 'pen' && from >= 498 && day >= 99 && day <= 110) law = 'tazirat';
+          if (/آیین‌نامه/.test(heading) && !/آیین‌نامهٔ اجرایی لایحه|آیین‌نامه اجرایی لایحه|آیین‌نامهٔ اجرا|آیین‌نامه اجرا|آیین‌نامهٔ ماده|آیین‌نامهٔ تبصره|آیین‌نامهٔ ثبت|آیین‌نامهٔ قانون ثبت|آیین‌نامهٔ بند/.test(heading) && !['bar-ayinname','elzam-ayinname-3','elzam-ayinname-10','elzam-ayinname-tab3','elzam-ayinname-tab10','elzam-ayinname-tab8','sabt-ayinname','ejra-ayinname','sabt-ahval-ayinname','ejra-vahad-tolidi'].includes(law)) law = null;
+          else if (/آیین‌نامهٔ اجرا|آیین‌نامه اجرا/.test(heading) && heading.indexOf('آیین‌نامه') < mention.index) law = 'ejra-ayinname';
           const hn = P.norm(heading).replace(/^(?:\d+[-.]\s*){0,2}/, '').replace(/^بخش\s*\d+\s*[:：]\s*/, '');
-          const exact = !titleHeading && !reviewDay && !m[3] && (hn.startsWith('ماده ' + from) || hn.startsWith('مواد ' + from) ||
+          const exact = !titleHeading && !reviewDay && (hn.startsWith('ماده ' + from) || hn.startsWith('مواد ' + from) ||
             /^بند \d+ ماده \d+/.test(hn)) && !/در برابر/.test(heading);
           let priority = titleHeading ? 30 : lvl === 2 ? 85 : 95;
           if (reviewDay || /جدول مرور|مرور سریع|مرور نیمه|مرور جامع/.test(heading)) priority = Math.min(priority, 40);
           if (/^(?:[0-9۰-۹]+[-.]\s*)?(?:رأی|نظریه)/.test(heading)) priority = Math.min(priority, 40);
           addInterval(law, from, to, day, heading, priority, heading, exact);
-          // فهرست «مواد ۴۸، ۸۳، ۸۵ و ۸۶» در سرتیتر/عنوان: هر شماره جدا هم مقصد دارد.
-          if (!m[2] && (m[3] || m[4])) {
-            [m[3], m[4]].filter(Boolean).forEach(x => addInterval(law, P.num(x), P.num(x), day, heading, titleHeading ? 30 : reviewDay ? 40 : 90, heading));
-          }
-        }
-        // بازهٔ دوم سرتیتر بدون تکرار «مواد»: «مواد ۲۱۱ تا ۲۱۳ و ۱۲۰۷ تا ۱۲۱۰»
-        const bareRe = new RegExp('و\\s*(' + N + ')\\s*(?:تا|-|–)\\s*(' + N + ')', 'g');
-        let bm; while ((bm = bareRe.exec(heading))) {
-          const law = P.detectExplicitLaw(heading, bm.index, bm.index + bm[0].length) || currentLaw || primary;
-          addInterval(law, P.num(bm[1]), P.num(bm[2]), day, heading, titleHeading ? 30 : reviewDay ? 40 : lvl === 2 ? 85 : 95, heading, !titleHeading && !reviewDay);
         }
         // سرتیتر منبع با شمار ماده: «قانون وکالت … ـ ۵۸ ماده»
         const countM = heading.match(new RegExp('(' + N + ')\\s*ماده(?![0-9۰-۹])'));
         const headingLaw = P.detectLawIn(heading);
         if (countM && headingLaw && lvl >= 3) {
-          addInterval(headingLaw, 1, P.num(countM[1]), day, heading, 92, heading, true);
+          addInterval(headingLaw, 1, P.num(countM[1]), day, heading, 70, heading, false);
         }
         let pm; PREC_RE.lastIndex = 0;
         while ((pm = PREC_RE.exec(heading))) addNamed(precedents, P.num(pm[1]), day, heading, 100, heading);
@@ -133,7 +154,48 @@ function buildIndex() {
       }
       if (!line.trim() || P.isExcludedSection(trail)) continue;
       const heading = trail.filter(Boolean).pop() || h1;
-      const inProcedure = /رویه|نظریه|وحدت/.test(heading) && !/آرای وحدت رویه$|آرایی که به روزهای بعد|تضادها|دام‌ها|پاسخ پرونده|مبنا از صفر/.test(heading.trim());
+      // مقصدهای خوشه‌ای بولد و پوشش: در روزهای مدنی/آ.د.م سرتیتر ماده‌ای نیست،
+      // اما برچسب بولد یا ردیف پوشش، محل تدریس بازه را صریح می‌گوید.
+      {
+        const bold = /شرح|ماده‌به‌ماده|قیدمحور|مواد کلیدی/.test(heading) ? line.match(/^(?:[-*]\s*)?\*\*([^*]{2,120})\*\*/) : null;
+        const isCoverage = /جدول پوشش|پوشش روز|پوشش برنامه/.test(heading) && line.trim().startsWith('|');
+        const isIntro = /^\*\*(?:محدوده|قانون مبنا|پایه|درس)|^محدوده/.test(line) && trail.length <= 2;
+        if (bold || isCoverage || isIntro) {
+          const label = bold ? bold[1].trim() : (line.split('|')[1] || heading).trim();
+          const scan = bold ? bold[1] : line;
+          if (!/مرز|فقط مرز|آموزش داده نمی‌شود|خارج از این روز|نیامده/.test(scan)) {
+            for (const mention of articleMentions(scan)) {
+              const namedLaw = /قانون|آیین‌نامه|لایحه/.test(scan);
+              const law = lawForMention(scan, mention, day, namedLaw && bold ? null : currentLaw || primary);
+              if (law && mention.to - mention.from <= 160) {
+                addInterval(law === 'pen' && mention.from >= 498 && day >= 99 && day <= 110 ? 'tazirat' : law, mention.from, mention.to, day, heading, bold ? 82 : 65, label, !!bold && mention.from === mention.to && /^(?:ماده|مواد)/.test(label));
+              }
+            }
+            if (isCoverage) {
+              const cells = line.split('|').map(x => x.trim());
+              const rangeCell = cells.find(c => new RegExp('^' + N + '\\s*(?:تا|-|–)\\s*' + N).test(c) || new RegExp('^[0-9۰-۹،,\\s]+$').test(c));
+              if (rangeCell && !/مرز/.test(line)) {
+                const law = P.detectLawIn(line) || primary;
+                let bm; const bre = new RegExp('(' + N + ')\\s*(?:تا|-|–)\\s*(' + N + ')', 'g');
+                while ((bm = bre.exec(rangeCell))) addInterval(law, P.num(bm[1]), P.num(bm[2]), day, heading, 65, label);
+                if (!bre.lastIndex && /^[0-9۰-۹،,\s]+$/.test(rangeCell)) {
+                  rangeCell.split(/[،,]/).map(x => P.num(x)).filter(Boolean).forEach(a => addInterval(law, a, a, day, heading, 65, label));
+                }
+              }
+            }
+          }
+        }
+      }
+      // لنگر بدنه: «ماده ۱:» زیر بخش قانون شناخته‌شده
+      {
+        const anchor = line.match(/^(?:[-*]\s*)?(?:\*\*)?(?:مواد|مادهٔ?|ماده)\s*([0-9۰-۹]+)(?:\s*(?:تا|-|–)\s*([0-9۰-۹]+))?\s*[:：]/);
+        if (anchor && /شرح|ماده‌به‌ماده|قیدمحور|مواد کلیدی|بخش/.test(heading)) {
+          const from = P.num(anchor[1]), to = anchor[2] ? P.num(anchor[2]) : from;
+          const law = currentLaw || primary;
+          if (law && P.lawPlausible(law, from)) addInterval(law, from, to, day, heading, 82, line.trim().slice(0, 120), from === to);
+        }
+      }
+      const inProcedure = /رویه|نظریه|وحدت/.test(heading) && !/آرایی که به روزهای بعد|تضادها|دام‌ها|پاسخ پرونده|مبنا از صفر/.test(heading.trim());
       let pm; PREC_RE.lastIndex = 0;
       while ((pm = PREC_RE.exec(line))) {
         addNamed(precedents, P.num(pm[1]), day, heading, inProcedure ? 90 : 40, line.trim().slice(0, 160));
@@ -206,7 +268,21 @@ function buildIndex() {
   addInterval('cpp', 1, 22, 111, '۳. جدول ماده‌ها و نکات کلیدی', 90, '۳. جدول ماده‌ها و نکات کلیدی', true);
   addInterval('hesbi', 48, 48, 1, 'مواد ۱۲۱۸ تا ۱۲۳۵؛ نصب قیم و حدود سمت', 90, 'مواد ۱۲۱۸ تا ۱۲۳۵', true);
   addInterval('acp', 10, 25, 36, 'شرح قیدمحور مواد', 90, 'شرح قیدمحور مواد', true);
+  addInterval('malekiyat-sanati', 1, 150, 63, 'بخش ۸ — مالکیت صنعتی: قانون حمایت از مالکیت صنعتی ۱۴۰۳', 88, 'بخش ۸ — مالکیت صنعتی', true);
   addInterval('sabt', 1, 8, 138, '۳. شرح ماده‌به‌ماده', 90, '۳. شرح ماده‌به‌ماده', true);
+  addInterval('kahesh', 1, 15, 90, '۳. مواد قانون کاهش مجازات حبس تعزیری، یک به یک [تأییدشده از متن استخراج‌شده]', 95, '۳. مواد قانون کاهش', true);
+  addInterval('civil', 1309, 1309, 34, 'شرح قیدمحور مواد', 90, 'شهادت و مواد برداشته‌شده از قانون مدنی', true);
+  addInterval('civil', 1312, 1320, 34, 'شرح قیدمحور مواد', 90, 'شهادت و مواد برداشته‌شده از قانون مدنی', true);
+  addInterval('pen', 146, 148, 85, 'فصل دوم، موانع مسؤولیت کیفری', 90, 'فصل دوم، موانع مسؤولیت کیفری', true);
+  addInterval('pen', 128, 130, 86, 'فصل سوم، معاونت', 90, 'فصل سوم، معاونت', true);
+  addInterval('pen', 262, 266, 91, '۸. جنایات علیه تمامیت جسمانی', 85, 'جنایات علیه تمامیت جسمانی', false);
+  addInterval('atfal', 4, 27, 85, 'فصل دوم و سوم، تشکیلات و جرایم', 92, 'فصل دوم و سوم، تشکیلات و جرایم', true);
+  addInterval('malekiyat-sanati', 1, 73, 63, 'الف — اختراع', 90, 'الف — اختراع', true);
+  addInterval('malekiyat-sanati', 82, 94, 63, 'ب — طرح صنعتی', 90, 'ب — طرح صنعتی', true);
+  addInterval('malekiyat-sanati', 95, 121, 63, 'ج — علائم تجاری', 90, 'ج — علائم تجاری', true);
+  addInterval('malekiyat-sanati', 122, 128, 63, 'بخش ۸ — مالکیت صنعتی: قانون حمایت از مالکیت صنعتی ۱۴۰۳', 85, 'اسرار تجاری', false);
+  addInterval('malekiyat-sanati', 131, 150, 63, 'بخش ۸ — مالکیت صنعتی: قانون حمایت از مالکیت صنعتی ۱۴۰۳', 85, 'جرایم و مقررات عمومی', false);
+  addInterval('sabt-ahval-ayinname', 12, 17, 160, 'گواهی انحصار وراثت: رژیم جاری ثبت احوال، پیش از خواندن مواد ۳۶۰ تا ۳۷۴', 92, 'گواهی انحصار وراثت: رژیم جاری ثبت احوال', true);
   intervals.sort((a, b) => a.law.localeCompare(b.law) || a.from - b.from || a.day - b.day);
   return { schemaVersion: 1, pilotDays: P.PILOT_DAYS, intervals, precedents, advisories, days };
 }
