@@ -60,13 +60,13 @@ test('superseded pilot history is archived recoverably and idempotently', () => 
   assert.equal(S.archive.rev['q:' + first.before.stableId].item.due, 9);
   assert.deepEqual(History.archiveSupersededQuestions(S, 456), { attArchived: 0, revArchived: 0, wrArchived: 0 });
   assert.equal(S.archive.att[3][first.before.stableId].archivedAt, 123);
-  const payload = Exam.backupPayload({ state: S, topicState: null, studyPlan: null, extra: {}, contentVersion: 'ek-v27-core-test-quality' }, 789);
+  const payload = Exam.backupPayload({ state: S, topicState: null, studyPlan: null, extra: {}, contentVersion: 'ek-v28-real-questions' }, 789);
   const restored = Exam.restoreBackupData(JSON.parse(JSON.stringify(payload)));
   assert.deepEqual(restored.state.archive, S.archive);
 });
 
 test('pilot cache version is bumped and bundles remain in offline core', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /const VER = 'ek-v27-core-test-quality'/);
+  assert.match(sw, /importScripts\('src\/version\.js'\)/); assert.match(sw, /const VER = self\.AppVersion\.cache/);
   for (const bundle of ['days-001-010.js', 'days-061-070.js', 'days-081-090.js']) assert.ok(sw.includes(bundle), bundle);
 });

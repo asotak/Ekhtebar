@@ -134,18 +134,18 @@ test('changed core, reserve and teaching-fix history archives recoverably and id
   assert.deepEqual(History.archiveSupersededQuestions(S, 456),
     { attArchived: 0, revArchived: 0, wrArchived: 0 });
   const payload = Exam.backupPayload({ state: S, topicState: null, studyPlan: null,
-    extra: {}, contentVersion: 'ek-v27-core-test-quality' }, 789);
-  assert.equal(payload.contentVersion, 'ek-v27-core-test-quality');
+    extra: {}, contentVersion: 'ek-v28-real-questions' }, 789);
+  assert.equal(payload.contentVersion, 'ek-v28-real-questions');
   assert.equal(payload.state.archive.wr[written.beforeStableId].record.text, 'پاسخ پیشین');
 });
 
 test('core cache is bumped and all 18 bundles remain in offline core', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /const VER = 'ek-v27-core-test-quality'/);
+  assert.match(sw, /importScripts\('src\/version\.js'\)/); assert.match(sw, /const VER = self\.AppVersion\.cache/);
   for (const file of fs.readdirSync(path.join(root, 'src/content'))
       .filter(x => /^days-.*\.js$/.test(x))) {
     assert.ok(sw.includes("'src/content/" + file + "'"), file);
   }
   assert.match(fs.readFileSync(path.join(root, 'src/main.js'), 'utf8'),
-    /contentVersion: 'ek-v27-core-test-quality'/);
+    /contentVersion: \(window\.AppVersion \|\| \{\}\)\.cache/);
 });

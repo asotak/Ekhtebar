@@ -82,7 +82,10 @@ const { chromium } = require('playwright');
     await download.saveAs(backupPath);
     const backup = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
     assert.equal(backup.app, 'ekhtebar');
-    assert.equal(backup.v, 2, 'Backup schema version is not 2');
+    assert.equal(backup.v, 2, 'Legacy backup field is not 2');
+    assert.equal(backup.backupFormat, 1, 'Backup format is not 1');
+    assert.equal(backup.appVersion, 'v28', 'Backup app version is not v28');
+    await page.getByText('نسخه برنامه v28 | قالب پشتیبان ۱').waitFor();
     assert.ok(backup.topicState && Object.keys(backup.topicState.topics).length, 'Topic progress missing from backup');
     fs.unlinkSync(backupPath);
 

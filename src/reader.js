@@ -252,7 +252,8 @@
     const foot = h('div', { class: 'rfoot' },
       h('div', { class: 'row c' }, readBtn,
         nt ? h('a', { class: 'btn', href: '#/quiz/day/' + day + '?scope=core&cycle=' + (q.get('cycle') || 1) }, 'تست‌های هسته · ' + fa(window.LearningPure ? window.LearningPure.coreCount(day, nt, 'test') : nt) + ' از ' + fa(nt)) : null,
-        parsed.written.length ? h('a', { class: 'btn', href: '#/write?day=' + day + '&scope=core' }, 'پروندهٔ هسته · ۱ از ' + fa(parsed.written.length)) : null),
+        parsed.written.some(w => w.kind !== 'real') ? h('a', { class: 'btn', href: '#/write?day=' + day + '&scope=core' }, 'پروندهٔ هسته · ۱ از ' + fa(parsed.written.filter(w => w.kind !== 'real').length)) : null,
+        parsed.written.some(w => w.kind === 'real') ? h('a', { class: 'btn', href: '#/write?day=' + day + '&scope=real' }, 'سؤال واقعی · ' + fa(parsed.written.filter(w => w.kind === 'real').length)) : null),
       h('div', { class: 'row sb' },
         prev ? h('a', { class: 'btn ghost', href: '#/day/' + prev }, '→ روز ' + fa(prev)) : h('span'),
         next ? h('a', { class: 'btn ghost', href: '#/day/' + next }, 'روز ' + fa(next) + ' ←') : h('span')));

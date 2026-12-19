@@ -22,9 +22,10 @@
     el.append(h('p', { class: 'mut' }, 'تمرین تایپی تک‌سؤالی برای ساختن پاسخ است؛ جلسهٔ واقعی روی کاغذ و داخل کادر در بخش «تمرین آزمون واقعی» برگزار می‌شود. دستورالعمل کانون تعداد سؤال، مدت جلسه و اندازهٔ کادر را مشخص نکرده است.'));
     el.append(h('div', { class: 'card' }, h('b', null, 'جلسهٔ نوشتاری واقعی'), h('p', { class: 'mut' }, 'یک درس در هر جلسه، سؤال واقعی اگر باشد، پاسخ دست‌نویس داخل کادر و فقط مجموعهٔ تمیز کانون؛ پاسخ نمونه پس از پایان جلسه. عددهای پیش‌فرض تمرینی‌اند، نه رسمی.'), h('a', { class: 'btn pri', href: '#/exam/written' }, 'شروع جلسهٔ واقعی')));
     let list = allWritten(); if (onlyDay) list = list.filter(x => x.day === onlyDay);
+    const hasReal = list.some(x => x.kind === 'real');
     if (onlyDay && scope && window.LearningPure) {
       const split = window.LearningPure.splitCoreReserve(list, onlyDay, 'written');
-      list = scope === 'reserve' ? split.reserve : scope === 'all' ? list : split.core;
+      list = scope === 'reserve' ? split.reserve : scope === 'real' ? split.real : scope === 'all' ? list : split.core;
     }
     if (mixed) {
       const byCourse = {};
@@ -32,8 +33,8 @@
       list = Object.values(byCourse).map(xs => xs[Math.floor(Math.random() * xs.length)]).filter(Boolean).sort(() => Math.random() - 0.5).slice(0, 5);
     }
     if (!list.length) { el.append(h('div', { class: 'empty' }, 'تمرین نوشتنی پیدا نشد.')); return; }
-    el.append(h('h2', { class: 'gh' }, mixed ? 'مسئلهٔ نوشتنی مخلوط · برچسب درس در صورت سؤال نیست' : onlyDay ? 'تمرین‌های روز ' + fa(onlyDay) + (scope === 'core' ? ' · هسته' : scope === 'reserve' ? ' · ذخیره' : '') : 'همهٔ تمرین‌ها'));
-    if (onlyDay) el.append(h('div', { class: 'row' }, h('a', { class: 'btn sm' + (scope === 'core' ? ' pri' : ''), href: '#/write?day=' + onlyDay + '&scope=core' }, 'هسته'), h('a', { class: 'btn sm' + (scope === 'reserve' ? ' pri' : ''), href: '#/write?day=' + onlyDay + '&scope=reserve' }, 'ذخیرهٔ چرخهٔ دوم'), h('a', { class: 'btn sm' + (!scope ? ' pri' : ''), href: '#/write?day=' + onlyDay }, 'همه')));
+    el.append(h('h2', { class: 'gh' }, mixed ? 'مسئلهٔ نوشتنی مخلوط · برچسب درس در صورت سؤال نیست' : onlyDay ? 'تمرین‌های روز ' + fa(onlyDay) + (scope === 'core' ? ' · هسته' : scope === 'reserve' ? ' · ذخیره' : scope === 'real' ? ' · سؤال واقعی' : '') : 'همهٔ تمرین‌ها'));
+    if (onlyDay) el.append(h('div', { class: 'row' }, h('a', { class: 'btn sm' + (scope === 'core' ? ' pri' : ''), href: '#/write?day=' + onlyDay + '&scope=core' }, 'هسته'), h('a', { class: 'btn sm' + (scope === 'reserve' ? ' pri' : ''), href: '#/write?day=' + onlyDay + '&scope=reserve' }, 'ذخیرهٔ چرخهٔ دوم'), hasReal ? h('a', { class: 'btn sm' + (scope === 'real' ? ' pri' : ''), href: '#/write?day=' + onlyDay + '&scope=real' }, 'سؤال واقعی') : null, h('a', { class: 'btn sm' + (!scope ? ' pri' : ''), href: '#/write?day=' + onlyDay }, 'همه')));
     if (onlyDay) el.append(h('p', null, h('a', { href: '#/write' }, 'نمایش همهٔ روزها')));
     let cur = null;
     list.forEach((w, idx) => {
@@ -172,7 +173,7 @@
     const marks = []; Object.keys(App.S.marks).forEach(d => App.S.marks[d].forEach(t => marks.push({ d: +d, t })));
     el.append(h('div', { class: 'card' }, h('b', null, 'بخش‌های علامت‌خورده · ' + fa(marks.length)), marks.slice(0, 40).map(m => h('a', { class: 'li', href: '#/day/' + m.d + '?j=' + encodeURIComponent(m.t) }, h('span', { class: 'lt' }, m.t), h('span', { class: 'mut' }, 'روز ' + fa(m.d)))), marks.length > 40 ? h('p', { class: 'mut' }, 'و ' + fa(marks.length - 40) + ' مورد دیگر') : null));
     const weakW = allWritten().filter(w => { const g = lastGrade(w.stableId || w.id); return g === 'weak' || g === 'part'; });
-    el.append(h('div', { class: 'card' }, h('b', null, 'نوشتن‌های ضعیف یا ناقص · ' + fa(weakW.length)), weakW.map(w => h('a', { class: 'li', href: '#/write/item/' + encodeURIComponent(w.id) }, h('span', { class: 'lt' }, 'روز ' + fa(w.day) + ' · ' + (w.title || '')), h('span', { class: 'badge g-' + lastGrade(w.id) }, GL[lastGrade(w.id)])))));
+    el.append(h('div', { class: 'card' }, h('b', null, 'نوشتن‌های ضعیف یا ناقص · ' + fa(weakW.length)), weakW.map(w => h('a', { class: 'li', href: '#/write/item/' + encodeURIComponent(w.id) }, h('span', { class: 'lt' }, 'روز ' + fa(w.day) + ' · ' + (w.title || '')), h('span', { class: 'badge g-' + lastGrade(w.id) }, GL[lastGrade(w.stableId || w.id)])))));
     // مطالب تأییدنشده
     const box = h('div', { class: 'card' }, h('b', null, 'مطالب تأییدنشده و اجتهادی'), h('p', { class: 'mut' }, 'جمله‌هایی که در فایل‌ها با [اجتهادی] یا [تأییدنشده] علامت خورده‌اند. هر کدام را با متن رسمی تطبیق بده و تیک بزن.'), h('div', { class: 'loading' }, 'در حال آماده‌سازی…'));
     el.append(box);
