@@ -73,9 +73,9 @@ test('بخش تست، سؤال واقعی و پاسخنامهٔ خام از شم
 
 test('شمارش روزهای نمونه: نامزد، لینک مطمئن، انتخاب و بدون مقصد', () => {
   const expected = {
-    1: [107, 98, 8, 1], 36: [111, 110, 1, 0], 62: [147, 139, 5, 3],
-    82: [190, 172, 8, 10], 111: [94, 92, 0, 2], 138: [68, 62, 6, 0],
-    163: [150, 140, 2, 8],
+    1: [107, 98, 8, 1], 36: [111, 108, 3, 0], 62: [147, 139, 4, 4],
+    82: [190, 174, 6, 10], 111: [94, 91, 0, 3], 138: [68, 61, 6, 1],
+    163: [150, 146, 4, 0],
   };
   for (const day of P.PILOT_DAYS) {
     const { counts } = P.analyzeMarkdown(dayMd(day), day, index);
@@ -288,7 +288,8 @@ test('بازبینی دوم تازه: سرتیتر عنوانی/مرور/رأی 
 test('بازبینی دوم تازه: قانون برنامهٔ ششم و آیین‌نامه هویت درست و بدون مقصد جعلی', () => {
   const find = (text, day, trail) => P.findReferences(text, { sourceDay: day, paragraph: text, paragraphStart: 0, headingTrail: trail || [] }, index);
   const a88 = find('بند «چ» مادهٔ ۸۸ قانون برنامهٔ ششم', 163)[0];
-  assert.equal(a88.law, 'barname-sheshom'); assert.equal(a88.status, 'unresolved');
+  assert.equal(a88.law, 'barname-sheshom'); assert.equal(a88.status, 'linked');
+  assert.equal(a88.target.day, 163);
   const ayin = find('آیین‌نامهٔ ۱۴۰۰ در مواد ۷۶، ۱۲۹ و ۱۶۰ به مادهٔ ۲۸ قانون وکالت ارجاع می‌دهد', 163)[0];
   assert.equal(ayin.law, 'bar-ayinname');
   const a28 = find('قانون وکالت ۱۳۱۵ قدیمی است، مادهٔ ۲۸ آن قابل استناد است', 163)[0];
@@ -329,4 +330,127 @@ test('مادهٔ ۱ آن قانون پس از قانون الزام در جدو�
   assert.equal(ref.article, 1);
   assert.equal(ref.law, 'elzam-sabt');
   assert.equal(ref.target.day, 150);
+});
+
+test('ممیزی ۱۷۱ روز: رگرسیون خانواده‌های نظام‌مند', () => {
+  const find = (text, day, trail) => P.findReferences(text, { sourceDay: day, paragraph: text, paragraphStart: 0, headingTrail: trail || [] }, index);
+  // «۳۰ دقیقه» عضو فهرست ماده نیست
+  assert.deepEqual(find('مواد ۵ و ۳۰ دقیقه مهلت', 36)[0].list, [5]);
+  // خط منابع: نام کامل آیین دادرسی مدنی زیر «مدنی» گم نمی‌شود
+  const src = find('منابع: قانون آیین دادرسی مدنی، مادهٔ ۵۱', 36)[0];
+  assert.equal(src.law, 'acp');
+  // جفت ماده–قانون در یک سرتیتر
+  assert.equal(P.headingLawForArticle('مادهٔ ۱ لایحهٔ استقلال و مادهٔ ۲ آیین‌نامه', 1, 164), 'bar-esteghlal');
+  assert.equal(P.headingLawForArticle('مادهٔ ۱ لایحهٔ استقلال و مادهٔ ۲ آیین‌نامه', 2, 164), 'bar-ayinname');
+  // قانون‌های خاص روزهای چندقانونی
+  assert.equal(find('مادهٔ ۱۰ قانون داوری', 80)[0].law, 'davari');
+  assert.equal(find('مادهٔ ۵ قانون حمایت ۱۳۹۹', 85)[0].law, 'atfal');
+  assert.equal(find('مادهٔ ۲ قانون قاچاق کالا و ارز', 108)[0].law, 'ghachagh');
+  assert.equal(find('مادهٔ ۷ قانون صدور چک', 110)[0].law, 'sodoor-chek');
+  // منسوخ/سابق لینک جاری نمی‌گیرد
+  assert.equal(find('مادهٔ ۷۰۶ قانون مدنی منسوخ است', 20)[0].reason, 'repealed-article');
+  assert.equal(find('مادهٔ ۳۲۶ قانون آیین دادرسی مدنی منسوخ است', 50)[0].reason, 'repealed-article');
+  // فهرست چندبخشی انتخاب شفاف می‌ماند و همهٔ عضوها مقصد دارند
+  const list = find('مواد ۷ و ۸ قانون ثبت', 138)[0];
+  assert.equal(list.status, 'choices'); assert.equal(list.choices.length, 2);
+  // تعزیرات کتاب پنجم از شمارهٔ ماده شناخته می‌شود
+  assert.equal(find('مادهٔ ۶۶۶', 102)[0].law, 'tazirat');
+  // عنوان آیین‌نامهٔ مادهٔ ۳: خود مادهٔ ۳ قانون الزام است
+  assert.equal(find('آیین‌نامهٔ مادهٔ ۳', 152)[0].law, 'elzam-sabt');
+});
+
+test('ممیزی ۱۷۱ روز fresh4: ربودن قانون همسایه و خانواده‌های قطعی', () => {
+  const find = (text, day, trail) => P.findReferences(text, { sourceDay: day, paragraph: text, paragraphStart: 0, headingTrail: trail || [] }, index);
+  const at = (day, ordinal) => analyzeDay(day).refs[ordinal - 1];
+  // قانون چسبیده به ماده بر ذکر همسایه (مواد مخدر/آیین‌نامهٔ بعدی) مقدم است
+  assert.equal(at(167, 45).law, 'bar-keyfiyat');
+  assert.equal(at(167, 59).law, 'bar-keyfiyat');
+  assert.equal(at(165, 78).law, 'bar-esteghlal');
+  assert.equal(at(166, 35).law, 'bar-ayinname');
+  assert.equal(at(171, 10).law, 'bar-ayinname');
+  assert.equal(at(174, 38).law, 'bar-esteghlal');
+  assert.equal(at(174, 49).law, 'bar-sandoogh');
+  assert.equal(at(165, 63).target.day, 168);
+  // رأی وحدت رویهٔ ۸۱۹ مقصد رویه دارد؛ هرس عمومی آن را نمی‌کشد
+  assert.equal(at(55, 23).status, 'linked');
+  // مادهٔ کم‌شمارهٔ قانون خاص پیش‌فرض روز نمی‌گیرد
+  assert.equal(at(18, 94).law, 'rent-1376');
+  assert.equal(at(4, 67).law, 'former-family');
+  assert.equal(at(10, 27).law, 'family');
+  assert.equal(at(26, 46).law, 'mahkumiyat');
+  assert.equal(at(30, 70).law, 'afraz');
+  assert.equal(at(34, 26).law, 'acp');
+  // هم‌شماره‌ها: مجازات/چک/تجارت/تعزیرات/لایحه
+  assert.equal(at(72, 214).law, 'pen');
+  assert.equal(at(75, 96).law, 'sodoor-chek');
+  assert.equal(at(79, 124).law, 'comm');
+  assert.equal(at(81, 88).law, 'tazirat');
+  assert.equal(at(81, 36).law, 'eslahi-tejarat');
+  assert.equal(at(78, 3).law, 'tasfiye');
+  assert.equal(at(75, 14).law, 'acp');
+  assert.equal(at(80, 30).law, 'tejarat-electronic');
+  assert.equal(at(80, 197).law, 'davari');
+  // برخورد شماره‌ای جزا و ارث سرتیتر
+  assert.equal(at(86, 10).law, 'pen');
+  assert.equal(at(96, 29).law, 'tazirat');
+  assert.equal(at(107, 47).target.day, 101);
+  assert.equal(at(109, 71).law, 'mokhadder');
+  assert.equal(at(85, 71).law, 'atfal');
+  assert.equal(at(107, 64).law, 'tashdid');
+  assert.equal(at(110, 49).law, 'ghachagh');
+  // فهرست: عضوها قانون/مقصد خودشان را دارند و عضو بیگانه ساخته نمی‌شود
+  assert.deepEqual(at(108, 66).choices.map(c => c.law), ['ghachagh', 'tazirat']);
+  assert.deepEqual(at(110, 87).choices.map(c => c.law), ['pen', 'pen']);
+  assert.ok(at(85, 1).choices.every(c => c.law === 'atfal'));
+  assert.ok(at(69, 57).choices.every(c => c.day === 68));
+  assert.ok(at(143, 27).choices === undefined || at(143, 27).law === 'elzam-sabt');
+  // آیین دادرسی کیفری: جدول روز ۱۱۱، آیین‌نامهٔ ضابطان، شوراها، بازهٔ منسوخ
+  assert.equal(at(113, 23).law, 'zabitan-ayinname');
+  assert.equal(at(122, 21).law, 'shora');
+  assert.equal(at(133, 171).status, 'unresolved');
+  assert.equal(at(133, 171).reason, 'repealed-list');
+  assert.equal(at(132, 22).status, 'unresolved');
+  // ثبت/حسبی: قانون مادر الزام، همان لایحه، آیین‌نامهٔ افراز، حسبی
+  assert.equal(at(153, 16).law, 'elzam-sabt');
+  assert.equal(at(161, 14).law, 'eshtebahat-sabti');
+  assert.equal(at(148, 24).law, 'afraz-ayinname');
+  assert.equal(at(162, 30).law, 'hesbi');
+  assert.equal(at(161, 106).law, 'sabt');
+  assert.equal(at(160, 104).law, 'sabt-ahval-ayinname');
+  // نمونهٔ یکتا و قانون نام‌بردهٔ بدون مقصد آموزشی، لینک جعلی نمی‌سازد
+  const mgmt = find('مادهٔ ۵ قانون مدیریت خدمات کشوری', 167)[0];
+  assert.equal(mgmt.law, 'modiriyat-khadamat');
+  assert.notEqual(mgmt.status, 'linked');
+});
+
+test('ممیزی ۱۷۱ روز fresh5: خانواده‌های قطعی نمونهٔ دوم', () => {
+  const at = (day, ordinal) => analyzeDay(day).refs[ordinal - 1];
+  assert.equal(at(164, 29).law, 'bar-ayinname');
+  assert.equal(at(164, 54).law, 'bar-esteghlal');
+  assert.equal(at(178, 47).law, 'civil');
+  assert.equal(at(134, 9).law, 'cpp');
+  assert.equal(at(120, 40).law, 'cpp');
+  assert.equal(at(130, 37).law, 'zendan');
+  assert.equal(at(133, 206).law, 'niroohaye-mosallah');
+  assert.equal(at(99, 36).law, 'pen');
+  assert.equal(at(101, 1).law, 'tashdid');
+  assert.equal(at(109, 78).law, 'pen');
+  assert.equal(at(88, 55).status, 'linked');
+  assert.equal(at(51, 47).law, 'samane-ayinname');
+  assert.equal(at(61, 103).status, 'linked');
+  assert.equal(at(30, 44).law, 'afraz');
+  assert.equal(at(25, 56).law, 'hesbi');
+  assert.equal(at(16, 10).status, 'linked');
+  assert.equal(at(18, 36).law, 'rent-1376');
+  assert.equal(at(63, 135).law, 'malekiyat-sanati');
+  assert.equal(at(81, 14).law, 'eslahi-tejarat');
+  assert.equal(at(66, 111).status, 'unresolved');
+  assert.equal(at(81, 86).law, 'mahkumiyat');
+  assert.equal(at(69, 229).law, 'tazirat');
+  assert.equal(at(72, 183).law, 'comm');
+  assert.equal(at(146, 135).law, 'ejra');
+  assert.equal(at(153, 119).law, 'elzam-ayinname-tab10');
+  assert.equal(at(146, 12).status, 'linked');
+  assert.equal(at(151, 39).law, 'shahrdari');
+  assert.equal(at(153, 3).law, 'elzam-ayinname-tab3');
 });
