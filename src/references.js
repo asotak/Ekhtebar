@@ -147,7 +147,7 @@
     // نظریهٔ مشورتی شماره
     '(?<adv>نظریهٔ?\\s+(?:مشورتی\\s+)?(?:شمارهٔ?\\s*)?(?<advNum>' + N + '\\s*/\\s*' + N + '\\s*/\\s*' + N + '))',
     // بند/تبصرهٔ ماده، مواد بازه‌ای و فهرستی، مادهٔ منفرد
-    '(?<art>(?:بند(?:ها)?ی?ٔ?\\s*(?<band>' + N + ')\\s+(?:و\\s+بند\\s*' + N + '\\s+)?)?(?:تبصرهٔ?\\s*(?<tab>' + N + ')?\\s*)?(?:مواد|مادهٔ?|ماده)\\s*(?<a1>' + N + ')(?:\\s*مکرر\\s*(?<mok>' + N + ')?)?(?:\\s*(?:تا|-|–)\\s*(?<a2>' + N + '))?(?<listTail>(?:\\s*[،,]\\s*' + N + ')+)?(?:\\s*و\\s*(?<a3>' + N + ')(?:\\s*مکرر\\s*(?<mok3>' + N + ')?)?(?:\\s*و\\s*(?<a4>' + N + ')(?:\\s*مکرر\\s*(?<mok4>' + N + ')?)?)?)?)',
+    '(?<art>(?:بند(?:ها)?ی?ٔ?\\s*(?<band>' + N + ')\\s+(?:و\\s+بند\\s*' + N + '\\s+)?)?(?:تبصرهٔ?\\s*(?<tab>' + N + ')?\\s*)?(?:مواد|مادهٔ?|ماده)\\s*(?<a1>' + N + ')(?:\\s*(?<mokFlag>مکرر)(?:\\s*(?<mok>' + N + '))?)?(?:\\s*(?:تا|-|–)\\s*(?<a2>' + N + '))?(?<listTail>(?:\\s*[،,]\\s*' + N + ')+)?(?:\\s*و\\s*(?<a3>' + N + ')(?:\\s*(?<mok3Flag>مکرر)(?:\\s*(?<mok3>' + N + '))?)?(?:\\s*و\\s*(?<a4>' + N + ')(?:\\s*مکرر\\s*(?<mok4>' + N + ')?)?)?)?)',
     // روز دیگر
     '(?<dayRef>روز\\s+(?<dayNum>' + N + '))',
   ].join('|'), 'g');
@@ -183,7 +183,7 @@
       return {
         kind: 'article', text, start: m.index, end: m.index + text.length,
         article: a1, to: a2 || null, list: [a1].concat(g.listTail ? (toEn(g.listTail).match(/\d+/g) || []).map(Number) : [], [a3, a4].filter(Boolean)),
-        listMokarrar: [!!g.mok, !!g.mok3, !!g.mok4],
+        listMokarrar: [!!g.mokFlag, !!g.mok3Flag, !!g.mok4Flag],
         band: g.band ? num(g.band) : null, tab: g.tab ? num(g.tab) : null,
         mokarrar: g.mok ? num(g.mok) : null,
       };
