@@ -358,6 +358,10 @@
       if (ref.to) return t.from <= ref.article && t.to >= ref.to;
       return arts.every(a => t.from <= a && t.to >= a);
     });
+    if (law === 'hadnegar' && ref.article === 2 && !ref.to) {
+      const cadastreExact = cands.filter(t => t.day === 138 && t.from === 2 && t.to === 2);
+      if (cadastreExact.length) cands = cadastreExact;
+    }
     if (!ref.to && arts.length > 1) {
       const groups = new Map();
       for (const t of intervalsForLaw(index, law)) {
