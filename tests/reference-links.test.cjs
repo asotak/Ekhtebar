@@ -6,6 +6,7 @@ const path = require('node:path');
 const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 const builder = require('../tools/build-reference-index.js');
+const audit171 = require('../tools/build-reference-audit-171.js');
 
 const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
@@ -855,4 +856,14 @@ test('مادهٔ ۱۴۷ اصلاحی قانون ثبت به بخش انتقال�
   assert.equal(old147.status, 'linked');
   assert.equal(old147.target.day, 149);
   assert.match(old147.target.heading, /مادهٔ ۱۶/);
+});
+
+test('غربال کمی هرگز روز را آمادهٔ فعال‌سازی اعلام نمی‌کند', () => {
+  const report = audit171.audit();
+  assert.equal(Object.keys(report.perDay).length, 171);
+  for (const day of Object.values(report.perDay)) {
+    assert.ok(['pass', 'fail'].includes(day.screening));
+    assert.equal(day.readiness, 'pending-independent-review');
+  }
+  assert.match(report.readinessRule, /هیچ غربال خودکاری مجوز فعال‌سازی نیست/);
 });
