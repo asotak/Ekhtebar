@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - experiment/reference-links-pilot-clean
       - feature/both-topic-mode
       - audit/topic-mode-completion
       - feature/parser-verdict-update-flow
