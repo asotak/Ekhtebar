@@ -7,6 +7,7 @@ on:
       - experiment/reference-links-pilot-clean
       - feature/both-topic-mode
       - audit/topic-mode-completion
+      - experiment/reference-audit-171-days
       - feature/parser-verdict-update-flow
   workflow_dispatch:
   pull_request:
