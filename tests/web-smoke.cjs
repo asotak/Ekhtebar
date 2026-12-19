@@ -125,8 +125,12 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     assert.match(sheetText, /روز ۳۶/);
     assert.match(sheetText, /حل‌نشده/);
     checkpoint('ref go day36');
-    await page.locator('.ref-sheet').getByRole('button', { name: 'رفتن به مبحث کامل' }).click();
+    const go36 = page.locator('.ref-sheet').getByRole('button', { name: 'رفتن به مبحث کامل' });
+    await go36.waitFor({ state: 'visible' });
+    await go36.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await go36.click();
     await page.waitForFunction(() => location.hash.startsWith('#/day/36'));
+    await page.locator('#view article.md h1').filter({ hasText: 'روز ۳۶' }).waitFor();
     await page.locator('#view article.md .ref-link').first().waitFor();
     await page.locator('.ref-return').waitFor();
     try {
