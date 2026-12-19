@@ -132,6 +132,8 @@ function buildIndex() {
         if (lvl === 2) seenH2 = true;
         trail = trail.slice(0, lvl - 1); trail[lvl - 1] = heading;
         if (lvl === 1) currentLaw = null;
+        // مادهٔ ۱۷ قانون تعیین تکلیف، پس از بخش تاریخی مادهٔ ۱۴۷، دوباره به قانون جاری روز برمی‌گردد.
+        if (day === 149 && lvl === 3 && /مادهٔ ۱۷ ـ هزینه‌های صدور سند/.test(heading)) currentLaw = primary;
         if (lvl === 2 && /جدول پوشش|مبنا|دام|پرونده|تست|رویه|مقایسه|جمع‌بندی|تقابل|نکته طلایی|آزمون/.test(heading) && !P.detectLawIn(heading)) currentLaw = null;
         if (lvl > 1) {
           const hl = P.detectLawIn(heading);
