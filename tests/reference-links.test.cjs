@@ -752,7 +752,7 @@ test('قانون اداره تصفیه فقط با قرینهٔ نزدیک به 
     headingTrail: ['ورشکستگی و مسئولیت مدیران'],
   }, index).find(r => r.article === 58);
   assert.ok(farRef);
-  assert.notEqual(farRef.law, 'tasfiye');
+  assert.notEqual(farRef.law, 'tasfiye', JSON.stringify(farRef));
 
   const near = 'در قانون ادارهٔ تصفیهٔ امور ورشکستگی، مادهٔ ۵۸ طبقات مطالبات را بیان می‌کند.';
   const nearRef = P.findReferences(near, {
