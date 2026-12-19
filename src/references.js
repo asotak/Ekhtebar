@@ -322,7 +322,7 @@
         return Object.assign(ref, { status: 'unresolved', reason: 'unknown-law', unknownLawText: (afterLaw[1] + ' ' + afterLaw[2]).trim() });
       }
     }
-    if (!law && ref.article === 186 && /تقاضای سازش/.test(window + ' ' + (ctx.headingTrail || []).join(' ')) && courseOfDay(ctx.sourceDay) === 'acp') {
+    if (ref.article === 186 && /تقاضای سازش/.test(window + ' ' + (ctx.headingTrail || []).join(' ')) && courseOfDay(ctx.sourceDay) === 'acp') {
       law = 'acp'; explicitLaw = true; lawSource = 'context';
     }
     if (!law && ref.article === 12 && ref.list.length === 1 && !ref.to && /صلح/.test(paragraph.slice(Math.max(0, pStart - 60), pStart))) { law = 'shora'; explicitLaw = true; lawSource = 'context'; }
@@ -345,6 +345,9 @@
     }
     if (!law) { law = defaultLawForDay(ctx.sourceDay); if (law) lawSource = 'day-default'; }
     ref.law = law; ref.explicitLaw = explicitLaw; ref.lawSource = lawSource;
+    if (ref.kind === 'article' && ref.listMokarrar && ref.listMokarrar.some(Boolean) && ref.list.length > 1) {
+      return Object.assign(ref, { status: 'unresolved', reason: 'list-includes-mokarrar' });
+    }
 
     const arts = ref.to ? null : ref.list;
     let cands = intervalsForLaw(index, law).filter(t => {
