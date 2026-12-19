@@ -109,7 +109,7 @@ test('plan UI is wired, optional study stays free, cache includes new file', () 
   assert.match(ui, /انجام شد/);
   assert.match(read('index.html'), /src\/study-plan\.js/);
   const sw = read('sw.js');
-  assert.match(sw, /const VER = 'ek-v26-test-quality-pilot'/);
+  assert.match(sw, /const VER = 'ek-v27-core-test-quality'/);
   assert.match(sw, /'src\/study-plan\.js'/);
 });
 
