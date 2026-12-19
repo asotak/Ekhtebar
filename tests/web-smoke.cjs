@@ -55,7 +55,6 @@ const { chromium } = require('playwright');
       await page.waitForFunction(([yy, tt]) => Math.abs(window.scrollY - yy) < tt, [y, tol], { timeout: 4000 }).catch(() => {});
       return page.evaluate(() => window.scrollY);
     };
-    try {
     // ارجاع‌های قابل‌لمس نمونهٔ روز ۱: برگه، بستن بدون جابه‌جایی، رفتن و برگشت دقیق
     await page.goto('http://127.0.0.1:4173/#/day/1?top=1', { waitUntil: 'networkidle' });
     await page.locator('#view article.md .ref-link').first().waitFor();
@@ -104,7 +103,6 @@ const { chromium } = require('playwright');
     await page.locator('.ref-return').click();
     assert.ok(Math.abs(await waitScroll(originY, 3) - originY) < 3,
       'Same-day reference return did not restore exact scroll');
-    } catch (e) { console.log('SMOKE REF-A FAILURE: ' + String(e && e.stack || e)); }
     try {
     // رفتن به روز دیگر (صلاحیت)، زنجیرهٔ ارجاع و برگشت پله‌ای بدون جلسهٔ جعلی
     const shoraRef = page.locator('#view .ref-link', { hasText: 'بند ۱۱ مادهٔ ۱۲' }).first();
