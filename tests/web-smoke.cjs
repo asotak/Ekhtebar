@@ -103,7 +103,6 @@ const { chromium } = require('playwright');
     await page.locator('.ref-return').click();
     assert.ok(Math.abs(await waitScroll(originY, 3) - originY) < 3,
       'Same-day reference return did not restore exact scroll');
-    try {
     // رفتن به روز دیگر (صلاحیت)، زنجیرهٔ ارجاع و برگشت پله‌ای بدون جلسهٔ جعلی
     const shoraRef = page.locator('#view .ref-link', { hasText: 'بند ۱۱ مادهٔ ۱۲' }).first();
     await shoraRef.scrollIntoViewIfNeeded();
@@ -142,6 +141,7 @@ const { chromium } = require('playwright');
     assert.equal(fakeSessions.d36, 0, 'Reference peek created a study session for day 36');
     assert.equal(fakeSessions.d37, 0, 'Reference peek created a study session for day 37');
     assert.equal(fakeSessions.read36, false, 'Reference peek marked day 36 as read');
+    try {
     // فهرست مطالب و هایلایت پس از تزئین ارجاع‌ها سالم‌اند
     await page.locator('.rbar .icon[aria-label="فهرست مطالب"]').click();
     await page.locator('.toc.on .toc-i').first().waitFor();
@@ -164,7 +164,7 @@ const { chromium } = require('playwright');
     await page.locator('.selbar.on').getByRole('button', { name: 'هایلایت' }).click();
     await page.locator('#view mark.hl').first().waitFor();
 
-    } catch (e) { console.log('SMOKE REF-B FAILURE: ' + String(e && e.stack || e)); }
+    } catch (e) { console.log('SMOKE REF-C FAILURE: ' + String(e && e.stack || e)); }
     console.log('SMOKE STEP: topics');
     await page.goto('http://127.0.0.1:4173/#/topics', { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'مطالعهٔ موضوعی' }).waitFor();
