@@ -743,6 +743,26 @@ test('ممیزی ۱۷۱ روز fresh17: خانواده‌های نظام‌من�
   assert.equal(at(160, 28).documentId, 'admin-precedent:201');
 });
 
+test('قانون اداره تصفیه فقط با قرینهٔ نزدیک به ارجاع ۳۶ و ۵۸ انتخاب می‌شود', () => {
+  const distant = 'مادهٔ ۵۸ دربارهٔ حکم این بخش است. ' +
+    'این توضیح مستقل دربارهٔ ورشکستگی و تشریفات آن است. '.repeat(5) +
+    'در حوزه‌ای دیگر ادارهٔ تصفیهٔ امور ورشکستگی تشکیل می‌شود.';
+  const farRef = P.findReferences(distant, {
+    sourceDay: 79, paragraph: distant, paragraphStart: 0,
+    headingTrail: ['ورشکستگی و مسئولیت مدیران'],
+  }, index).find(r => r.article === 58);
+  assert.ok(farRef);
+  assert.notEqual(farRef.law, 'tasfiye');
+
+  const near = 'در قانون ادارهٔ تصفیهٔ امور ورشکستگی، مادهٔ ۵۸ طبقات مطالبات را بیان می‌کند.';
+  const nearRef = P.findReferences(near, {
+    sourceDay: 79, paragraph: near, paragraphStart: 0,
+    headingTrail: ['قانون ادارهٔ تصفیهٔ امور ورشکستگی'],
+  }, index).find(r => r.article === 58);
+  assert.ok(nearRef);
+  assert.equal(nearRef.law, 'tasfiye');
+});
+
 test('ممیزی ۱۷۱ روز fresh18: خانواده‌های نظام‌مند', () => {
   const at = (day, ordinal) => analyzeDay(day).refs[ordinal - 1];
   assert.equal(at(112, 47).law, 'shora');
