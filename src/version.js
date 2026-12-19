@@ -4,8 +4,8 @@
 (function (root) {
   'use strict';
   const version = {
-    app: 'v29',
-    cache: 'ek-v29-incremental-update',
+    app: 'v30',
+    cache: 'ek-v30-hybrid-civil-acp',
     backupFormat: 1,
   };
   root.AppVersion = version;

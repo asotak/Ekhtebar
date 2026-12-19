@@ -1,0 +1,1025 @@
+{
+  "stage": "hybrid-civil-acp",
+  "date": "2026-12-19",
+  "baseCommit": "9cbcb7cc51b33cdb1901712df2fca4444449c970",
+  "version": "v30",
+  "cache": "ek-v30-hybrid-civil-acp",
+  "backupFormat": 1,
+  "coverage": {
+    "days": 61,
+    "civil": "1-34",
+    "civilProcedure": "35-61",
+    "batches": 8,
+    "secondReviews": 8,
+    "conditionalCorrectionsApplied": true
+  },
+  "volume": {
+    "wordsBefore": 276503,
+    "wordsAfter": 290125,
+    "civilBefore": 150334,
+    "civilAfter": 160037,
+    "acpBefore": 126169,
+    "acpAfter": 130088
+  },
+  "identityChanges": {
+    "tests": 1,
+    "cards": 12,
+    "goldenPoints": 13,
+    "written": 0,
+    "newCards": 5,
+    "keyChanges": 0,
+    "testStemChanges": [
+      "2:12"
+    ],
+    "coreExplanationUpdates": [
+      "1:4",
+      "4:4",
+      "8:4",
+      "10:3"
+    ]
+  },
+  "days": [
+    {
+      "day": 1,
+      "words": 4776,
+      "chars": 23723,
+      "sha": "daffd9942103c279b812644a04a409209a9dea02748a2ab74c8afa0fa9902873",
+      "title": "# روز ۱ — اشخاص، اهلیت و حجر (مواد ۹۵۶ تا ۹۶۰، ۹۷۶ تا ۹۹۱، ۲۱۱ تا ۲۱۳ و ۱۲۰۷ تا ۱۲۵۶ قانون مدنی و مواد ۵۸۸ تا ۵۹۱ قانون تجارت)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 2,
+        "unresolved": 2
+      },
+      "wordsAfter": 5312,
+      "deltaPct": 11.2,
+      "shaAfter": "6aa2f6d8ea2d32322e428412dfde855ea6a51bd9b6595ef3671d52cb8eedaf24"
+    },
+    {
+      "day": 2,
+      "words": 4451,
+      "chars": 22396,
+      "sha": "47276914dbc995254732b9000fd745683e3a10dbc6bf4936b146af69170b10d0",
+      "title": "# روز ۲ — اقامتگاه و غایب مفقودالاثر (مواد ۱۰۰۲ تا ۱۰۳۰ قانون مدنی و مواد ۱۲۶ تا ۱۶۲ قانون امور حسبی)",
+      "tests": 16,
+      "labels": {
+        "unverified": 1,
+        "ijtihadi": 1,
+        "unresolved": 0
+      },
+      "wordsAfter": 4865,
+      "deltaPct": 9.3,
+      "shaAfter": "4b52b618848ab4d0aa36cc6a2462a326276e9f8b17d82fe2d2bdc51878fbc54b"
+    },
+    {
+      "day": 3,
+      "words": 3988,
+      "chars": 19139,
+      "sha": "a0f42a63d8442c5e69d0b91769b40d548fcf95f5d24a86b89b38a873fb3a88a2",
+      "title": "# روز ۳ — قرابت نسبی، سببی و رضاعی و موانع نکاح ناشی از آن (مواد ۱۰۳۱ تا ۱۰۳۳ و ۱۰۴۵ تا ۱۰۴۹ قانون مدنی)",
+      "tests": 16,
+      "labels": {
+        "unverified": 1,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 3830,
+      "deltaPct": -4.0,
+      "shaAfter": "5f71b7115cadbe26a3de2c599b1215646d7d575cdde35245604581c54e9fd974"
+    },
+    {
+      "day": 4,
+      "words": 4648,
+      "chars": 22346,
+      "sha": "861b96dde869dcd88b4398e259b05d2ac95bbcad384da7e3b76ab7dd309ce3ed",
+      "title": "# روز ۴ — شرایط صحت و انواع نکاح (مواد ۱۰۴۱ تا ۱۰۷۷ قانون مدنی و مواد ۲۰ و ۲۱ قانون حمایت خانواده)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 10,
+        "unresolved": 0
+      },
+      "wordsAfter": 4824,
+      "deltaPct": 3.8,
+      "shaAfter": "fd56b78ed04c907f16a09ce92b671c47351c9d25d37132ebc010f5926e3a9463"
+    },
+    {
+      "day": 5,
+      "words": 4294,
+      "chars": 20875,
+      "sha": "eeb70db537b4504fa315b025d0345fb3daf5a411e9cde3550d4b99ef2c076907",
+      "title": "# روز ۵ — آثار نکاح، نفقه، تمکین و حق حبس (مواد ۱۰۸۵، ۱۰۸۶ و ۱۱۰۲ تا ۱۱۲۹ قانون مدنی)",
+      "tests": 16,
+      "labels": {
+        "unverified": 4,
+        "ijtihadi": 7,
+        "unresolved": 0
+      },
+      "wordsAfter": 4381,
+      "deltaPct": 2.0,
+      "shaAfter": "5b9e7496b5376de34dc5d71d654eec35582ae56fea0357788c4873ce63386fff"
+    },
+    {
+      "day": 6,
+      "words": 4619,
+      "chars": 21884,
+      "sha": "a4bfda399027c227f7f294ad2823c6b00114f1ed01bd629f107d16e697142109",
+      "title": "# روز ۶ — انحلال نکاح؛ فسخ، طلاق و عده (مواد ۱۱۲۰ تا ۱۱۵۷ قانون مدنی و مواد ۲۴ تا ۳۴ قانون حمایت خانواده)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 7
+      },
+      "wordsAfter": 4836,
+      "deltaPct": 4.7,
+      "shaAfter": "e58aba8c159c17318c66c50ff4f401ab31f11e59836ee2e3526b09487a3a557e"
+    },
+    {
+      "day": 7,
+      "words": 4691,
+      "chars": 23569,
+      "sha": "971d51eb243b04d7a0d01bc81c1f75e4feaffb31f6e3242d7b4226204fd92d2a",
+      "title": "# روز ۷ — حضانت، ملاقات، نفقهٔ اولاد و اقارب و حقوق مالی پس از طلاق (مواد ۱۱۶۸ تا ۱۱۷۹ و ۱۱۹۵ تا ۱۲۰۶ قانون مدنی)",
+      "tests": 16,
+      "labels": {
+        "unverified": 1,
+        "ijtihadi": 3,
+        "unresolved": 0
+      },
+      "wordsAfter": 4951,
+      "deltaPct": 5.5,
+      "shaAfter": "e2c05d9b51aee63e0156a211c1a6f123f82b38ce69fe789e5f3bc0a98235f4af"
+    },
+    {
+      "day": 8,
+      "words": 4685,
+      "chars": 22326,
+      "sha": "93daa2a0b1a69c195b209631987285b795ee166e9682ea365060c39730e9c580",
+      "title": "# روز ۸ — ارث؛ طبقات، فرض، حجب، عول و رد (مواد ۸۶۱ تا ۹۴۹ قانون مدنی)",
+      "tests": 16,
+      "labels": {
+        "unverified": 2,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 5853,
+      "deltaPct": 24.9,
+      "shaAfter": "62ac3d5cef2265f44fb804c5624ac853aafd4742fb728376e5f8e6b0eee764ce"
+    },
+    {
+      "day": 9,
+      "words": 4167,
+      "chars": 20287,
+      "sha": "ded54e81ae69745ca90cf6c21328817956fc881f7ad95bbd836827a44f972ff1",
+      "title": "# روز ۹ — موانع ارث؛ قتل، کفر، لعان و ولدالزنا (مواد ۸۸۰ تا ۸۸۵ قانون مدنی)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 4416,
+      "deltaPct": 6.0,
+      "shaAfter": "85798425d487dcfa181e0a0e7a17ca88f69f44fef8b0405481429330ff8d3cf6"
+    },
+    {
+      "day": 10,
+      "words": 3939,
+      "chars": 18909,
+      "sha": "1b5b3b71aca1d36f40109a601c3952b331cea199cb99e2e8b3f382b86f273ead",
+      "title": "# روز ۱۰ — مرور آمیختهٔ اشخاص، خانواده و ارث؛ تصمیم و محاسبه (روزهای ۱ تا ۹)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 11,
+        "unresolved": 0
+      },
+      "wordsAfter": 4187,
+      "deltaPct": 6.3,
+      "shaAfter": "8955fc64ea88421fc801f5fa0690bbab13f5ea5f5701492970172d6f85ef9d1c"
+    },
+    {
+      "day": 11,
+      "words": 4763,
+      "chars": 24265,
+      "sha": "c508ecbd63bddd1f3cd929d1f3502ef81a8d409dd99f257103c0350be70f5bcf",
+      "title": "# روز ۱۱ — اسباب تملک، شرایط اساسی صحت معامله و بیع",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 4971,
+      "deltaPct": 4.4,
+      "shaAfter": "91aa7f507761a45ff05c436afdd98493e9e1d3d30e395bddbc8d14c77c8251d5"
+    },
+    {
+      "day": 12,
+      "words": 3976,
+      "chars": 19064,
+      "sha": "c5b5e28c33c229efab2560e4601a369d219f27f29bd2db00a3f7f38af68cae64",
+      "title": "# روز ۱۲ — ودیعه، عاریه و قرض؛ ید امانی و ربا",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 4,
+        "unresolved": 0
+      },
+      "wordsAfter": 4218,
+      "deltaPct": 6.1,
+      "shaAfter": "c2726f41cbbdbfae5eadbc7a2c56a40888113d4ad7848eb55f4dc23c4a859335"
+    },
+    {
+      "day": 13,
+      "words": 4998,
+      "chars": 24628,
+      "sha": "1f1e7218cda75d8df45d7dba48d5a387e06f0ca369afdf8a1981b8c34a78038f",
+      "title": "# روز ۱۳ — رهن و ضمان؛ وثیقه عینی و شخصی",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 5188,
+      "deltaPct": 3.8,
+      "shaAfter": "88535bc4dc03f1e6d87e60cbdd176b38b6f033a61f8253dbae263bc8e7d4a8f6"
+    },
+    {
+      "day": 14,
+      "words": 5139,
+      "chars": 25350,
+      "sha": "845b4ad631b9b6150701daa900a2c2610d170003e13cf32aca21f25532a98c81",
+      "title": "# روز ۱۴ — صلح، هبه و وکالت",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 4,
+        "unresolved": 0
+      },
+      "wordsAfter": 5306,
+      "deltaPct": 3.2,
+      "shaAfter": "c51ab4a9c7b9164c372b33f0cc33ac6d7f2b290f78ac510c02ade0fa5e136941"
+    },
+    {
+      "day": 15,
+      "words": 4025,
+      "chars": 19662,
+      "sha": "a2d914f3457dedd904d97e44b4179cb3e1ed7ea54695a74468da42426d125d81",
+      "title": "# روز ۱۵ — مضاربه، مزارعه و مساقات",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 3,
+        "unresolved": 0
+      },
+      "wordsAfter": 4285,
+      "deltaPct": 6.5,
+      "shaAfter": "79b7bf3226ce91e8eb22b035c81885ba0300745fae20785327e95c8b1c630ba3"
+    },
+    {
+      "day": 16,
+      "words": 4151,
+      "chars": 20179,
+      "sha": "6df0eaf0516465e8a6f35d6f9624dea485f84ab6eca79fee21065b8312d4e544",
+      "title": "# روز ۱۶ — مرور روزهای ۱ تا ۱۵ و طبقه‌بندی عقود و اموال",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 3
+      },
+      "wordsAfter": 4378,
+      "deltaPct": 5.5,
+      "shaAfter": "f0d327ba829f75581ad1813baebc3a125915682f8cb6a696c481ef890ef84ff8"
+    },
+    {
+      "day": 17,
+      "words": 5629,
+      "chars": 27597,
+      "sha": "c8c093a36ccd43caba862b16325238f87e454796f6f3f14ac1f2e1058d72cc71",
+      "title": "# روز ۱۷ — خیارات؛ حق فسخ معامله",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 2,
+        "unresolved": 0
+      },
+      "wordsAfter": 5968,
+      "deltaPct": 6.0,
+      "shaAfter": "564aab8600195d0a9d3efeeb4c61b767da2840825eb8022e90fa036a9e1e3c37"
+    },
+    {
+      "day": 18,
+      "words": 5492,
+      "chars": 27734,
+      "sha": "63f12bcab0ded7d7e7e22dab5e36f2b56fe37788244a3c3e1e5ce7090ce4f0b7",
+      "title": "# روز ۱۸ — اجاره اعیان، سرقفلی و حق کسب و پیشه",
+      "tests": 16,
+      "labels": {
+        "unverified": 3,
+        "ijtihadi": 3,
+        "unresolved": 4
+      },
+      "wordsAfter": 5909,
+      "deltaPct": 7.6,
+      "shaAfter": "36ec9293fbbbe44c36092c338bb9ecae1b35c3fdbd7c6ae46fa6152f2ca0a6e5"
+    },
+    {
+      "day": 19,
+      "words": 3937,
+      "chars": 19235,
+      "sha": "76cd5ef84dbdb5c515d5bb1cc6590db557a39c950816faae65114787b8c6ed6c",
+      "title": "# روز ۱۹ — حواله و کفالت",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 10,
+        "unresolved": 0
+      },
+      "wordsAfter": 4183,
+      "deltaPct": 6.2,
+      "shaAfter": "62436f216fa58a13531f073f0fdfc4f1107c73fb1a790b895708eebb648cd605"
+    },
+    {
+      "day": 20,
+      "words": 3945,
+      "chars": 19443,
+      "sha": "f279f1d613833f69b7bf2f2ca0b0c588752921b72fbc24db5620a7c163c9e993",
+      "title": "# روز ۲۰ — جعاله و سقوط تعهدات؛ وفای به عهد و اقاله",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 9,
+        "unresolved": 0
+      },
+      "wordsAfter": 4151,
+      "deltaPct": 5.2,
+      "shaAfter": "90d8a7abd854c186e51314de2f33bf138fd566fb13e0647f1456a9f56fe914da"
+    },
+    {
+      "day": 21,
+      "words": 4377,
+      "chars": 21068,
+      "sha": "49c1ed6ad96018447dc46b81b8235a961b833ca3201ed438d6c31fae06c1ad81",
+      "title": "# روز ۲۱ — معاملهٔ فضولی و تبدیل تعهد",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 14,
+        "unresolved": 0
+      },
+      "wordsAfter": 4811,
+      "deltaPct": 9.9,
+      "shaAfter": "ecb6069c7c131b7eb8531ea964e1e8cacd19bbf1462fd1667f328b41245391b2"
+    },
+    {
+      "day": 22,
+      "words": 3874,
+      "chars": 18972,
+      "sha": "b4a494d0e55e8c9a7b1dafa895a44845eea63855dd06408685b161d4fe665147",
+      "title": "# روز ۲۲ — ابراء، تهاتر و مالکیت ما‌فی‌الذمه",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 7,
+        "unresolved": 1
+      },
+      "wordsAfter": 4161,
+      "deltaPct": 7.4,
+      "shaAfter": "216d298a8408ac1307354c64860a7f13c3c919e49388feb3f0a195c2148639db"
+    },
+    {
+      "day": 23,
+      "words": 4652,
+      "chars": 22727,
+      "sha": "14b8d0e451db1e90f16fbffb66a031a4a02a935dbaa242665b83ad783267cde1",
+      "title": "# روز ۲۳ — حیازت مباحات، شفعه، حق انتفاع و حق ارتفاق",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 1,
+        "unresolved": 0
+      },
+      "wordsAfter": 5111,
+      "deltaPct": 9.9,
+      "shaAfter": "3b64d5ac6420b42ce411d3ee1f4843189d1117bc01b328adb550cee6e2c651a0"
+    },
+    {
+      "day": 24,
+      "words": 4192,
+      "chars": 20368,
+      "sha": "08a122f4843f8770779dccd2900cc84207ef8259eccfa580b32ea267975eac2b",
+      "title": "# روز ۲۴ — غصب، اتلاف و تسبیب",
+      "tests": 16,
+      "labels": {
+        "unverified": 4,
+        "ijtihadi": 5,
+        "unresolved": 0
+      },
+      "wordsAfter": 4527,
+      "deltaPct": 8.0,
+      "shaAfter": "e79f50fcda433a1b1198492356d9b979be2657bbcc371189ca7c26130552793f"
+    },
+    {
+      "day": 25,
+      "words": 4089,
+      "chars": 19551,
+      "sha": "5b69c6a50466c5f4a6394798e2de38a4a561fc815dd66584b0c303e93dc75b10",
+      "title": "# روز ۲۵ — وصیت",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 3,
+        "unresolved": 1
+      },
+      "wordsAfter": 4584,
+      "deltaPct": 12.1,
+      "shaAfter": "d6d42af629693d7cc4d5f25f59322e80cfbf98371356ea92221a58596b924082"
+    },
+    {
+      "day": 26,
+      "words": 4385,
+      "chars": 21546,
+      "sha": "9fc638e9cc3cf5aaba75b7693ad622b0b7bdec4243f910ab6c9961b2cb532b94",
+      "title": "# روز ۲۶ — مهریه: انواع، شرایط و شیوهٔ مطالبه",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 1
+      },
+      "wordsAfter": 4716,
+      "deltaPct": 7.5,
+      "shaAfter": "6b9b7516d3e53ce38455bf699acb41c8026fd88d4a59ad20a55a1b9f5b746972"
+    },
+    {
+      "day": 27,
+      "words": 3984,
+      "chars": 18597,
+      "sha": "ab59accceb6856e9857bdf7463d5ad41cce39946d74483adead1d5bcd15e4b52",
+      "title": "# روز ۲۷ — نسب، امارهٔ فراش و نفی ولد",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 4179,
+      "deltaPct": 4.9,
+      "shaAfter": "174f097c57677dd07e52b1913486b3a825644d615f5132006a63796297ff236d"
+    },
+    {
+      "day": 28,
+      "words": 4077,
+      "chars": 19396,
+      "sha": "8116e46dfd0e721a860d330739e5b32d9a6c887b0704e0ff8f5187222d824845",
+      "title": "# روز ۲۸ — ولایت قهری پدر و جد پدری",
+      "tests": 16,
+      "labels": {
+        "unverified": 2,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 4192,
+      "deltaPct": 2.8,
+      "shaAfter": "2c1250113f70cd7969c63375536ee474bf6fc383957d60b2bbd912c82aa98201"
+    },
+    {
+      "day": 29,
+      "words": 4390,
+      "chars": 21344,
+      "sha": "1577f20dc9778a993dc6c947b0215efd9c4651e1c482350b07a9254867e8c81a",
+      "title": "# روز ۲۹ — وقف",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 5,
+        "unresolved": 0
+      },
+      "wordsAfter": 4624,
+      "deltaPct": 5.3,
+      "shaAfter": "8b8b67c0720f3beec823075671fcdedfd164b38f0c4507d1488f0924de9a7dbd"
+    },
+    {
+      "day": 30,
+      "words": 4655,
+      "chars": 22917,
+      "sha": "1faa6154f302f98ed2aa564f3275eb132ef14fcefaccb453e4eee856de0b448b",
+      "title": "# روز ۳۰ — شرکت مدنی و تقسیم مال مشترک",
+      "tests": 16,
+      "labels": {
+        "unverified": 1,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 4929,
+      "deltaPct": 5.9,
+      "shaAfter": "bcbdde8a1917c49d950281ba396887f40e36addf0c590b4389c4ecd073265c08"
+    },
+    {
+      "day": 31,
+      "words": 4404,
+      "chars": 21591,
+      "sha": "454ef73486b8d82ba73bcbbae43c354848d292f1590fbc88b0666623395a3f80",
+      "title": "# روز ۳۱ — شروط ضمن عقد و عقد معلق و منجز",
+      "tests": 16,
+      "labels": {
+        "unverified": 2,
+        "ijtihadi": 6,
+        "unresolved": 0
+      },
+      "wordsAfter": 4588,
+      "deltaPct": 4.2,
+      "shaAfter": "9ce782547274757d0e73020c6aefe468d34b177abfe77df58e50d07981bb4764"
+    },
+    {
+      "day": 32,
+      "words": 4046,
+      "chars": 19971,
+      "sha": "c4769e5bbb8a580356f877ffeced5a759fa0bd509998fec790f64004472615a3",
+      "title": "# روز ۳۲ — معاوضه و استیفا",
+      "tests": 16,
+      "labels": {
+        "unverified": 2,
+        "ijtihadi": 2,
+        "unresolved": 0
+      },
+      "wordsAfter": 4078,
+      "deltaPct": 0.8,
+      "shaAfter": "f5b1ad8e2f7b9409939d8399cbc01e460e6b9471a15cb174b2e06947d6308dbb"
+    },
+    {
+      "day": 33,
+      "words": 4189,
+      "chars": 20697,
+      "sha": "f065ba64040daac109b6d23ac3f9d8eecff3370e03c88eab091041198b9af45c",
+      "title": "# روز ۳۳ — کلیات ادله و اقرار",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 6,
+        "unresolved": 0
+      },
+      "wordsAfter": 4267,
+      "deltaPct": 1.9,
+      "shaAfter": "b798ebf8fd7aed1fa0bbf369102a15142fbdc2cfbcea167cf428e9b349a5667c"
+    },
+    {
+      "day": 34,
+      "words": 4707,
+      "chars": 22942,
+      "sha": "65895c134a174bef4cfc0df1bde67ca285f574b12e7ae51415ea40eb601efbeb",
+      "title": "# روز ۳۴ — اسناد، شهادت، امارات و سوگند",
+      "tests": 16,
+      "labels": {
+        "unverified": 1,
+        "ijtihadi": 0,
+        "unresolved": 3
+      },
+      "wordsAfter": 5258,
+      "deltaPct": 11.7,
+      "shaAfter": "0928a31e351aa702a7b7e848819e402cf9651da933117eff06f77ad8870a447e"
+    },
+    {
+      "day": 35,
+      "words": 3993,
+      "chars": 20138,
+      "sha": "0bfe11ef0dbb057eb6faff69ee713de6a6ebf73c567cf77a09cf0ab9c1871821",
+      "title": "# روز ۳۵ — کلیات و اصول حاکم بر آیین دادرسی مدنی (مواد ۱ تا ۹)",
+      "tests": 16,
+      "labels": {
+        "unverified": 1,
+        "ijtihadi": 1,
+        "unresolved": 0
+      },
+      "wordsAfter": 3904,
+      "deltaPct": -2.2,
+      "shaAfter": "fbb9bdc70918fe9dbf19e4f57a164fe41471aacbfaaba5fdf162d525a53e96c4"
+    },
+    {
+      "day": 36,
+      "words": 6272,
+      "chars": 32571,
+      "sha": "89a2d7a33eccd4d70ed17f5b3eaf8dd4154e5823fb303d9e14bed611571f7b59",
+      "title": "# روز ۳۶ — صلاحیت ذاتی و نسبی (مواد ۱۰ تا ۲۵ و قوانین خاص خانواده و صلح)",
+      "tests": 16,
+      "labels": {
+        "unverified": 5,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 6205,
+      "deltaPct": -1.1,
+      "shaAfter": "e96d76ec6c3bda8dafe8d599b5ffb334a2e73106aeb63fb73cd7f5922f1fd1c8"
+    },
+    {
+      "day": 37,
+      "words": 4099,
+      "chars": 21220,
+      "sha": "0e3e66dc867d181f98319341e53086e5fdd2eb12e3d5775c329a0d3421d5beb0",
+      "title": "# روز ۳۷ — اختلاف صلاحیت، ایراد صلاحیت و ساختار مراجع (مواد ۲۶ تا ۳۰ و ۹۰)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 4016,
+      "deltaPct": -2.0,
+      "shaAfter": "59e6d23daf7b5b6308d611c225cc668b7581968f41b67447444520a3209dce6c"
+    },
+    {
+      "day": 38,
+      "words": 3758,
+      "chars": 18997,
+      "sha": "74fa5f9ac8e50d016f40a4e3b005199b122707b9054278fe02e3fb22eb2b81cb",
+      "title": "# روز ۳۸ — وکالت در دعاوی (مواد ۳۱ تا ۴۷)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 1,
+        "unresolved": 1
+      },
+      "wordsAfter": 4057,
+      "deltaPct": 8.0,
+      "shaAfter": "32562802d8ecaa5e1a6ad1249b4f9d666a9413b0595f0907efd079ada2f94f71"
+    },
+    {
+      "day": 39,
+      "words": 3975,
+      "chars": 19331,
+      "sha": "765efbe31fc91a6a079731ea8ee4de47908b624c4a8af26b785a64053fbe306b",
+      "title": "# روز ۳۹ — دادخواست: تقدیم، شرایط، توقیف و پیوست‌ها (مواد ۴۸ تا ۶۰)",
+      "tests": 16,
+      "labels": {
+        "unverified": 1,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 4138,
+      "deltaPct": 4.1,
+      "shaAfter": "6494e14a0afe3dbc7ecddef64f40a1f01b4916a604a019db7b7b3153370070d8"
+    },
+    {
+      "day": 40,
+      "words": 4232,
+      "chars": 21446,
+      "sha": "261e516ab074889f67c0625fee92fe34da665e8ce0e8429e90333775feea5a4f",
+      "title": "# روز ۴۰ — بهای خواسته، جریان دادخواست و ابلاغ (مواد ۶۱ تا ۸۳)",
+      "tests": 16,
+      "labels": {
+        "unverified": 4,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 4435,
+      "deltaPct": 4.8,
+      "shaAfter": "21be07743bd132447d53f26c65a0ef075e71e921a4b288f9b9af8b6b443f07d2"
+    },
+    {
+      "day": 41,
+      "words": 3987,
+      "chars": 19098,
+      "sha": "caa990aa2885d779631e8de4defd59f4563847bcd1230b30c7f4f99ca87ab706",
+      "title": "# روز ۴۱ — ایرادات و موانع رسیدگی و رد دادرس (مواد ۸۴ تا ۹۲)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 4071,
+      "deltaPct": 2.1,
+      "shaAfter": "ce487bf319135fc0cb3997cbdc5224529e75afa05d7e6b6434426e5d2abcf4cd"
+    },
+    {
+      "day": 42,
+      "words": 3820,
+      "chars": 18652,
+      "sha": "6e4f0ccb7143f29370b1a97b266c7bb5343e4d4bf67c283aa274e84a6a27f30a",
+      "title": "# روز ۴۲ — جلسهٔ دادرسی (مواد ۹۳ تا ۱۰۴)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 1,
+        "unresolved": 6
+      },
+      "wordsAfter": 3828,
+      "deltaPct": 0.2,
+      "shaAfter": "062b8616743c82e058061458a8504703aa30e7145fd79afab30f296eb95d41f1"
+    },
+    {
+      "day": 43,
+      "words": 3674,
+      "chars": 17980,
+      "sha": "a24acb2d180b9dc33be1089347f7835215eeeafbbcfa8542654205ac5596613c",
+      "title": "# روز ۴۳ — توقیف دادرسی و استرداد دعوا و دادخواست (مواد ۱۰۵ تا ۱۰۷)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 2,
+        "unresolved": 0
+      },
+      "wordsAfter": 3044,
+      "deltaPct": -17.1,
+      "shaAfter": "f4adbe870cb54f4ac030339d84afdb8b3f7882ad60710f03f771a1f860a13fcf"
+    },
+    {
+      "day": 44,
+      "words": 5316,
+      "chars": 27433,
+      "sha": "783b3a19c55ae21858e085ec611c07f79cc5074869e8d64b5a2ad8bf44752efc",
+      "title": "# روز ۴۴ — امور اتفاقی: تأمین خواسته و تأمین هزینه دادرسی",
+      "tests": 16,
+      "labels": {
+        "unverified": 2,
+        "ijtihadi": 0,
+        "unresolved": 5
+      },
+      "wordsAfter": 5470,
+      "deltaPct": 2.9,
+      "shaAfter": "283a715badd54321278f2645924ce2e84e3883e0c340bfa7ddb020101c14fc54"
+    },
+    {
+      "day": 45,
+      "words": 4903,
+      "chars": 25609,
+      "sha": "da13e4b0bd31a43b5bfd79ee4bda8201ef5d25300ad53fd53b5aaa20ec434ea6",
+      "title": "# روز ۴۵ — دعاوی طاری: ورود ثالث، جلب ثالث، دعوای متقابل و تأمین اتباع خارجی",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 4,
+        "unresolved": 4
+      },
+      "wordsAfter": 4926,
+      "deltaPct": 0.5,
+      "shaAfter": "24a4dbe7d0b908f822d0a4b4afc833d2e7668f48c1b8053cc57f9ef4ab1e61a2"
+    },
+    {
+      "day": 46,
+      "words": 5074,
+      "chars": 25865,
+      "sha": "f6b418b513b97c537131afa3cf5374c5ef1f63045effac90c9e77aec72df0975",
+      "title": "# روز ۴۶ — تأمین دلیل، اظهارنامه و دستور موقت",
+      "tests": 16,
+      "labels": {
+        "unverified": 1,
+        "ijtihadi": 1,
+        "unresolved": 13
+      },
+      "wordsAfter": 5182,
+      "deltaPct": 2.1,
+      "shaAfter": "0d14fa994294b530a444229d5e16b3ce79ca148027beb458a5f1958fde680e1b"
+    },
+    {
+      "day": 47,
+      "words": 5156,
+      "chars": 25657,
+      "sha": "9a9cbd1fc83462674e24d74a67761ed253b5ee3cde854530cb31cade8b1970cd",
+      "title": "# روز ۴۷ — رسیدگی به دلایل: کلیات، اقرار و گواهی",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 4,
+        "unresolved": 8
+      },
+      "wordsAfter": 5232,
+      "deltaPct": 1.5,
+      "shaAfter": "1331eabf0d76481176ccd2f37898a659b0c918d84b0ec8bf10f1535b3f75c9a2"
+    },
+    {
+      "day": 48,
+      "words": 4057,
+      "chars": 20608,
+      "sha": "a6510e41f915b96122b71d7d07b0c86011ec8b79b6a44cc1a47df9722a48220c",
+      "title": "# روز ۴۸ — معاینه محل و تحقیق محلی",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 8
+      },
+      "wordsAfter": 4063,
+      "deltaPct": 0.1,
+      "shaAfter": "eb3a83724a82e935da5147c46c4d8e61b8f59b307f77e22427521382724fd448"
+    },
+    {
+      "day": 49,
+      "words": 4136,
+      "chars": 21960,
+      "sha": "ed05d4e91df29b0e3ab655132515952d48c69a6abed6198796f88b297a7bc06e",
+      "title": "# روز ۴۹ — کارشناسی",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 2,
+        "unresolved": 0
+      },
+      "wordsAfter": 4154,
+      "deltaPct": 0.4,
+      "shaAfter": "e02326c6524fd789835e4df634f0d6c8f314cd287e4e67a4b43a8efc62aa27f5"
+    },
+    {
+      "day": 50,
+      "words": 4819,
+      "chars": 23874,
+      "sha": "e0db20b10415a8837b248c7471d5a232135f576bd11286be5f4e58b207ebc6d7",
+      "title": "# روز ۵۰ — سوگند و انواع قرارها",
+      "tests": 16,
+      "labels": {
+        "unverified": 2,
+        "ijtihadi": 1,
+        "unresolved": 0
+      },
+      "wordsAfter": 4985,
+      "deltaPct": 3.4,
+      "shaAfter": "ad5736012079e07584bf1ae8bb24505d259cddca252aea54945add2570def890"
+    },
+    {
+      "day": 51,
+      "words": 4085,
+      "chars": 20795,
+      "sha": "e7c1a934ac70e1274b01eb46ebd2b14d12eaef24d7785176f435e7aec300da4d",
+      "title": "# روز ۵۱ — رأی دادگاه، ابلاغ، حضوری و غیابی",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 1
+      },
+      "wordsAfter": 4977,
+      "deltaPct": 21.8,
+      "shaAfter": "db41ca076d7aa6c777b91d6f5a067865724ee736c4a56220b25f2c59da23b1d7"
+    },
+    {
+      "day": 52,
+      "words": 6039,
+      "chars": 31816,
+      "sha": "48656dfab6d3846641bffc97208511604ed4eb9f67ab768ac995332cda66ba77",
+      "title": "# روز ۵۲ — آیین دادرسی مدنی: واخواهی و تجدیدنظر ۱؛ قابلیت، مهلت و محل تقدیم (مواد ۳۰۵ تا ۳۰۸ و ۳۳۰ تا ۳۴۰)",
+      "tests": 20,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 2,
+        "unresolved": 0
+      },
+      "wordsAfter": 6123,
+      "deltaPct": 1.4,
+      "shaAfter": "cba8b0c3e5c676280bd3beb7baeae2997f0c180541c51b5efde05f45ec3c4080"
+    },
+    {
+      "day": 53,
+      "words": 4032,
+      "chars": 20658,
+      "sha": "f78f694316f8fed581c09e216c04e1f9eaf667b8cd1aeffdb343120565be6ed3",
+      "title": "# روز ۵۳ — آیین دادرسی مدنی: تجدیدنظر ۲؛ دادخواست، نقص، اثر بر اجرا، جهات و حدود رسیدگی (مواد ۳۴۱ تا ۳۵۰)",
+      "tests": 20,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 2,
+        "unresolved": 0
+      },
+      "wordsAfter": 4572,
+      "deltaPct": 13.4,
+      "shaAfter": "779965b8f4684e81c3ca5ad152a6ac57edc9d848f6dfd6c2cddeeb949b99bf2f"
+    },
+    {
+      "day": 54,
+      "words": 3938,
+      "chars": 20244,
+      "sha": "3d295898c48135a1fe44a163558c45edf0caa0d1640e2ad30f416d65af98162e",
+      "title": "# روز ۵۴ — آیین دادرسی مدنی: تجدیدنظر ۳؛ رسیدگی، ادعای جدید، رأی دادگاه تجدیدنظر و قطعیت (مواد ۳۵۱ تا ۳۶۵)",
+      "tests": 20,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 4558,
+      "deltaPct": 15.7,
+      "shaAfter": "2cb5c6aeb5336471bb219996f0271c4920aa7f3dd200815eef1f501ce6e3d8ce"
+    },
+    {
+      "day": 55,
+      "words": 4855,
+      "chars": 25616,
+      "sha": "a7755dae8eb5803c75a06994200b448a1632b54074ed1a6112c7f2574ec75c98",
+      "title": "# روز ۵۵ — آیین دادرسی مدنی: فرجام‌خواهی ۱؛ آرای قابل فرجام، ذی‌حق، دادخواست، مهلت و اثر بر اجرا (مواد ۳۶۶ تا ۳۶۹، ۳۷۸ تا ۳۸۶ و ۳۹۷ تا ۴۰۰)",
+      "tests": 20,
+      "labels": {
+        "unverified": 1,
+        "ijtihadi": 0,
+        "unresolved": 3
+      },
+      "wordsAfter": 5373,
+      "deltaPct": 10.7,
+      "shaAfter": "590d0332d04e8877bd84c141b239308034b28a56dea03a64cd9d783d0406a647"
+    },
+    {
+      "day": 56,
+      "words": 4335,
+      "chars": 21995,
+      "sha": "cc176767479454f035c88b3b16cc36abbc7f5faf8332176e4b8a0e6790d2c684",
+      "title": "# روز ۵۶ — آیین دادرسی مدنی: فرجام‌خواهی ۲؛ موارد نقض، فرجام از طریق دادستان کل، رسیدگی دیوان و آثار نقض (مواد ۳۷۰ تا ۳۷۷، ۳۸۷ تا ۳۹۶ و ۴۰۱ تا ۴۱۰)",
+      "tests": 20,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 2,
+        "unresolved": 0
+      },
+      "wordsAfter": 4495,
+      "deltaPct": 3.7,
+      "shaAfter": "bbee75ee06f4893b39c8c2e1c9f936b9d920a46241db57da08f857555c52dc33"
+    },
+    {
+      "day": 57,
+      "words": 4557,
+      "chars": 23519,
+      "sha": "a28c20fe4f4969af7f0a47ad80ce2e389d1e69a3e6e5cc4d3a9ed1ea8a921497",
+      "title": "# روز ۵۷ — آیین دادرسی مدنی: فرجام تبعی، اعتراض شخص ثالث و اعادهٔ دادرسی (مواد ۴۱۳ تا ۴۴۱)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 0,
+        "unresolved": 0
+      },
+      "wordsAfter": 4707,
+      "deltaPct": 3.3,
+      "shaAfter": "703fec310f40c359c4fa8b17aadf03e66a1241b8f8a64719a450f097a6621d65"
+    },
+    {
+      "day": 58,
+      "words": 9052,
+      "chars": 45906,
+      "sha": "4e6da62aee2b4b3a272408980238a1073ad4695cffc257ce8be687bc34b5c554",
+      "title": "# روز ۵۸ — آیین دادرسی مدنی: دعاوی تصرف و سازش (مواد ۱۵۸ تا ۱۹۳) + اسناد: انکار، تردید و ادعای جعل + مواعد (مواد ۲۰۶ تا ۲۲۸ و ۴۴۲ تا ۴۵۳)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 4,
+        "unresolved": 0
+      },
+      "wordsAfter": 8489,
+      "deltaPct": -6.2,
+      "shaAfter": "403977dfabb849a9a363c58fb825f4dafb885c9ceb6184cecb486a31938ae3ea"
+    },
+    {
+      "day": 59,
+      "words": 4831,
+      "chars": 24746,
+      "sha": "0ec6742b14b41f8b81bdd62e5eedaee8d96efd986a55834831f4f0dd03679d1a",
+      "title": "# روز ۵۹ — آیین دادرسی مدنی: داوری ۱؛ قرارداد داوری، شرایط و انتخاب داور (مواد ۴۵۴ تا ۴۷۳)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 2,
+        "unresolved": 1
+      },
+      "wordsAfter": 4937,
+      "deltaPct": 2.2,
+      "shaAfter": "5b4fdc16b2385625436df4e8e3ee4de8bfc4714d4d1eb33ea59271f2ab2e7d87"
+    },
+    {
+      "day": 60,
+      "words": 4374,
+      "chars": 21775,
+      "sha": "3fbce7c2cac820e0b5147619cdd8131897643b6ee6807aeb30057d398f187c53",
+      "title": "# روز ۶۰ — آیین دادرسی مدنی: داوری ۲؛ رسیدگی داور، رأی داور و ابطال آن (مواد ۴۷۴ تا ۵۰۱)",
+      "tests": 16,
+      "labels": {
+        "unverified": 0,
+        "ijtihadi": 1,
+        "unresolved": 0
+      },
+      "wordsAfter": 4910,
+      "deltaPct": 12.3,
+      "shaAfter": "14538a45ecd15a50f59e43ad93715ac7d2453cdea8677509e1e6b205fd4002dc"
+    },
+    {
+      "day": 61,
+      "words": 4800,
+      "chars": 25000,
+      "sha": "cb25dc2342c5b6e107b3e5dbbc96ea26d4c31f18d76b1de5343fb84c1995eb73",
+      "title": "# روز ۶۱ — آیین دادرسی مدنی: هزینهٔ دادرسی، اعسار، خسارت و مستثنیات دین (مواد ۵۰۲ تا ۵۲۹ و مادهٔ ۲۴ قانون نحوهٔ اجرای محکومیت‌های مالی)",
+      "tests": 16,
+      "labels": {
+        "unverified": 2,
+        "ijtihadi": 3,
+        "unresolved": 0
+      },
+      "wordsAfter": 5237,
+      "deltaPct": 9.1,
+      "shaAfter": "71c38af0d9acda6f4891135085298b7afb1ed08b7a01b3d556ab198322a9e449"
+    }
+  ],
+  "limits": [
+    "Not article-by-article verification of every proposition against official consolidated texts.",
+    "Peace-court adjusted threshold and transitional rule remain unverified and outside definite keys.",
+    "Day 52 and day 58 remain heavy; day 58 is explicitly three sittings, day 52 core time is not proved within 75-90 minutes.",
+    "Reserve tests were not quality-rewritten in this stage."
+  ]
+}
