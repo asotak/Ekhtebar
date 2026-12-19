@@ -4,12 +4,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
+// نسخهٔ مورد انتظار از منبع واحد خوانده می‌شود؛ رشتهٔ نسخه در تست تکرار نمی‌شود.
+const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'version.js'), 'utf8')
+  .match(/app:\s*'([^']+)'/) || [])[1];
 
 (async () => {
   const server = spawn('python3', ['-m', 'http.server', '4173', '--bind', '127.0.0.1'], {
     cwd: process.cwd(), stdio: 'ignore'
   });
   let browser;
+  let pageErrors = [];
   try {
     let ready = false;
     for (let i = 0; i < 50; i++) {
@@ -21,7 +25,7 @@ const { chromium } = require('playwright');
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ acceptDownloads: true });
     const page = await context.newPage();
-    const pageErrors = [];
+    pageErrors = [];
     page.on('pageerror', e => pageErrors.push(e.message));
     page.on('console', m => { if (m.type() === 'error') pageErrors.push(m.text()); });
 
@@ -48,6 +52,143 @@ const { chromium } = require('playwright');
     await page.waitForTimeout(150);
     const resumedY = await page.evaluate(() => window.scrollY);
     assert.ok(resumedY > 0, 'Resume link did not restore the saved reading position');
+
+    console.log('SMOKE STEP: reference pilot');
+    const checkpoint = name => console.log('SMOKE STEP: ' + name);
+    const clickCenter = async locator => {
+      await locator.evaluate(el => el.scrollIntoView({ block: 'center' }));
+      await page.waitForTimeout(120);
+      await locator.click();
+    };
+    const waitScroll = async (y, tol) => {
+      await page.waitForFunction(([yy, tt]) => Math.abs(window.scrollY - yy) < tt, [y, tol], { timeout: 4000 }).catch(() => {});
+      return page.evaluate(() => window.scrollY);
+    };
+    // ارجاع‌های قابل‌لمس نمونهٔ روز ۱: برگه، بستن بدون جابه‌جایی، رفتن و برگشت دقیق
+    await page.goto('http://127.0.0.1:4173/#/day/1?top=1', { waitUntil: 'networkidle' });
+    await page.locator('#view article.md .ref-link').first().waitFor();
+    const refAudit = await page.evaluate(() => {
+      let trail = []; let inTests = 0; let total = 0;
+      document.querySelectorAll('#view article.md h1,#view article.md h2,#view article.md h3,#view article.md h4,#view article.md p,#view article.md li,#view article.md td').forEach(el => {
+        if (/^H[1-4]$/.test(el.tagName)) {
+          const lvl = +el.tagName[1];
+          trail = trail.slice(0, lvl - 1); trail[lvl - 1] = el.textContent;
+          return;
+        }
+        const n = el.querySelectorAll('.ref-link').length;
+        total += n;
+        if (/تست‌های تألیفی|سؤال‌های واقعی|پاسخنامه/.test(trail.join(' / ')) &&
+            !/پاسخ پرونده/.test(trail.join(' / '))) inTests += n;
+      });
+      return { total, inTests };
+    });
+    assert.ok(refAudit.total > 50, 'Pilot day 1 has too few reference links: ' + refAudit.total);
+    assert.equal(refAudit.inTests, 0, 'Reference links leaked into tests/real questions/answer key');
+    const tabRef = page.locator('#view .ref-link', { hasText: 'تبصرهٔ ۲ مادهٔ ۱۲۱۰' }).first();
+    await tabRef.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(120);
+    const originY = await page.evaluate(() => window.scrollY);
+    checkpoint('ref sheet open/close');
+    await tabRef.click();
+    await page.locator('.ref-sheet').waitFor();
+    assert.match(await page.locator('.ref-sheet').innerText(), /روز ۱/);
+    assert.match(await page.locator('.ref-sheet').innerText(), /۱۲۰۷ تا ۱۲۱۰/);
+    await page.locator('.ref-sheet').getByRole('button', { name: 'بستن' }).click();
+    assert.ok(Math.abs(await waitScroll(originY, 3) - originY) < 3,
+      'Closing reference sheet moved the page');
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('ek:ref-stack')), null,
+      'Closing reference preview must not touch the return stack');
+    // کلیک روی گزینهٔ تست هیچ برگهٔ ارجاعی باز نمی‌کند
+    const opt = page.locator('#view .opt, #view li').filter({ hasText: 'ماده' }).first();
+    if (await opt.count()) {
+      await opt.scrollIntoViewIfNeeded(); await opt.click(); await page.waitForTimeout(150);
+      assert.equal(await page.locator('.ref-sheet').count(), 0,
+        'Clicking a test option opened a reference sheet');
+      await tabRef.evaluate(el => el.scrollIntoView({ block: 'center' })); await page.waitForTimeout(120);
+    }
+    checkpoint('ref same-day go/return');
+    await tabRef.click();
+    await page.locator('.ref-sheet').getByRole('button', { name: 'رفتن به مبحث کامل' }).click();
+    await page.locator('.ref-return').waitFor();
+    await page.locator('.ref-return').click();
+    assert.ok(Math.abs(await waitScroll(originY, 3) - originY) < 3,
+      'Same-day reference return did not restore exact scroll');
+    // رفتن به روز دیگر (صلاحیت)، زنجیرهٔ ارجاع و برگشت پله‌ای بدون جلسهٔ جعلی
+    checkpoint('ref cross-day sheet');
+    const shoraRef = page.locator('#view .ref-link', { hasText: 'بند ۱۱ مادهٔ ۱۲' }).first();
+    await shoraRef.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(120);
+    const originY2 = await page.evaluate(() => window.scrollY);
+    await shoraRef.click();
+    await page.locator('.ref-sheet').waitFor();
+    const sheetText = await page.locator('.ref-sheet').innerText();
+    console.log('SMOKE SHEET36: ' + sheetText.slice(0, 300).replace(/\n/g, ' | '));
+    checkpoint('ref go day36');
+    const go36 = page.locator('.ref-sheet').getByRole('button', { name: 'رفتن به مبحث کامل' });
+    await go36.waitFor({ state: 'visible' });
+    await go36.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await go36.click();
+    await page.waitForFunction(() => location.hash.startsWith('#/day/36'));
+    await page.locator('#view article.md h1').filter({ hasText: 'روز ۳۶' }).waitFor();
+    await page.locator('#view article.md .ref-link').first().waitFor();
+    await page.locator('.ref-return').waitFor();
+    checkpoint('ref go day37');
+    const day37Ref = page.locator('#view .ref-link', { hasText: 'روز ۳۷' }).first();
+    await clickCenter(day37Ref);
+    await page.locator('.ref-sheet').getByRole('button', { name: 'رفتن به مبحث کامل' }).click();
+    await page.waitForFunction(() => location.hash.startsWith('#/day/37'));
+    await page.locator('#view article.md h1').filter({ hasText: 'روز ۳۷' }).waitFor();
+    await page.waitForFunction(() => {
+      const heading = document.querySelector('#view article.md h1');
+      return !!heading && /روز ۳۷/.test(heading.textContent) &&
+        document.querySelectorAll('#view article.md .ref-link').length === 0;
+    });
+    await page.locator('.ref-return').waitFor();
+    assert.equal(await page.locator('#view .ref-link').count(), 0,
+      'Non-pilot day 37 must not show reference links');
+    checkpoint('ref return day36');
+    await page.locator('.ref-return').click();
+    await page.waitForFunction(() => location.hash.startsWith('#/day/36'));
+    await page.locator('.ref-return').waitFor();
+    checkpoint('ref return day1');
+    await page.locator('.ref-return').click();
+    await page.waitForFunction(() => location.hash.startsWith('#/day/1'));
+    assert.ok(Math.abs(await waitScroll(originY2, 5) - originY2) < 5,
+      'Cross-day reference return did not restore exact scroll');
+    checkpoint('ref no fake session');
+    const fakeSessions = await page.evaluate(() => ({
+      d1: App.S.study[1].sessions.length,
+      d36: App.S.study[36] ? App.S.study[36].sessions.length : 0,
+      d37: App.S.study[37] ? App.S.study[37].sessions.length : 0,
+      read36: !!App.S.read[36],
+    }));
+    assert.equal(fakeSessions.d36, 0, 'Reference peek created a study session for day 36');
+    assert.equal(fakeSessions.d37, 0, 'Reference peek created a study session for day 37');
+    assert.equal(fakeSessions.read36, false, 'Reference peek marked day 36 as read');
+    checkpoint('toc and highlight');
+    // فهرست مطالب و هایلایت پس از تزئین ارجاع‌ها سالم‌اند
+    await page.locator('.rbar .icon[aria-label="فهرست مطالب"]').click();
+    await page.locator('.toc.on .toc-i').first().waitFor();
+    await page.locator('.toc.on .toc-i', { hasText: 'جدول تمایز اصلی' }).first().click();
+    await page.waitForTimeout(400);
+    const highlighted = await page.evaluate(() => {
+      const p = Array.from(document.querySelectorAll('#view article.md p'))
+        .find(el => el.textContent.includes('بلوغ، رشد و عقل'));
+      if (!p) return false;
+      const node = Array.from(p.childNodes).find(n => n.nodeType === 3 && n.nodeValue.includes('بلوغ'));
+      if (!node) return false;
+      const range = document.createRange();
+      const i = node.nodeValue.indexOf('بلوغ');
+      range.setStart(node, i); range.setEnd(node, i + 4);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      document.dispatchEvent(new Event('selectionchange'));
+      return true;
+    });
+    assert.ok(highlighted, 'Could not select text for highlight check');
+    await page.locator('.selbar.on').getByRole('button', { name: 'هایلایت' }).click();
+    await page.locator('#view mark.hl').first().waitFor();
+
+    console.log('SMOKE STEP: topics');
     await page.goto('http://127.0.0.1:4173/#/topics', { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'مطالعهٔ موضوعی' }).waitFor();
     const firstTopic = page.locator('#view a[href^="#/topic/"]').first();
@@ -74,6 +215,7 @@ const { chromium } = require('playwright');
     });
     assert.equal(progressAfterReload, 1, 'Topic progress did not survive reload');
 
+    console.log('SMOKE STEP: backup');
     await page.goto('http://127.0.0.1:4173/#/settings', { waitUntil: 'networkidle' });
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'دریافت فایل پشتیبان' }).click();
@@ -84,8 +226,8 @@ const { chromium } = require('playwright');
     assert.equal(backup.app, 'ekhtebar');
     assert.equal(backup.v, 2, 'Legacy backup field is not 2');
     assert.equal(backup.backupFormat, 1, 'Backup format is not 1');
-    assert.equal(backup.appVersion, 'v30', 'Backup app version is not v30');
-    await page.getByText('نسخه برنامه v30 | قالب پشتیبان ۱').waitFor();
+    assert.equal(backup.appVersion, EXPECTED_VERSION, 'Backup app version mismatch');
+    await page.getByText('نسخه برنامه ' + EXPECTED_VERSION + ' | قالب پشتیبان ۱').waitFor();
     assert.ok(backup.topicState && Object.keys(backup.topicState.topics).length, 'Topic progress missing from backup');
     fs.unlinkSync(backupPath);
 
@@ -171,6 +313,8 @@ const { chromium } = require('playwright');
     assert.deepEqual(pageErrors, [], 'Browser console/page errors: ' + pageErrors.join(' | '));
     console.log('WEB SMOKE PASS: topic list, topic quiz, answer recording, reload persistence, backup export and restore.');
   } catch (error) {
+    try { if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## WEB SMOKE FAILURE\n```\n' + String(error && error.stack || error).slice(0, 2000) + '\nPAGEERRORS=' + pageErrors.join(' || ').slice(0, 1000) + '\n```\n'); } catch {}
+    console.log('::error title=WEBSMOKE::' + String(error && error.stack || error).replace(/\n/g, ' | ').slice(0, 900) + ' PAGEERRORS=' + pageErrors.join(' || ').slice(0, 600));
     if (browser) {
       try {
         const pages = browser.contexts().flatMap(c => c.pages());
