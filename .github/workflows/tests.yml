@@ -19,9 +19,17 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify checkout and manifest inputs
+        run: |
+          git rev-parse HEAD
+          git status --short
+          wc -c src/reader.js src/main.js
+          sha256sum src/reader.js src/main.js
       - name: Run test suite
         run: node --test tests/*.test.cjs
