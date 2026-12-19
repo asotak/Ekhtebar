@@ -27,14 +27,14 @@ function audit() {
         const src = r.lawSource || r.kind; lawSources[src] = (lawSources[src] || 0) + 1;
       }
       const unresolvedRate = counts.candidate ? counts.unresolved / counts.candidate : 0;
-      const ready = unresolvedRate <= 0.05 && counts.unresolved <= 5 &&
+      const screeningPass = unresolvedRate <= 0.05 && counts.unresolved <= 5 &&
         !(dayReasons['unknown-law'] > 2) && !(dayReasons['ambiguous-law'] > 2);
       perDay[day] = {
         course, candidates: counts.candidate, linked: counts.linked, choices: counts.choices,
         unresolved: counts.unresolved, reasons: dayReasons,
-        readiness: ready ? 'ready-candidate' : 'not-ready',
-        readinessReason: ready ? 'unresolved ≤۵٪ و ≤۵؛ unknown/ambiguous ≤۲'
-          : 'unresolved یا unknown/ambiguous از آستانهٔ مرحله‌ای بیشتر است',
+        screening: screeningPass ? 'pass' : 'fail',
+        readiness: 'pending-independent-review',
+        readinessReason: 'غربال کمی به‌تنهایی آمادگی حقوقی یا مجوز فعال‌سازی نیست؛ بررسی مستقل حقوقی این روز هنوز ثبت نشده است',
       };
       const c = perCourse[course]; c.days.push(day);
       c.candidates += counts.candidate; c.linked += counts.linked; c.choices += counts.choices; c.unresolved += counts.unresolved;
@@ -47,7 +47,8 @@ function audit() {
     generatedBy: 'tools/build-reference-audit-171.js',
     scope: '۱۷۱ روز غیرنمونه؛ لینک مرئی همچنان فقط روزهای ۱،۳۶،۶۲،۸۲،۱۱۱،۱۳۸،۱۶۳',
     acceptance: 'نمونهٔ مستقل طبقه‌ای ۴۲۰تایی (هر درس ۶۰: linked۳۶+choices۱۲+unresolved۱۲)؛ خطای قطعی نظام‌مند یعنی توقف همان دسته، اصلاح علت، رگرسیون و نمونهٔ تازه؛ borderline جدا؛ نمونه تأیید تک‌تک همهٔ ارجاع‌ها نیست',
-    readinessRule: 'ready-candidate فقط یعنی unresolved ≤۵٪ و ≤۵ و unknown/ambiguous ≤۲؛ فعال‌سازی هر دسته تصمیم جداگانه است',
+    screeningRule: 'pass فقط یعنی unresolved ≤۵٪ و ≤۵ و unknown/ambiguous ≤۲؛ این غربال کمی، تأیید مقصد یا صحت حقوقی نیست',
+    readinessRule: 'همهٔ روزهای غیرنمونه تا ثبت ممیزی مستقل حقوقی در وضعیت pending-independent-review می‌مانند؛ هیچ غربال خودکاری مجوز فعال‌سازی نیست',
     temporal: 'unknown/[حل‌نشده] بدون منبع رسمی؛ درستی مقصد آموزشی از تنقیح رسمی جداست',
     totals, reasons, lawSources, perCourse, perDay,
   };
