@@ -73,8 +73,8 @@ test('بخش تست، سؤال واقعی و پاسخنامهٔ خام از شم
 test('شمارش روزهای نمونه: نامزد، لینک مطمئن، انتخاب و بدون مقصد', () => {
   const expected = {
     1: [107, 99, 5, 3], 36: [111, 101, 9, 1], 62: [147, 133, 9, 5],
-    82: [190, 140, 2, 48], 111: [94, 87, 5, 2], 138: [68, 43, 21, 4],
-    163: [150, 120, 11, 19],
+    82: [190, 140, 2, 48], 111: [94, 85, 5, 4], 138: [68, 45, 19, 4],
+    163: [150, 119, 11, 20],
   };
   for (const day of P.PILOT_DAYS) {
     const { counts } = P.analyzeMarkdown(dayMd(day), day, index);
@@ -131,6 +131,58 @@ test('ابهام و قانون ناشناخته/سابق مقصد قطعی نم�
   assert.equal(find('این رأی ۱۳۷۵ است', 62).length, 0);
   const same = find('قانون مجازات اسلامی در تخفیف اثر دارد؛ مادهٔ ۳۷ همان قانون ملاک است', 111);
   assert.equal(same[same.length - 1].law, 'pen');
+});
+
+test('ارجاع مادهٔ ۱۸۶ در صلاحیت دادگاه صلح به آیین دادرسی مدنی می‌رود', () => {
+  const text = 'تقاضای سازش مادهٔ ۱۸۶';
+  const ref = P.findReferences(text, { sourceDay: 36, paragraph: text, paragraphStart: 0,
+    headingTrail: ['دادگاه صلح — نصاب و قیدها'] }, index)[0];
+  assert.equal(ref.law, 'acp');
+  assert.equal(ref.status, 'linked');
+  assert.equal(ref.target.day, 58);
+  assert.match(ref.target.heading, /درخواست سازش/);
+});
+
+test('ارجاع تاریخی در عنوان رأی به مادهٔ هم‌شمارهٔ قانون فعلی وصل نمی‌شود', () => {
+  const text = 'مادهٔ ۱۷';
+  const ref = P.findReferences(text, { sourceDay: 111, paragraph: text, paragraphStart: 0,
+    headingTrail: ['رأی وحدت رویهٔ ۵۲۹ — مادهٔ ۱۷ قانون سابق'] }, index)[0];
+  assert.equal(ref.status, 'unresolved');
+  assert.equal(ref.reason, 'former-law');
+});
+
+test('مادهٔ ۲ حدنگار مقصد مستقل و دقیق دارد', () => {
+  const text = 'مادهٔ ۲ قانون جامع حدنگار';
+  const ref = P.findReferences(text, { sourceDay: 138, paragraph: text, paragraphStart: 0,
+    headingTrail: ['حدنگار (کاداستر)'] }, index)[0];
+  assert.equal(ref.law, 'hadnegar');
+  assert.equal(ref.status, 'linked');
+  assert.equal(ref.target.day, 138);
+  assert.match(ref.target.heading, /مواد ۱ و ۲ قانون جامع حدنگار/);
+});
+
+test('بند و تبصرهٔ مادهٔ ۲۵ به بخش متناظر خود هدایت می‌شوند', () => {
+  const bandText = 'بند ۸ مادهٔ ۲۵ قانون ثبت';
+  const band = P.findReferences(bandText, { sourceDay: 138, paragraph: bandText, paragraphStart: 0,
+    headingTrail: ['تفکیک مراجع'] }, index)[0];
+  assert.equal(band.status, 'linked');
+  assert.match(band.target.heading, /بند ۸ مادهٔ ۲۵/);
+  const noteText = 'تبصرهٔ ۴ مادهٔ ۲۵ قانون ثبت';
+  const note = P.findReferences(noteText, { sourceDay: 138, paragraph: noteText, paragraphStart: 0,
+    headingTrail: ['تفکیک مراجع'] }, index)[0];
+  assert.equal(note.status, 'linked');
+  assert.match(note.target.heading, /تبصره‌های مادهٔ ۲۵/);
+});
+
+test('مادهٔ ۵۹ مکرر در فهرست مواد مستقل از مادهٔ ۵۹ تشخیص داده می‌شود و لینک حدسی نمی‌گیرد', () => {
+  const text = 'مواد ۵۹ و ۵۹ مکرر قانون جامع خدمات‌رسانی به ایثارگران';
+  const ref = P.findReferences(text, { sourceDay: 163, paragraph: text, paragraphStart: 0,
+    headingTrail: ['جدول پوشش برنامه'] }, index)[0];
+  assert.deepEqual(ref.list, [59, 59]);
+  assert.deepEqual(ref.listMokarrar, [false, true, false]);
+  assert.match(ref.documentId, /59-mokarrar/);
+  assert.equal(ref.status, 'unresolved');
+  assert.equal(ref.reason, 'list-includes-mokarrar');
 });
 
 test('رجیستری از رخدادها جداست و نسخهٔ زمانی حدس زده نمی‌شود', () => {
