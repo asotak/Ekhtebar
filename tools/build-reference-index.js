@@ -150,6 +150,13 @@ function buildIndex() {
           if (/سابق/.test(heading.slice(mention.index, mention.index + mention.length + 24))) continue;
           let parentLaw = null; for (let i = lvl - 2; i >= 1 && !parentLaw; i--) parentLaw = P.detectLawIn(trail[i] || '');
           let law = lawForMention(heading, mention, day, parentLaw || currentLaw || primary);
+          const sectionTrail = trail.slice(1).join(' ');
+          // قانون مادر در روز ۶۹ از بخش بازار اوراق بهادار به بخش مستقل انحلال شرکت نشت نکند.
+          if (day === 69 && /انحلال شرکت سهامی/.test(sectionTrail) && [5, 141].includes(from)) law = 'eslahi-tejarat';
+          // در روز ۷۲، بخش ۳ قانون تجارت است؛ بخش‌های بعدی دربارهٔ قانون صدور چک‌اند.
+          // ارجاع ۳۱۵ در بخش مقایسه همچنان قانون تجارت می‌ماند.
+          if (day === 72 && /چک|صادرکننده|دارنده/.test(sectionTrail) && !/قانون تجارت/.test(sectionTrail) &&
+              [2, 3, 5, 7, 11, 12].includes(from)) law = 'sodoor-chek';
           if (day === 148 && /آیین‌نامه/.test(heading)) law = 'afraz-ayinname';
           if (day === 149 && /مادهٔ ۱۶/.test(heading)) law = 'taeen-taklif';
           if (law === 'pen' && from >= 498 && day >= 99 && day <= 110) law = 'tazirat';
@@ -207,7 +214,11 @@ function buildIndex() {
             for (const mention of articleMentions(scan)) {
               if (bold && /^[0-9۰-۹]+\s+و\s+(?:ماده|مواد)/.test(label)) continue;
               const namedLaw = /قانون|آیین‌نامه|لایحه/.test(scan);
-              const law = lawForMention(scan, mention, day, namedLaw && bold ? null : currentLaw || primary);
+              let law = lawForMention(scan, mention, day, namedLaw && bold ? null : currentLaw || primary);
+              const sectionTrail = trail.slice(1).join(' ');
+              if (day === 69 && /انحلال شرکت سهامی/.test(sectionTrail) && [5, 141].includes(mention.from)) law = 'eslahi-tejarat';
+              if (day === 72 && /چک|صادرکننده|دارنده/.test(sectionTrail) && !/قانون تجارت/.test(sectionTrail) &&
+                  [2, 3, 5, 7, 11, 12].includes(mention.from)) law = 'sodoor-chek';
               if (law && mention.to - mention.from <= 160) {
                 addInterval(law === 'pen' && mention.from >= 498 && day >= 99 && day <= 110 ? 'tazirat' : law, mention.from, mention.to, day, heading, bold ? 82 : 65, label, !!bold && mention.from === mention.to && /^(?:ماده|مواد)/.test(label));
               }
@@ -346,6 +357,10 @@ function buildIndex() {
   addInterval('sabt-sherkat', 3, 8, 64, 'بخش ثبت شرکت‌ها', 90, 'قانون ثبت شرکت‌ها', true);
   addInterval('bazar', 25, 25, 66, 'بخش ۷ — بازار اوراق بهادار', 90, 'مادهٔ ۲۵ قانون بازار', true);
   addInterval('sodoor-chek', 5, 5, 73, 'رفع سوء اثر: ماده ۵ مکرر', 95, 'ماده ۵ مکرر قانون صدور چک', true);
+  // قانون توسعه ابزارها ۱۳۸۸ در روز ۶۹ در دو موضع مستقل تدریس شده است:
+  // مواد ۱ و ۲ در بخش تعاریف/صندوق‌ها؛ ماده ۵ در بخش صلاحیت هیئت داوری.
+  addInterval('tosee-abzar', 1, 2, 69, '۸.۱ تعاریف مهم، ماده ۱', 98, 'نهاد واسط و صندوق‌ها، قانون توسعه ابزارها ۱۳۸۸', true);
+  addInterval('tosee-abzar', 5, 5, 69, '۸.۴ بازار ثانویه و بورس، مواد ۳۰ تا ۳۹', 98, 'قانون توسعه ابزارها ۱۳۸۸ ماده ۵', true);
   addInterval('tejarat-electronic', 10, 10, 80, 'بخش تجارت الکترونیکی', 90, 'مادهٔ ۱۰ تجارت الکترونیکی', true);
   addInterval('cpp', 549, 550, 132, '۳. جدول ماده‌ها و نکات کلیدی', 92, 'مواد ۵۴۹ و ۵۵۰', true);
   addInterval('cpp', 697, 699, 133, '۳-۱۲. مواد ۶۹۷ تا ۶۹۹', 95, 'مواد ۶۹۷ تا ۶۹۹', true);
