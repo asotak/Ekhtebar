@@ -117,11 +117,14 @@
 
   /* ---------- نمای روز ---------- */
   App.view.day = async function (el, params) {
+    const routeVersion = App.routeVersion || 0;
     const day = +params[0]; const q = new URLSearchParams(params.q || '');
     const meta = App.metaOf(day);
     if (!meta) { el.append(h('div', { class: 'empty' }, 'این روز پیدا نشد.', h('a', { href: '#/lib' }, ' بازگشت به کتابخانه'))); return; }
     el.append(h('div', { class: 'loading' }, 'در حال بارگذاری…'));
     const md = await App.getMd(day); const parsed = await App.getParsed(day);
+    // اگر کاربر در زمان بارگذاری مسیر را عوض کرده، این پاسخ قدیمی نباید DOM مسیر تازه را لمس کند.
+    if (routeVersion !== (App.routeVersion || 0) || el !== document.querySelector('#view')) return;
     el.innerHTML = '';
     const studyDay = App.S.study[day] || (App.S.study[day] = { sessions: [] });
     if (!Array.isArray(studyDay.sessions)) studyDay.sessions = [];
