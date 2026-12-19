@@ -199,8 +199,8 @@
       },
       {
         "url": "src/references.js",
-        "sha256": "16f82913aea13d60d8e2cb01ebbf831ce7b6243b4132ad6f4f098fbeab8ea4ae",
-        "size": 197024
+        "sha256": "35828f6844009481ad0a84fa7480ac7a4674a85ab3b767daa028934adec01f6a",
+        "size": 196886
       },
       {
         "url": "src/reader.js",
