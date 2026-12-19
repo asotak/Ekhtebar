@@ -31,10 +31,7 @@ jobs:
           git status --short
           wc -c src/reader.js src/main.js
           sha256sum src/reader.js src/main.js
-      - name: Regenerate and expose exact offline manifest (temporary diagnosis)
-        run: |
-          node tools/build-precache-manifest.js
-          cat src/precache-manifest.js
-          head -n 1 sw.js
+      - name: Verify committed offline manifest
+        run: node tools/build-precache-manifest.js --check
       - name: Run test suite
         run: node --test tests/*.test.cjs
