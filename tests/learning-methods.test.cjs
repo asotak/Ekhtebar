@@ -106,5 +106,5 @@ test('visible wiring: confidence, mixed unlabeled, session, dashboard, oral, cac
   assert.match(read('src/exam.js'), /فقط یک واقعه را عوض کن/);
   assert.match(read('index.html'), /src\/learning\.js/);
   assert.match(read('sw.js'), /self\.AppVersion\.cache/);
-  assert.match(read('sw.js'), /src\/learning\.js/);
+  assert.match(read('src/precache-manifest.js'), /src\/learning\.js/);
 });

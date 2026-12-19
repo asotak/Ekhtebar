@@ -30,5 +30,5 @@ test('menu closes on Escape and traps keyboard focus while open', () => {
 });
 
 test('offline shell cache is versioned for the new menu', () => {
-  assert.match(read('sw.js'), /importScripts\('src\/version\.js'\)/); assert.match(read('sw.js'), /const VER = self\.AppVersion\.cache/);
+  assert.match(read('sw.js'), /importScripts\('src\/version\.js', 'src\/precache-manifest\.js', 'src\/sw-update\.js'\)/); assert.match(read('sw.js'), /const VER = self\.AppVersion\.cache/);
 });

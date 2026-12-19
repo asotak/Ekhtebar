@@ -140,11 +140,11 @@ test('changed core, reserve and teaching-fix history archives recoverably and id
 });
 
 test('core cache is bumped and all 18 bundles remain in offline core', () => {
-  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /importScripts\('src\/version\.js'\)/); assert.match(sw, /const VER = self\.AppVersion\.cache/);
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8') + fs.readFileSync(path.join(root, 'src/precache-manifest.js'), 'utf8');
+  assert.match(sw, /importScripts\('src\/version\.js', 'src\/precache-manifest\.js', 'src\/sw-update\.js'\)/); assert.match(sw, /const VER = self\.AppVersion\.cache/);
   for (const file of fs.readdirSync(path.join(root, 'src/content'))
       .filter(x => /^days-.*\.js$/.test(x))) {
-    assert.ok(sw.includes("'src/content/" + file + "'"), file);
+    assert.ok(sw.includes('"src/content/' + file + '"'), file);
   }
   assert.match(fs.readFileSync(path.join(root, 'src/main.js'), 'utf8'),
     /contentVersion: \(window\.AppVersion \|\| \{\}\)\.cache/);

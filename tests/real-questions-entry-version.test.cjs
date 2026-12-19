@@ -64,12 +64,12 @@ test('entered real questions are indexed once, attributed, and outside core/rese
 
 test('app version is single-source and synced with cache and backup display', () => {
   const version = require('../src/version.js');
-  assert.deepEqual(version, { app: 'v28', cache: 'ek-v28-real-questions', backupFormat: 1 });
+  assert.deepEqual(version, { app: 'v29', cache: 'ek-v29-incremental-update', backupFormat: 1 });
   assert.match(version.cache, new RegExp('^ek-' + version.app + '-'));
   const sw = read('sw.js');
-  assert.match(sw, /importScripts\('src\/version\.js'\)/);
+  assert.match(sw, /importScripts\('src\/version\.js', 'src\/precache-manifest\.js', 'src\/sw-update\.js'\)/);
   assert.match(sw, /const VER = self\.AppVersion\.cache/);
-  assert.match(sw, /'src\/version\.js'/);
+  assert.match(require('../src/precache-manifest.js').files.map(f=>f.url).join(','), /src\/version\.js/);
   assert.doesNotMatch(sw, /ek-v2[0-9]-/);
   const index = read('index.html');
   assert.ok(index.indexOf('src/version.js') < index.indexOf('src/main.js'));
@@ -88,7 +88,7 @@ test('backup format 1 is explicit and old backups still restore', () => {
     contentVersion: global.AppVersion.cache,
   }, 456);
   assert.equal(payload.backupFormat, 1);
-  assert.equal(payload.appVersion, 'v28');
+  assert.equal(payload.appVersion, 'v29');
   assert.equal(payload.v, 2); // legacy field retained for older readers
   const restored = Exam.restoreBackupData(JSON.parse(JSON.stringify(payload)));
   assert.equal(restored.backupFormat, 1);
