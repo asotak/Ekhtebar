@@ -8,6 +8,7 @@ on:
     branches:
       - audit/topic-mode-completion
       - experiment/reference-links-pilot-clean
+      - experiment/reference-audit-171-days
 
 jobs:
   browser-smoke:
