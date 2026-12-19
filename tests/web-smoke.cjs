@@ -104,6 +104,8 @@ const { chromium } = require('playwright');
     await page.locator('.ref-return').click();
     assert.ok(Math.abs(await waitScroll(originY, 3) - originY) < 3,
       'Same-day reference return did not restore exact scroll');
+    } catch (e) { console.log('SMOKE REF-A FAILURE: ' + String(e && e.stack || e)); }
+    try {
     // رفتن به روز دیگر (صلاحیت)، زنجیرهٔ ارجاع و برگشت پله‌ای بدون جلسهٔ جعلی
     const shoraRef = page.locator('#view .ref-link', { hasText: 'بند ۱۱ مادهٔ ۱۲' }).first();
     await shoraRef.scrollIntoViewIfNeeded();
@@ -164,7 +166,7 @@ const { chromium } = require('playwright');
     await page.locator('.selbar.on').getByRole('button', { name: 'هایلایت' }).click();
     await page.locator('#view mark.hl').first().waitFor();
 
-    } catch (e) { console.log('SMOKE REFERENCE FAILURE: ' + String(e && e.stack || e)); }
+    } catch (e) { console.log('SMOKE REF-B FAILURE: ' + String(e && e.stack || e)); }
     console.log('SMOKE STEP: topics');
     await page.goto('http://127.0.0.1:4173/#/topics', { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'مطالعهٔ موضوعی' }).waitFor();
@@ -287,7 +289,7 @@ const { chromium } = require('playwright');
     await dayTopic.click();
     await page.getByRole('heading', { name: /آیین دادرسی کیفری/ }).waitFor();
 
-    console.log('SMOKE PAGEERRORS: ' + JSON.stringify(pageErrors));
+    assert.deepEqual(pageErrors, [], 'Browser console/page errors: ' + pageErrors.join(' | '));
     console.log('WEB SMOKE PASS: topic list, topic quiz, answer recording, reload persistence, backup export and restore.');
   } catch (error) {
     try { if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## WEB SMOKE FAILURE\n```\n' + String(error && error.stack || error).slice(0, 2000) + '\nPAGEERRORS=' + pageErrors.join(' || ').slice(0, 1000) + '\n```\n'); } catch {}
