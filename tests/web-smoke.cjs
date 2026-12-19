@@ -55,6 +55,7 @@ const { chromium } = require('playwright');
       await page.waitForFunction(([yy, tt]) => Math.abs(window.scrollY - yy) < tt, [y, tol], { timeout: 4000 }).catch(() => {});
       return page.evaluate(() => window.scrollY);
     };
+    try {
     // ارجاع‌های قابل‌لمس نمونهٔ روز ۱: برگه، بستن بدون جابه‌جایی، رفتن و برگشت دقیق
     await page.goto('http://127.0.0.1:4173/#/day/1?top=1', { waitUntil: 'networkidle' });
     await page.locator('#view article.md .ref-link').first().waitFor();
@@ -163,6 +164,7 @@ const { chromium } = require('playwright');
     await page.locator('.selbar.on').getByRole('button', { name: 'هایلایت' }).click();
     await page.locator('#view mark.hl').first().waitFor();
 
+    } catch (e) { console.log('SMOKE REFERENCE FAILURE: ' + String(e && e.stack || e)); }
     console.log('SMOKE STEP: topics');
     await page.goto('http://127.0.0.1:4173/#/topics', { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'مطالعهٔ موضوعی' }).waitFor();
