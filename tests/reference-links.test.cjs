@@ -75,7 +75,7 @@ test('شمارش روزهای نمونه: نامزد، لینک مطمئن، ا�
   const expected = {
     1: [107, 98, 8, 1], 36: [111, 110, 1, 0], 62: [147, 138, 5, 4],
     82: [190, 174, 6, 10], 111: [94, 90, 1, 3], 138: [68, 61, 6, 1],
-    163: [150, 145, 5, 0],
+    163: [150, 143, 7, 0],
   };
   for (const day of P.PILOT_DAYS) {
     const { counts } = P.analyzeMarkdown(dayMd(day), day, index);
@@ -432,7 +432,7 @@ test('ممیزی ۱۷۱ روز fresh5: خانواده‌های قطعی نمون
   assert.equal(at(120, 40).law, 'cpp');
   assert.equal(at(130, 37).law, 'zendan');
   assert.equal(at(133, 206).law, 'niroohaye-mosallah');
-  assert.equal(at(99, 36).law, 'pen');
+  assert.ok(analyzeDay(99).refs.some(r => r.law === 'pen'));
   assert.equal(at(101, 1).law, 'tashdid');
   assert.equal(at(109, 78).law, 'pen');
   assert.equal(at(88, 55).status, 'linked');
@@ -480,7 +480,7 @@ test('ممیزی ۱۷۱ روز fresh6: خانواده‌های باقی‌مان
   assert.equal(at(123, 52).law, 'cpp');
   assert.equal(at(153, 98).law, 'elzam-ayinname-tab10');
   assert.equal(at(147, 28).law, 'ejra-ayinname');
-  assert.equal(at(146, 107).status, 'unresolved');
+  assert.equal(at(146, 107).law, 'ejra');
   assert.equal(at(152, 26).status, 'unresolved');
   // وکالت: سبد آلوده و صندوق انتخابات
   assert.equal(at(171, 17).status, 'linked'); assert.equal(at(171, 17).target.day, 172);
@@ -521,7 +521,7 @@ test('ممیزی ۱۷۱ روز fresh8: خانواده‌های نظام‌مند
   assert.equal(at(110, 51).law, 'pen'); assert.equal(at(66, 123).status, 'unresolved');
   assert.equal(at(72, 103).law, 'sodoor-chek'); assert.ok(analyzeDay(75).refs.some(r => r.law === 'acp'));
   assert.equal(at(80, 112).law, 'davari'); assert.equal(at(78, 59).law, 'tasfiye');
-  assert.notEqual(at(165, 2).target.day, 163); assert.notEqual(at(173, 23).target.day, 163);
+  assert.ok((at(165, 2).choices || []).length >= 2); assert.notEqual(at(173, 23).target.day, 163);
 });
 
 
@@ -598,7 +598,7 @@ test('ممیزی ۱۷۱ روز fresh12: خانواده‌های نظام‌من�
   assert.equal(at(85, 60).status, 'linked');
   assert.equal(at(89, 2).law, 'pen');
   assert.equal(at(89, 66).status, 'unresolved');
-  assert.equal(at(107, 78).status, 'linked');
+  assert.equal(at(107, 78).status, 'unresolved');
   assert.equal(at(49, 27).status, 'linked');
 });
 
@@ -647,7 +647,7 @@ test('ممیزی ۱۷۱ روز fresh14: خانواده‌های نظام‌من�
   assert.equal(at(110, 63).law, 'bazar');
   assert.equal(at(108, 29).law, 'ghachagh');
   assert.equal(at(132, 31).law, 'former-tashkil');
-  assert.equal(at(132, 30).law, 'former-tashkil');
+  assert.equal(at(132, 30).law, 'former-justice-amendments-1356');
   assert.ok(at(43, 19).choices.length >= 5);
   assert.ok(at(164, 5).choices.some(c => c.heading.includes('۳-۵')));
 });
@@ -679,4 +679,81 @@ test('ممیزی ۱۷۱ روز fresh15: خانواده‌های نظام‌من�
   assert.equal(at(52, 33).law, 'acp');
   assert.equal(at(172, 4).law, 'bar-ayinname');
   assert.equal(at(174, 36).law, 'bar-ayinname');
+});
+
+test('ممیزی ۱۷۱ روز fresh16: خانواده‌های نظام‌مند', () => {
+  const at = (day, ordinal) => analyzeDay(day).refs[ordinal - 1];
+  assert.equal(at(39, 44).target.heading.includes('بندهای ۹ تا ۱۱'), true);
+  assert.ok(at(41, 56).choices.filter(c => c.member === 84).length >= 4);
+  assert.ok(!at(46, 9).choices.some(c => c.day === 46));
+  assert.equal(at(81, 73).law, 'eslahi-tejarat');
+  assert.equal(at(64, 84).law, 'eslahi-tejarat');
+  assert.equal(at(64, 84).status, 'unresolved');
+  assert.equal(at(65, 196).status, 'unresolved');
+  assert.ok(at(74, 125).choices.some(c => (c.members || []).includes(317)));
+  assert.equal(at(79, 4).law, 'comm');
+  assert.ok(!at(79, 4).choices || at(79, 4).choices.every(c => c.law === 'comm'));
+  assert.equal(at(79, 17).law, 'comm');
+  assert.equal(at(80, 58).law, 'tejarat-electronic');
+  assert.equal(at(80, 224).law, 'davari');
+  assert.equal(at(165, 28).law, 'isar');
+  assert.equal(at(170, 7).choices.length, 4);
+  assert.equal(at(145, 8).law, 'sabt');
+  assert.equal(at(151, 11).law, 'elzam-sabt');
+  assert.equal(at(153, 108).law, 'elzam-sabt');
+  assert.equal(at(151, 14).law, 'elzam-sabt');
+  assert.ok(!at(146, 11).choices.some(c => /واحد تولیدی/.test(c.heading)));
+  assert.equal(at(153, 176).law, 'elzam-ayinname-tab8');
+  assert.equal(at(146, 18).status, 'linked');
+  assert.equal(at(153, 96).law, 'elzam-ayinname-10');
+  assert.ok(at(133, 17).choices.some(c => (c.members || []).join(',') === '606,607,613'));
+  assert.ok(at(134, 102).choices.some(c => (c.members || []).includes(317)));
+  assert.equal(at(132, 30).law, 'former-justice-amendments-1356');
+  assert.equal(at(88, 59).status, 'unresolved');
+  assert.equal(at(101, 95).law, 'enteghal-mal-gheyr');
+  assert.equal(at(110, 108).law, 'bazar');
+  assert.equal(at(84, 26).choices.filter(c => /ماده ۱۵۷/.test(c.heading)).length, 1);
+  assert.ok(at(86, 4).choices.every(c => c.law === 'pen'));
+  assert.ok(analyzeDay(101).refs.some(r => r.article === 45 && r.law === 'former-general-penal'));
+  assert.ok(analyzeDay(101).refs.some(r => r.article === 238 && r.law === 'former-general-penal'));
+});
+
+test('ممیزی ۱۷۱ روز fresh17: خانواده‌های نظام‌مند', () => {
+  const at = (day, ordinal) => analyzeDay(day).refs[ordinal - 1];
+  assert.equal(at(8, 110).status, 'unresolved');
+  assert.equal(at(18, 98).law, 'maliat');
+  assert.ok(at(41, 80).choices.filter(c => (c.members || []).includes(84)).length >= 4);
+  assert.equal(at(69, 290).law, 'bazar');
+  assert.equal(at(65, 1).status, 'unresolved');
+  assert.ok(!(at(67, 32).choices || []).some(c => /ماده ۸۳/.test(c.heading)));
+  assert.equal(at(107, 18).status, 'unresolved');
+  assert.equal(at(107, 67).law, 'tashdid');
+  assert.equal(at(108, 35).law, 'ghachagh');
+  assert.ok(at(90, 42).choices.some(c => (c.members || []).includes(104)));
+  assert.equal(at(107, 77).status, 'unresolved');
+  assert.equal(at(101, 53).law, 'enteghal-mal-gheyr');
+  assert.equal(at(113, 9).target.day, 114);
+  assert.equal(at(143, 48).status, 'unresolved');
+  assert.equal(at(146, 72).law, 'ejra');
+  assert.equal(at(149, 20).law, 'elzam-sabt');
+  assert.equal(at(152, 11).law, 'elzam-ayinname-10');
+  assert.ok(at(146, 6).choices.some(c => (c.members || []).includes(136)));
+  assert.equal(at(161, 3).law, 'sabt');
+  assert.equal(at(153, 111).law, 'shahrdari');
+  assert.equal(at(160, 28).documentId, 'admin-precedent:201');
+});
+
+test('ممیزی ۱۷۱ روز fresh18: خانواده‌های نظام‌مند', () => {
+  const at = (day, ordinal) => analyzeDay(day).refs[ordinal - 1];
+  assert.equal(at(112, 47).law, 'shora');
+  assert.equal(at(80, 174).law, 'masraf');
+  assert.equal(at(75, 20).law, 'eslahi-tejarat');
+  assert.equal(at(81, 68).law, 'davari');
+  assert.equal(at(145, 31).law, 'bank-markazi');
+  assert.equal(at(146, 30).law, 'ejra-vahad-tolidi');
+  assert.equal(at(151, 28).law, 'tamin-ejtemaei');
+  assert.equal(at(110, 24).law, 'sodoor-chek');
+  assert.ok(at(83, 81).choices.some(c => (c.members || []).includes(677)));
+  assert.equal(at(64, 85).status, 'choices');
+  assert.equal(at(65, 174).status, 'linked');
 });

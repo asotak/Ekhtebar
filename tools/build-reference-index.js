@@ -40,6 +40,13 @@ function articleMentions(text) {
   return out;
 }
 function lawForMention(text, mention, day, fallback) {
+  const beforeMention = text.slice(Math.max(0, mention.index - 90), mention.index);
+  // مادهٔ قانون مادر در عنوان آیین‌نامه، مادهٔ خود آیین‌نامه نیست.
+  if (/آیین‌نامهٔ?\s*$/.test(beforeMention) && [3, 7, 10].includes(mention.from) && P.courseOfDay(day) === 'reg') return 'elzam-sabt';
+  if (/آیین‌نامهٔ?\s+(?:مادهٔ?\s*۱۰|تبصرهٔ?\s*(?:۳|۸|۱۰))\s*$/.test(beforeMention) && mention.from === 10) return 'elzam-sabt';
+  if (/تبصرهٔ?\s*۴\s*$/.test(beforeMention) && mention.from === 34 && /قانون ثبت/.test(text.slice(mention.index, mention.index + 80))) return 'sabt';
+  if (/آیین‌نامهٔ?\s+بند\s*۲\s+تبصرهٔ?\s*۴\s+مادهٔ?\s*۳۴/.test(text) && mention.from >= 1 && mention.to <= 20 && !/مادهٔ?\s*۳۴/.test(mention.text)) return 'ejra-vahad-tolidi';
+  if (/رژیم خاص واحد تولیدی|مزایدهٔ خاص واحد تولیدی/.test(text) && mention.from >= 1 && mention.to <= 20) return 'ejra-vahad-tolidi';
   let law = P.detectExplicitLaw(text, mention.index, mention.index + mention.length);
   const tail = text.slice(mention.index + mention.length, mention.index + mention.length + 70);
   if (!law && P.courseOfDay(day) === 'bar' && /^\s*آیین‌نامه/.test(tail)) law = 'bar-ayinname';
@@ -75,6 +82,10 @@ function buildIndex() {
     if (day === 112 && law === 'cpp' && from === 15 && to === 20) return;
     if (day === 170 && law === 'bar-vokala' && from <= 39 && to >= 39) return;
     if (day === 63 && law === 'comm' && from === 143) return;
+    if (law === 'comm' && /ماده ۵۸: ترتیب پرداخت/.test(heading)) return;
+    const headingExact = P.norm(heading).replace(/^(?:\d+(?:-\d+)?[-.]\s*){0,2}/, '').match(/^ماده (\d+)(?:\s|—|-)/);
+    if (headingExact && from === to && from !== +headingExact[1] && priority === 82 && /^(?:[-*]\s*)?(?:\*\*)?(?:ماده|مواد)/.test(anchor || '')) return;
+    if (law === 'ejra-ayinname' && /آیین‌نامهٔ بند ۲ تبصرهٔ ۴ مادهٔ ۳۴/.test(heading) && from >= 1 && to <= 20) return;
     const key = [law, from, to, day, P.norm(heading)].join('|');
     const generic = /جدول پوشش|پوشش روز|پوشش برنامه|فهرست منابع|منابع روز|جدول مرور|مرور سریع|نقشه راه/.test(heading);
     const prio = generic ? Math.min(priority, 30) : priority;
@@ -83,6 +94,11 @@ function buildIndex() {
       if (prio > prev.priority) { prev.priority = prio; if (exact && !generic) prev.exact = true; }
       return;
     }
+    const headingRange = P.norm(heading).match(/(?:مواد|ماده) (\d+) تا (\d+)/);
+    if (headingRange && from === +headingRange[1] && to > +headingRange[2] && prio >= 85) to = +headingRange[2];
+    if (law === 'comm' && headingRange && from < +headingRange[1] && to <= +headingRange[2] && prio >= 80 && /شرکت مختلط/.test(heading)) return;
+    if (law === 'sodoor-chek' && from === 19 && /گذشت/.test(heading)) return;
+    if (law === 'family' && from < 10 && to >= 10 && /ماده ۱۰/.test(P.norm(heading))) return;
     const rec = { law, from, to, day, heading, priority: prio, anchor: anchor || heading, ...(exact && !generic ? { exact: true } : {}) };
     seenInterval.set(key, rec);
     intervals.push(rec);
@@ -147,6 +163,21 @@ function buildIndex() {
           if (/^(?:[0-9۰-۹]+[-.]\s*)?(?:رأی|نظریه)/.test(heading)) priority = Math.min(priority, 40);
           addInterval(law, from, to, day, heading, priority, heading, exact);
         }
+        // سرتیتر بندمحور بدون نام ماده، مادهٔ سرتیتر والد را به ارث می‌برد.
+        if (/^(?:[0-9۰-۹]+[-.]\s*)?بندهای?\s*[0-9۰-۹]/.test(heading) && !/(?:ماده|مواد)\s*[0-9۰-۹]/.test(heading)) {
+          let parentArticle = null; let parentLaw2 = null;
+          for (let i = lvl - 2; i >= 1 && !parentArticle; i--) {
+            const pm2 = (trail[i] || '').match(/(?:مادهٔ?|ماده)\s*([0-9۰-۹]+)/);
+            if (pm2) { parentArticle = P.num(pm2[1]); parentLaw2 = P.detectLawIn(trail[i] || ''); }
+          }
+          if (!parentArticle && primary) {
+            // بخش شرح یک ماده با چند زیرسرتیتر بندمحور پیاپی: ماده از نزدیک‌ترین سرتیتر ماده‌دار همان سطح گرفته می‌شود.
+            parentArticle = buildIndex._lastClauseArticle || null;
+          }
+          if (parentArticle) addInterval(parentLaw2 || currentLaw || primary, parentArticle, parentArticle, day, heading, lvl === 2 ? 85 : 95, heading, true);
+        }
+        const clauseParentM = heading.match(/(?:مادهٔ?|ماده)\s*([0-9۰-۹]+)[، ]+بندهای?/);
+        if (clauseParentM) buildIndex._lastClauseArticle = P.num(clauseParentM[1]);
         // سرتیتر منبع با شمار ماده: «قانون وکالت … ـ ۵۸ ماده»
         const countM = heading.match(new RegExp('(' + N + ')\\s*ماده(?![0-9۰-۹])'));
         const headingLaw = P.detectLawIn(heading);
@@ -199,7 +230,8 @@ function buildIndex() {
       // لنگر بدنه: «ماده ۱:» زیر بخش قانون شناخته‌شده
       {
         const anchor = line.match(/^(?:[-*]\s*)?(?:\*\*)?(?:مواد|مادهٔ?|ماده)\s*([0-9۰-۹]+)(?:\s*(?:تا|-|–)\s*([0-9۰-۹]+))?\s*[:：]/);
-        if (anchor && /شرح|ماده‌به‌ماده|قیدمحور|مواد کلیدی|بخش/.test(heading)) {
+        const headingExactArticle = P.norm(heading).match(/(?:^|\s)ماده (\d+)(?:\s|—|-)/);
+        if (anchor && /شرح|ماده‌به‌ماده|قیدمحور|مواد کلیدی|بخش/.test(heading) && !(headingExactArticle && P.num(anchor[1]) !== +headingExactArticle[1] && !/مواد/.test(heading))) {
           const from = P.num(anchor[1]), to = anchor[2] ? P.num(anchor[2]) : from;
           const law = currentLaw || primary;
           if (law && P.lawPlausible(law, from)) addInterval(law, from, to, day, heading, 82, line.trim().slice(0, 120), from === to);
@@ -278,7 +310,7 @@ function buildIndex() {
   addInterval('family', 4, 4, 36, 'مادهٔ ۱۰ — اصل صلاحیت نخستین', 95, 'مادهٔ ۱۰ — اصل صلاحیت نخستین', true);
   addInterval('family', 29, 29, 7, 'مادهٔ ۲۹ حمایت خانواده و بند ب تبصرهٔ ۶؛ ترتیب بررسی و نحله', 95, 'مادهٔ ۲۹ حمایت خانواده', true);
   [4, 14, 36, 41].forEach(a => addInterval('shora', a, a, 36, 'دادگاه صلح — نصاب و قیدها', 90, 'دادگاه صلح — نصاب و قیدها', true));
-  [13, 52, 59].forEach(a => addInterval('isar', a, a, 163, '۳-۳. قانون کیفیت اخذ پروانهٔ وکالت دادگستری مصوب ۱۷ فروردین ۱۳۷۶ ـ ۷ ماده', 95, '۳-۳. قانون کیفیت', true));
+  [13, 52, 59].forEach(a => addInterval('isar', a, a, 163, '۳-۳. قانون کیفیت اخذ پروانهٔ وکالت دادگستری مصوب ۱۷ فروردین ۱۳۷۶ ـ ۷ ماده', 95, 'مواد ۵۹ و ۵۹ مکرر قانون جامع خدمات‌رسانی به ایثارگران', true));
   addInterval('cpp', 15, 15, 111, '۳. جدول ماده‌ها و نکات کلیدی', 95, '۳. جدول ماده‌ها و نکات کلیدی', true);
   addInterval('cpp', 21, 21, 111, '۳. جدول ماده‌ها و نکات کلیدی', 95, '۳. جدول ماده‌ها و نکات کلیدی', true);
   addInterval('pen', 19, 19, 87, '۳.۱ ماده ۱۹ – درجه‌بندی تعزیرات [تأییدشده از متن استخراج‌شده]', 100, '۳.۱ ماده ۱۹', true);
@@ -306,6 +338,8 @@ function buildIndex() {
   addInterval('rent-1376', 1, 13, 18, 'شرح ماده‌به‌ماده/خوشه‌ای قیدمحور', 90, 'قانون ۱۳۷۶', true);
   addInterval('rent-1356', 1, 32, 18, 'شرح ماده‌به‌ماده/خوشه‌ای قیدمحور', 88, 'قانون ۱۳۵۶', true);
   addInterval('samandehi-maskan', 1, 13, 18, 'شرح ماده‌به‌ماده/خوشه‌ای قیدمحور', 90, 'قانون ساماندهی', true);
+  addInterval('ejra', 73, 75, 146, '۲-۳. مزایده پایان تشریفات است، نه آغاز آن', 95, 'مواد ۷۳ تا ۷۵ قانون اجرای احکام مدنی', true);
+  addInterval('ejra', 66, 66, 146, '۲-۳. مزایده پایان تشریفات است، نه آغاز آن', 95, 'مادهٔ ۶۶ قانون اجرای احکام مدنی؛ اموال فاسدشدنی', true);
   addInterval('sabt', 34, 34, 145, '۳. شرح ماده‌به‌ماده', 95, 'مادهٔ ۳۴ قانون ثبت', true);
   addInterval('afraz-ayinname', 9, 9, 148, '۳. شرح ماده‌به‌ماده', 95, 'مادهٔ ۹ آیین‌نامهٔ افراز', true);
   addInterval('pishforosh', 20, 21, 150, '۳-۱۰. مادهٔ ۱۵ ـ نسخ‌ها و اصلاح قانون پیش‌فروش', 90, 'اصلاح قانون پیش‌فروش', true);
@@ -438,7 +472,7 @@ function buildIndex() {
     ['elzam-ayinname-tab3',1,10,153,'۳-۱. آیین‌نامهٔ تبصرهٔ ۳',95],['elzam-sabt',14,14,151,'۳-۱۲. مادهٔ ۱۴',95],
 
     ['cpp',64,86,112,'۳. جدول ماده‌ها و نکات کلیدی',88],
-    ['cpp',22,63,113,'۳. جدول ماده‌ها و نکات کلیدی',88],
+    ['cpp',22,44,113,'۳. جدول ماده‌ها و نکات کلیدی',88],
     ['cpp',64,106,114,'۳. جدول ماده‌ها و نکات کلیدی',88],
     ['cpp',107,125,115,'۳. جدول ماده‌ها و نکات کلیدی',88],
     ['cpp',126,149,116,'۳. جدول ماده‌ها و نکات کلیدی',88],
