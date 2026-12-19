@@ -132,12 +132,17 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     await page.locator('#view article.md h1').filter({ hasText: 'روز ۳۶' }).waitFor();
     await page.locator('#view article.md .ref-link').first().waitFor();
     await page.locator('.ref-return').waitFor();
-    try {
     checkpoint('ref go day37');
     const day37Ref = page.locator('#view .ref-link', { hasText: 'روز ۳۷' }).first();
     await clickCenter(day37Ref);
     await page.locator('.ref-sheet').getByRole('button', { name: 'رفتن به مبحث کامل' }).click();
     await page.waitForFunction(() => location.hash.startsWith('#/day/37'));
+    await page.locator('#view article.md h1').filter({ hasText: 'روز ۳۷' }).waitFor();
+    await page.waitForFunction(() => {
+      const heading = document.querySelector('#view article.md h1');
+      return !!heading && /روز ۳۷/.test(heading.textContent) &&
+        document.querySelectorAll('#view article.md .ref-link').length === 0;
+    });
     await page.locator('.ref-return').waitFor();
     assert.equal(await page.locator('#view .ref-link').count(), 0,
       'Non-pilot day 37 must not show reference links');
@@ -160,7 +165,6 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     assert.equal(fakeSessions.d36, 0, 'Reference peek created a study session for day 36');
     assert.equal(fakeSessions.d37, 0, 'Reference peek created a study session for day 37');
     assert.equal(fakeSessions.read36, false, 'Reference peek marked day 36 as read');
-    } catch (e) { console.log('SMOKE REF-E FAILURE: ' + String(e && e.stack || e)); }
     checkpoint('toc and highlight');
     // فهرست مطالب و هایلایت پس از تزئین ارجاع‌ها سالم‌اند
     await page.locator('.rbar .icon[aria-label="فهرست مطالب"]').click();
