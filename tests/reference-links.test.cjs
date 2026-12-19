@@ -886,3 +886,18 @@ test('مواد ۵۱ تا ۵۷ قانون اداره تصفیه به بخش صن�
   assert.ok(article58);
   assert.match(article58.target.heading, /7\.5 ماده ۵۸/);
 });
+
+
+test('مواد ۸ و ۹ پولشویی به بخش مجازات و آیین می‌روند، نه بخش مواد ۴ تا ۷ مکرر', () => {
+  const refs = analyzeDay(109).refs.filter(r => r.law === 'poolshooyi' && r.target && r.target.day === 109);
+  for (const article of [4, 7]) {
+    const ref = refs.find(r => r.article === article);
+    assert.ok(ref, 'ماده ' + article);
+    assert.match(ref.target.heading, /ماده ۴ تا ۷ مکرر/);
+  }
+  for (const article of [8, 9]) {
+    const ref = refs.find(r => r.article === article);
+    assert.ok(ref, 'ماده ' + article);
+    assert.match(ref.target.heading, /مواد ۸ تا ۱۴/);
+  }
+});
