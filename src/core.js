@@ -248,6 +248,10 @@
     }
     if (!Array.isArray(App.S.ann)) App.S.ann = [];
     if (window.HistoryPure && window.HistoryPure.ensureArchive) window.HistoryPure.ensureArchive(App.S);
+    if (window.HistoryPure && window.HistoryPure.archiveSupersededQuestions) {
+      const archived = window.HistoryPure.archiveSupersededQuestions(App.S);
+      if (archived.attArchived || archived.revArchived) await idb.set('state', App.S);
+    }
     if (window.LearningPure && window.LearningPure.ensureLearning) window.LearningPure.ensureLearning(App.S);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(App.S.settings.goal || '')) App.S.settings.goal = def.settings.goal;
     if (App.S.settings.goal === '2027-03-20' || App.S.settings.goal === '2027-04-21') App.S.settings.goal = def.settings.goal; // هدف پیش‌فرض قدیمی با تاریخ آزمون برنامه یکی شد

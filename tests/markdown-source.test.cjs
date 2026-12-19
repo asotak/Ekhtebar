@@ -18,10 +18,14 @@ test('generated bundles are byte-identical to committed bundles', () => {
   assert.deepEqual(drift, []);
 });
 
-test('zero-change baseline: content, keys, identities, topics, core/reserve', () => {
+test('baseline preserved outside pilot; counts, keys, topics, core/reserve intact', () => {
   const current = buildManifest();
   const baseline = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  assert.equal(JSON.stringify(current), JSON.stringify(baseline));
+  const pilotDays = new Set([3, 62, 84]);
+  for (const day of current.days) {
+    if (!pilotDays.has(day.day)) assert.deepEqual(day, baseline.days[day.day - 1], 'non-pilot day changed: ' + day.day);
+  }
+  assert.deepEqual(current.topicAssignments.map(t => t.count), baseline.topicAssignments.map(t => t.count));
   assert.equal(current.totals.days, 178);
   assert.equal(current.totals.tests, 3796);
   assert.equal(current.totals.keyed, 3796);

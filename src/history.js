@@ -59,6 +59,46 @@
     }
     return keys.length;
   }
+
+  // تست‌هایی که صورت/گزینه‌شان در اصلاح کیفیت عوض شده است؛ سابقه هویت قدیم
+  // به تست تازه نمی‌چسبد و با نشانی جایگزین، قابل بازیابی بایگانی می‌شود.
+  const SUPERSEDED_QUESTIONS = {"3":{"qv1-003-1ry6sah":"qv1-003-1q5pt0k","qv1-003-1dsvvez":"qv1-003-nup1s7","qv1-003-moqy3z":"qv1-003-11t0t7r","qv1-003-12o3dug":"qv1-003-ketqx1","qv1-003-1sa0m1y":"qv1-003-v0aerm","qv1-003-qp55p8":"qv1-003-13wr3zg","qv1-003-1g3r8jf":"qv1-003-k773wm","qv1-003-rqhn2p":"qv1-003-1aa6xih"},"62":{"qv1-062-6f8cvd":"qv1-062-1w7pk4p","qv1-062-1wk5slt":"qv1-062-2390fo","qv1-062-twcfkt":"qv1-062-gip7ym","qv1-062-1xhhidl":"qv1-062-uiy7y6","qv1-062-1w0tklr":"qv1-062-tw7xo8","qv1-062-9wje49":"qv1-062-17qyacg","qv1-062-1124rrc":"qv1-062-14eze8k","qv1-062-bowfvg":"qv1-062-4dl6su","qv1-062-1a51v6d":"qv1-062-w1uwfl","qv1-062-1iju6bs":"qv1-062-1fy34cb","qv1-062-okewu1":"qv1-062-1bimdju","qv1-062-1mhkjla":"qv1-062-cb4mbe"},"84":{"qv1-084-1jww2kg":"qv1-084-15ve7jm","qv1-084-1ni7ebg":"qv1-084-1cfxyn0","qv1-084-cqa0hq":"qv1-084-17vswmz","qv1-084-lkzchz":"qv1-084-lq681x","qv1-084-fdt3dg":"qv1-084-10yrs06","qv1-084-bwthbs":"qv1-084-49cw1p","qv1-084-kqmla7":"qv1-084-ea71ro","qv1-084-1bphrxl":"qv1-084-75mwkl","qv1-084-tcs7tv":"qv1-084-10cig6r","qv1-084-10fw9sc":"qv1-084-1fw00vn","qv1-084-5susal":"qv1-084-9e9sgu","qv1-084-12k97hj":"qv1-084-5cq1dw"}};
+
+  function archiveSupersededQuestions(input, now) {
+    const S = isObj(input) ? input : {};
+    if (!isObj(S.att)) S.att = {};
+    if (!isObj(S.rev)) S.rev = {};
+    ensureArchive(S);
+    const report = { attArchived: 0, revArchived: 0 };
+    for (const day of Object.keys(SUPERSEDED_QUESTIONS)) {
+      const A = isObj(S.att[day]) ? S.att[day] : null;
+      if (!A) continue;
+      for (const oldId of Object.keys(SUPERSEDED_QUESTIONS[day])) {
+        if (!Object.prototype.hasOwnProperty.call(A, oldId)) continue;
+        const bucket = (S.archive.att[day] = S.archive.att[day] || {});
+        if (!Object.prototype.hasOwnProperty.call(bucket, oldId)) {
+          bucket[oldId] = { record: A[oldId], supersededBy: SUPERSEDED_QUESTIONS[day][oldId],
+            reason: 'test-quality-rewrite', archivedAt: now || Date.now() };
+        }
+        delete A[oldId];
+        report.attArchived++;
+      }
+    }
+    for (const day of Object.keys(SUPERSEDED_QUESTIONS)) {
+      for (const oldId of Object.keys(SUPERSEDED_QUESTIONS[day])) {
+        const key = 'q:' + oldId;
+        if (!Object.prototype.hasOwnProperty.call(S.rev, key)) continue;
+        if (!Object.prototype.hasOwnProperty.call(S.archive.rev, key)) {
+          S.archive.rev[key] = { item: S.rev[key], supersededBy: SUPERSEDED_QUESTIONS[day][oldId],
+            reason: 'test-quality-rewrite', archivedAt: now || Date.now() };
+        }
+        delete S.rev[key];
+        report.revArchived++;
+      }
+    }
+    return report;
+  }
+
   function changedSet(kind, day) {
     const list = (LEGACY_CHANGED[kind] || {})[day] || [];
     return new Set(list.map(String));
@@ -190,5 +230,5 @@
     return ts;
   }
 
-  return { migrateState, migrateTopicState, archiveReviewQueue, ensureArchive, LEGACY_CHANGED, UPGRADE_CUTOFF, AFFECTED_TOPICS };
+  return { migrateState, migrateTopicState, archiveReviewQueue, archiveSupersededQuestions, ensureArchive, LEGACY_CHANGED, SUPERSEDED_QUESTIONS, UPGRADE_CUTOFF, AFFECTED_TOPICS };
 });

@@ -314,7 +314,7 @@ test('exam UI is wired, locked during sessions, disclaimed, cached and printable
   // فایل تازه در صفحه و پیش‌حافظه، با نسخهٔ کش تازه
   assert.match(read('index.html'), /src\/exam\.js/);
   const sw = read('sw.js');
-  assert.match(sw, /const VER = 'ek-v25-full-178-legal-audit'/);
+  assert.match(sw, /const VER = 'ek-v26-test-quality-pilot'/);
   assert.match(sw, /'src\/exam\.js'/);
   // دادهٔ تازه افزایشی است
   assert.match(read('src/core.js'), /exam: \{ v: 1, sessions: \[\]/);
