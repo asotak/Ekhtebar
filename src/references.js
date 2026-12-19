@@ -147,7 +147,7 @@
     // نظریهٔ مشورتی شماره
     '(?<adv>نظریهٔ?\\s+(?:مشورتی\\s+)?(?:شمارهٔ?\\s*)?(?<advNum>' + N + '\\s*/\\s*' + N + '\\s*/\\s*' + N + '))',
     // بند/تبصرهٔ ماده، مواد بازه‌ای و فهرستی، مادهٔ منفرد
-    '(?<art>(?:بند(?:ها)?ی?ٔ?\\s*(?<band>' + N + ')\\s+(?:و\\s+بند\\s*' + N + '\\s+)?)?(?:تبصرهٔ?\\s*(?<tab>' + N + ')?\\s*)?(?:مواد|مادهٔ?|ماده)\\s*(?<a1>' + N + ')(?:\\s*مکرر\\s*(?<mok>' + N + ')?)?(?:\\s*(?:تا|-|–)\\s*(?<a2>' + N + '))?(?<listTail>(?:\\s*[،,]\\s*' + N + ')+)?(?:\\s*و\\s*(?<a3>' + N + ')(?:\\s*و\\s*(?<a4>' + N + '))?)?)',
+    '(?<art>(?:بند(?:ها)?ی?ٔ?\\s*(?<band>' + N + ')\\s+(?:و\\s+بند\\s*' + N + '\\s+)?)?(?:تبصرهٔ?\\s*(?<tab>' + N + ')?\\s*)?(?:مواد|مادهٔ?|ماده)\\s*(?<a1>' + N + ')(?:\\s*مکرر\\s*(?<mok>' + N + ')?)?(?:\\s*(?:تا|-|–)\\s*(?<a2>' + N + '))?(?<listTail>(?:\\s*[،,]\\s*' + N + ')+)?(?:\\s*و\\s*(?<a3>' + N + ')(?:\\s*مکرر\\s*(?<mok3>' + N + ')?)?(?:\\s*و\\s*(?<a4>' + N + ')(?:\\s*مکرر\\s*(?<mok4>' + N + ')?)?)?)?)',
     // روز دیگر
     '(?<dayRef>روز\\s+(?<dayNum>' + N + '))',
   ].join('|'), 'g');
@@ -183,6 +183,7 @@
       return {
         kind: 'article', text, start: m.index, end: m.index + text.length,
         article: a1, to: a2 || null, list: [a1].concat(g.listTail ? (toEn(g.listTail).match(/\d+/g) || []).map(Number) : [], [a3, a4].filter(Boolean)),
+        listMokarrar: [!!g.mok, !!g.mok3, !!g.mok4],
         band: g.band ? num(g.band) : null, tab: g.tab ? num(g.tab) : null,
         mokarrar: g.mok ? num(g.mok) : null,
       };
@@ -200,6 +201,14 @@
     if (/مرور/.test(t.heading || '') && ctx.sourceDay !== t.day) s -= 35;
     if (/جدول پوشش|پوشش روز/.test(t.heading || '')) s -= 20;
     if (t.from != null && t.to != null) s -= Math.min(30, (t.to - t.from) / 4);
+    if (ref && ref.kind === 'article' && ref.band != null) {
+      const bandMatch = new RegExp('بند\\s*' + ref.band + '\\s+ماده\\s*' + ref.article).test(norm(t.heading || ''));
+      s += bandMatch ? 65 : -15;
+    }
+    if (ref && ref.kind === 'article' && ref.tab != null) {
+      const tabMatch = /تبصره/.test(norm(t.heading || '')) && new RegExp('ماده\\s*' + ref.article).test(norm(t.heading || ''));
+      s += tabMatch ? 65 : -15;
+    }
     if (t.exact && ref && ref.kind === 'article') {
       const exactMatch = ref.to ? (t.from === ref.article && t.to === ref.to)
         : ((ref.list.length === 1 && t.from === ref.article && t.to === ref.article) ||
@@ -244,11 +253,14 @@
     if (ref.kind === 'precedent') return 'unification-precedent:' + ref.number;
     if (ref.kind === 'advisory') return 'advisory-opinion:' + ref.number;
     if (ref.kind === 'day') return 'study-day:' + ref.day;
-    const base = lawSlug(ref.law || (ref.target && ref.target.law)) + ':' + ref.article +
-      (ref.mokarrar != null ? ':mokarrar-' + ref.mokarrar : ref.mokarrar === null && /مکرر/.test(ref.text || '') ? ':mokarrar' : '');
+    const slug = lawSlug(ref.law || (ref.target && ref.target.law));
+    const listHasMarker = ref.list && ref.list.length > 1 && (ref.listMokarrar || []).some(Boolean);
+    const base = slug + ':' + (listHasMarker
+      ? 'articles-' + ref.list.map((a, i) => String(a) + (ref.listMokarrar[i] ? '-mokarrar' : '')).join('-')
+      : ref.article + (ref.mokarrar != null ? ':mokarrar-' + ref.mokarrar : ref.mokarrar === null && /مکرر/.test(ref.text || '') ? ':mokarrar' : ''));
     let id = base;
     if (ref.to) id += '-' + ref.to;
-    else if (ref.list && ref.list.length > 1) id += '+' + ref.list.slice(1).join('+');
+    else if (!listHasMarker && ref.list && ref.list.length > 1) id += '+' + ref.list.slice(1).join('+');
     if (ref.band != null) id += ':clause-' + ref.band;
     if (ref.tab != null) id += ':note-' + ref.tab;
     else if (/تبصره/.test(ref.text || '')) id += ':note';
@@ -293,7 +305,8 @@
       law = 'bar-ayinname'; explicitLaw = true; lawSource = 'explicit-near';
     }
     const window = pStart >= 0 ? paragraph.slice(Math.max(0, pStart - 70), pEnd + 70) : '';
-    if (/(?:قانون|مادهٔ?)\s*(?:قدیم|سابق|پیشین)/.test(window) || /قانون\s+سابق/.test(paragraph.slice(pEnd, pEnd + 30))) {
+    const historicalContext = window + ' ' + (ctx.headingTrail || []).join(' / ');
+    if (/(?:قانون|مادهٔ?)\s*(?:قدیم|سابق|پیشین)/.test(historicalContext) || /قانون\s+سابق/.test(historicalContext)) {
       ref.law = null; ref.explicitLaw = false;
       return Object.assign(ref, { status: 'unresolved', reason: 'former-law' });
     }
@@ -308,6 +321,9 @@
         ref.law = null; ref.explicitLaw = false;
         return Object.assign(ref, { status: 'unresolved', reason: 'unknown-law', unknownLawText: (afterLaw[1] + ' ' + afterLaw[2]).trim() });
       }
+    }
+    if (!law && ref.article === 186 && /تقاضای سازش/.test(window + ' ' + (ctx.headingTrail || []).join(' ')) && courseOfDay(ctx.sourceDay) === 'acp') {
+      law = 'acp'; explicitLaw = true; lawSource = 'context';
     }
     if (!law && ref.article === 12 && ref.list.length === 1 && !ref.to && /صلح/.test(paragraph.slice(Math.max(0, pStart - 60), pStart))) { law = 'shora'; explicitLaw = true; lawSource = 'context'; }
     if (!law && ref.article === 29 && ref.list.length === 1 && /مهریه|خانواده/.test(paragraph) && courseOfDay(ctx.sourceDay) === 'acp') { law = 'family'; explicitLaw = true; lawSource = 'context'; }
