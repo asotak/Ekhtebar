@@ -887,7 +887,7 @@
       else if (ref.article === 47 && /قانون مجازات اسلامی/.test(aroundF) && law !== 'bazar' && !/قانون بازار/.test(paragraph.slice(pEnd, pEnd + 30))) { law = 'pen'; explicitLaw = true; lawSource = 'context-pen-47-explicit'; }
       else if (ref.article === 7 && /چک بی‌محل|مجازات ماده ۷|چک بلامحل/.test(aroundF)) { law = 'sodoor-chek'; explicitLaw = true; lawSource = 'context-cheque-7'; }
       else if (ref.article === 471 && /آیین دادرسی مدنی/.test(aroundF)) { law = 'acp'; explicitLaw = true; lawSource = 'context-acp-471'; }
-      else if (/اداره تصفیه|عضو ناظر|طبقات ماده/.test(aroundF + ' ' + trailF) && [1,58].includes(ref.article)) { law = 'tasfiye'; explicitLaw = true; lawSource = 'context-tasfiye'; }
+      else if (/اداره تصفیه|عضو ناظر|طبقات ماده/.test(paragraph.slice(Math.max(0, pStart - 90), pEnd + 90) + ' ' + (ctx.headingTrail || []).slice(-1).join(' ')) && [1,58].includes(ref.article)) { law = 'tasfiye'; explicitLaw = true; lawSource = 'context-tasfiye'; }
       else if (/داوری/.test(aroundF) && [7,16].includes(ref.article)) { law = 'davari'; explicitLaw = true; lawSource = 'context-davari-article'; }
       else if (/محکومیت‌های مالی|فرار از دین|اختفا/.test(aroundF) && ref.article <= 26) { law = 'mahkumiyat'; explicitLaw = true; lawSource = 'context-mahkumiyat-article'; }
       else if (courseOfDay(ctx.sourceDay) === 'comm' && ref.list && ref.list.every(a => [67,70].includes(a)) && /منسوخ/.test(paragraph + ' ' + trailF)) {
