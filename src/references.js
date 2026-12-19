@@ -213,7 +213,7 @@
       const exactMatch = ref.to ? (t.from === ref.article && t.to === ref.to)
         : ((ref.list.length === 1 && t.from === ref.article && t.to === ref.article) ||
           (t.from === Math.min(...ref.list) && t.to === Math.max(...ref.list) && ref.list.length === t.to - t.from + 1));
-      s += exactMatch ? 30 : 6;
+      s += exactMatch ? 30 : (ref.list.length === 1 && !ref.to ? -25 : 6);
     } else if (t.exact) s += 6;
     return s;
   }
