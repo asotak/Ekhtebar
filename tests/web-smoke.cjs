@@ -5,6 +5,8 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 // نسخهٔ مورد انتظار از منبع واحد خوانده می‌شود؛ رشتهٔ نسخه در تست تکرار نمی‌شود.
+const BASE = process.env.SMOKE_BASE || 'http://127.0.0.1:4173';
+const url = pth => BASE.startsWith('file:') ? BASE + '/index.html' + (pth === '/' ? '' : pth.replace(/^\//, '')) : BASE + pth;
 const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'version.js'), 'utf8')
   .match(/app:\s*'([^']+)'/) || [])[1];
 
@@ -17,21 +19,21 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
   try {
     let ready = false;
     for (let i = 0; i < 50; i++) {
-      try { const r = await fetch('http://127.0.0.1:4173/'); if (r.ok) { ready = true; break; } } catch {}
+      try { const r = BASE.startsWith('http') ? await fetch(url('/')) : { ok: true }; if (r.ok) { ready = true; break; } } catch {}
       await new Promise(resolve => setTimeout(resolve, 200));
     }
     assert.ok(ready, 'Static web server did not start');
 
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined });
     const context = await browser.newContext({ acceptDownloads: true });
     const page = await context.newPage();
     pageErrors = [];
     page.on('pageerror', e => pageErrors.push(e.message));
     page.on('console', m => { if (m.type() === 'error') pageErrors.push(m.text()); });
 
-    await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
     await page.locator('#menubtn').waitFor();
-    await page.goto('http://127.0.0.1:4173/#/day/1', { waitUntil: 'networkidle' });
+    await page.goto(url('/#/day/1'), { waitUntil: 'networkidle' });
     await page.locator('#view article.md').waitFor();
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForTimeout(750);
@@ -65,7 +67,7 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
       return page.evaluate(() => window.scrollY);
     };
     // ارجاع‌های قابل‌لمس نمونهٔ روز ۱: برگه، بستن بدون جابه‌جایی، رفتن و برگشت دقیق
-    await page.goto('http://127.0.0.1:4173/#/day/1?top=1', { waitUntil: 'networkidle' });
+    await page.goto(url('/#/day/1?top=1'), { waitUntil: 'networkidle' });
     await page.locator('#view article.md .ref-link').first().waitFor();
     const refAudit = await page.evaluate(() => {
       let trail = []; let inTests = 0; let total = 0;
@@ -106,6 +108,46 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
         'Clicking a test option opened a reference sheet');
       await tabRef.evaluate(el => el.scrollIntoView({ block: 'center' })); await page.waitForTimeout(120);
     }
+    // دسترس‌پذیری صفحه‌کلید: Enter و Space باید همان برگهٔ ارجاع را باز کنند.
+    checkpoint('ref keyboard activation');
+    const keyboardRefs = page.locator('#view article.md .ref-link');
+    const keyboardCount = await keyboardRefs.count();
+    assert.ok(keyboardCount >= 2, 'Not enough reference links for keyboard activation checks');
+    for (const [index, key] of [[0, 'Enter'], [1, ' ']]) {
+      const link = keyboardRefs.nth(index);
+      await link.evaluate(el => el.scrollIntoView({ block: 'center' }));
+      await link.focus();
+      await page.keyboard.press(key);
+      await page.locator('.ref-sheet').waitFor();
+      assert.ok(await page.locator('.ref-sheet').innerText().then(t => t.trim().length > 20),
+        'Keyboard activation opened an empty reference sheet: ' + key);
+      await page.locator('.ref-sheet').getByRole('button', { name: 'بستن' }).click();
+    }
+
+    // ارجاع چندمقصدی باید گزینه‌ها را نشان دهد و با انتخاب کاربر مقصد منتخب را باز کند.
+    checkpoint('ref multi-target choice');
+    const choiceId = await page.locator('#view article.md .ref-link').evaluateAll(els => {
+      const article = document.querySelector('#view article.md');
+      const payloads = article && article._refPayloads || [];
+      const el = els.find(node => payloads[+node.dataset.refId]?.ref?.status === 'choices');
+      return el ? el.dataset.refId : null;
+    });
+    assert.notEqual(choiceId, null, 'Pilot day 1 has no browser-visible multi-target reference');
+    const choiceLink = page.locator('#view article.md .ref-link[data-ref-id="' + choiceId + '"]');
+    await choiceLink.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await choiceLink.click();
+    await page.locator('.ref-sheet').waitFor();
+    const choiceButtons = page.locator('.ref-sheet .ref-choice');
+    assert.ok(await choiceButtons.count() >= 2, 'Ambiguous reference did not present multiple choices');
+    const selectedChoice = await choiceButtons.first().innerText();
+    await choiceButtons.first().click();
+    await page.locator('.ref-sheet .ref-dest').waitFor();
+    assert.match(await page.locator('.ref-sheet .ref-dest').innerText(), /روز/,
+      'Selecting a reference choice did not render its destination');
+    assert.ok((await page.locator('.ref-sheet').innerText()).includes(selectedChoice.split(' · ')[0]),
+      'Selected destination day is not reflected in the reference sheet');
+    await page.locator('.ref-sheet').getByRole('button', { name: 'بستن' }).click();
+
     checkpoint('ref same-day go/return');
     await tabRef.click();
     await page.locator('.ref-sheet').getByRole('button', { name: 'رفتن به مبحث کامل' }).click();
@@ -141,11 +183,47 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     await page.waitForFunction(() => {
       const heading = document.querySelector('#view article.md h1');
       return !!heading && /روز ۳۷/.test(heading.textContent) &&
-        document.querySelectorAll('#view article.md .ref-link').length === 0;
+        document.querySelectorAll('#view article.md .ref-link').length > 0;
     });
     await page.locator('.ref-return').waitFor();
-    assert.equal(await page.locator('#view .ref-link').count(), 0,
-      'Non-pilot day 37 must not show reference links');
+    assert.ok(await page.locator('#view .ref-link').count() > 0,
+      'Non-pilot day 37 must show conservative reference links');
+    // انتخاب احتمالی روز غیرنمونه: هشدار شفاف و بستن بدون جابه‌جایی اسکرول
+    checkpoint('ref probable choice day37');
+    const probable = page.locator('#view article.md .ref-link.ref-probable').first();
+    assert.ok(await probable.count() > 0, 'Day 37 has no probable reference');
+    await probable.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(120);
+    const probableY = await page.evaluate(() => window.scrollY);
+    await probable.click();
+    await page.locator('.ref-sheet').waitFor();
+    assert.match(await page.locator('.ref-sheet').innerText(), /مقصد احتمالی است و قطعی نیست/);
+    await page.locator('.ref-sheet').getByRole('button', { name: 'بستن' }).click();
+    assert.ok(Math.abs(await waitScroll(probableY, 3) - probableY) < 3,
+      'Closing probable reference sheet moved the page');
+    // لینک مستقیم روز غیرنمونه: رفتن و برگشت دقیق با همان پشته
+    checkpoint('ref direct go/return day37');
+    const directId = await page.locator('#view article.md .ref-link').evaluateAll(els => {
+      const article = document.querySelector('#view article.md');
+      const payloads = article && article._refPayloads || [];
+      const el = els.find(node => { const r = payloads[+node.dataset.refId]?.ref; return r?.status === 'linked' && r?.target?.day === 37; });
+      return el ? el.dataset.refId : null;
+    });
+    assert.notEqual(directId, null, 'Day 37 has no direct conservative link');
+    const directLink = page.locator('#view article.md .ref-link[data-ref-id="' + directId + '"]');
+    await directLink.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(120);
+    const directY = await page.evaluate(() => window.scrollY);
+    await directLink.click();
+    await page.locator('.ref-sheet').waitFor();
+    assert.ok(!/مقصد احتمالی است و قطعی نیست/.test(await page.locator('.ref-sheet').innerText()),
+      'Direct link sheet must not carry the probable warning');
+    await page.locator('.ref-sheet').getByRole('button', { name: 'رفتن به مبحث کامل' }).click();
+    await page.waitForTimeout(300);
+    await page.locator('.ref-return').waitFor();
+    await page.locator('.ref-return').click();
+    assert.ok(Math.abs(await waitScroll(directY, 5) - directY) < 5,
+      'Non-pilot direct reference return did not restore exact scroll');
     checkpoint('ref return day36');
     await page.locator('.ref-return').click();
     await page.waitForFunction(() => location.hash.startsWith('#/day/36'));
@@ -189,7 +267,7 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     await page.locator('#view mark.hl').first().waitFor();
 
     console.log('SMOKE STEP: topics');
-    await page.goto('http://127.0.0.1:4173/#/topics', { waitUntil: 'networkidle' });
+    await page.goto(url('/#/topics'), { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'مطالعهٔ موضوعی' }).waitFor();
     const firstTopic = page.locator('#view a[href^="#/topic/"]').first();
     assert.ok(await firstTopic.count(), 'No standalone topics rendered');
@@ -197,7 +275,7 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     await firstTopic.click();
     await page.locator('#view a[href^="#/topic-quiz/"]').waitFor();
     const quizHref = await page.locator('#view a[href^="#/topic-quiz/"]').getAttribute('href');
-    await page.goto('http://127.0.0.1:4173/' + quizHref, { waitUntil: 'networkidle' });
+    await page.goto(url('/') + quizHref, { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'شروع آزمون' }).waitFor();
     await page.getByRole('button', { name: 'شروع آزمون' }).click();
     await page.locator('#view .q .opt').first().waitFor();
@@ -216,7 +294,7 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     assert.equal(progressAfterReload, 1, 'Topic progress did not survive reload');
 
     console.log('SMOKE STEP: backup');
-    await page.goto('http://127.0.0.1:4173/#/settings', { waitUntil: 'networkidle' });
+    await page.goto(url('/#/settings'), { waitUntil: 'networkidle' });
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'دریافت فایل پشتیبان' }).click();
     const download = await downloadPromise;
@@ -252,7 +330,7 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     // auto-dismisses unhandled dialogs, which used to abort this import silently). Import the
     // same fixture as the genuinely new day 179 in the same batch, so the original new-day
     // coverage (Persian filename, parsing, CPP topic surface) is kept as well.
-    await page.goto('http://127.0.0.1:4173/#/more', { waitUntil: 'networkidle' });
+    await page.goto(url('/#/more'), { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'باز کردن منوی امکانات' }).click();
     await page.getByRole('link', { name: /تنظیمات و پشتیبان/ }).click();
     await page.getByText('افزودن یا به‌روزرسانی روز').waitFor();
@@ -302,7 +380,7 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     assert.equal(imported.parsed179.tests, 24, 'Imported day 179 parser output is incomplete');
     await page.getByRole('button', { name: 'بستن' }).last().click();
 
-    await page.goto('http://127.0.0.1:4173/#/topics/cpp', { waitUntil: 'networkidle' });
+    await page.goto(url('/#/topics/cpp'), { waitUntil: 'networkidle' });
     await page.getByRole('heading', { name: 'مطالعهٔ موضوعی' }).waitFor();
     assert.equal(await page.locator('#view a[href="#/topic/day.111"]').count(), 1, 'Replaced day 111 is missing or duplicated in CPP topic list');
     const dayTopic = page.locator('#view a[href="#/topic/day.179"]');

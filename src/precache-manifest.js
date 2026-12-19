@@ -3,8 +3,8 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v31",
-    "cache": "ek-v31-reference-links-pilot",
+    "app": "v32",
+    "cache": "ek-v32-conservative-reference-links",
     "backupFormat": 1,
     "files": [
       {
@@ -39,13 +39,13 @@
       },
       {
         "url": "src/app.css",
-        "sha256": "10ae4773ee2cb2cc88cdaa34d538aff394a164e2f0197fdc5eda0fc44aab3caa",
-        "size": 24746
+        "sha256": "7e5a0ec4a5e4c688eb90b6773f51a82eab820ce05a6312daf3a89b922e089204",
+        "size": 24846
       },
       {
         "url": "src/version.js",
-        "sha256": "d3411d3cb6dd54ab555882f05a6d4f079f23952a376147656e7534a5910d69a8",
-        "size": 662
+        "sha256": "07366422001d914655df4fff0620a0a6e393cd7b95972836d198700b35b187be",
+        "size": 669
       },
       {
         "url": "src/sw-update.js",
@@ -189,18 +189,18 @@
       },
       {
         "url": "src/reference-index.js",
-        "sha256": "fa9791562207af10a62d183249dd1cfae5da1c18259158d6befb5d28970fce89",
-        "size": 730904
+        "sha256": "753a6805c8dd6ff702b497f29bc4ddc74fedf1e12d288f4f2bf737f3243933c8",
+        "size": 1452545
       },
       {
         "url": "src/reference-registry.js",
-        "sha256": "91f595b93df2afe728ad4e4a27ed7a7141f956da12240ec69820ca93317b858a",
-        "size": 327741
+        "sha256": "00a503579eeadf96ed44f75ce37b42f18dd7997296d48d14f06040c6ae525ea2",
+        "size": 357453
       },
       {
         "url": "src/references.js",
-        "sha256": "1bb9d3fe31e607db21d67e56cbbffb541a644482f4df3ca6b116eb80a7c8c3ad",
-        "size": 70996
+        "sha256": "4e0564512cc442d743da10e58575037e7a4ce67c07333f2678e4fac6e1d89901",
+        "size": 200766
       },
       {
         "url": "src/reader.js",

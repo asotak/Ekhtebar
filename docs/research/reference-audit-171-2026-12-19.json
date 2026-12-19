@@ -1,0 +1,3275 @@
+{
+ "generatedBy": "tools/build-reference-audit-171.js",
+ "scope": "۱۷۱ روز غیرنمونه؛ لینک مستقیم محافظه‌کارانه و انتخاب احتمالی هشدار‌دار در هر ۱۷۸ روز مرئی است",
+ "conservativeRule": "لینک مستقیم فقط قانون صریح کنار ارجاع (explicit-* یا نام قانون منطبق)، بخش آموزشی همان روز با تطابق دقیق سرتیتر (same-day-heading-exact) و ارجاع صریح رأی/نظریه/روز؛ بقیهٔ حدس‌های بافتی به انتخاب شفاف conservative-unverified-law تنزل می‌کنند",
+ "acceptance": "نمونهٔ مستقل تازه فقط روی لینک‌های مستقیم باقی‌مانده: ۴۲۰تایی طبقه‌ای هر درس ۶۰؛ خطای قطعی منفرد ≤۱٪ بدون خانوادهٔ قانون اشتباه؛ borderline جدا؛ نمونه تأیید تک‌تک همهٔ ارجاع‌ها نیست",
+ "screeningRule": "pass فقط یعنی unresolved ≤۵٪ و ≤۵ و unknown/ambiguous ≤۲؛ این غربال کمی، تأیید مقصد یا صحت حقوقی نیست",
+ "readinessRule": "فعال‌سازی مرحله‌ای فقط طبقهٔ مستقیم محافظه‌کارانه پس از قبولی fresh20؛ انتخاب‌های تنزل‌یافته قطعی نیستند و لینک مستقیم نمی‌شوند",
+ "temporal": "unknown/[حل‌نشده] بدون منبع رسمی؛ درستی مقصد آموزشی از تنقیح رسمی جداست",
+ "totals": {
+  "candidates": 14676,
+  "linked": 4833,
+  "choices": 9532,
+  "unresolved": 311
+ },
+ "conservative": {
+  "directLinked": 4833,
+  "demoted": 8704,
+  "trustedBy": {
+   "day": 323,
+   "same-day-heading-exact": 2892,
+   "explicit-near": 954,
+   "precedent": 352,
+   "advisory": 29,
+   "explicit-law-after-list": 7,
+   "explicit-law-name": 200,
+   "explicit-cheque": 13,
+   "explicit-book5": 24,
+   "explicit-tazirat": 9,
+   "explicit-1367": 13,
+   "explicit-narcotics": 2,
+   "explicit-elzam-10": 3,
+   "explicit-elzam-ayin3": 8,
+   "explicit-elzam-ayin10-range": 1,
+   "explicit-elzam-ayin10-article": 2,
+   "explicit-elzam-tab8-article": 1
+  }
+ },
+ "reasons": {
+  "conservative-unverified-law": 8704,
+  "range-spans-days": 212,
+  "list-spans-sections": 534,
+  "repealed-article": 65,
+  "no-target": 161,
+  "multiple-targets": 63,
+  "repealed-list": 47,
+  "range-too-wide": 12,
+  "former-law": 13,
+  "ambiguous-law": 14,
+  "list-member-no-target": 11,
+  "repealed-note": 2,
+  "repealed-section": 4,
+  "unknown-law": 1
+ },
+ "lawSources": {
+  "same-day-single-law": 4300,
+  "day-default": 1789,
+  "explicit-near": 1106,
+  "day": 323,
+  "same-day-heading-exact": 2932,
+  "same-law-antecedent": 15,
+  "section-heading-law": 396,
+  "same-article-antecedent": 60,
+  "precedent": 378,
+  "section-heading": 114,
+  "context-former-family": 2,
+  "advisory": 29,
+  "context-former-family-1353": 2,
+  "explicit-law-after-list": 10,
+  "context-family-7-interim": 1,
+  "context-tazirat-book5": 29,
+  "context-davari-33": 6,
+  "context-family-list-29": 11,
+  "context-family-44": 3,
+  "paragraph-anaphora": 4,
+  "context-family-29": 2,
+  "repealed-context": 12,
+  "parenthetical-sentence-law": 24,
+  "context-elzam-system": 8,
+  "context-acp-522": 29,
+  "context-elzam-parent": 61,
+  "context-civil-682": 3,
+  "context-civil-17-farm": 4,
+  "coverage-table-row": 31,
+  "context-rent-1356-list": 8,
+  "context-civil-over-rent": 2,
+  "context-rent-1376-cluster": 36,
+  "context-maliat-53-note11": 2,
+  "context-rent-5": 2,
+  "context-rent-1376-10": 3,
+  "that-law-antecedent": 1,
+  "context-elzam-samane10": 20,
+  "context-hesbi-will": 29,
+  "context-hesbi-294": 6,
+  "context-mahkumiyat-article": 32,
+  "context-mahkumiyat-mehrieh": 4,
+  "antecedent-that-law": 5,
+  "context-afraz-antecedent": 6,
+  "context-hesbi-313": 17,
+  "context-acp-forgery": 34,
+  "civil-presumptions-list": 1,
+  "context-ayin-dadrasi": 2,
+  "sources-antecedent": 12,
+  "context-shora-12-tab5": 25,
+  "context": 7,
+  "context-shora-12-antecedent": 3,
+  "segment-law": 16,
+  "context-samane-13-f7": 17,
+  "context-shora-19-fee": 6,
+  "context-shora-13-fee": 5,
+  "shora-17-no-teaching": 15,
+  "context-mahkumiyat-24": 8,
+  "context-cheque-14-stop": 25,
+  "context-acp-326-repealed": 27,
+  "context-tarfe-11": 4,
+  "context-tarfe-4": 2,
+  "article": 38,
+  "context-samane-13": 8,
+  "context-pen-526": 4,
+  "repealed-tashkil-list": 3,
+  "that-antecedent": 10,
+  "context-comm-conditional-repeal": 3,
+  "context-malekiyat-1403": 1,
+  "context-cheque-12-forgiveness": 10,
+  "context-tazirat-number": 20,
+  "context-malekiyat-heading": 46,
+  "context-civil-2-effective": 4,
+  "context-malekiyat-150": 1,
+  "context-elzam-comm": 4,
+  "context-eslahi-143": 21,
+  "repealed-list": 16,
+  "context-comm-126": 7,
+  "context-eslahi-118": 8,
+  "context-comm-51-remaining": 5,
+  "repealed-list-identity": 10,
+  "context-comm-127": 2,
+  "context-llc-94": 2,
+  "context-comm-143-mixed": 1,
+  "context-eslahi-129": 17,
+  "context-eslahi-repeal-list": 2,
+  "former-numbering": 1,
+  "context-llc-day65": 68,
+  "context-eslahi-section": 28,
+  "context-comm-tazamoni-range": 4,
+  "context-eslahi-299": 3,
+  "former-unconfirmed": 2,
+  "context-securities-1384": 3,
+  "repealed-comm-1311-list": 3,
+  "context-eslahi-repealed-list": 3,
+  "context-eslahi-66": 22,
+  "repealed-eslahi-67-70": 2,
+  "context-eslahi-135": 6,
+  "context-eslahi-1": 1,
+  "context-eslahi-268": 3,
+  "explicit-cheque": 15,
+  "context-eslahi-131": 3,
+  "context-eslahi-inspector-153": 2,
+  "context-bazar-penalty": 5,
+  "context-tazirat-648": 3,
+  "context-tazirat-674": 6,
+  "context-cheque-article": 155,
+  "context-cheque-24": 12,
+  "context-comm-310": 12,
+  "context-comm-bill": 5,
+  "context-cheque-procedure": 54,
+  "context-pen-104": 93,
+  "context-cheque": 65,
+  "context-comm-number": 21,
+  "context-cheque-7": 16,
+  "context-pen-104-note": 13,
+  "context-cheque-5mokarrar": 19,
+  "context-poolshooyi-article": 12,
+  "context-cheque-stop-payment": 2,
+  "context-cheque-12": 3,
+  "context-acp-21-bankruptcy": 2,
+  "context-comm-413": 10,
+  "context-mahkumiyat-15b": 16,
+  "context-comm-423-bankruptcy": 23,
+  "context-comm-128": 4,
+  "context-acp-antecedent": 1,
+  "context-comm-522-bankruptcy": 8,
+  "context-tasfiye": 14,
+  "context-comm-439": 4,
+  "context-comm-467": 2,
+  "context-tasfiye-36": 1,
+  "context-comm-560": 1,
+  "context-mahkumiyat-1394": 2,
+  "context-ecommerce": 17,
+  "context-masraf-1388": 1,
+  "context-ecommerce-15": 3,
+  "context-ecommerce-list": 9,
+  "context-masraf-19": 5,
+  "context-ecommerce-withdrawal-38": 6,
+  "explicit-computer": 2,
+  "context-arbitration": 18,
+  "context-davari-6": 33,
+  "context-davari-article": 12,
+  "context-davari-11": 9,
+  "context-davari-24-defence": 3,
+  "context-masraf-association-12": 1,
+  "context-masraf-repealed": 2,
+  "context-davari-29": 1,
+  "context-davari-award-34": 1,
+  "context-computer-crimes": 53,
+  "explicit-book5": 25,
+  "context-book5-wide": 21,
+  "context-tazirat-topic": 1,
+  "context-atfal-short": 2,
+  "context-atfal-antecedent": 10,
+  "context-pen-92": 5,
+  "context-human-3b": 7,
+  "context-pen-20": 10,
+  "context-pen-1392-list": 34,
+  "context-pen-130": 4,
+  "context-pen-diyat-range": 18,
+  "context-pen-19": 27,
+  "context-pen-134": 17,
+  "context-pen-37": 4,
+  "context-pen-36": 13,
+  "former-pen-context": 2,
+  "pen-final-article-context": 1,
+  "former-note": 1,
+  "context-pen-27": 4,
+  "kahesh-table-target-general-part": 28,
+  "kahesh-table-target-book5": 8,
+  "kahesh-repeal-row": 2,
+  "explicit-tazirat": 10,
+  "context-tazirat-book5-number": 4,
+  "context-press": 2,
+  "context-pen-1392": 1,
+  "context-pen-57": 1,
+  "context-tashdid-1367-1": 10,
+  "context-tashdid": 16,
+  "context-enteghal-1": 6,
+  "explicit-1367": 13,
+  "explicit-former-general-penal": 4,
+  "former-law-context": 1,
+  "context-enteghal-1308": 1,
+  "repealed-range-756": 2,
+  "explicit-repealed-section": 4,
+  "context-comm-547": 1,
+  "context-tashdid-107": 8,
+  "context-tashdid-3-list": 2,
+  "tashdid-6-repealed": 1,
+  "context-ekhlal": 3,
+  "context-ekhlal-2": 7,
+  "context-ekhlal-note2": 2,
+  "context-gomrok": 2,
+  "context-ghachagh-2": 1,
+  "context-ghachagh-2mokarrar": 1,
+  "context-ghachagh-19": 1,
+  "context-tazirat-703": 1,
+  "context-ghachagh-70": 1,
+  "context-ghachagh-73": 1,
+  "context-mokhadder-day109": 33,
+  "context-poolshooyi": 5,
+  "context-narcotics-45": 12,
+  "explicit-narcotics": 2,
+  "context-mokhadder-37": 2,
+  "context-cheque-9": 4,
+  "context-mokhadder-8": 1,
+  "context-pen-47-explicit": 2,
+  "context-human-trafficking-5": 3,
+  "context-bazar-33-39": 1,
+  "same-list-antecedent": 1,
+  "context-bazar-48-50": 1,
+  "context-bazar-48": 2,
+  "context-cheque-19": 1,
+  "context-securities": 3,
+  "context-cpp-13": 4,
+  "context-cpp-enate": 1,
+  "context-shora-36": 2,
+  "elzam-regulation-title-article": 29,
+  "context-zabitan-regulation": 5,
+  "context-cpp-article": 23,
+  "context-cpp-not-ejra-ayinname": 1,
+  "context-ayinname-557-6b": 1,
+  "repealed-1356-list": 1,
+  "context-sabt-14": 4,
+  "context-sabt-10-notice": 15,
+  "context-sabt-16": 6,
+  "sabt-108-no-teaching-section": 2,
+  "context-elzam-tab4-1": 7,
+  "context-sabt-supervisory-board": 10,
+  "context-sabt-48": 3,
+  "context-hesbi-heading": 9,
+  "former-dafatir-1316": 1,
+  "context-vahad-15": 12,
+  "explicit-bank-markazi": 1,
+  "context-ejra-ayin-85-97": 1,
+  "context-barname7-108b": 16,
+  "context-tamin-mali-note3": 5,
+  "context-ejra-73-75": 7,
+  "context-ejra-ayin-134": 4,
+  "context-ejra-special-11": 3,
+  "context-ejra-132": 1,
+  "context-barname7-108": 2,
+  "context-ejra-ayinname-138": 1,
+  "context-afraz-4": 4,
+  "context-taeen-day149": 63,
+  "context-sabt-147-transitional": 3,
+  "explicit-elzam-10": 3,
+  "explicit-elzam-ayin3": 8,
+  "context-elzam-map": 11,
+  "context-elzam-10-claim": 2,
+  "context-elzam-parent-law": 1,
+  "pishforosh-deleted": 1,
+  "explicit-tamin": 1,
+  "context-shahrdari-99": 1,
+  "explicit-elzam-ayin10-range": 1,
+  "context-elzam-parent-article": 28,
+  "explicit-elzam-ayin10-article": 2,
+  "context-elzam-ayin10-30": 2,
+  "outside-programme": 1,
+  "heading-elzam-ayin3-own": 50,
+  "context-elzam-tab1": 3,
+  "context-elzam-ayin10-own": 41,
+  "context-elzam-11-parent": 1,
+  "context-elzam-ayin3-16": 1,
+  "context-elzam-tab3-same": 3,
+  "context-elzam-14-tab3": 1,
+  "heading-elzam-tab3-own": 31,
+  "heading-elzam-tab3": 39,
+  "context-elzam-tab10-own": 24,
+  "heading-elzam-tab8": 20,
+  "context-elzam-tab3-2": 1,
+  "explicit-elzam-tab8-article": 1,
+  "context-elzam-tab8-13": 1,
+  "context-hesbi-12": 1,
+  "context-sabt-ahval-certificate": 8,
+  "context-hesbi-16": 1,
+  "context-hesbi-21": 1,
+  "context-hesbi-44": 6,
+  "context-sabt-ahval-18": 1,
+  "context-sabt-27-32": 1,
+  "context-sabt-18": 2,
+  "context-eshtebahat-layehe": 2,
+  "context-elzam-2": 5,
+  "context-sabt-ahval-list": 3,
+  "context-sabt-11": 2,
+  "context-eshtebahat-list": 2,
+  "context-bar-layehe": 41,
+  "context-bar-ayinname-article": 243,
+  "context-keyfiyat-2": 21,
+  "context-bar-election-articles": 1,
+  "context-bar-election-range": 1,
+  "context-bar-article-range": 98,
+  "context-layehe-antecedent-carry": 1,
+  "context-layehe-18": 6,
+  "context-keyfiyat-4": 1,
+  "context-esteghlal-10": 8,
+  "context-isar": 1,
+  "context-esteghlal-8": 3,
+  "context-ayinname-54-table": 4,
+  "context-ayinname-54": 6,
+  "context-vokala-35": 2,
+  "explicit-barname-sevom": 2,
+  "context-civil-agency": 3,
+  "law-range-correction": 5,
+  "context-sandoogh": 5,
+  "context-negated-layehe": 1
+ },
+ "perCourse": {
+  "civil": {
+   "label": "مدنی",
+   "days": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "candidates": 2349,
+   "linked": 1241,
+   "choices": 1090,
+   "unresolved": 18,
+   "demoted": 1013,
+   "reasons": {
+    "conservative-unverified-law": 1013,
+    "range-spans-days": 32,
+    "list-spans-sections": 44,
+    "repealed-article": 6,
+    "no-target": 11,
+    "multiple-targets": 1,
+    "repealed-list": 1
+   }
+  },
+  "acp": {
+   "label": "آیین دادرسی مدنی",
+   "days": [
+    35,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61
+   ],
+   "candidates": 2250,
+   "linked": 831,
+   "choices": 1369,
+   "unresolved": 50,
+   "demoted": 1282,
+   "reasons": {
+    "conservative-unverified-law": 1282,
+    "range-spans-days": 30,
+    "list-spans-sections": 42,
+    "multiple-targets": 15,
+    "no-target": 29,
+    "repealed-article": 18,
+    "repealed-list": 3
+   }
+  },
+  "comm": {
+   "label": "تجارت",
+   "days": [
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81
+   ],
+   "candidates": 2895,
+   "linked": 766,
+   "choices": 2016,
+   "unresolved": 113,
+   "demoted": 1779,
+   "reasons": {
+    "range-too-wide": 2,
+    "list-spans-sections": 169,
+    "conservative-unverified-law": 1779,
+    "no-target": 40,
+    "repealed-list": 38,
+    "repealed-article": 27,
+    "range-spans-days": 29,
+    "former-law": 3,
+    "multiple-targets": 29,
+    "ambiguous-law": 9,
+    "list-member-no-target": 4
+   }
+  },
+  "pen": {
+   "label": "جزا",
+   "days": [
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+   ],
+   "candidates": 1856,
+   "linked": 485,
+   "choices": 1339,
+   "unresolved": 32,
+   "demoted": 1197,
+   "reasons": {
+    "conservative-unverified-law": 1197,
+    "list-spans-sections": 94,
+    "range-spans-days": 34,
+    "multiple-targets": 6,
+    "former-law": 8,
+    "no-target": 7,
+    "list-member-no-target": 6,
+    "repealed-article": 10,
+    "repealed-note": 2,
+    "repealed-list": 1,
+    "repealed-section": 4,
+    "ambiguous-law": 2
+   }
+  },
+  "cpp": {
+   "label": "آیین دادرسی کیفری",
+   "days": [
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137
+   ],
+   "candidates": 2525,
+   "linked": 531,
+   "choices": 1980,
+   "unresolved": 14,
+   "demoted": 1826,
+   "reasons": {
+    "conservative-unverified-law": 1826,
+    "repealed-article": 1,
+    "list-spans-sections": 108,
+    "multiple-targets": 2,
+    "range-spans-days": 44,
+    "no-target": 5,
+    "repealed-list": 4,
+    "former-law": 1,
+    "range-too-wide": 3
+   }
+  },
+  "reg": {
+   "label": "ثبت/حسبی",
+   "days": [
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162
+   ],
+   "candidates": 1968,
+   "linked": 733,
+   "choices": 1154,
+   "unresolved": 81,
+   "demoted": 1086,
+   "reasons": {
+    "conservative-unverified-law": 1086,
+    "range-spans-days": 22,
+    "list-spans-sections": 45,
+    "unknown-law": 1,
+    "no-target": 66,
+    "former-law": 1,
+    "repealed-article": 3,
+    "list-member-no-target": 1,
+    "ambiguous-law": 3,
+    "range-too-wide": 7
+   }
+  },
+  "bar": {
+   "label": "مقررات وکالت",
+   "days": [
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178
+   ],
+   "candidates": 833,
+   "linked": 246,
+   "choices": 584,
+   "unresolved": 3,
+   "demoted": 521,
+   "reasons": {
+    "conservative-unverified-law": 521,
+    "list-spans-sections": 32,
+    "range-spans-days": 21,
+    "multiple-targets": 10,
+    "no-target": 3
+   }
+  }
+ },
+ "perDay": {
+  "2": {
+   "course": "civil",
+   "candidates": 94,
+   "linked": 55,
+   "choices": 39,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 32,
+    "range-spans-days": 4,
+    "list-spans-sections": 3
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "3": {
+   "course": "civil",
+   "candidates": 45,
+   "linked": 16,
+   "choices": 29,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 1,
+    "list-spans-sections": 1,
+    "conservative-unverified-law": 27
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "4": {
+   "course": "civil",
+   "candidates": 113,
+   "linked": 62,
+   "choices": 51,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 2,
+    "conservative-unverified-law": 48,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "5": {
+   "course": "civil",
+   "candidates": 88,
+   "linked": 49,
+   "choices": 39,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 35,
+    "list-spans-sections": 2,
+    "range-spans-days": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "6": {
+   "course": "civil",
+   "candidates": 90,
+   "linked": 49,
+   "choices": 41,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 3,
+    "range-spans-days": 2,
+    "conservative-unverified-law": 36
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "7": {
+   "course": "civil",
+   "candidates": 86,
+   "linked": 42,
+   "choices": 44,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 1,
+    "conservative-unverified-law": 42,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "8": {
+   "course": "civil",
+   "candidates": 125,
+   "linked": 77,
+   "choices": 47,
+   "unresolved": 1,
+   "reasons": {
+    "range-spans-days": 1,
+    "conservative-unverified-law": 40,
+    "list-spans-sections": 6,
+    "repealed-article": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "9": {
+   "course": "civil",
+   "candidates": 61,
+   "linked": 25,
+   "choices": 36,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 6,
+    "conservative-unverified-law": 29,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "10": {
+   "course": "civil",
+   "candidates": 49,
+   "linked": 22,
+   "choices": 27,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 26,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "11": {
+   "course": "civil",
+   "candidates": 60,
+   "linked": 30,
+   "choices": 29,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 26,
+    "range-spans-days": 3,
+    "no-target": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "12": {
+   "course": "civil",
+   "candidates": 58,
+   "linked": 39,
+   "choices": 16,
+   "unresolved": 3,
+   "reasons": {
+    "conservative-unverified-law": 14,
+    "range-spans-days": 1,
+    "no-target": 3,
+    "list-spans-sections": 1
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "13": {
+   "course": "civil",
+   "candidates": 70,
+   "linked": 48,
+   "choices": 18,
+   "unresolved": 4,
+   "reasons": {
+    "range-spans-days": 1,
+    "conservative-unverified-law": 17,
+    "repealed-article": 4
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "14": {
+   "course": "civil",
+   "candidates": 59,
+   "linked": 35,
+   "choices": 24,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 23,
+    "multiple-targets": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "15": {
+   "course": "civil",
+   "candidates": 33,
+   "linked": 20,
+   "choices": 13,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 4,
+    "conservative-unverified-law": 9
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "16": {
+   "course": "civil",
+   "candidates": 50,
+   "linked": 18,
+   "choices": 32,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 29,
+    "list-spans-sections": 3
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "17": {
+   "course": "civil",
+   "candidates": 50,
+   "linked": 25,
+   "choices": 25,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 2,
+    "range-spans-days": 2,
+    "conservative-unverified-law": 21
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "18": {
+   "course": "civil",
+   "candidates": 109,
+   "linked": 30,
+   "choices": 77,
+   "unresolved": 2,
+   "reasons": {
+    "conservative-unverified-law": 73,
+    "list-spans-sections": 4,
+    "no-target": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "19": {
+   "course": "civil",
+   "candidates": 58,
+   "linked": 27,
+   "choices": 31,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 3,
+    "conservative-unverified-law": 25,
+    "list-spans-sections": 3
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "20": {
+   "course": "civil",
+   "candidates": 46,
+   "linked": 26,
+   "choices": 20,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 3,
+    "conservative-unverified-law": 17
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "21": {
+   "course": "civil",
+   "candidates": 67,
+   "linked": 20,
+   "choices": 47,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 46,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "22": {
+   "course": "civil",
+   "candidates": 46,
+   "linked": 22,
+   "choices": 24,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 22,
+    "range-spans-days": 1,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "23": {
+   "course": "civil",
+   "candidates": 75,
+   "linked": 48,
+   "choices": 27,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 2,
+    "conservative-unverified-law": 25
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "24": {
+   "course": "civil",
+   "candidates": 55,
+   "linked": 32,
+   "choices": 23,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 22,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "25": {
+   "course": "civil",
+   "candidates": 92,
+   "linked": 48,
+   "choices": 44,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 44
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "26": {
+   "course": "civil",
+   "candidates": 86,
+   "linked": 61,
+   "choices": 25,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 25
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "27": {
+   "course": "civil",
+   "candidates": 49,
+   "linked": 15,
+   "choices": 34,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 33,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "28": {
+   "course": "civil",
+   "candidates": 75,
+   "linked": 38,
+   "choices": 37,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 37
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "29": {
+   "course": "civil",
+   "candidates": 84,
+   "linked": 59,
+   "choices": 25,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 25
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "30": {
+   "course": "civil",
+   "candidates": 72,
+   "linked": 44,
+   "choices": 26,
+   "unresolved": 2,
+   "reasons": {
+    "conservative-unverified-law": 26,
+    "no-target": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "31": {
+   "course": "civil",
+   "candidates": 58,
+   "linked": 29,
+   "choices": 29,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 29
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "32": {
+   "course": "civil",
+   "candidates": 60,
+   "linked": 31,
+   "choices": 29,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 29
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "33": {
+   "course": "civil",
+   "candidates": 81,
+   "linked": 41,
+   "choices": 40,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 40
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "34": {
+   "course": "civil",
+   "candidates": 105,
+   "linked": 58,
+   "choices": 42,
+   "unresolved": 5,
+   "reasons": {
+    "conservative-unverified-law": 41,
+    "repealed-list": 1,
+    "repealed-article": 1,
+    "no-target": 3,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "35": {
+   "course": "acp",
+   "candidates": 49,
+   "linked": 7,
+   "choices": 42,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 38,
+    "range-spans-days": 3,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "37": {
+   "course": "acp",
+   "candidates": 85,
+   "linked": 45,
+   "choices": 40,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 3,
+    "conservative-unverified-law": 37
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "38": {
+   "course": "acp",
+   "candidates": 36,
+   "linked": 16,
+   "choices": 20,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 16,
+    "list-spans-sections": 2,
+    "range-spans-days": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "39": {
+   "course": "acp",
+   "candidates": 64,
+   "linked": 9,
+   "choices": 55,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 52,
+    "range-spans-days": 2,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "40": {
+   "course": "acp",
+   "candidates": 84,
+   "linked": 37,
+   "choices": 47,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 42,
+    "list-spans-sections": 5
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "41": {
+   "course": "acp",
+   "candidates": 81,
+   "linked": 13,
+   "choices": 68,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 54,
+    "multiple-targets": 10,
+    "list-spans-sections": 2,
+    "range-spans-days": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "42": {
+   "course": "acp",
+   "candidates": 55,
+   "linked": 15,
+   "choices": 37,
+   "unresolved": 3,
+   "reasons": {
+    "conservative-unverified-law": 28,
+    "list-spans-sections": 8,
+    "no-target": 3,
+    "multiple-targets": 1
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "43": {
+   "course": "acp",
+   "candidates": 29,
+   "linked": 2,
+   "choices": 24,
+   "unresolved": 3,
+   "reasons": {
+    "conservative-unverified-law": 22,
+    "no-target": 3,
+    "range-spans-days": 2
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "44": {
+   "course": "acp",
+   "candidates": 112,
+   "linked": 54,
+   "choices": 54,
+   "unresolved": 4,
+   "reasons": {
+    "conservative-unverified-law": 54,
+    "no-target": 4
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "45": {
+   "course": "acp",
+   "candidates": 70,
+   "linked": 30,
+   "choices": 38,
+   "unresolved": 2,
+   "reasons": {
+    "conservative-unverified-law": 33,
+    "no-target": 2,
+    "multiple-targets": 4,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "46": {
+   "course": "acp",
+   "candidates": 108,
+   "linked": 52,
+   "choices": 54,
+   "unresolved": 2,
+   "reasons": {
+    "list-spans-sections": 3,
+    "range-spans-days": 2,
+    "conservative-unverified-law": 49,
+    "repealed-article": 1,
+    "no-target": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "47": {
+   "course": "acp",
+   "candidates": 95,
+   "linked": 49,
+   "choices": 44,
+   "unresolved": 2,
+   "reasons": {
+    "range-spans-days": 2,
+    "conservative-unverified-law": 42,
+    "no-target": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "48": {
+   "course": "acp",
+   "candidates": 61,
+   "linked": 21,
+   "choices": 38,
+   "unresolved": 2,
+   "reasons": {
+    "conservative-unverified-law": 38,
+    "no-target": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "49": {
+   "course": "acp",
+   "candidates": 59,
+   "linked": 20,
+   "choices": 39,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 39
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "50": {
+   "course": "acp",
+   "candidates": 73,
+   "linked": 32,
+   "choices": 41,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 41
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "51": {
+   "course": "acp",
+   "candidates": 77,
+   "linked": 30,
+   "choices": 46,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 45,
+    "no-target": 1,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "52": {
+   "course": "acp",
+   "candidates": 97,
+   "linked": 44,
+   "choices": 44,
+   "unresolved": 9,
+   "reasons": {
+    "conservative-unverified-law": 42,
+    "repealed-article": 9,
+    "list-spans-sections": 2
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "53": {
+   "course": "acp",
+   "candidates": 102,
+   "linked": 18,
+   "choices": 81,
+   "unresolved": 3,
+   "reasons": {
+    "conservative-unverified-law": 78,
+    "range-spans-days": 2,
+    "no-target": 2,
+    "list-spans-sections": 1,
+    "repealed-article": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "54": {
+   "course": "acp",
+   "candidates": 97,
+   "linked": 33,
+   "choices": 60,
+   "unresolved": 4,
+   "reasons": {
+    "conservative-unverified-law": 57,
+    "list-spans-sections": 2,
+    "repealed-article": 4,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "55": {
+   "course": "acp",
+   "candidates": 112,
+   "linked": 56,
+   "choices": 56,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 55,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "56": {
+   "course": "acp",
+   "candidates": 91,
+   "linked": 34,
+   "choices": 46,
+   "unresolved": 11,
+   "reasons": {
+    "conservative-unverified-law": 42,
+    "list-spans-sections": 4,
+    "repealed-list": 2,
+    "no-target": 7,
+    "repealed-article": 2
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "57": {
+   "course": "acp",
+   "candidates": 82,
+   "linked": 32,
+   "choices": 50,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 49,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "58": {
+   "course": "acp",
+   "candidates": 194,
+   "linked": 73,
+   "choices": 120,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 114,
+    "range-spans-days": 4,
+    "no-target": 1,
+    "list-spans-sections": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "59": {
+   "course": "acp",
+   "candidates": 94,
+   "linked": 23,
+   "choices": 71,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 66,
+    "list-spans-sections": 2,
+    "range-spans-days": 3
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "60": {
+   "course": "acp",
+   "candidates": 119,
+   "linked": 38,
+   "choices": 81,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 77,
+    "list-spans-sections": 2,
+    "range-spans-days": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "61": {
+   "course": "acp",
+   "candidates": 124,
+   "linked": 48,
+   "choices": 73,
+   "unresolved": 3,
+   "reasons": {
+    "conservative-unverified-law": 72,
+    "repealed-article": 1,
+    "no-target": 1,
+    "repealed-list": 1,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "63": {
+   "course": "comm",
+   "candidates": 213,
+   "linked": 25,
+   "choices": 183,
+   "unresolved": 5,
+   "reasons": {
+    "range-too-wide": 2,
+    "list-spans-sections": 6,
+    "conservative-unverified-law": 177,
+    "no-target": 3
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "64": {
+   "course": "comm",
+   "candidates": 113,
+   "linked": 32,
+   "choices": 65,
+   "unresolved": 16,
+   "reasons": {
+    "conservative-unverified-law": 59,
+    "list-spans-sections": 5,
+    "repealed-list": 6,
+    "no-target": 7,
+    "repealed-article": 3,
+    "range-spans-days": 1
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "65": {
+   "course": "comm",
+   "candidates": 226,
+   "linked": 62,
+   "choices": 143,
+   "unresolved": 21,
+   "reasons": {
+    "former-law": 3,
+    "conservative-unverified-law": 118,
+    "list-spans-sections": 15,
+    "multiple-targets": 2,
+    "no-target": 14,
+    "repealed-article": 1,
+    "range-spans-days": 8,
+    "repealed-list": 3
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "66": {
+   "course": "comm",
+   "candidates": 196,
+   "linked": 77,
+   "choices": 98,
+   "unresolved": 21,
+   "reasons": {
+    "conservative-unverified-law": 87,
+    "list-spans-sections": 6,
+    "multiple-targets": 3,
+    "repealed-list": 9,
+    "range-spans-days": 2,
+    "repealed-article": 12
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "67": {
+   "course": "comm",
+   "candidates": 101,
+   "linked": 39,
+   "choices": 58,
+   "unresolved": 4,
+   "reasons": {
+    "list-spans-sections": 14,
+    "conservative-unverified-law": 43,
+    "repealed-list": 4,
+    "multiple-targets": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "68": {
+   "course": "comm",
+   "candidates": 220,
+   "linked": 58,
+   "choices": 156,
+   "unresolved": 6,
+   "reasons": {
+    "conservative-unverified-law": 133,
+    "range-spans-days": 2,
+    "list-spans-sections": 16,
+    "repealed-list": 5,
+    "multiple-targets": 5,
+    "no-target": 1
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "69": {
+   "course": "comm",
+   "candidates": 299,
+   "linked": 104,
+   "choices": 177,
+   "unresolved": 18,
+   "reasons": {
+    "list-spans-sections": 14,
+    "conservative-unverified-law": 157,
+    "range-spans-days": 4,
+    "multiple-targets": 2,
+    "repealed-article": 11,
+    "repealed-list": 6,
+    "ambiguous-law": 1
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "70": {
+   "course": "comm",
+   "candidates": 85,
+   "linked": 19,
+   "choices": 62,
+   "unresolved": 4,
+   "reasons": {
+    "range-spans-days": 2,
+    "conservative-unverified-law": 48,
+    "list-spans-sections": 6,
+    "multiple-targets": 6,
+    "no-target": 3,
+    "repealed-list": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "71": {
+   "course": "comm",
+   "candidates": 97,
+   "linked": 25,
+   "choices": 72,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 3,
+    "conservative-unverified-law": 55,
+    "list-spans-sections": 14
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "72": {
+   "course": "comm",
+   "candidates": 193,
+   "linked": 30,
+   "choices": 163,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 141,
+    "list-spans-sections": 15,
+    "range-spans-days": 4,
+    "list-member-no-target": 3
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "73": {
+   "course": "comm",
+   "candidates": 225,
+   "linked": 38,
+   "choices": 183,
+   "unresolved": 4,
+   "reasons": {
+    "range-spans-days": 1,
+    "conservative-unverified-law": 166,
+    "list-spans-sections": 14,
+    "no-target": 4,
+    "multiple-targets": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "74": {
+   "course": "comm",
+   "candidates": 130,
+   "linked": 23,
+   "choices": 106,
+   "unresolved": 1,
+   "reasons": {
+    "list-spans-sections": 7,
+    "conservative-unverified-law": 97,
+    "no-target": 1,
+    "multiple-targets": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "75": {
+   "course": "comm",
+   "candidates": 80,
+   "linked": 42,
+   "choices": 38,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 36,
+    "multiple-targets": 1,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "76": {
+   "course": "comm",
+   "candidates": 103,
+   "linked": 19,
+   "choices": 83,
+   "unresolved": 1,
+   "reasons": {
+    "list-spans-sections": 7,
+    "conservative-unverified-law": 76,
+    "no-target": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "77": {
+   "course": "comm",
+   "candidates": 69,
+   "linked": 31,
+   "choices": 38,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 33,
+    "list-spans-sections": 5
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "78": {
+   "course": "comm",
+   "candidates": 67,
+   "linked": 20,
+   "choices": 45,
+   "unresolved": 2,
+   "reasons": {
+    "list-spans-sections": 3,
+    "conservative-unverified-law": 41,
+    "no-target": 2,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "79": {
+   "course": "comm",
+   "candidates": 119,
+   "linked": 62,
+   "choices": 53,
+   "unresolved": 4,
+   "reasons": {
+    "list-spans-sections": 4,
+    "conservative-unverified-law": 47,
+    "ambiguous-law": 2,
+    "no-target": 2,
+    "multiple-targets": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "80": {
+   "course": "comm",
+   "candidates": 239,
+   "linked": 25,
+   "choices": 211,
+   "unresolved": 3,
+   "reasons": {
+    "conservative-unverified-law": 193,
+    "ambiguous-law": 6,
+    "list-spans-sections": 12,
+    "repealed-list": 3
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "81": {
+   "course": "comm",
+   "candidates": 120,
+   "linked": 35,
+   "choices": 82,
+   "unresolved": 3,
+   "reasons": {
+    "list-spans-sections": 5,
+    "conservative-unverified-law": 72,
+    "multiple-targets": 3,
+    "repealed-list": 1,
+    "range-spans-days": 1,
+    "list-member-no-target": 1,
+    "no-target": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "83": {
+   "course": "pen",
+   "candidates": 168,
+   "linked": 38,
+   "choices": 130,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 116,
+    "list-spans-sections": 11,
+    "range-spans-days": 3
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "84": {
+   "course": "pen",
+   "candidates": 101,
+   "linked": 20,
+   "choices": 81,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 5,
+    "conservative-unverified-law": 69,
+    "range-spans-days": 3,
+    "multiple-targets": 4
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "85": {
+   "course": "pen",
+   "candidates": 116,
+   "linked": 25,
+   "choices": 91,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 2,
+    "conservative-unverified-law": 89
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "86": {
+   "course": "pen",
+   "candidates": 93,
+   "linked": 20,
+   "choices": 73,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 69,
+    "range-spans-days": 2,
+    "list-spans-sections": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "87": {
+   "course": "pen",
+   "candidates": 92,
+   "linked": 48,
+   "choices": 44,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 6,
+    "range-spans-days": 1,
+    "conservative-unverified-law": 36,
+    "multiple-targets": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "88": {
+   "course": "pen",
+   "candidates": 78,
+   "linked": 36,
+   "choices": 39,
+   "unresolved": 3,
+   "reasons": {
+    "list-spans-sections": 6,
+    "conservative-unverified-law": 33,
+    "former-law": 2,
+    "no-target": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "89": {
+   "course": "pen",
+   "candidates": 84,
+   "linked": 18,
+   "choices": 65,
+   "unresolved": 1,
+   "reasons": {
+    "list-member-no-target": 1,
+    "conservative-unverified-law": 60,
+    "list-spans-sections": 3,
+    "multiple-targets": 1,
+    "former-law": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "90": {
+   "course": "pen",
+   "candidates": 77,
+   "linked": 13,
+   "choices": 60,
+   "unresolved": 4,
+   "reasons": {
+    "conservative-unverified-law": 55,
+    "list-spans-sections": 4,
+    "repealed-article": 1,
+    "no-target": 1,
+    "repealed-note": 2,
+    "list-member-no-target": 1
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "91": {
+   "course": "pen",
+   "candidates": 45,
+   "linked": 6,
+   "choices": 39,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 2,
+    "conservative-unverified-law": 36,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "92": {
+   "course": "pen",
+   "candidates": 34,
+   "linked": 9,
+   "choices": 25,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 2,
+    "conservative-unverified-law": 23
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "93": {
+   "course": "pen",
+   "candidates": 21,
+   "linked": 6,
+   "choices": 15,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 2,
+    "list-spans-sections": 1,
+    "conservative-unverified-law": 12
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "94": {
+   "course": "pen",
+   "candidates": 25,
+   "linked": 5,
+   "choices": 20,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 2,
+    "list-spans-sections": 1,
+    "conservative-unverified-law": 17
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "95": {
+   "course": "pen",
+   "candidates": 13,
+   "linked": 4,
+   "choices": 9,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 4,
+    "conservative-unverified-law": 5
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "96": {
+   "course": "pen",
+   "candidates": 34,
+   "linked": 11,
+   "choices": 23,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 2,
+    "conservative-unverified-law": 21
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "97": {
+   "course": "pen",
+   "candidates": 21,
+   "linked": 6,
+   "choices": 15,
+   "unresolved": 0,
+   "reasons": {
+    "list-member-no-target": 1,
+    "list-spans-sections": 1,
+    "range-spans-days": 2,
+    "conservative-unverified-law": 11
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "98": {
+   "course": "pen",
+   "candidates": 23,
+   "linked": 12,
+   "choices": 11,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 3,
+    "conservative-unverified-law": 8
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "99": {
+   "course": "pen",
+   "candidates": 42,
+   "linked": 8,
+   "choices": 32,
+   "unresolved": 2,
+   "reasons": {
+    "list-spans-sections": 4,
+    "conservative-unverified-law": 28,
+    "no-target": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "100": {
+   "course": "pen",
+   "candidates": 40,
+   "linked": 15,
+   "choices": 25,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 1,
+    "list-spans-sections": 1,
+    "conservative-unverified-law": 23
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "101": {
+   "course": "pen",
+   "candidates": 97,
+   "linked": 31,
+   "choices": 61,
+   "unresolved": 5,
+   "reasons": {
+    "list-spans-sections": 4,
+    "conservative-unverified-law": 57,
+    "former-law": 5
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "102": {
+   "course": "pen",
+   "candidates": 45,
+   "linked": 14,
+   "choices": 31,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 2,
+    "conservative-unverified-law": 28,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "103": {
+   "course": "pen",
+   "candidates": 40,
+   "linked": 8,
+   "choices": 28,
+   "unresolved": 4,
+   "reasons": {
+    "list-spans-sections": 2,
+    "conservative-unverified-law": 22,
+    "range-spans-days": 4,
+    "repealed-list": 1,
+    "repealed-section": 3
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "104": {
+   "course": "pen",
+   "candidates": 27,
+   "linked": 2,
+   "choices": 24,
+   "unresolved": 1,
+   "reasons": {
+    "range-spans-days": 1,
+    "conservative-unverified-law": 21,
+    "list-spans-sections": 2,
+    "repealed-section": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "105": {
+   "course": "pen",
+   "candidates": 25,
+   "linked": 6,
+   "choices": 19,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 17,
+    "list-spans-sections": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "106": {
+   "course": "pen",
+   "candidates": 63,
+   "linked": 31,
+   "choices": 31,
+   "unresolved": 1,
+   "reasons": {
+    "range-spans-days": 3,
+    "conservative-unverified-law": 25,
+    "list-spans-sections": 3,
+    "no-target": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "107": {
+   "course": "pen",
+   "candidates": 84,
+   "linked": 34,
+   "choices": 42,
+   "unresolved": 8,
+   "reasons": {
+    "conservative-unverified-law": 39,
+    "list-spans-sections": 3,
+    "repealed-article": 8
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "108": {
+   "course": "pen",
+   "candidates": 119,
+   "linked": 31,
+   "choices": 86,
+   "unresolved": 2,
+   "reasons": {
+    "conservative-unverified-law": 81,
+    "list-member-no-target": 2,
+    "list-spans-sections": 2,
+    "no-target": 2,
+    "ambiguous-law": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "109": {
+   "course": "pen",
+   "candidates": 110,
+   "linked": 11,
+   "choices": 98,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 84,
+    "range-spans-days": 3,
+    "list-spans-sections": 11,
+    "repealed-article": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "110": {
+   "course": "pen",
+   "candidates": 139,
+   "linked": 17,
+   "choices": 122,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 112,
+    "list-spans-sections": 7,
+    "range-spans-days": 1,
+    "ambiguous-law": 1,
+    "list-member-no-target": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "112": {
+   "course": "cpp",
+   "candidates": 94,
+   "linked": 10,
+   "choices": 83,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 83,
+    "repealed-article": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "113": {
+   "course": "cpp",
+   "candidates": 75,
+   "linked": 13,
+   "choices": 62,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 61,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "114": {
+   "course": "cpp",
+   "candidates": 107,
+   "linked": 14,
+   "choices": 93,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 91,
+    "list-spans-sections": 1,
+    "multiple-targets": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "115": {
+   "course": "cpp",
+   "candidates": 62,
+   "linked": 4,
+   "choices": 58,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 58
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "116": {
+   "course": "cpp",
+   "candidates": 80,
+   "linked": 9,
+   "choices": 71,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 70,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "117": {
+   "course": "cpp",
+   "candidates": 62,
+   "linked": 3,
+   "choices": 59,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 59
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "118": {
+   "course": "cpp",
+   "candidates": 75,
+   "linked": 2,
+   "choices": 73,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 70,
+    "list-spans-sections": 3
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "119": {
+   "course": "cpp",
+   "candidates": 135,
+   "linked": 37,
+   "choices": 98,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 90,
+    "list-spans-sections": 8
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "120": {
+   "course": "cpp",
+   "candidates": 113,
+   "linked": 20,
+   "choices": 93,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 85,
+    "range-spans-days": 1,
+    "list-spans-sections": 7
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "121": {
+   "course": "cpp",
+   "candidates": 102,
+   "linked": 10,
+   "choices": 92,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 73,
+    "list-spans-sections": 18,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "122": {
+   "course": "cpp",
+   "candidates": 109,
+   "linked": 35,
+   "choices": 74,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 68,
+    "range-spans-days": 1,
+    "list-spans-sections": 5
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "123": {
+   "course": "cpp",
+   "candidates": 94,
+   "linked": 11,
+   "choices": 82,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 79,
+    "range-spans-days": 2,
+    "list-spans-sections": 1,
+    "no-target": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "124": {
+   "course": "cpp",
+   "candidates": 122,
+   "linked": 29,
+   "choices": 93,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 88,
+    "list-spans-sections": 3,
+    "range-spans-days": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "125": {
+   "course": "cpp",
+   "candidates": 113,
+   "linked": 21,
+   "choices": 92,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 86,
+    "list-spans-sections": 6
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "126": {
+   "course": "cpp",
+   "candidates": 88,
+   "linked": 22,
+   "choices": 65,
+   "unresolved": 1,
+   "reasons": {
+    "list-spans-sections": 4,
+    "conservative-unverified-law": 60,
+    "range-spans-days": 1,
+    "no-target": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "127": {
+   "course": "cpp",
+   "candidates": 106,
+   "linked": 26,
+   "choices": 80,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 78,
+    "range-spans-days": 1,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "128": {
+   "course": "cpp",
+   "candidates": 76,
+   "linked": 6,
+   "choices": 70,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 67,
+    "range-spans-days": 1,
+    "list-spans-sections": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "129": {
+   "course": "cpp",
+   "candidates": 114,
+   "linked": 33,
+   "choices": 81,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 78,
+    "list-spans-sections": 3
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "130": {
+   "course": "cpp",
+   "candidates": 115,
+   "linked": 31,
+   "choices": 83,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 76,
+    "list-spans-sections": 7,
+    "no-target": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "131": {
+   "course": "cpp",
+   "candidates": 75,
+   "linked": 22,
+   "choices": 53,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 9,
+    "conservative-unverified-law": 43,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "132": {
+   "course": "cpp",
+   "candidates": 82,
+   "linked": 9,
+   "choices": 68,
+   "unresolved": 5,
+   "reasons": {
+    "conservative-unverified-law": 64,
+    "list-spans-sections": 4,
+    "repealed-list": 3,
+    "no-target": 1,
+    "former-law": 1
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "133": {
+   "course": "cpp",
+   "candidates": 224,
+   "linked": 156,
+   "choices": 66,
+   "unresolved": 2,
+   "reasons": {
+    "conservative-unverified-law": 60,
+    "list-spans-sections": 5,
+    "multiple-targets": 1,
+    "repealed-list": 1,
+    "no-target": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "134": {
+   "course": "cpp",
+   "candidates": 110,
+   "linked": 1,
+   "choices": 109,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 86,
+    "range-spans-days": 18,
+    "list-spans-sections": 5
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "135": {
+   "course": "cpp",
+   "candidates": 92,
+   "linked": 0,
+   "choices": 91,
+   "unresolved": 1,
+   "reasons": {
+    "range-too-wide": 1,
+    "conservative-unverified-law": 82,
+    "range-spans-days": 7,
+    "list-spans-sections": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "136": {
+   "course": "cpp",
+   "candidates": 67,
+   "linked": 6,
+   "choices": 60,
+   "unresolved": 1,
+   "reasons": {
+    "range-too-wide": 1,
+    "conservative-unverified-law": 49,
+    "list-spans-sections": 4,
+    "range-spans-days": 7
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "137": {
+   "course": "cpp",
+   "candidates": 33,
+   "linked": 1,
+   "choices": 31,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 22,
+    "list-spans-sections": 8,
+    "range-spans-days": 1,
+    "range-too-wide": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "139": {
+   "course": "reg",
+   "candidates": 79,
+   "linked": 15,
+   "choices": 63,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 51,
+    "range-spans-days": 5,
+    "list-spans-sections": 7,
+    "unknown-law": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "140": {
+   "course": "reg",
+   "candidates": 41,
+   "linked": 6,
+   "choices": 34,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 28,
+    "list-spans-sections": 5,
+    "no-target": 1,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "141": {
+   "course": "reg",
+   "candidates": 62,
+   "linked": 16,
+   "choices": 38,
+   "unresolved": 8,
+   "reasons": {
+    "conservative-unverified-law": 33,
+    "range-spans-days": 2,
+    "list-spans-sections": 3,
+    "no-target": 8
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "142": {
+   "course": "reg",
+   "candidates": 35,
+   "linked": 6,
+   "choices": 28,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 26,
+    "list-spans-sections": 2,
+    "no-target": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "143": {
+   "course": "reg",
+   "candidates": 79,
+   "linked": 32,
+   "choices": 43,
+   "unresolved": 4,
+   "reasons": {
+    "conservative-unverified-law": 43,
+    "no-target": 2,
+    "former-law": 1,
+    "repealed-article": 1
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "144": {
+   "course": "reg",
+   "candidates": 59,
+   "linked": 25,
+   "choices": 32,
+   "unresolved": 2,
+   "reasons": {
+    "range-spans-days": 2,
+    "conservative-unverified-law": 30,
+    "no-target": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "145": {
+   "course": "reg",
+   "candidates": 59,
+   "linked": 21,
+   "choices": 34,
+   "unresolved": 4,
+   "reasons": {
+    "conservative-unverified-law": 32,
+    "range-spans-days": 1,
+    "list-spans-sections": 1,
+    "no-target": 4
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "146": {
+   "course": "reg",
+   "candidates": 137,
+   "linked": 33,
+   "choices": 94,
+   "unresolved": 10,
+   "reasons": {
+    "range-spans-days": 3,
+    "conservative-unverified-law": 91,
+    "no-target": 10
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "147": {
+   "course": "reg",
+   "candidates": 44,
+   "linked": 16,
+   "choices": 24,
+   "unresolved": 4,
+   "reasons": {
+    "list-spans-sections": 5,
+    "conservative-unverified-law": 19,
+    "no-target": 4
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "148": {
+   "course": "reg",
+   "candidates": 47,
+   "linked": 16,
+   "choices": 29,
+   "unresolved": 2,
+   "reasons": {
+    "conservative-unverified-law": 27,
+    "no-target": 2,
+    "list-spans-sections": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "149": {
+   "course": "reg",
+   "candidates": 70,
+   "linked": 5,
+   "choices": 65,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 57,
+    "list-spans-sections": 7,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "150": {
+   "course": "reg",
+   "candidates": 101,
+   "linked": 22,
+   "choices": 72,
+   "unresolved": 7,
+   "reasons": {
+    "conservative-unverified-law": 70,
+    "repealed-article": 2,
+    "range-spans-days": 2,
+    "no-target": 5
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "151": {
+   "course": "reg",
+   "candidates": 71,
+   "linked": 9,
+   "choices": 50,
+   "unresolved": 12,
+   "reasons": {
+    "conservative-unverified-law": 46,
+    "list-spans-sections": 3,
+    "range-spans-days": 1,
+    "no-target": 12
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "152": {
+   "course": "reg",
+   "candidates": 166,
+   "linked": 14,
+   "choices": 149,
+   "unresolved": 3,
+   "reasons": {
+    "conservative-unverified-law": 146,
+    "range-spans-days": 1,
+    "list-spans-sections": 2,
+    "no-target": 3
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "153": {
+   "course": "reg",
+   "candidates": 182,
+   "linked": 13,
+   "choices": 158,
+   "unresolved": 11,
+   "reasons": {
+    "conservative-unverified-law": 155,
+    "range-spans-days": 2,
+    "list-member-no-target": 1,
+    "ambiguous-law": 2,
+    "no-target": 9
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "154": {
+   "course": "reg",
+   "candidates": 96,
+   "linked": 60,
+   "choices": 35,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 35,
+    "range-too-wide": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "155": {
+   "course": "reg",
+   "candidates": 44,
+   "linked": 21,
+   "choices": 22,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 22,
+    "range-too-wide": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "156": {
+   "course": "reg",
+   "candidates": 70,
+   "linked": 51,
+   "choices": 18,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 18,
+    "range-too-wide": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "157": {
+   "course": "reg",
+   "candidates": 63,
+   "linked": 40,
+   "choices": 22,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 22,
+    "range-too-wide": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "158": {
+   "course": "reg",
+   "candidates": 86,
+   "linked": 70,
+   "choices": 15,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 15,
+    "range-too-wide": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "159": {
+   "course": "reg",
+   "candidates": 71,
+   "linked": 53,
+   "choices": 17,
+   "unresolved": 1,
+   "reasons": {
+    "conservative-unverified-law": 17,
+    "range-too-wide": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "160": {
+   "course": "reg",
+   "candidates": 161,
+   "linked": 111,
+   "choices": 46,
+   "unresolved": 4,
+   "reasons": {
+    "conservative-unverified-law": 46,
+    "range-too-wide": 1,
+    "no-target": 3
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "161": {
+   "course": "reg",
+   "candidates": 112,
+   "linked": 62,
+   "choices": 50,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 47,
+    "list-spans-sections": 3
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "162": {
+   "course": "reg",
+   "candidates": 33,
+   "linked": 16,
+   "choices": 16,
+   "unresolved": 1,
+   "reasons": {
+    "list-spans-sections": 5,
+    "conservative-unverified-law": 10,
+    "range-spans-days": 1,
+    "ambiguous-law": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "164": {
+   "course": "bar",
+   "candidates": 70,
+   "linked": 21,
+   "choices": 49,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 43,
+    "list-spans-sections": 4,
+    "range-spans-days": 1,
+    "multiple-targets": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "165": {
+   "course": "bar",
+   "candidates": 83,
+   "linked": 40,
+   "choices": 43,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 1,
+    "conservative-unverified-law": 42
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "166": {
+   "course": "bar",
+   "candidates": 80,
+   "linked": 37,
+   "choices": 43,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 39,
+    "range-spans-days": 4
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "167": {
+   "course": "bar",
+   "candidates": 65,
+   "linked": 14,
+   "choices": 50,
+   "unresolved": 1,
+   "reasons": {
+    "list-spans-sections": 6,
+    "conservative-unverified-law": 43,
+    "no-target": 1,
+    "range-spans-days": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "168": {
+   "course": "bar",
+   "candidates": 24,
+   "linked": 10,
+   "choices": 14,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 14
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "169": {
+   "course": "bar",
+   "candidates": 37,
+   "linked": 22,
+   "choices": 13,
+   "unresolved": 2,
+   "reasons": {
+    "range-spans-days": 1,
+    "conservative-unverified-law": 10,
+    "list-spans-sections": 2,
+    "no-target": 2
+   },
+   "screening": "fail",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "170": {
+   "course": "bar",
+   "candidates": 55,
+   "linked": 18,
+   "choices": 37,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 28,
+    "multiple-targets": 7,
+    "range-spans-days": 2
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "171": {
+   "course": "bar",
+   "candidates": 79,
+   "linked": 5,
+   "choices": 74,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 4,
+    "list-spans-sections": 3,
+    "conservative-unverified-law": 67
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "172": {
+   "course": "bar",
+   "candidates": 54,
+   "linked": 4,
+   "choices": 50,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 48,
+    "range-spans-days": 1,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "173": {
+   "course": "bar",
+   "candidates": 53,
+   "linked": 10,
+   "choices": 43,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 6,
+    "range-spans-days": 2,
+    "conservative-unverified-law": 35
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "174": {
+   "course": "bar",
+   "candidates": 51,
+   "linked": 18,
+   "choices": 33,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 31,
+    "list-spans-sections": 1,
+    "multiple-targets": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "175": {
+   "course": "bar",
+   "candidates": 55,
+   "linked": 6,
+   "choices": 49,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 2,
+    "conservative-unverified-law": 40,
+    "list-spans-sections": 6,
+    "multiple-targets": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "176": {
+   "course": "bar",
+   "candidates": 31,
+   "linked": 9,
+   "choices": 22,
+   "unresolved": 0,
+   "reasons": {
+    "range-spans-days": 2,
+    "conservative-unverified-law": 19,
+    "list-spans-sections": 1
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "177": {
+   "course": "bar",
+   "candidates": 25,
+   "linked": 8,
+   "choices": 17,
+   "unresolved": 0,
+   "reasons": {
+    "conservative-unverified-law": 17
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  },
+  "178": {
+   "course": "bar",
+   "candidates": 71,
+   "linked": 24,
+   "choices": 47,
+   "unresolved": 0,
+   "reasons": {
+    "list-spans-sections": 2,
+    "conservative-unverified-law": 45
+   },
+   "screening": "pass",
+   "readiness": "conservative-direct-active",
+   "readinessReason": "فقط لینک‌های مستقیم طبقهٔ محافظه‌کارانه (fresh20 قبول) مرئی‌اند؛ انتخاب‌های تنزل‌یافته احتمالی و بدون مقصدها بی‌لینک‌اند"
+  }
+ }
+}
