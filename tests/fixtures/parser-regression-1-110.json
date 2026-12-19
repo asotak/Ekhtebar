@@ -3,19 +3,19 @@
   "days": [
     {
       "day": 1,
-      "testHash": "zt8eux",
+      "testHash": "qd4qgg",
       "counts": {
         "tests": 16,
         "keyed": 16,
-        "cards": 7,
+        "cards": 8,
         "golds": 7,
         "written": 3
       },
-      "fullHash": "78i0q5"
+      "fullHash": "lwrg4d"
     },
     {
       "day": 2,
-      "testHash": "z9ti39",
+      "testHash": "1q024l1",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -23,11 +23,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "2ub0lj"
+      "fullHash": "1cdqlhz"
     },
     {
       "day": 3,
-      "testHash": "bnk83y",
+      "testHash": "kl0wq8",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -35,11 +35,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "1sumodc"
+      "fullHash": "ctqkt4"
     },
     {
       "day": 4,
-      "testHash": "xvn5kj",
+      "testHash": "15yhm90",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -47,11 +47,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "sjcgkb"
+      "fullHash": "1e0h9cx"
     },
     {
       "day": 5,
-      "testHash": "xcl161",
+      "testHash": "1kchptc",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -59,11 +59,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "12szmk1"
+      "fullHash": "1fqb7dv"
     },
     {
       "day": 6,
-      "testHash": "30q0ez",
+      "testHash": "1jkq6yv",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -71,11 +71,11 @@
         "golds": 7,
         "written": 4
       },
-      "fullHash": "m0vr5o"
+      "fullHash": "10n9rv2"
     },
     {
       "day": 7,
-      "testHash": "1dgkunv",
+      "testHash": "rxc97r",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -83,23 +83,23 @@
         "golds": 7,
         "written": 4
       },
-      "fullHash": "13u1rve"
+      "fullHash": "wct406"
     },
     {
       "day": 8,
-      "testHash": "3wnuns",
+      "testHash": "hs5qfv",
       "counts": {
         "tests": 16,
         "keyed": 16,
-        "cards": 9,
+        "cards": 10,
         "golds": 7,
         "written": 3
       },
-      "fullHash": "1a2fn68"
+      "fullHash": "kj8svc"
     },
     {
       "day": 9,
-      "testHash": "1i1a9ze",
+      "testHash": "eb9igv",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -107,11 +107,11 @@
         "golds": 7,
         "written": 4
       },
-      "fullHash": "18867zb"
+      "fullHash": "1h2h7t0"
     },
     {
       "day": 10,
-      "testHash": "1o80g6h",
+      "testHash": "119gv29",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -119,11 +119,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "1u3id3k"
+      "fullHash": "1s9hwac"
     },
     {
       "day": 11,
-      "testHash": "1knywb8",
+      "testHash": "1n2rxzf",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -131,11 +131,11 @@
         "golds": 7,
         "written": 6
       },
-      "fullHash": "19fvjx4"
+      "fullHash": "8ss8h"
     },
     {
       "day": 12,
-      "testHash": "12g82ju",
+      "testHash": "1vf73nu",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -143,11 +143,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "13yizrt"
+      "fullHash": "1044v6z"
     },
     {
       "day": 13,
-      "testHash": "1d7mzt9",
+      "testHash": "1okkppk",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -155,11 +155,11 @@
         "golds": 7,
         "written": 5
       },
-      "fullHash": "1x7g9rf"
+      "fullHash": "16bkpnq"
     },
     {
       "day": 14,
-      "testHash": "57s0ha",
+      "testHash": "mmnkgl",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -167,11 +167,11 @@
         "golds": 7,
         "written": 6
       },
-      "fullHash": "15fmzv6"
+      "fullHash": "1ix5b2f"
     },
     {
       "day": 15,
-      "testHash": "15yrjol",
+      "testHash": "1hwrcwy",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -179,11 +179,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "1qsjv7o"
+      "fullHash": "h0o1pu"
     },
     {
       "day": 16,
-      "testHash": "1oiveeb",
+      "testHash": "20op92",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -191,11 +191,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "vvwimc"
+      "fullHash": "1b3npov"
     },
     {
       "day": 17,
-      "testHash": "271pev",
+      "testHash": "r0izoa",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -203,11 +203,11 @@
         "golds": 7,
         "written": 7
       },
-      "fullHash": "1vr7uh1"
+      "fullHash": "nkfadh"
     },
     {
       "day": 18,
-      "testHash": "ohhn2k",
+      "testHash": "1dlf467",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -215,11 +215,11 @@
         "golds": 7,
         "written": 5
       },
-      "fullHash": "8sglq3"
+      "fullHash": "14qfdzp"
     },
     {
       "day": 19,
-      "testHash": "rn5nif",
+      "testHash": "1bhcfrh",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -227,11 +227,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "v00ysx"
+      "fullHash": "1cuvg5i"
     },
     {
       "day": 20,
-      "testHash": "1gv3bv3",
+      "testHash": "10l1j04",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -239,11 +239,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "12i4zan"
+      "fullHash": "utzeh"
     },
     {
       "day": 21,
-      "testHash": "wngynd",
+      "testHash": "1512206",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -251,11 +251,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "y05n2t"
+      "fullHash": "14zep8t"
     },
     {
       "day": 22,
-      "testHash": "1wd5b85",
+      "testHash": "od4lxa",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -263,11 +263,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "i4qi9p"
+      "fullHash": "15ru5a4"
     },
     {
       "day": 23,
-      "testHash": "z1sy6y",
+      "testHash": "3ao6gv",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -275,11 +275,11 @@
         "golds": 7,
         "written": 4
       },
-      "fullHash": "s1qu9y"
+      "fullHash": "bqym09"
     },
     {
       "day": 24,
-      "testHash": "dguywd",
+      "testHash": "9zpoc4",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -287,11 +287,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "cq67lp"
+      "fullHash": "1pkt30y"
     },
     {
       "day": 25,
-      "testHash": "1gsqha1",
+      "testHash": "1yr8il9",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -299,11 +299,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "1d8nmte"
+      "fullHash": "1jer6c7"
     },
     {
       "day": 26,
-      "testHash": "m7fgef",
+      "testHash": "1kec1ld",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -311,11 +311,11 @@
         "golds": 7,
         "written": 4
       },
-      "fullHash": "p9xo0s"
+      "fullHash": "1an67gg"
     },
     {
       "day": 27,
-      "testHash": "8lnxwk",
+      "testHash": "1mxcmhl",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -323,11 +323,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "1wy3mw0"
+      "fullHash": "14v7vmo"
     },
     {
       "day": 28,
-      "testHash": "15mx1i8",
+      "testHash": "vmlbgb",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -335,11 +335,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "1qm15mm"
+      "fullHash": "1f8p3zd"
     },
     {
       "day": 29,
-      "testHash": "y4juem",
+      "testHash": "qxcr2e",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -347,11 +347,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "101niq6"
+      "fullHash": "1s13zsf"
     },
     {
       "day": 30,
-      "testHash": "1x9klq",
+      "testHash": "1wr70uk",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -359,11 +359,11 @@
         "golds": 7,
         "written": 4
       },
-      "fullHash": "xfp16c"
+      "fullHash": "6jbpjj"
     },
     {
       "day": 31,
-      "testHash": "184pkxd",
+      "testHash": "12kree9",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -371,11 +371,11 @@
         "golds": 7,
         "written": 4
       },
-      "fullHash": "xped5z"
+      "fullHash": "14rdhzm"
     },
     {
       "day": 32,
-      "testHash": "19no2nf",
+      "testHash": "na37g9",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -383,11 +383,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "n5s240"
+      "fullHash": "o3r2kx"
     },
     {
       "day": 33,
-      "testHash": "1bfem67",
+      "testHash": "17yn7zr",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -395,11 +395,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "6ncqh6"
+      "fullHash": "oynrm"
     },
     {
       "day": 34,
-      "testHash": "1xcjms5",
+      "testHash": "19y8j3h",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -407,11 +407,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "10p3i2w"
+      "fullHash": "oi3o5v"
     },
     {
       "day": 35,
-      "testHash": "1chyed2",
+      "testHash": "zheo70",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -419,11 +419,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "1rzl2p"
+      "fullHash": "md2jnb"
     },
     {
       "day": 36,
-      "testHash": "2grenx",
+      "testHash": "1uiazwy",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -431,11 +431,11 @@
         "golds": 7,
         "written": 6
       },
-      "fullHash": "1f8saah"
+      "fullHash": "17umwae"
     },
     {
       "day": 37,
-      "testHash": "16m28jx",
+      "testHash": "1gkdt7j",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -443,11 +443,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "wt6pdm"
+      "fullHash": "15wzunf"
     },
     {
       "day": 38,
-      "testHash": "teoz9g",
+      "testHash": "1qv3ct0",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -455,11 +455,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "aj2ofd"
+      "fullHash": "1xk8c3"
     },
     {
       "day": 39,
-      "testHash": "kmywd3",
+      "testHash": "qzlhlt",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -467,11 +467,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "331e0a"
+      "fullHash": "nv3ih2"
     },
     {
       "day": 40,
-      "testHash": "kwzvy8",
+      "testHash": "2qtudg",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -479,11 +479,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "1vfns58"
+      "fullHash": "qfft56"
     },
     {
       "day": 41,
-      "testHash": "x8fnfo",
+      "testHash": "d1kif2",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -491,11 +491,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "1uiw81i"
+      "fullHash": "5zxaej"
     },
     {
       "day": 42,
-      "testHash": "q9y5uv",
+      "testHash": "1l4i0z7",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -503,11 +503,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "1lcvmej"
+      "fullHash": "18n909q"
     },
     {
       "day": 43,
-      "testHash": "1iyxwrl",
+      "testHash": "16p5d62",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -515,7 +515,7 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "1gp9dmc"
+      "fullHash": "v4l42k"
     },
     {
       "day": 44,
@@ -527,11 +527,11 @@
         "golds": 7,
         "written": 4
       },
-      "fullHash": "f8qbut"
+      "fullHash": "1kd5n3p"
     },
     {
       "day": 45,
-      "testHash": "j9ez2b",
+      "testHash": "1vuyuim",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -539,11 +539,11 @@
         "golds": 7,
         "written": 5
       },
-      "fullHash": "14tyzp6"
+      "fullHash": "x0vzfn"
     },
     {
       "day": 46,
-      "testHash": "1ywt1pw",
+      "testHash": "241yhg",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -551,11 +551,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "an2uih"
+      "fullHash": "11zwr44"
     },
     {
       "day": 47,
-      "testHash": "tjrb8y",
+      "testHash": "1usp1qc",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -563,11 +563,11 @@
         "golds": 7,
         "written": 4
       },
-      "fullHash": "dh3jm7"
+      "fullHash": "9g899t"
     },
     {
       "day": 48,
-      "testHash": "1cotpsi",
+      "testHash": "1kwegcb",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -575,11 +575,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "7c3x86"
+      "fullHash": "1x7qo6l"
     },
     {
       "day": 49,
-      "testHash": "6dz1yy",
+      "testHash": "129at2t",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -587,11 +587,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "xaw3ul"
+      "fullHash": "x38as9"
     },
     {
       "day": 50,
-      "testHash": "1qrg3ny",
+      "testHash": "aaclj1",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -599,11 +599,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "zzcl3o"
+      "fullHash": "192lwqx"
     },
     {
       "day": 51,
-      "testHash": "qqloyv",
+      "testHash": "56yng6",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -611,7 +611,7 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "uzlng1"
+      "fullHash": "o8ftv3"
     },
     {
       "day": 52,
@@ -623,11 +623,11 @@
         "golds": 7,
         "written": 6
       },
-      "fullHash": "jeixii"
+      "fullHash": "86z1gs"
     },
     {
       "day": 53,
-      "testHash": "1uijqrq",
+      "testHash": "12mnxkt",
       "counts": {
         "tests": 20,
         "keyed": 20,
@@ -635,23 +635,23 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "6rthba"
+      "fullHash": "lmo3qb"
     },
     {
       "day": 54,
-      "testHash": "2j2v27",
+      "testHash": "epo7k6",
       "counts": {
         "tests": 20,
         "keyed": 20,
-        "cards": 7,
+        "cards": 8,
         "golds": 7,
         "written": 3
       },
-      "fullHash": "31otn1"
+      "fullHash": "10lxclr"
     },
     {
       "day": 55,
-      "testHash": "1bijp9",
+      "testHash": "5vu2m",
       "counts": {
         "tests": 20,
         "keyed": 20,
@@ -659,11 +659,11 @@
         "golds": 7,
         "written": 5
       },
-      "fullHash": "1qho0ix"
+      "fullHash": "mlbl0t"
     },
     {
       "day": 56,
-      "testHash": "1x13fa5",
+      "testHash": "1d1x0e4",
       "counts": {
         "tests": 20,
         "keyed": 20,
@@ -671,11 +671,11 @@
         "golds": 7,
         "written": 3
       },
-      "fullHash": "s76v5e"
+      "fullHash": "20m0ex"
     },
     {
       "day": 57,
-      "testHash": "1lh9eom",
+      "testHash": "dhjzd2",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -683,11 +683,11 @@
         "golds": 7,
         "written": 5
       },
-      "fullHash": "u0urye"
+      "fullHash": "1idsw6a"
     },
     {
       "day": 58,
-      "testHash": "utl20d",
+      "testHash": "ohapeb",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -695,11 +695,11 @@
         "golds": 7,
         "written": 5
       },
-      "fullHash": "1q4sys4"
+      "fullHash": "9nwn9a"
     },
     {
       "day": 59,
-      "testHash": "1qjrp0t",
+      "testHash": "11x8mf8",
       "counts": {
         "tests": 16,
         "keyed": 16,
@@ -707,31 +707,31 @@
         "golds": 7,
         "written": 4
       },
-      "fullHash": "1uec0o3"
+      "fullHash": "1sffoki"
     },
     {
       "day": 60,
-      "testHash": "w7mr73",
+      "testHash": "vyaa52",
       "counts": {
         "tests": 16,
         "keyed": 16,
-        "cards": 7,
+        "cards": 8,
         "golds": 7,
         "written": 3
       },
-      "fullHash": "x8irne"
+      "fullHash": "1g8qw8m"
     },
     {
       "day": 61,
-      "testHash": "4cu6hx",
+      "testHash": "8lhi9c",
       "counts": {
         "tests": 16,
         "keyed": 16,
-        "cards": 7,
+        "cards": 8,
         "golds": 7,
         "written": 3
       },
-      "fullHash": "g28j7x"
+      "fullHash": "14qwdjj"
     },
     {
       "day": 62,
