@@ -45,7 +45,7 @@ test('قانون چسبیده به ارجاع خوانده می‌شود، نه 
   const refs = P.findReferences(text, { sourceDay: 1, paragraph: text, paragraphStart: 0 }, index);
   assert.equal(refs.find(r => r.article === 1207).law, 'civil');
   assert.equal(refs.find(r => r.article === 590).law, 'comm');
-  assert.equal(refs.find(r => r.article === 590).target.day, 1);
+  assert.equal(refs.find(r => r.article === 590).target.day, 1, JSON.stringify(refs.filter(r => r.article === 590)));
 });
 
 test('ارجاع مبهم میان قانون‌ها مقصد قطعی نمی‌سازد', () => {
