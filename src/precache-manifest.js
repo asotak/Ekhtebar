@@ -3,8 +3,8 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v44",
-    "cache": "ek-v44-statute-eslahi-tejarat",
+    "app": "v45",
+    "cache": "ek-v45-precedent-batch2",
     "backupFormat": 1,
     "files": [
       {
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "c1fc83b4f1227357844729a558a6e7b12b207a67b79c1e6251e73a0e6def71c1",
-        "size": 663
+        "sha256": "1bbf06d9cb2f1c5986d854e21724c7ae27a35cb809cf382354a0649e4b82d093",
+        "size": 657
       },
       {
         "url": "src/sw-update.js",
@@ -249,8 +249,8 @@
       },
       {
         "url": "src/precedents/unification.js",
-        "sha256": "8729d24b232c13b7b0602ff2740eea0ad59d2cc274a85e51d5f5d557fe2b36e3",
-        "size": 287435
+        "sha256": "64229f05b1039e8a875747d0e1fe6da9bab7bea5eb942b51c48aa3ba110f082a",
+        "size": 397213
       },
       {
         "url": "src/precedent-text.js",
