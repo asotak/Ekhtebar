@@ -1819,8 +1819,10 @@
       }
       const statute = root.StatuteText
         ? root.StatuteText.lookup(Object.assign({}, ref, { target })) : null;
+      const precedent = direct && root.PrecedentText
+        ? root.PrecedentText.lookup(ref) : null;
       const temporal = (registry.temporal || {})[String(ref.documentId || '').split(':')[0]];
-      if (!(statute && statute.state === 'found')) {
+      if (!(statute && statute.state === 'found') && !(precedent && precedent.state === 'found')) {
         content.append(h('p', { class: 'ref-meta' }, temporal
           ? 'نسخهٔ زمانی: تصویب ' + temporal.enacted + ' (از سرتیتر متن فعلی)؛ اصلاح/لازم‌الاجرا/تنقیح: نامعلوم [حل‌نشده]'
           : 'نسخهٔ زمانی این مستند در نمونه تنقیح نشده است [حل‌نشده]؛ متن تاریخی و جاری جدا نگه داشته می‌شوند.'));
@@ -1854,6 +1856,42 @@
             box.append(h('p', { class: 'ref-warn' },
               'متن مادهٔ ' + statute.missing.map(fa).join('، ') + ' هنوز افزوده نشده است.'));
           }
+          content.append(box);
+        }
+      }
+      if (precedent && precedent.state !== 'excluded') {
+        if (precedent.state === 'not-added') {
+          content.append(h('p', { class: 'ref-warn' },
+            (ref.kind === 'precedent' ? 'متن رأی وحدت رویه' : 'متن نظریهٔ مشورتی') + ' هنوز افزوده نشده است.'));
+        } else {
+          const r = precedent.record;
+          const box = h('div', { class: 'ref-statute' });
+          box.append(h('p', { class: 'ref-statute-head' },
+            (ref.kind === 'precedent' ? 'متن رأی وحدت رویهٔ ' : 'متن نظریهٔ مشورتی ') + fa(r.number) + ' · ' + r.subject));
+          box.append(h('p', { class: 'ref-meta' },
+            r.issuer + ' · تاریخ صدور: ' + r.date + ' · نسخهٔ داده ' + precedent.meta.dataVersion +
+            ' · منبع: ' + r.sources.map(x => x.name).join('؛ مقابله با ')));
+          const validityLabel = { current: 'جاری', repealed: 'منسوخ/بی‌اثر', unknown: 'نامعلوم [حل‌نشده]' }[r.validity.status];
+          box.append(h('p', { class: r.validity.status === 'current' ? 'ref-meta' : 'ref-warn' },
+            'وضعیت اعتبار: ' + validityLabel + ' — ' + r.validity.note));
+          if (ref.kind === 'precedent') {
+            if (r.sections.caseReport) {
+              box.append(h('p', { class: 'ref-statute-art' }, 'گزارش پرونده'));
+              for (const line of r.sections.caseReport.split(/\n/)) if (line.trim()) box.append(h('p', null, line.trim()));
+            }
+            if (r.sections.prosecutorOpinion) {
+              box.append(h('p', { class: 'ref-statute-art' }, 'نظریهٔ دادستان کل کشور'));
+              for (const line of r.sections.prosecutorOpinion.split(/\n/)) if (line.trim()) box.append(h('p', null, line.trim()));
+            }
+            box.append(h('p', { class: 'ref-statute-art' }, 'رأی هیأت عمومی'));
+            for (const line of r.sections.ruling.split(/\n/)) if (line.trim()) box.append(h('p', null, line.trim()));
+          } else {
+            box.append(h('p', { class: 'ref-statute-art' }, 'پرسش'));
+            for (const line of r.question.split(/\n/)) if (line.trim()) box.append(h('p', null, line.trim()));
+            box.append(h('p', { class: 'ref-statute-art' }, 'پاسخ'));
+            for (const line of r.answer.split(/\n/)) if (line.trim()) box.append(h('p', null, line.trim()));
+          }
+          if (r.auditNote) box.append(h('p', { class: 'ref-warn' }, r.auditNote));
           content.append(box);
         }
       }
