@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v55",
-    "cache": "ek-v55-advisory-batch2",
+    "app": "v56",
+    "cache": "ek-v56-statute-batch-top10",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "f21bf7b0a7d8a426cb30ed2806c0156124da459c12b725818d7896836d4325ff",
-        "size": 4685
+        "sha256": "0a83915dfee63f745de5fdcd9936bc9f0699fd267e0febf9c067a60283742c3d",
+        "size": 5198
       },
       {
         "url": "index.html",
-        "sha256": "f21bf7b0a7d8a426cb30ed2806c0156124da459c12b725818d7896836d4325ff",
-        "size": 4685
+        "sha256": "0a83915dfee63f745de5fdcd9936bc9f0699fd267e0febf9c067a60283742c3d",
+        "size": 5198
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "26a23adbe36877b2825263c3e5c0fb2a61c64dbb95c1bba824295498b37672b4",
-        "size": 656
+        "sha256": "9da0ec2281f9ea063be2ea5b8f124e94275460b1d2cfb276f198a8bd5c16e151",
+        "size": 660
       },
       {
         "url": "src/sw-update.js",
@@ -326,6 +326,56 @@
         "url": "src/statutes/malekiyat-sanati.js",
         "sha256": "99e0ee2fece7da63312ac07cd75bf528e77d90b7a533d85df742609eff053761",
         "size": 100466
+      },
+      {
+        "url": "src/statutes/mahkumiyat.js",
+        "sha256": "dd2ff11cf28bca4130ec349402eaa89711cd499f382d606f43a6a611f05586b9",
+        "size": 108823
+      },
+      {
+        "url": "src/statutes/bar-esteghlal.js",
+        "sha256": "a7312167367104de45e84b5d2f4ac4aebcdd89dfc3469a9e859d43ed5bac37cd",
+        "size": 97252
+      },
+      {
+        "url": "src/statutes/tasfiye.js",
+        "sha256": "7090597ce0ca4009612110578357ce00b54a46faae3230f704828774481e68b8",
+        "size": 149142
+      },
+      {
+        "url": "src/statutes/kahesh.js",
+        "sha256": "5221e85443188d5888da16805faa02ee3de34c8b3fd2e284546cad7dab3a0748",
+        "size": 80463
+      },
+      {
+        "url": "src/statutes/tashdid.js",
+        "sha256": "148fde2f5c0d028c0c1bd639190d19a258fa7d260419d05015d4bc0be6ef8d55",
+        "size": 76534
+      },
+      {
+        "url": "src/statutes/ghachagh.js",
+        "sha256": "d94d8a36dd0ea7191b1b2432d13b91ed3bf0691a48abeebb0f63ed75785b04c8",
+        "size": 346548
+      },
+      {
+        "url": "src/statutes/dafatir.js",
+        "sha256": "5182b81620f6e9e81ff5b7b378d73a5b556863580d858339b8779f13fa9094eb",
+        "size": 240526
+      },
+      {
+        "url": "src/statutes/ejra-ayinname.js",
+        "sha256": "64072757de712f56ae1081e7dd9de6248c07179f3f7e9108a100be57016739d7",
+        "size": 657882
+      },
+      {
+        "url": "src/statutes/barname-haftom.js",
+        "sha256": "03005279bb8458a8a542fb5844b5d63c3679c1c781bf3902071a7f39c78a1ca7",
+        "size": 117777
+      },
+      {
+        "url": "src/statutes/tejarat-electronic.js",
+        "sha256": "c4e7fba73ba34cb963ad4530abece748dbde0f1611e6dd4c5f5c09b87af8de27",
+        "size": 163721
       },
       {
         "url": "src/statute-text.js",

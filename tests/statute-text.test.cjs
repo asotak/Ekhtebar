@@ -36,12 +36,22 @@ require('../src/statutes/elzam-ayinname-10.js');
 require('../src/statutes/bazar.js');
 require('../src/statutes/former-family.js');
 require('../src/statutes/malekiyat-sanati.js');
+require('../src/statutes/mahkumiyat.js');
+require('../src/statutes/bar-esteghlal.js');
+require('../src/statutes/tasfiye.js');
+require('../src/statutes/kahesh.js');
+require('../src/statutes/tashdid.js');
+require('../src/statutes/ghachagh.js');
+require('../src/statutes/dafatir.js');
+require('../src/statutes/ejra-ayinname.js');
+require('../src/statutes/barname-haftom.js');
+require('../src/statutes/tejarat-electronic.js');
 const S = require('../src/statute-text.js');
 const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 
 test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
-  assert.deepEqual(S.enteredLaws(), ['acp', 'afraz', 'bar-ayinname', 'bar-keyfiyat', 'bar-vokala', 'barname-sheshom', 'bazar', 'civil', 'civil-liability', 'comm', 'cpp', 'ejra', 'elzam-ayinname-10', 'elzam-ayinname-3', 'elzam-sabt', 'eslahi-tejarat', 'family', 'former-family', 'hesbi', 'isar', 'malekiyat-sanati', 'pen', 'sabt', 'shora', 'sodoor-chek', 'tazirat']);
+  assert.deepEqual(S.enteredLaws(), ['acp', 'afraz', 'bar-ayinname', 'bar-esteghlal', 'bar-keyfiyat', 'bar-vokala', 'barname-haftom', 'barname-sheshom', 'bazar', 'civil', 'civil-liability', 'comm', 'cpp', 'dafatir', 'ejra', 'ejra-ayinname', 'elzam-ayinname-10', 'elzam-ayinname-3', 'elzam-sabt', 'eslahi-tejarat', 'family', 'former-family', 'ghachagh', 'hesbi', 'isar', 'kahesh', 'mahkumiyat', 'malekiyat-sanati', 'pen', 'sabt', 'shora', 'sodoor-chek', 'tasfiye', 'tashdid', 'tazirat', 'tejarat-electronic']);
   for (const law of S.enteredLaws()) {
     const meta = S.store()[law];
     assert.ok(meta.versionLabel && meta.checkedOn, law);
@@ -183,7 +193,7 @@ test('فایل هر قانون جدا، در index و precache آفلاین اس
   for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statutes/elzam-sabt.js', 'src/statutes/bar-keyfiyat.js', 'src/statute-text.js', 'src/statutes/afraz.js', 'src/statutes/barname-sheshom.js', 'src/statutes/bazar.js', 'src/statutes/civil-liability.js', 'src/statutes/ejra.js', 'src/statutes/elzam-ayinname-10.js', 'src/statutes/elzam-ayinname-3.js', 'src/statutes/former-family.js', 'src/statutes/isar.js', 'src/statutes/malekiyat-sanati.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v55');
+  assert.equal(manifest.app, 'v56');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -1084,4 +1094,73 @@ test('اعتبار، متن سابق و مادهٔ واردنشدهٔ دستهٔ
     assert.equal(out.state, 'not-added', law);
     assert.deepEqual(out.missing, [article], law);
   }
+});
+
+const TOP10 = {
+  mahkumiyat: { articles: 29, linked: 44, choices: 46, ranges: 0 },
+  'bar-esteghlal': { articles: 26, linked: 44, choices: 76, ranges: 3 },
+  tasfiye: { articles: 60, linked: 36, choices: 19, ranges: 4 },
+  kahesh: { articles: 15, linked: 29, choices: 4, ranges: 1 },
+  tashdid: { articles: 8, linked: 27, choices: 52, ranges: 2 },
+  ghachagh: { articles: 41, linked: 21, choices: 55, ranges: 0 },
+  dafatir: { articles: 76, linked: 21, choices: 32, ranges: 8 },
+  'ejra-ayinname': { articles: 203, linked: 19, choices: 83, ranges: 19 },
+  'barname-haftom': { articles: 4, linked: 19, choices: 10, ranges: 0 },
+  'tejarat-electronic': { articles: 53, linked: 18, choices: 85, ranges: 5 },
+};
+/* سه ناهنجاری مستند ارجاع؛ مادهٔ ساختگی ساخته نمی‌شود */
+const TOP10_ANOMALIES = { 'kahesh:104': true, 'tashdid:9': true, 'ghachagh:1367': true };
+
+
+test('دستهٔ رتبه‌های ۱ تا ۱۰: هر ۲۷۸ لینک مستقیم و مقصد احتمالی متن دارد و missing فقط سه ناهنجاری مستند است', () => {
+  const stats = {};
+  for (const law of Object.keys(TOP10)) {
+    assert.equal(Object.keys(S.store()[law].articles).length, TOP10[law].articles, law);
+    stats[law] = { linked: 0, choices: 0, ranges: 0 };
+  }
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (!TOP10[law] || ref.kind !== 'article') continue;
+      if (ref.to != null && ref.to > ref.article) stats[law].ranges++;
+      if (ref.status !== 'linked' && ref.status !== 'choices') continue;
+      stats[law][ref.status]++;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text} (${law}/${ref.status})`);
+      for (const m of out.missing) {
+        assert.ok(TOP10_ANOMALIES[law + ':' + m], `روز ${d} ${ref.text}: missing پیش‌بینی‌نشده ${law}:${m}`);
+      }
+      if (ref.status === 'choices') assert.equal(out.probable, true, `روز ${d} ${ref.text}: پرچم مقصد احتمالی (هشدار در برگه ارجاع)`);
+    }
+  }
+  let linkedTotal = 0;
+  for (const law of Object.keys(TOP10)) {
+    assert.equal(stats[law].linked, TOP10[law].linked, law + ' linked');
+    assert.equal(stats[law].choices, TOP10[law].choices, law + ' choices');
+    assert.equal(stats[law].ranges, TOP10[law].ranges, law + ' ranges');
+    linkedTotal += stats[law].linked;
+  }
+  assert.equal(linkedTotal, 278);
+});
+
+test('دستهٔ رتبه‌های ۱ تا ۱۰: نسخ و تعدیل در متن جاری نیست', () => {
+  const t67 = S.store()['tejarat-electronic'].articles['67'];
+  assert.ok(t67.versions.some(v => v.status === 'former' && v.text.includes('شروع به این جرم')));
+  assert.ok(!t67.currentText.includes('شروع به این جرم نیز جرم محسوب'));
+  const t68 = S.store()['tejarat-electronic'].articles['68'];
+  assert.ok(t68.currentText.includes('پنجاه میلیون'));
+  assert.ok(!t68.currentText.includes('۸۲۵'));
+  assert.match(t68.adjustment, /۸۲۵٬۰۰۰٬۰۰۰/);
+  assert.match(t68.adjustment, /\[حل‌نشده\]/);
+  const t32 = S.store()['tejarat-electronic'].articles['32'];
+  assert.equal(t32.validity.status, 'amended');
+  assert.equal(t32.validity.amendedOn, '۱۳۹۰/۴/۸');
+  assert.ok(t32.versions.some(v => v.status === 'former' && v.text.includes('وزارتخانه‌های بازرگانی')));
+  assert.equal(S.store().tashdid.articles['6'].validity.status, 'repealed');
+  assert.equal(S.store().tasfiye.articles['53'].validity.status, 'repealed');
+  assert.equal(S.store().ghachagh.articles['64'].validity.status, 'repealed');
+  assert.equal(S.store().dafatir.articles['55'].validity.status, 'repealed');
+  const note = S.lookup({ kind: 'article', article: 24, list: [24], tab: 1, law: 'mahkumiyat', status: 'linked', target: { law: 'mahkumiyat' } });
+  assert.equal(note.articles[0].segments.filter(x => x.highlighted).length, 1);
 });
