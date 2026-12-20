@@ -4,8 +4,8 @@
 (function (root) {
   'use strict';
   const version = {
-    app: 'v40',
-    cache: 'ek-v40-ux-overflow-scroll',
+    app: 'v41',
+    cache: 'ek-v41-statute-hesbi',
     backupFormat: 1,
   };
   root.AppVersion = version;

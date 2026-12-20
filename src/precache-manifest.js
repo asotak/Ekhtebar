@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v40",
-    "cache": "ek-v40-ux-overflow-scroll",
+    "app": "v41",
+    "cache": "ek-v41-statute-hesbi",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "33244f92c4db179c1087d0e25f8df12794ce51a835170ed6115f8f02d7c930fe",
-        "size": 3520
+        "sha256": "ffc804e2077c851b9561c1def9c6ce16b7db6d40297bf4550513e2d91c3770bd",
+        "size": 3566
       },
       {
         "url": "index.html",
-        "sha256": "33244f92c4db179c1087d0e25f8df12794ce51a835170ed6115f8f02d7c930fe",
-        "size": 3520
+        "sha256": "ffc804e2077c851b9561c1def9c6ce16b7db6d40297bf4550513e2d91c3770bd",
+        "size": 3566
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "5ceada4c7af5f9fb6a27f0b747d75748210782358bf247903f28744c82eb8f94",
-        "size": 659
+        "sha256": "7740e9b115ba990585ea244f639304e10aba9774359eb897020eac8fc2d195f5",
+        "size": 654
       },
       {
         "url": "src/sw-update.js",
@@ -216,6 +216,11 @@
         "url": "src/statutes/family.js",
         "sha256": "ea140727e1150c4049764e5ceb85b9194948dec01602288a7ad051132b5b5c12",
         "size": 103888
+      },
+      {
+        "url": "src/statutes/hesbi.js",
+        "sha256": "ba49390edddffa06a1c319a64f3746e0997751dbe24e03dc17b886c45f91c1a8",
+        "size": 740249
       },
       {
         "url": "src/statutes/shora.js",
