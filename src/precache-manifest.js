@@ -3,8 +3,8 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v39",
-    "cache": "ek-v39-statute-cpp",
+    "app": "v40",
+    "cache": "ek-v40-ux-overflow-scroll",
     "backupFormat": 1,
     "files": [
       {
@@ -39,13 +39,13 @@
       },
       {
         "url": "src/app.css",
-        "sha256": "a9d854f1123a3248c8b838172366409309d9b3a6ee7949b5bada56ecc6d72b59",
-        "size": 25254
+        "sha256": "039d2506939f2cd848613bd7ccd91b6dbc91a76d71a8497a2371683365784b2b",
+        "size": 25663
       },
       {
         "url": "src/version.js",
-        "sha256": "2fe6091166e27378ba8fd425c5acea2a4aca8e53cb6259adc13b897030d9fead",
-        "size": 652
+        "sha256": "5ceada4c7af5f9fb6a27f0b747d75748210782358bf247903f28744c82eb8f94",
+        "size": 659
       },
       {
         "url": "src/sw-update.js",
@@ -244,8 +244,8 @@
       },
       {
         "url": "src/reader.js",
-        "sha256": "09cd081ef54e5c5e2e684f504330fb1a9e9c2e1896ebf0512a4209619b5b263f",
-        "size": 25950
+        "sha256": "0eec594a100951bd6b3d563a5c42a9b0f27d159f05f2556e898a7406b00aabb0",
+        "size": 26419
       },
       {
         "url": "src/quiz.js",
