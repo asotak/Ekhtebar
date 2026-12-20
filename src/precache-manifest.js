@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v52",
-    "cache": "ek-v52-statute-elzam-sabt",
+    "app": "v53",
+    "cache": "ek-v53-statute-bar-keyfiyat",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "761f40fd9d2f3d4292747fb8fc959f2f50f1dcf5011823bf86bbefc4566557cc",
-        "size": 4112
+        "sha256": "bae1063d63d5c7146c62ecda39f918940749aee6996e21dde772c98229c44e07",
+        "size": 4165
       },
       {
         "url": "index.html",
-        "sha256": "761f40fd9d2f3d4292747fb8fc959f2f50f1dcf5011823bf86bbefc4566557cc",
-        "size": 4112
+        "sha256": "bae1063d63d5c7146c62ecda39f918940749aee6996e21dde772c98229c44e07",
+        "size": 4165
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "8bf3d01a7785765e2e5a2c5242d8d1e606a3f150a4fab6e4d39ef7314086f19f",
-        "size": 659
+        "sha256": "fc27dd6923ab8a932e0a08e0ab0ca6bd3d292e5149ad2ec63fa9731137e01812",
+        "size": 661
       },
       {
         "url": "src/sw-update.js",
@@ -271,6 +271,11 @@
         "url": "src/statutes/elzam-sabt.js",
         "sha256": "5b322a391785565d00f637a3975cf20202012be7881a6b8c6461bd99e041cf2c",
         "size": 200513
+      },
+      {
+        "url": "src/statutes/bar-keyfiyat.js",
+        "sha256": "3aae47bde2868d16cc56d4b42b76ad80248b220b13e36d89dbfaa9b6c8e45b51",
+        "size": 56678
       },
       {
         "url": "src/statute-text.js",
