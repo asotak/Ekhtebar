@@ -280,7 +280,7 @@ test('real manifest, version, cache and sw marker are in sync; progress storage 
   const version = require('../src/version.js');
   const manifest = require('../src/precache-manifest.js');
   const tool = require('../tools/build-precache-manifest.js');
-  assert.deepEqual(version, { app: 'v32', cache: 'ek-v32-conservative-reference-links', backupFormat: 1 });
+  assert.deepEqual(version, { app: 'v33', cache: 'ek-v33-audit-fixes-2345', backupFormat: 1 });
   assert.deepEqual(manifest, tool.buildManifest());
   assert.equal(manifest.app, version.app);
   assert.equal(manifest.cache, version.cache);

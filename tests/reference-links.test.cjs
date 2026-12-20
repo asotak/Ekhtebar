@@ -79,7 +79,7 @@ test('بخش تست، سؤال واقعی و پاسخنامهٔ خام از شم
 
 test('شمارش روزهای نمونه: نامزد، لینک مطمئن، انتخاب و بدون مقصد', () => {
   const expected = {
-    1: [107, 98, 8, 1], 36: [111, 110, 1, 0], 62: [147, 138, 5, 4],
+    1: [107, 98, 8, 1], 36: [111, 110, 1, 0], 62: [160, 151, 5, 4],  // +13 ارجاع نکته‌های طلایی تازه,
     82: [190, 174, 6, 10], 111: [94, 90, 1, 3], 138: [68, 61, 6, 1],
     163: [150, 143, 7, 0],
   };
@@ -99,9 +99,9 @@ test('گزیدهٔ برگه از بخش مقصد می‌آید و برچسب ا�
   assert.match(ex, /اثبات رشد/);
 });
 
-test('نسخهٔ v32، قالب پشتیبان ۱ و فایل‌های ارجاع در مانیفست آفلاین‌اند', () => {
+test('نسخهٔ v33، قالب پشتیبان ۱ و فایل‌های ارجاع در مانیفست آفلاین‌اند', () => {
   assert.deepEqual(require('../src/version.js'),
-    { app: 'v32', cache: 'ek-v32-conservative-reference-links', backupFormat: 1 });
+    { app: 'v33', cache: 'ek-v33-audit-fixes-2345', backupFormat: 1 });
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
   assert.ok(urls.includes('src/reference-index.js'));
@@ -955,5 +955,5 @@ test('فعال‌سازی مرحله‌ای: لینک مستقیم محافظه�
       }
     }
   }
-  assert.deepEqual([linked, choices, unresolved, probable], [5647, 9566, 330, 8704]);
+  assert.deepEqual([linked, choices, unresolved, probable], [5700, 9790, 332, 8900]);  // v33: نکته‌های طلایی ۶۲ تا ۸۱;
 });

@@ -65,9 +65,12 @@ test('all 1902 core tests are covered once and meet batch, lesson and total crit
     const t = byId.get(item.id);
     assert.ok(t, item.id);
     assert.equal(Parser.digits(t.q), Parser.digits(item.after.q), item.id);
-    assert.deepEqual(t.opts.map(x => Parser.digits(x)),
-      item.after.opts.map(x => Parser.digits(x)), item.id);
-    assert.equal(t.ans, item.after.ans, item.id);
+    // ترتیب گزینه‌ها در روزهای کلید چرخه‌ای (اصلاح ۲۰۲۶-۱۲-۲۰) جابه‌جا شده؛
+    // ناوردا مجموعهٔ گزینه‌ها و متن گزینهٔ درست است، نه جای آن‌ها.
+    assert.deepEqual(t.opts.map(x => Parser.digits(x)).sort(),
+      item.after.opts.map(x => Parser.digits(x)).sort(), item.id);
+    assert.equal(Parser.digits(t.opts[t.ans - 1]),
+      Parser.digits(item.after.opts[item.after.ans - 1]), item.id);
     assert.ok(t.expl.includes(item.after.expl) ||
       t.expl.includes(Parser.digits(item.after.expl)), item.id);
     assert.equal(item.unresolved, false, item.id);
