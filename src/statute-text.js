@@ -1,7 +1,10 @@
 /* statute-text.js — کتابخانهٔ قوانین تنقیح‌شدهٔ آفلاین (مرحله صفر و یک).
-   فقط لینک مستقیمِ ماده‌ای متن می‌گیرد؛ مقصد احتمالی/چندمقصدی/حل‌نشده و
-   رأی وحدت رویه و نظریهٔ مشورتی عمداً بیرون‌اند. قانون واردنشده صریح
-   می‌گوید «متن قانون هنوز افزوده نشده است» تا سکوت، نبودن ماده جلوه نکند.
+   لینک مستقیمِ ماده‌ای و مقصد احتمالی (choices، پس از انتخاب کاربر) متن
+   می‌گیرند؛ مقصد احتمالی با هشدار صریح «مقصد احتمالی است و قطعی نیست»
+   نمایش داده می‌شود، چون متن ماده قطعی است و فقط نسبت دادنش به ارجاع
+   احتمالی است. حل‌نشده، رأی وحدت رویه و نظریهٔ مشورتی
+   عمداً بیرون‌اند. قانون واردنشده صریح می‌گوید «متن قانون هنوز افزوده
+   نشده است» تا سکوت، نبودن ماده جلوه نکند.
    دادهٔ هر قانون جدا در src/statutes/<law>.js با نسخه و کش مستقل خودش است؛
    متن قبلی ماده در داده می‌ماند ولی هرگز نمایش داده نمی‌شود. ساختار از اول
    جست‌وجوپذیر است (search) تا تب قوانین بعداً بدون دوباره‌کاری ساخته شود. */
@@ -56,19 +59,20 @@
   }
 
   function lookup(ref) {
-    if (!ref || ref.kind !== 'article' || ref.status !== 'linked') {
-      return { state: 'excluded', law: null, meta: null, articles: [], missing: [] };
+    const probable = !!ref && ref.status === 'choices';
+    if (!ref || ref.kind !== 'article' || (ref.status !== 'linked' && !probable)) {
+      return { state: 'excluded', law: null, meta: null, articles: [], missing: [], probable: false };
     }
     const law = (ref.target && ref.target.law) || ref.law || null;
     const meta = law ? store()[law] : null;
     const numbers = articleNumbers(ref);
-    if (!meta) return { state: 'not-added', law, meta: null, articles: [], missing: numbers };
+    if (!meta) return { state: 'not-added', law, meta: null, articles: [], missing: numbers, probable };
     const articles = []; const missing = [];
     for (const n of numbers) {
       const a = meta.articles[String(n)];
       if (a) articles.push(present(a, ref)); else missing.push(n);
     }
-    return { state: articles.length ? 'found' : 'not-added', law, meta, articles, missing };
+    return { state: articles.length ? 'found' : 'not-added', law, meta, articles, missing, probable };
   }
 
   /* جست‌وجوی آیندهٔ تب قوانین روی همان داده؛ در این مرحله رابط کاربری ندارد. */

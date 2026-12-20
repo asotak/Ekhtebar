@@ -4,8 +4,8 @@
 (function (root) {
   'use strict';
   const version = {
-    app: 'v35',
-    cache: 'ek-v35-statute-civil',
+    app: 'v36',
+    cache: 'ek-v36-statute-range-completeness',
     backupFormat: 1,
   };
   root.AppVersion = version;

@@ -3,8 +3,8 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v35",
-    "cache": "ek-v35-statute-civil",
+    "app": "v36",
+    "cache": "ek-v36-statute-range-completeness",
     "backupFormat": 1,
     "files": [
       {
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "d7f4679025052353e5602ea1e0d62e2c5e1385aaf0554bf43c2ca8f87304fd85",
-        "size": 654
+        "sha256": "42cf609de2981dd5cb07ef789b7a09148578689b1728e60b2cf17858574780ff",
+        "size": 667
       },
       {
         "url": "src/sw-update.js",
@@ -199,8 +199,8 @@
       },
       {
         "url": "src/statutes/civil.js",
-        "sha256": "d101eec1d5307931b771d88f707321bfef6267ef14865fb71c79264f5d3d215e",
-        "size": 1744202
+        "sha256": "4aea0383691592359269914d8db4968178d7bc11563a646c4959149297f0bb8f",
+        "size": 1982921
       },
       {
         "url": "src/statutes/family.js",
@@ -214,13 +214,13 @@
       },
       {
         "url": "src/statute-text.js",
-        "sha256": "877de63f6d6a70db605d5d42e4529a08efd67ac6956d3a0625271eecac8ea54e",
-        "size": 4607
+        "sha256": "2c819403a5f686f57d866a05ccf5df2d43e8604d62d19cea5426a6137e7f53f7",
+        "size": 4999
       },
       {
         "url": "src/references.js",
-        "sha256": "cddd74c96d4c58fe763ced558a4fa439eebcd4634f344a53ddf47f74033d8a40",
-        "size": 202596
+        "sha256": "7c27587bfbe04b5a0e8955f08abcba71bde51133b4b2b4a270766f687fc1e399",
+        "size": 202941
       },
       {
         "url": "src/reader.js",

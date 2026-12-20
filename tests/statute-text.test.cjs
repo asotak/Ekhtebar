@@ -1,7 +1,8 @@
 'use strict';
 /* متن قانون در برگهٔ ارجاع — مرحله صفر و یک (شوراها + حمایت خانواده).
-   قفل‌ها: هر لینک مستقیمِ قانون واردشده متن دارد؛ مقصد احتمالی/حل‌نشده و
-   رأی/نظریه متن نمی‌گیرد؛ قانون واردنشده صریح «هنوز افزوده نشده» است. */
+   قفل‌ها: هر لینک مستقیمِ قانون واردشده متن دارد؛ مقصد احتمالی با هشدار
+   صریح متن می‌گیرد؛ حل‌نشده و رأی/نظریه متن نمی‌گیرد؛ قانون واردنشده
+   صریح «هنوز افزوده نشده» است. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -36,8 +37,8 @@ test('دو قانون نمونه وارد شده‌اند و داده منبع �
       assert.ok(a.searchText && a.segments.length, law + ' ' + key + ': جست‌وجوپذیر');
     }
   }
-  assert.equal(Object.keys(S.store().civil.articles).length, 1057);
-  assert.equal(S.store().civil.audit.coverage, 'complete-linked-articles');
+  assert.equal(Object.keys(S.store().civil.articles).length, 1182);
+  assert.equal(S.store().civil.audit.coverage, 'complete-linked-and-range-articles');
   assert.equal(S.store().civil.audit.complete, true);
   assert.equal(Object.keys(S.store().shora.articles).length, 16);
   assert.equal(Object.keys(S.store().family.articles).length, 32);
@@ -59,13 +60,37 @@ test('هر لینک مستقیم شوراها و حمایت خانواده مت�
   assert.deepEqual(checked, { shora: 142, family: 103 });
 });
 
-test('مقصد احتمالی، حل‌نشده، رأی و نظریه متن قانون نمی‌گیرند', () => {
+test('مقصد احتمالی با هشدار متن می‌گیرد؛ حل‌نشده، رأی و نظریه نمی‌گیرند', () => {
   const base = { kind: 'article', article: 12, list: [12], law: 'shora', target: { law: 'shora', day: 36 } };
-  assert.equal(S.lookup({ ...base, status: 'choices' }).state, 'excluded');
+  const probable = S.lookup({ ...base, status: 'choices', reason: 'conservative-unverified-law' });
+  assert.equal(probable.state, 'found');
+  assert.equal(probable.probable, true);
+  assert.equal(S.lookup({ ...base, status: 'choices', reason: 'range-spans-days' }).probable, true);
   assert.equal(S.lookup({ ...base, status: 'unresolved' }).state, 'excluded');
   assert.equal(S.lookup({ kind: 'precedent', number: 30, status: 'linked' }).state, 'excluded');
   assert.equal(S.lookup({ kind: 'advisory', number: 1, status: 'linked' }).state, 'excluded');
   assert.equal(S.lookup({ kind: 'day', day: 36, status: 'linked' }).state, 'excluded');
+  const direct = S.lookup({ ...base, status: 'linked' });
+  assert.equal(direct.state, 'found');
+  assert.equal(direct.probable, false);
+  const refs = read('src/references.js');
+  assert.match(refs, /مقصد احتمالی است و قطعی نیست؛ متن ماده قطعی است، نسبت دادنش به این ارجاع احتمالی است/);
+});
+
+test('نمونهٔ روز ۱: بازهٔ احتمالی ۹۷۶ تا ۹۹۱ هر ۱۶ ماده را با هشدار نشان می‌دهد', () => {
+  const md = read('content-src/days/day-001.md');
+  const ref = P.analyzeMarkdown(md, 1, index).refs
+    .find(r => r.kind === 'article' && r.article === 976 && r.to === 991 && r.status === 'choices');
+  assert.ok(ref, 'ارجاع بازهٔ ۹۷۶ تا ۹۹۱ روز ۱ پیدا نشد');
+  assert.ok(ref.choices && ref.choices.length, 'مقصدهای احتمالی بازه');
+  const target = (ref.choices || []).find(t => t.law === 'civil') || ref.target;
+  const out = S.lookup({ ...ref, target });
+  assert.equal(out.state, 'found');
+  assert.equal(out.probable, true);
+  assert.equal(out.articles.length, 16);
+  assert.deepEqual(out.articles.map(a => a.article),
+    [976, 977, 978, 979, 980, 981, 982, 983, 984, 985, 986, 987, 988, 989, 990, 991]);
+  assert.deepEqual(out.missing, []);
 });
 
 test('قانون واردنشده صریح «هنوز افزوده نشده» است، نه سکوت', () => {
@@ -101,7 +126,7 @@ test('فایل هر قانون جدا، در index و precache آفلاین اس
   for (const f of ['src/statutes/civil.js', 'src/statutes/family.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v35');
+  assert.equal(manifest.app, 'v36');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -166,4 +191,29 @@ test('قانون مدنی همهٔ ۱٬۰۵۴ لینک مستقیم را پوش�
   const later = S.lookup({ kind: 'article', article: 1336, list: [1336], law: 'civil', status: 'linked', target: { law: 'civil' } });
   assert.equal(later.state, 'not-added');
   assert.deepEqual(later.missing, [1336]);
+});
+
+
+test('هر بازهٔ ارجاع‌شدهٔ مدنی/شوراها/حمایت خانواده همهٔ اعضایش را دارد (missing صفر)', () => {
+  /* خانوادهٔ کامل: نه‌فقط لینک مستقیم؛ بازهٔ احتمالی/حل‌نشده هم اگر قانونش
+     یکی از سه قانون واردشده است باید همهٔ اعضای بازه در داده باشد تا هیچ
+     بازه‌ای ناقص نمایش داده نشود (نمونهٔ گزارش‌شده: مواد ۹۷۶ تا ۹۹۱). */
+  const checked = { civil: 0, shora: 0, family: 0 };
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.kind !== 'article' || ref.to == null || !checked.hasOwnProperty(law)) continue;
+      const arts = S.store()[law].articles;
+      const missing = [];
+      for (let n = ref.article; n <= ref.to; n++) if (!arts[String(n)]) missing.push(n);
+      assert.deepEqual(missing, [], `روز ${d} ${ref.text} (${law}/${ref.status}): عضو جاافتادهٔ بازه`);
+      checked[law]++;
+    }
+  }
+  assert.deepEqual(checked, { civil: 278, shora: 1, family: 4 });
+  const sample = S.lookup({ kind: 'article', article: 976, to: 991, list: [976], law: 'civil', status: 'linked', target: { law: 'civil' } });
+  assert.equal(sample.articles.length, 16);
+  assert.deepEqual(sample.missing, []);
+  assert.equal(S.store().civil.articles['981'].validity.status, 'repealed');
 });
