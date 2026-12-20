@@ -248,6 +248,10 @@
     }
     if (!Array.isArray(App.S.ann)) App.S.ann = [];
     if (window.HistoryPure && window.HistoryPure.ensureArchive) window.HistoryPure.ensureArchive(App.S);
+    if (window.HistoryPure && window.HistoryPure.transferReorderedQuestions) {
+      const transferred = window.HistoryPure.transferReorderedQuestions(App.S);
+      if (transferred.attTransferred || transferred.revTransferred) await idb.set('state', App.S);
+    }
     if (window.HistoryPure && window.HistoryPure.archiveSupersededQuestions) {
       const archived = window.HistoryPure.archiveSupersededQuestions(App.S);
       if (archived.attArchived || archived.revArchived) await idb.set('state', App.S);
