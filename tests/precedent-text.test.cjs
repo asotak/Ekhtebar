@@ -1,5 +1,6 @@
 'use strict';
-/* متن آرای وحدت رویه در برگهٔ ارجاع — دسته ۱ و ۲ (۲۳ رأی واردشده؛ ۸ رأی [حل‌نشده]).
+/* متن آرای وحدت رویه در برگهٔ ارجاع — دسته‌های ۱ تا ۵ (۶۱ رأی واردشده، ۳۸۷ از ۳۹۲ رخداد مستقیم؛
+   ۳ رأی [حل‌نشده]: ۶۲۰، ۳۸، ۱۲۶ = ۵ رخداد).
    قفل‌ها: هر لینک مستقیمِ رأی واردشده متن دارد؛ مقصد احتمالی/حل‌نشده
    متن نمی‌گیرد؛ رأی واردنشده صریح «هنوز افزوده نشده» است. */
 const test = require('node:test');
@@ -17,8 +18,11 @@ const index = require('../src/reference-index.js');
 
 const BATCH1 = [607, 718, 812, 819, 850, 870, 872, 873, 877];
 const BATCH2 = [536, 688, 708, 758, 794, 832, 845, 847, 848, 855, 856, 861, 865, 875];
-const ENTERED = [...BATCH1, ...BATCH2].sort((a, b) => a - b);
-const UNRESOLVED = [30, 597, 617, 746, 769, 824, 828, 834];
+const BATCH345 = [1, 29, 30, 212, 529, 561, 582, 597, 602, 608, 617, 624, 626, 643, 654, 671,
+  705, 719, 737, 738, 746, 763, 764, 769, 788, 816, 818, 820, 823, 824, 828, 834, 844, 853, 854, 858, 863, 876];
+const ENTERED = [...BATCH1, ...BATCH2, ...BATCH345].sort((a, b) => a - b);
+const UNRESOLVED = [38, 126, 620];
+const THREE_PART = [758, 794, 847, 865, 875];
 
 test('مجموعه وحدت رویه وارد شده و داده منبع معتبر است', () => {
   assert.deepEqual(T.enteredCollections(), ['advisory', 'unification']);
@@ -30,8 +34,9 @@ test('مجموعه وحدت رویه وارد شده و داده منبع معت
   assert.equal(meta.audit.status, 'audited-local');
   assert.equal(meta.audit.releaseApproval, 'pending-user');
   assert.deepEqual(Object.keys(meta.records).map(Number).sort((a, b) => a - b), ENTERED);
-  assert.equal(meta.dataVersion, '2');
+  assert.equal(meta.dataVersion, '3');
   assert.deepEqual(meta.audit.unresolved, UNRESOLVED);
+  assert.equal(meta.audit.coverage, 'batch1-5-61-entered-387-of-392-3-unresolved');
   for (const [key, r] of Object.entries(meta.records)) {
     assert.equal(String(r.number), key);
     assert.equal(r.kind, 'unification');
@@ -63,10 +68,9 @@ test('هر لینک مستقیم نه رأی واردشدهٔ دسته ۱ متن
   assert.deepEqual(Object.keys(perNumber).map(Number).sort((a, b) => a - b), BATCH1);
 });
 
-test('هر لینک مستقیم چهارده رأی دسته ۲ متن دارد (۹۰ از ۱۰۸ رخداد؛ ۱۸ رخداد حل‌نشده وارد نشده)', () => {
+test('هر لینک مستقیم چهارده رأی دسته ۲ متن دارد (۹۰ رخداد)', () => {
   const expected = { 536: 7, 688: 7, 708: 7, 758: 8, 794: 5, 832: 6, 845: 7, 847: 7, 848: 5, 855: 8, 856: 5, 861: 7, 865: 5, 875: 6 };
   const perNumber = {};
-  const unresolvedPer = {};
   for (let d = 1; d <= 178; d++) {
     const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
     for (const ref of P.analyzeMarkdown(md, d, index).refs) {
@@ -75,26 +79,22 @@ test('هر لینک مستقیم چهارده رأی دسته ۲ متن دارد
         assert.equal(T.lookup(ref).state, 'found', `روز ${d} رأی ${ref.number}`);
         perNumber[ref.number] = (perNumber[ref.number] || 0) + 1;
       }
-      if ([30, 597, 828].includes(ref.number)) {
-        assert.equal(T.lookup(ref).state, 'not-added', `روز ${d} رأی حل‌نشدهٔ ${ref.number}`);
-        unresolvedPer[ref.number] = (unresolvedPer[ref.number] || 0) + 1;
-      }
     }
   }
   assert.deepEqual(perNumber, expected);
   assert.equal(Object.values(perNumber).reduce((a, b) => a + b, 0), 90);
-  assert.deepEqual(unresolvedPer, { 30: 5, 597: 8, 828: 5 });
 });
 
-test('دسته ۲: اعتبار [حل‌نشده] و محدودیت منبع صریح است؛ فقط ۸۴۷ سه‌بخشی کامل است', () => {
+test('دسته ۲: اعتبار [حل‌نشده] و محدودیت منبع صریح است؛ ۷۵۸/۷۹۴/۸۴۷/۸۶۵/۸۷۵ سه‌بخشی کامل‌اند', () => {
   const meta = T.store().unification;
   for (const n of BATCH2) {
     const r = meta.records[String(n)];
     assert.equal(r.validity.status, 'unknown', 'رأی ' + n + ': اعتبار حل‌نشده');
     assert.match(r.validity.note, /\[حل‌نشده\]/, 'رأی ' + n);
     assert.ok(r.sources.length >= 2, 'رأی ' + n + ': دست‌کم دو منبع');
-    if (n === 847) {
-      assert.ok(r.sections.caseReport && r.sections.prosecutorOpinion && r.sections.ruling, '۸۴۷ سه‌بخشی');
+    if (THREE_PART.includes(n)) {
+      assert.ok(r.sections.caseReport && r.sections.prosecutorOpinion && r.sections.ruling, 'رأی ' + n + ' سه‌بخشی');
+      if (n !== 847) assert.match(r.auditNote, /منبع رسمی مستقیم.*ادعا نمی‌شود/, 'رأی ' + n + ': محدودیت منبع');
     } else {
       assert.equal(r.sections.caseReport, null, 'رأی ' + n + ': گزارش رونویسی‌نشده حدس زده نشده');
       assert.equal(r.sections.prosecutorOpinion, null, 'رأی ' + n + ': نظریه رونویسی‌نشده حدس زده نشده');
@@ -102,6 +102,7 @@ test('دسته ۲: اعتبار [حل‌نشده] و محدودیت منبع ص�
       assert.match(r.auditNote, /منبع رسمی مستقیم.*ادعا نمی‌شود/, 'رأی ' + n + ': محدودیت منبع');
     }
   }
+  assert.match(meta.records['875'].sections.ruling, /لازم‌الاتباع است\.$/, '۸۷۵ پایان‌بندی لازم‌الاتباع دارد');
   // رخداد احتمالی ۸۲۸ و ۸۵۶ متن نمی‌گیرد
   assert.equal(T.lookup({ kind: 'precedent', number: 828, status: 'choices' }).state, 'excluded');
   assert.equal(T.lookup({ kind: 'precedent', number: 856, status: 'choices' }).state, 'excluded');
@@ -116,15 +117,17 @@ test('مقصد احتمالی و حل‌نشده متن رأی نمی‌گیرن
 });
 
 test('رأی و نظریه واردنشده صریح «هنوز افزوده نشده» است، نه سکوت', () => {
-  assert.equal(T.lookup({ kind: 'precedent', number: 30, status: 'linked' }).state, 'not-added');
+  assert.equal(T.lookup({ kind: 'precedent', number: 620, status: 'linked' }).state, 'not-added');
   for (const n of UNRESOLVED) assert.equal(T.lookup({ kind: 'precedent', number: n, status: 'linked' }).state, 'not-added', 'رأی حل‌نشدهٔ ' + n);
   assert.equal(T.lookup({ kind: 'advisory', number: 1, status: 'linked' }).state, 'not-added');
-  assert.match(read('src/references.js'), /هنوز افزوده نشده است/);
+  assert.match(read('src/references.js'), /'متن رأی وحدت رویه' : 'متن نظریهٔ مشورتی'\) \+ ' هنوز افزوده نشده است/);
 });
 
 test('جست‌وجو روی متن رأی کار می‌کند', () => {
   const hits = T.search('رأی وحدت رویه 718');
   assert.ok(hits.some(h => h.number === 718));
+  assert.ok(T.search('رأی وحدت رویه 617').some(h => h.number === 617), 'جست‌وجوی رأی تازهٔ ۶۱۷');
+  assert.ok(T.search('مهر اقتصاد').some(h => h.number === 794), 'جست‌وجو در گزارش پروندهٔ ۷۹۴');
 });
 
 test('فایل‌های رأی در مانیفست آفلاین و صفحه اصلی‌اند', () => {
@@ -143,6 +146,65 @@ test('برگهٔ ارجاع بدون متغیر تعریف‌نشده متن ر�
   assert.match(refs, /const precedent = root\.PrecedentText/);
 });
 
+
+test('قفل پوشش دسته‌های ۳ تا ۵: ۳۸۷ از ۳۹۲ رخداد مستقیم متن دارد؛ ۵ رخداد حل‌نشده صریح واردنشده', () => {
+  const expectedNew = { 1: 4, 29: 2, 30: 5, 212: 2, 529: 1, 561: 2, 582: 1, 597: 8, 602: 1,
+    608: 1, 617: 11, 624: 1, 626: 2, 643: 4, 654: 3, 671: 1, 705: 4, 719: 2, 737: 2, 738: 3,
+    746: 12, 763: 3, 764: 2, 769: 12, 788: 4, 816: 4, 818: 1, 820: 3, 823: 3, 824: 12,
+    828: 5, 834: 10, 844: 4, 853: 1, 854: 3, 858: 1, 863: 3, 876: 2 };
+  assert.deepEqual(Object.keys(expectedNew).map(Number).sort((a, b) => a - b),
+    [...BATCH345].sort((a, b) => a - b));
+  let found = 0, notAdded = 0, excluded = 0;
+  const perNumber = {}, unresolvedPer = {};
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      if (ref.kind !== 'precedent') continue;
+      const out = T.lookup(ref);
+      if (ref.status !== 'linked') {
+        assert.equal(out.state, 'excluded', `روز ${d} رأی ${ref.number} مقصد احتمالی/حل‌نشده متن نمی‌گیرد`);
+        excluded++;
+        continue;
+      }
+      if (ENTERED.includes(ref.number)) {
+        assert.equal(out.state, 'found', `روز ${d} رأی ${ref.number}`);
+        assert.ok(out.record.sections.ruling.trim().length >= 50, `روز ${d} رأی ${ref.number}: متن رأی`);
+        found++;
+        if (BATCH345.includes(ref.number)) perNumber[ref.number] = (perNumber[ref.number] || 0) + 1;
+      } else {
+        assert.ok(UNRESOLVED.includes(ref.number), `روز ${d} رأی ناشناخته ${ref.number}`);
+        assert.equal(out.state, 'not-added', `روز ${d} رأی حل‌نشدهٔ ${ref.number}`);
+        notAdded++;
+        unresolvedPer[ref.number] = (unresolvedPer[ref.number] || 0) + 1;
+      }
+    }
+  }
+  assert.deepEqual(perNumber, expectedNew);
+  assert.equal(Object.values(perNumber).reduce((a, b) => a + b, 0), 145, 'رخداد تازهٔ دسته‌های ۳ تا ۵');
+  assert.equal(found, 387, 'پوشش تجمعی رخداد مستقیم با متن');
+  assert.deepEqual(unresolvedPer, { 38: 1, 126: 1, 620: 3 });
+  assert.equal(notAdded, 5);
+  assert.equal(found + notAdded, 392, 'همه رخدادهای مستقیم تعیین تکلیف شده‌اند');
+  assert.equal(excluded, 27, '۱۷ رخداد احتمالی + ۱۰ رخداد حل‌نشدهٔ ارجاع متن نمی‌گیرند');
+});
+
+test('دسته‌های ۳ تا ۵: اعتبار [حل‌نشده]، محدودیت منبع و بخش‌های رونویسی‌نشده صریح‌اند', () => {
+  const meta = T.store().unification;
+  for (const n of BATCH345) {
+    const r = meta.records[String(n)];
+    assert.equal(r.validity.status, 'unknown', 'رأی ' + n + ': اعتبار حل‌نشده');
+    assert.match(r.validity.note, /\[حل‌نشده\]/, 'رأی ' + n);
+    assert.ok(r.sources.length >= 2, 'رأی ' + n + ': دست‌کم دو منبع');
+    assert.match(r.auditNote, /منبع رسمی مستقیم.*ادعا نمی‌شود/, 'رأی ' + n + ': محدودیت منبع');
+    assert.equal(r.sections.caseReport, null, 'رأی ' + n + ': گزارش رونویسی‌نشده حدس زده نشده');
+    assert.match(r.auditNote, /هنوز رونویسی نشده/, 'رأی ' + n + ': یادداشت صریح');
+    if ([30, 617, 746].includes(n)) assert.ok(r.sections.prosecutorOpinion, 'رأی ' + n + ': نظریه دادستان دارد');
+    else assert.equal(r.sections.prosecutorOpinion, null, 'رأی ' + n + ': نظریه رونویسی‌نشده');
+  }
+  assert.match(meta.audit.note, /۳۸۷ از ۳۹۲/);
+  assert.match(meta.audit.note, /۶۲۰/);
+  assert.match(meta.audit.note, /۱۲۶/);
+});
 
 const ADV_ENTERED = { '7/1400/163': 5, '7/1401/26': 2, '7/1402/323': 3, '7/1402/405': 5,
   '1398/08/01': 1, '1564/99/7': 1, '7/1400/1658': 3, '7/1404/497': 1, '7/1404/671': 1 };

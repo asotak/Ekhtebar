@@ -3,8 +3,8 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v57",
-    "cache": "ek-v57-statute-tail21-53",
+    "app": "v58",
+    "cache": "ek-v58-precedent-rest",
     "backupFormat": 1,
     "files": [
       {
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "46de5af487b53c6d00e5cbe23712df8c56d6cf4093b68d2a6dc4d1c1ede8fd6a",
-        "size": 658
+        "sha256": "7e8c546d2099bde5df83c94b2ebaabab5dde46e8e9bcc95a7e9ebadf691c195e",
+        "size": 655
       },
       {
         "url": "src/sw-update.js",
@@ -534,8 +534,8 @@
       },
       {
         "url": "src/precedents/unification.js",
-        "sha256": "64229f05b1039e8a875747d0e1fe6da9bab7bea5eb942b51c48aa3ba110f082a",
-        "size": 397213
+        "sha256": "e3efc8df3fa3d02c891c67978e3527eb9dee4f5c2823764eb8e99bb8b5f9d6dc",
+        "size": 725008
       },
       {
         "url": "src/precedents/advisory.js",
