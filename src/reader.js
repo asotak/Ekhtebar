@@ -75,8 +75,11 @@
   }
 
   /* ---------- برگهٔ پایین (sheet) ---------- */
+  let sheetScrollY = null;
   App.sheet = function (title, content, onClose) {
     closeSheet();
+    sheetScrollY = window.scrollY;
+    document.body.classList.add('sheet-open');
     const wrap = h('div', { class: 'sheet-wrap', id: 'sheet' },
       h('div', { class: 'sheet-bg', onclick: closeSheet }),
       h('div', { class: 'sheet' },
@@ -85,7 +88,15 @@
     document.body.append(wrap); wrap._close = onClose;
     return wrap;
   };
-  function closeSheet() { const s = $('#sheet'); if (s) { if (s._close) s._close(); s.remove(); } }
+  function closeSheet() {
+    const s = $('#sheet');
+    if (!s) return;
+    if (s._close) s._close();
+    s.remove();
+    document.body.classList.remove('sheet-open');
+    if (sheetScrollY != null && window.scrollY !== sheetScrollY) window.scrollTo(0, sheetScrollY);
+    sheetScrollY = null;
+  }
   App.closeSheet = closeSheet;
 
   function editNote(ann, body, day, afterSave) {
@@ -249,8 +260,15 @@
     });
     const toc = h('aside', { class: 'toc', id: 'toc' }, h('div', { class: 'toc-h' }, h('b', null, 'فهرست مطالب'), h('button', { class: 'x', onclick: closeToc }, '×')), tocList);
     const tocBg = h('div', { class: 'toc-bg', onclick: closeToc });
-    function toggleToc() { toc.classList.toggle('on'); tocBg.classList.toggle('on'); }
-    function closeToc() { toc.classList.remove('on'); tocBg.classList.remove('on'); }
+    function toggleToc() {
+      const open = toc.classList.toggle('on');
+      tocBg.classList.toggle('on', open);
+      document.body.classList.toggle('toc-open', open);
+    }
+    function closeToc() {
+      toc.classList.remove('on'); tocBg.classList.remove('on');
+      document.body.classList.remove('toc-open');
+    }
 
     // پایین صفحه
     const prev = App.days().filter(d => d < day).pop(), next = App.days().find(d => d > day);
@@ -371,7 +389,7 @@
       onScroll();
     });
     App.S.last = App.S.last && App.S.last.day === day ? App.S.last : { day, y: 0 };
-    return () => { if (refNav) refNav.cleanup(); settleStudy(); removeEventListener('scroll', onScroll); removeEventListener('pagehide', onStudyPageHide); document.removeEventListener('visibilitychange', onStudyVisibility); document.removeEventListener('selectionchange', onSel); clearTimeout(st); };
+    return () => { closeToc(); if (refNav) refNav.cleanup(); settleStudy(); removeEventListener('scroll', onScroll); removeEventListener('pagehide', onStudyPageHide); document.removeEventListener('visibilitychange', onStudyVisibility); document.removeEventListener('selectionchange', onSel); clearTimeout(st); };
   };
 
   /* ---------- فهرست یادداشت‌ها ---------- */
