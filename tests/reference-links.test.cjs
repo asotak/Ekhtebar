@@ -99,9 +99,9 @@ test('گزیدهٔ برگه از بخش مقصد می‌آید و برچسب ا�
   assert.match(ex, /اثبات رشد/);
 });
 
-test('نسخهٔ v57، قالب پشتیبان ۱ و فایل‌های ارجاع در مانیفست آفلاین‌اند', () => {
+test('نسخهٔ v58، قالب پشتیبان ۱ و فایل‌های ارجاع در مانیفست آفلاین‌اند', () => {
   assert.deepEqual(require('../src/version.js'),
-    { app: 'v57', cache: 'ek-v57-statute-tail21-53', backupFormat: 1 });
+    { app: 'v58', cache: 'ek-v58-precedent-rest', backupFormat: 1 });
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
   assert.ok(urls.includes('src/reference-index.js'));
