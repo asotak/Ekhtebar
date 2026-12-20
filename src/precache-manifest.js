@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v50",
-    "cache": "ek-v50-statute-bar-vokala",
+    "app": "v51",
+    "cache": "ek-v51-statute-sodoor-chek",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "55c8549e8099cc32f24be477dc9d6fcf3dbcb060e95713bc9e19068c1d285a51",
-        "size": 3958
+        "sha256": "52d43d37e082e80f9b04d45eea43a17b89e7dbf8888414763d35fee8636e9f26",
+        "size": 4010
       },
       {
         "url": "index.html",
-        "sha256": "55c8549e8099cc32f24be477dc9d6fcf3dbcb060e95713bc9e19068c1d285a51",
-        "size": 3958
+        "sha256": "52d43d37e082e80f9b04d45eea43a17b89e7dbf8888414763d35fee8636e9f26",
+        "size": 4010
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "a04884b1b0383deb0d6968da7c7a5d36fa78724758f656b47427ffaf0518bc87",
-        "size": 659
+        "sha256": "41bf144bcb13bfaf5d2bba26a1b6c650c606ea2443dc0f2f59234436654fb01a",
+        "size": 660
       },
       {
         "url": "src/sw-update.js",
@@ -261,6 +261,11 @@
         "url": "src/statutes/bar-vokala.js",
         "sha256": "19ef3a9967bf292e1208639ecdc14dda09e541ed1f269ee25b2c2203dab3da70",
         "size": 184301
+      },
+      {
+        "url": "src/statutes/sodoor-chek.js",
+        "sha256": "d23295e48346162baa149096f8267c82693ac0b4a2c90d40405e1ac1a2ee625b",
+        "size": 218635
       },
       {
         "url": "src/statute-text.js",
