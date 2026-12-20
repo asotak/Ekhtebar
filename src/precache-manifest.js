@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v43",
-    "cache": "ek-v43-statute-comm",
+    "app": "v44",
+    "cache": "ek-v44-statute-eslahi-tejarat",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "3267d9a6b3124202d4d56f758dc271cc7de64661bc7eb5f93d3dd3cb0b2d2c88",
-        "size": 3655
+        "sha256": "53600ea0845391246e4c6c638449f636ac1347274064bf34a09eeaffec9bf3c9",
+        "size": 3710
       },
       {
         "url": "index.html",
-        "sha256": "3267d9a6b3124202d4d56f758dc271cc7de64661bc7eb5f93d3dd3cb0b2d2c88",
-        "size": 3655
+        "sha256": "53600ea0845391246e4c6c638449f636ac1347274064bf34a09eeaffec9bf3c9",
+        "size": 3710
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "5a3abf471e3ffabad02b775c3d1a3a8088e9a7eedf8cb8192d2892593955b899",
-        "size": 653
+        "sha256": "c1fc83b4f1227357844729a558a6e7b12b207a67b79c1e6251e73a0e6def71c1",
+        "size": 663
       },
       {
         "url": "src/sw-update.js",
@@ -216,6 +216,11 @@
         "url": "src/statutes/cpp.js",
         "sha256": "0b58e85c70bb107d02bb4ee5cc93e4d546cb938830313e2b5db38da8efff10a6",
         "size": 2306756
+      },
+      {
+        "url": "src/statutes/eslahi-tejarat.js",
+        "sha256": "9e297c7eaaa3cf8b5531fa1166e653505b607a288b9c80fc3087c91a81160462",
+        "size": 924022
       },
       {
         "url": "src/statutes/family.js",

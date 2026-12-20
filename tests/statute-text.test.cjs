@@ -14,6 +14,7 @@ require('../src/statutes/acp.js');
 require('../src/statutes/civil.js');
 require('../src/statutes/comm.js');
 require('../src/statutes/cpp.js');
+require('../src/statutes/eslahi-tejarat.js');
 require('../src/statutes/family.js');
 require('../src/statutes/hesbi.js');
 require('../src/statutes/pen.js');
@@ -23,7 +24,7 @@ const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 
 test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
-  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'comm', 'cpp', 'family', 'hesbi', 'pen', 'shora']);
+  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'comm', 'cpp', 'eslahi-tejarat', 'family', 'hesbi', 'pen', 'shora']);
   for (const law of S.enteredLaws()) {
     const meta = S.store()[law];
     assert.ok(meta.versionLabel && meta.checkedOn, law);
@@ -54,6 +55,9 @@ test('دو قانون نمونه وارد شده‌اند و داده منبع �
   assert.equal(Object.keys(S.store().comm.articles).length, 600);
   assert.equal(S.store().comm.audit.coverage, 'complete-law-articles');
   assert.equal(S.store().comm.audit.complete, true);
+  assert.equal(Object.keys(S.store()['eslahi-tejarat'].articles).length, 300);
+  assert.equal(S.store()['eslahi-tejarat'].audit.coverage, 'complete-law-articles');
+  assert.equal(S.store()['eslahi-tejarat'].audit.complete, true);
   assert.equal(Object.keys(S.store().hesbi.articles).length, 378);
   assert.equal(S.store().hesbi.audit.coverage, 'complete-law-articles');
   assert.equal(S.store().hesbi.audit.complete, true);
@@ -138,15 +142,15 @@ test('نصاب تازهٔ دادگاه صلح بدون متن رسمی بخشن�
 
 test('فایل هر قانون جدا، در index و precache آفلاین است', () => {
   const html = read('index.html');
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
     assert.ok(html.includes(f), f + ' در index نیست');
   }
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v43');
+  assert.equal(manifest.app, 'v44');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -440,4 +444,61 @@ test('هر بازهٔ ارجاع‌شدهٔ قانون تجارت همهٔ اع�
     }
   }
   assert.equal(checked, 102);
+});
+
+test('لایحهٔ اصلاحی قانون تجارت همهٔ ۲۴۸ لینک مستقیم را پوشش می‌دهد', () => {
+  let checked = 0; const days = new Set();
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || law !== 'eslahi-tejarat') continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text}`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      checked++; days.add(d);
+    }
+  }
+  assert.equal(checked, 248);
+  assert.deepEqual([...days], [62, 64, 65, 66, 67, 68, 69, 75, 76, 79, 80]);
+  const arts = S.store()['eslahi-tejarat'].articles;
+  for (const n of ['51', '53', '60', '71']) {
+    assert.equal(arts[n].validity.status, 'repealed', n);
+    assert.equal(arts[n].validity.repealedOn, '۱۴۰۳/۱۱/۱۵', n);
+    assert.match(arts[n].currentText, /منسوخ شده است/, n);
+    assert.equal(arts[n].versions.filter(v => v.status === 'former').length, 1, n);
+  }
+  assert.equal(arts['52'].validity.status, 'current');
+  assert.equal(arts['17'].validity.status, 'amended');
+  assert.equal(arts['17'].validity.amendedOn, '۱۳۵۳/۱۱/۲۲');
+  assert.equal(arts['249'].validity.amendedOn, '۱۳۴۸/۲/۹');
+  assert.match(arts['20'].auditNotes.join(' '), /\[حل‌نشده\]/);
+  assert.equal(arts['241'].validity.amendedOn, '۱۳۹۵/۲/۲۰');
+  assert.ok(arts['241'].currentText.includes('نهادها یا مؤسسات عمومی غیردولتی'));
+  assert.ok(!arts['241'].currentText.includes('پنج درصد'));
+  assert.ok(arts['241'].versions.find(v => v.status === 'former').text.includes('پنج درصد'));
+  assert.match(arts['243'].adjustment, /۸۲٬۵۰۰٬۰۰۰ تا ۵۰۰٬۰۰۰٬۰۰۰/);
+  assert.ok(arts['243'].currentText.includes('بیست هزار ریال'));
+  assert.match(arts['166'].auditNotes.join(' '), /تأمین مالی تولید و زیرساخت‌ها/);
+  assert.match(arts['173'].auditNotes.join(' '), /مستثنی/);
+  const later = S.lookup({ kind: 'article', article: 301, list: [301], law: 'eslahi-tejarat', status: 'linked', target: { law: 'eslahi-tejarat' } });
+  assert.equal(later.state, 'not-added');
+  assert.deepEqual(later.missing, [301]);
+});
+
+test('هر بازهٔ ارجاع‌شدهٔ لایحهٔ اصلاحی قانون تجارت همهٔ اعضایش را دارد (missing صفر)', () => {
+  let checked = 0;
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.kind !== 'article' || ref.to == null || law !== 'eslahi-tejarat') continue;
+      const arts = S.store()['eslahi-tejarat'].articles;
+      const missing = [];
+      for (let n = ref.article; n <= ref.to; n++) if (!arts[String(n)]) missing.push(n);
+      assert.deepEqual(missing, [], `روز ${d} ${ref.text} (${ref.status}): عضو جاافتادهٔ بازه`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 44);
 });
