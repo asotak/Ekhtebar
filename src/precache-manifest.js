@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v45",
-    "cache": "ek-v45-precedent-batch2",
+    "app": "v46",
+    "cache": "ek-v46-advisory-batch1",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "53600ea0845391246e4c6c638449f636ac1347274064bf34a09eeaffec9bf3c9",
-        "size": 3710
+        "sha256": "efb336ce28d42f271fa4bccf7508003fc239308a3df0ca5cedf895a393c5ef75",
+        "size": 3761
       },
       {
         "url": "index.html",
-        "sha256": "53600ea0845391246e4c6c638449f636ac1347274064bf34a09eeaffec9bf3c9",
-        "size": 3710
+        "sha256": "efb336ce28d42f271fa4bccf7508003fc239308a3df0ca5cedf895a393c5ef75",
+        "size": 3761
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "1bbf06d9cb2f1c5986d854e21724c7ae27a35cb809cf382354a0649e4b82d093",
-        "size": 657
+        "sha256": "5d756c649ec49ed06f3a353cf76d96e43951c18b98290d0d24f35319e34c21b4",
+        "size": 656
       },
       {
         "url": "src/sw-update.js",
@@ -251,6 +251,11 @@
         "url": "src/precedents/unification.js",
         "sha256": "64229f05b1039e8a875747d0e1fe6da9bab7bea5eb942b51c48aa3ba110f082a",
         "size": 397213
+      },
+      {
+        "url": "src/precedents/advisory.js",
+        "sha256": "198c63396aea1ee2d6b21498a86758027cf6aa081bd6651770caddf43bdc51c7",
+        "size": 53804
       },
       {
         "url": "src/precedent-text.js",
