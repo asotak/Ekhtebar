@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v51",
-    "cache": "ek-v51-statute-sodoor-chek",
+    "app": "v52",
+    "cache": "ek-v52-statute-elzam-sabt",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "52d43d37e082e80f9b04d45eea43a17b89e7dbf8888414763d35fee8636e9f26",
-        "size": 4010
+        "sha256": "761f40fd9d2f3d4292747fb8fc959f2f50f1dcf5011823bf86bbefc4566557cc",
+        "size": 4112
       },
       {
         "url": "index.html",
-        "sha256": "52d43d37e082e80f9b04d45eea43a17b89e7dbf8888414763d35fee8636e9f26",
-        "size": 4010
+        "sha256": "761f40fd9d2f3d4292747fb8fc959f2f50f1dcf5011823bf86bbefc4566557cc",
+        "size": 4112
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "41bf144bcb13bfaf5d2bba26a1b6c650c606ea2443dc0f2f59234436654fb01a",
-        "size": 660
+        "sha256": "8bf3d01a7785765e2e5a2c5242d8d1e606a3f150a4fab6e4d39ef7314086f19f",
+        "size": 659
       },
       {
         "url": "src/sw-update.js",
@@ -266,6 +266,11 @@
         "url": "src/statutes/sodoor-chek.js",
         "sha256": "d23295e48346162baa149096f8267c82693ac0b4a2c90d40405e1ac1a2ee625b",
         "size": 218635
+      },
+      {
+        "url": "src/statutes/elzam-sabt.js",
+        "sha256": "5b322a391785565d00f637a3975cf20202012be7881a6b8c6461bd99e041cf2c",
+        "size": 200513
       },
       {
         "url": "src/statute-text.js",
