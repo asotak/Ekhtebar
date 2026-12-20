@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v37",
-    "cache": "ek-v37-statute-acp",
+    "app": "v38",
+    "cache": "ek-v38-precedent-batch1",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "a7a4546a07f25b6bc22bbea2e77a14d3c68f82aaae31af19e3815aca713920e6",
-        "size": 3376
+        "sha256": "b7a0dce0321823d209d718f1f6fe1b74052e7f000340ce1227e95af998f8c8f5",
+        "size": 3476
       },
       {
         "url": "index.html",
-        "sha256": "a7a4546a07f25b6bc22bbea2e77a14d3c68f82aaae31af19e3815aca713920e6",
-        "size": 3376
+        "sha256": "b7a0dce0321823d209d718f1f6fe1b74052e7f000340ce1227e95af998f8c8f5",
+        "size": 3476
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "ff916d946c835e767a750243ab494d5631e98c8c1b197f101aa54972c8b3e8d2",
-        "size": 652
+        "sha256": "3c47d173863904afcadb4ee978e28383319c60617928d4aeaec1ac600376a890",
+        "size": 657
       },
       {
         "url": "src/sw-update.js",
@@ -223,9 +223,19 @@
         "size": 4999
       },
       {
+        "url": "src/precedents/unification.js",
+        "sha256": "8729d24b232c13b7b0602ff2740eea0ad59d2cc274a85e51d5f5d557fe2b36e3",
+        "size": 287435
+      },
+      {
+        "url": "src/precedent-text.js",
+        "sha256": "496b19c01e79f73bac7d37144b9b6c9d6e7f63c83672a2784ba74e7df20018bf",
+        "size": 2401
+      },
+      {
         "url": "src/references.js",
-        "sha256": "7c27587bfbe04b5a0e8955f08abcba71bde51133b4b2b4a270766f687fc1e399",
-        "size": 202941
+        "sha256": "6558227917d7c99d174793a05f0e0eb85252f16bb59cff250778bd464b9615cd",
+        "size": 205686
       },
       {
         "url": "src/reader.js",

@@ -15,6 +15,7 @@ const checks = [
   'build-reference-registry',
   'build-precache-manifest',
   'build-statutes',
+  'build-precedents',
 ];
 
 for (const name of checks) {
