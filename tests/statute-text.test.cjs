@@ -14,13 +14,14 @@ require('../src/statutes/acp.js');
 require('../src/statutes/civil.js');
 require('../src/statutes/cpp.js');
 require('../src/statutes/family.js');
+require('../src/statutes/hesbi.js');
 require('../src/statutes/shora.js');
 const S = require('../src/statute-text.js');
 const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 
 test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
-  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'cpp', 'family', 'shora']);
+  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'cpp', 'family', 'hesbi', 'shora']);
   for (const law of S.enteredLaws()) {
     const meta = S.store()[law];
     assert.ok(meta.versionLabel && meta.checkedOn, law);
@@ -48,6 +49,9 @@ test('دو قانون نمونه وارد شده‌اند و داده منبع �
   assert.equal(Object.keys(S.store().cpp.articles).length, 699);
   assert.equal(S.store().cpp.audit.coverage, 'complete-law-articles');
   assert.equal(S.store().cpp.audit.complete, true);
+  assert.equal(Object.keys(S.store().hesbi.articles).length, 378);
+  assert.equal(S.store().hesbi.audit.coverage, 'complete-law-articles');
+  assert.equal(S.store().hesbi.audit.complete, true);
   assert.equal(Object.keys(S.store().shora.articles).length, 16);
   assert.equal(Object.keys(S.store().family.articles).length, 32);
 });
@@ -126,15 +130,15 @@ test('نصاب تازهٔ دادگاه صلح بدون متن رسمی بخشن�
 
 test('فایل هر قانون جدا، در index و precache آفلاین است', () => {
   const html = read('index.html');
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/cpp.js', 'src/statutes/family.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/cpp.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
     assert.ok(html.includes(f), f + ' در index نیست');
   }
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/cpp.js', 'src/statutes/family.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/cpp.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v40');
+  assert.equal(manifest.app, 'v41');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -290,4 +294,51 @@ test('هر بازهٔ ارجاع‌شدهٔ آیین دادرسی کیفری ه�
     }
   }
   assert.equal(checked, 117);
+});
+
+test('قانون امور حسبی همهٔ ۴۲۷ لینک مستقیم را پوشش می‌دهد', () => {
+  let checked = 0;
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || law !== 'hesbi') continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text}`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 427);
+  for (const n of ['361', '362', '364']) {
+    assert.equal(S.store().hesbi.articles[n].validity.status, 'amended', n);
+    assert.equal(S.store().hesbi.articles[n].validity.amendedOn, '۱۳۷۴/۴/۱۸', n);
+  }
+  assert.equal(S.store().hesbi.articles['375'].validity.amendedOn, '۱۳۳۴/۱۱/۳');
+  assert.match(S.store().hesbi.articles['375'].adjustment, /\[حل‌نشده/);
+  const former = S.store().hesbi.articles['370'].versions.filter(v => v.status === 'former');
+  assert.equal(former.length, 1);
+  assert.equal(former[0].validTo, '۱۳۳۷/۹/۲۰');
+  assert.ok(former[0].text.includes('۵۰ هزار ریال'));
+  assert.ok(!S.store().hesbi.articles['370'].currentText.includes('۵۰ هزار ریال'));
+  const later = S.lookup({ kind: 'article', article: 379, list: [379], law: 'hesbi', status: 'linked', target: { law: 'hesbi' } });
+  assert.equal(later.state, 'not-added');
+  assert.deepEqual(later.missing, [379]);
+});
+
+test('هر بازهٔ ارجاع‌شدهٔ امور حسبی همهٔ اعضایش را دارد (missing صفر)', () => {
+  let checked = 0;
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.kind !== 'article' || ref.to == null || law !== 'hesbi') continue;
+      const arts = S.store().hesbi.articles;
+      const missing = [];
+      for (let n = ref.article; n <= ref.to; n++) if (!arts[String(n)]) missing.push(n);
+      assert.deepEqual(missing, [], `روز ${d} ${ref.text} (${ref.status}): عضو جاافتادهٔ بازه`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 36);
 });
