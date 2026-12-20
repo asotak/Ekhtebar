@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v47",
-    "cache": "ek-v47-statute-sabt",
+    "app": "v48",
+    "cache": "ek-v48-statute-tazirat",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "bdf17dcabcf85e04a3c3ec59847a9f80f9335c4f0af732d0a549a0a434b24aa4",
-        "size": 3806
+        "sha256": "2b5512ca0653b511c0f91d72b6a31db85d0c56307944025c5aef3c17d1e8cc1d",
+        "size": 3854
       },
       {
         "url": "index.html",
-        "sha256": "bdf17dcabcf85e04a3c3ec59847a9f80f9335c4f0af732d0a549a0a434b24aa4",
-        "size": 3806
+        "sha256": "2b5512ca0653b511c0f91d72b6a31db85d0c56307944025c5aef3c17d1e8cc1d",
+        "size": 3854
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "aea174f8b55ef334a2c7a11336dadd168a49800ba2b251a7f5498505adbb5d3f",
-        "size": 653
+        "sha256": "8a55616b104c2dd5bc84928ed08149d54ac8428a8c39ad3fbe6dc62fa7fc1245",
+        "size": 656
       },
       {
         "url": "src/sw-update.js",
@@ -241,6 +241,11 @@
         "url": "src/statutes/sabt.js",
         "sha256": "1b5fc98985c55755310e093f63891c7d7ce8c07a8c7f417ad1aa8fb66ab0b009",
         "size": 520032
+      },
+      {
+        "url": "src/statutes/tazirat.js",
+        "sha256": "abe52bc111b911dbe8bcff43ccf6ef2c5c6da667dd4be2b06aad66d8ed96840a",
+        "size": 798873
       },
       {
         "url": "src/statutes/shora.js",

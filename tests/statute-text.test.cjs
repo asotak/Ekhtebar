@@ -20,12 +20,13 @@ require('../src/statutes/hesbi.js');
 require('../src/statutes/pen.js');
 require('../src/statutes/sabt.js');
 require('../src/statutes/shora.js');
+require('../src/statutes/tazirat.js');
 const S = require('../src/statute-text.js');
 const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 
 test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
-  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'comm', 'cpp', 'eslahi-tejarat', 'family', 'hesbi', 'pen', 'sabt', 'shora']);
+  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'comm', 'cpp', 'eslahi-tejarat', 'family', 'hesbi', 'pen', 'sabt', 'shora', 'tazirat']);
   for (const law of S.enteredLaws()) {
     const meta = S.store()[law];
     assert.ok(meta.versionLabel && meta.checkedOn, law);
@@ -68,6 +69,9 @@ test('دو قانون نمونه وارد شده‌اند و داده منبع �
   assert.equal(Object.keys(S.store().sabt.articles).length, 157);
   assert.equal(S.store().sabt.audit.coverage, 'complete-law-articles');
   assert.equal(S.store().sabt.audit.complete, true);
+  assert.equal(Object.keys(S.store().tazirat.articles).length, 231);
+  assert.equal(S.store().tazirat.audit.coverage, 'complete-law-articles');
+  assert.equal(S.store().tazirat.audit.complete, true);
   assert.equal(Object.keys(S.store().shora.articles).length, 16);
   assert.equal(Object.keys(S.store().family.articles).length, 32);
 });
@@ -146,15 +150,15 @@ test('نصاب تازهٔ دادگاه صلح بدون متن رسمی بخشن�
 
 test('فایل هر قانون جدا، در index و precache آفلاین است', () => {
   const html = read('index.html');
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statute-text.js']) {
     assert.ok(html.includes(f), f + ' در index نیست');
   }
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statute-text.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v47');
+  assert.equal(manifest.app, 'v48');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -585,4 +589,56 @@ test('هر بازهٔ ارجاع‌شدهٔ قانون ثبت همهٔ اعضا�
   assert.equal(probable.articles.length, 7);
   assert.deepEqual(probable.missing, []);
   assert.equal(S.lookup({ kind: 'article', article: 22, list: [22], law: 'sabt', status: 'unresolved' }).state, 'excluded');
+});
+
+test('کتاب پنجم تعزیرات همهٔ ۱۱۳ لینک مستقیم را پوشش می‌دهد', () => {
+  let checked = 0; const days = new Set();
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || law !== 'tazirat') continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text}`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      checked++; days.add(d);
+    }
+  }
+  assert.equal(checked, 113);
+  assert.deepEqual([...days], [12, 76, 77, 79, 81, 82, 83, 84, 87, 88, 90, 91, 95, 96, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 110, 111]);
+  for (const n of ['542', '584', '594', '613', '655', '666']) {
+    assert.equal(S.store().tazirat.articles[n].validity.status, 'repealed', n);
+    assert.equal(S.store().tazirat.articles[n].validity.repealedOn, '۱۳۹۹/۲/۲۳', n);
+  }
+  for (const n of ['625', '726', '727', '728']) {
+    assert.equal(S.store().tazirat.articles[n].validity.repealedOn, '۱۳۹۲/۲/۱', n);
+  }
+  assert.equal(S.store().tazirat.articles['608'].validity.amendedOn, '۱۳۹۹/۲/۲۳');
+  assert.equal(S.store().tazirat.articles['705'].validity.amendedOn, '۱۴۰۱/۱۲/۳');
+  assert.match(S.store().tazirat.articles['532'].adjustment, /۱۶۵\.۰۰۰\.۰۰۰ تا ۸۲۵\.۰۰۰\.۰۰۰/);
+  assert.ok(S.store().tazirat.articles['532'].currentText.includes('شش تا سی میلیون ریال'));
+  assert.match(S.store().tazirat.articles['499'].currentText, /۴۹۹ مکرر/);
+  assert.match(S.store().tazirat.articles['500'].currentText, /۵۰۰ مکرر/);
+  assert.match(S.store().tazirat.articles['566'].currentText, /۵۶۶ مکرر/);
+  assert.match(S.store().tazirat.articles['686'].auditNotes.join(' '), /\[حل‌نشده\]/);
+  const later = S.lookup({ kind: 'article', article: 729, list: [729], law: 'tazirat', status: 'linked', target: { law: 'tazirat' } });
+  assert.equal(later.state, 'not-added');
+  assert.deepEqual(later.missing, [729]);
+});
+
+test('هر بازهٔ ارجاع‌شدهٔ تعزیرات همهٔ اعضایش را دارد (missing صفر)', () => {
+  let checked = 0;
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.kind !== 'article' || ref.to == null || law !== 'tazirat' || ref.status === 'unresolved') continue;
+      const arts = S.store().tazirat.articles;
+      const missing = [];
+      for (let n = ref.article; n <= ref.to; n++) if (!arts[String(n)]) missing.push(n);
+      assert.deepEqual(missing, [], `روز ${d} ${ref.text} (${ref.status}): عضو جاافتادهٔ بازه`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 28);
 });
