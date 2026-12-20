@@ -23,12 +23,13 @@ require('../src/statutes/pen.js');
 require('../src/statutes/sabt.js');
 require('../src/statutes/shora.js');
 require('../src/statutes/tazirat.js');
+require('../src/statutes/sodoor-chek.js');
 const S = require('../src/statute-text.js');
 const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 
 test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
-  assert.deepEqual(S.enteredLaws(), ['acp', 'bar-ayinname', 'bar-vokala', 'civil', 'comm', 'cpp', 'eslahi-tejarat', 'family', 'hesbi', 'pen', 'sabt', 'shora', 'tazirat']);
+  assert.deepEqual(S.enteredLaws(), ['acp', 'bar-ayinname', 'bar-vokala', 'civil', 'comm', 'cpp', 'eslahi-tejarat', 'family', 'hesbi', 'pen', 'sabt', 'shora', 'sodoor-chek', 'tazirat']);
   for (const law of S.enteredLaws()) {
     const meta = S.store()[law];
     assert.ok(meta.versionLabel && meta.checkedOn, law);
@@ -79,6 +80,9 @@ test('دو قانون نمونه وارد شده‌اند و داده منبع �
   assert.equal(S.store().tazirat.audit.complete, true);
   assert.equal(Object.keys(S.store().shora.articles).length, 16);
   assert.equal(Object.keys(S.store().family.articles).length, 32);
+  assert.equal(Object.keys(S.store()['sodoor-chek'].articles).length, 25);
+  assert.equal(S.store()['sodoor-chek'].audit.coverage, 'complete-law-articles');
+  assert.equal(S.store()['sodoor-chek'].audit.complete, true);
 });
 
 test('هر لینک مستقیم شوراها و حمایت خانواده متن ماده دارد (پوشش کامل ۱۷۸ روز)', () => {
@@ -155,15 +159,15 @@ test('نصاب تازهٔ دادگاه صلح بدون متن رسمی بخشن�
 
 test('فایل هر قانون جدا، در index و precache آفلاین است', () => {
   const html = read('index.html');
-  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statute-text.js']) {
     assert.ok(html.includes(f), f + ' در index نیست');
   }
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
-  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statute-text.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v50');
+  assert.equal(manifest.app, 'v51');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -774,4 +778,90 @@ test('هر بازهٔ ارجاع‌شدهٔ قانون وکالت همهٔ اع�
     }
   }
   assert.equal(checked, 9);
+});
+
+test('قانون صدور چک همهٔ ۵۴ لینک مستقیم را پوشش می‌دهد', () => {
+  let checked = 0; const days = new Set();
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || law !== 'sodoor-chek') continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text}`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      checked++; days.add(d);
+    }
+  }
+  assert.equal(checked, 54);
+  assert.deepEqual([...days], [44, 62, 68, 69, 70, 71, 72, 73, 74, 75, 79, 81, 110, 145]);
+  const arts = S.store()['sodoor-chek'].articles;
+  /* مکررها در ادامهٔ متن مادهٔ پایه‌اند چون کلید داده عددی است */
+  assert.match(arts['3'].currentText, /ماده ۳ مکرر \(الحاقی ۱۳۸۲\/۶\/۲\)- چک فقط در تاریخ مندرج/);
+  assert.match(arts['5'].currentText, /ماده ۵ مکرر \(الحاقی ۱۳۹۷\/۸\/۱۳\)/);
+  assert.match(arts['21'].currentText, /ماده ۲۱ مکرر \(الحاقی ۱۳۹۷\/۸\/۱۳\)/);
+  /* اعتبار جدا: الحاقی‌ها، اصلاحی‌ها و مواد دست‌نخوردهٔ ۱۳۵۵ */
+  assert.equal(arts['1'].validity.enactedOn, '۱۳۷۲/۸/۱۱');
+  assert.equal(arts['1'].validity.amendedOn, '۱۳۹۷/۸/۱۳');
+  assert.equal(arts['24'].validity.status, 'current');
+  assert.equal(arts['24'].validity.enactedOn, '۱۴۰۰/۱/۲۹');
+  assert.equal(arts['25'].validity.enactedOn, '۱۳۹۷/۸/۱۳');
+  assert.equal(arts['25'].validity.amendedOn, '۱۴۰۰/۱/۲۹');
+  for (const n of ['9', '11', '15', '16', '17', '19', '20']) {
+    assert.equal(arts[n].validity.status, 'current', n);
+    assert.equal(arts[n].validity.enactedOn, '۱۳۵۵/۴/۱۶', n);
+  }
+  assert.equal(arts['14'].validity.amendedOn, '۱۳۷۶/۱۰/۱۴');
+  assert.equal(arts['21'].validity.amendedOn, '۱۴۰۰/۱/۲۹');
+  /* اختلاف ماهوی منابع: متن رسمی/تنقیحی مبناست، نه رونویسی اختبار */
+  assert.ok(arts['19'].currentText.includes('صادرکننده چک و صاحب حساب متضامناً'));
+  assert.ok(!arts['19'].currentText.includes('صاحب امضا متضامناً'));
+  assert.match(arts['19'].auditNotes.join(' '), /\[حل‌نشده از حیث هم‌خوانی متن درس/);
+  assert.ok(arts['6'].currentText.includes('سامانه صدور یکپارچه الکترونیکی دسته‌چک (صیاد)'));
+  assert.ok(arts['7'].currentText.includes('هر کس مرتکب بزه صدور چک بلامحل'));
+  assert.ok(arts['23'].currentText.includes('قانون نحوه اجرای محکومیت‌های مالی'));
+  assert.ok(arts['23'].currentText.includes('استیفای مبالغ مذکور'));
+  assert.ok(arts['24'].currentText.includes('همچنین پرداخت چک تضمین‌شده به گیرنده'));
+  /* متن سابق جدا و هرگز در متن جاری نیست */
+  assert.ok(arts['13'].versions.find(v => v.status === 'former').text.includes('ممنوع است'));
+  assert.ok(!arts['13'].currentText.includes('ممنوع است'));
+  assert.ok(arts['23'].versions.find(v => v.status === 'former').text.includes('قانون چک مصوب خرداد ۱۳۴۴ نسخ می‌شود'));
+  assert.ok(arts['6'].versions.some(v => v.status === 'former' && v.text.includes('حداکثر مدت اعتبار چک')));
+  /* تعدیل مادهٔ ۷ در adjustment است، نه در متن ماده */
+  assert.match(arts['7'].adjustment, /۷۸۰٬۰۰۰٬۰۰۰/);
+  assert.match(arts['7'].adjustment, /۳٬۹۰۰٬۰۰۰٬۰۰۰/);
+  assert.ok(arts['7'].currentText.includes('ده میلیون'));
+  assert.ok(!arts['7'].currentText.includes('۷۸۰'));
+  const later = S.lookup({ kind: 'article', article: 26, list: [26], law: 'sodoor-chek', status: 'linked', target: { law: 'sodoor-chek' } });
+  assert.equal(later.state, 'not-added');
+  assert.deepEqual(later.missing, [26]);
+});
+
+test('هر بازهٔ ارجاع‌شدهٔ قانون صدور چک همهٔ اعضایش را دارد (missing صفر)', () => {
+  let checked = 0;
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.kind !== 'article' || ref.to == null || law !== 'sodoor-chek') continue;
+      const arts = S.store()['sodoor-chek'].articles;
+      const missing = [];
+      for (let n = ref.article; n <= ref.to; n++) if (!arts[String(n)]) missing.push(n);
+      assert.deepEqual(missing, [], `روز ${d} ${ref.text} (${ref.status}): عضو جاافتادهٔ بازه`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 2);
+});
+
+test('تبصرهٔ ۱ مادهٔ ۲۱ مکرر دقیق برجسته می‌شود؛ بند ۱ مادهٔ ۳ برجسته‌سازی ندارد', () => {
+  const note = S.lookup({ kind: 'article', article: 21, list: [21], tab: 1, law: 'sodoor-chek', status: 'linked', target: { law: 'sodoor-chek' } });
+  assert.match(note.articles[0].highlight.text, /^تبصره ۱- در مورد برگه چک‌هایی که از دسته‌چک‌های ارائه‌شده پس از پایان اسفندماه سال ۱۳۹۹/);
+  assert.equal(note.articles[0].segments.filter(x => x.highlighted).length, 1);
+  /* ارجاع روز ۶۲ در بافت قانون تجارت است و مادهٔ ۳ صدور چک بند ندارد؛
+     متن ماده می‌آید ولی بند حدسی ساخته نمی‌شود [حل‌نشده در یادداشت ماده] */
+  const band = S.lookup({ kind: 'article', article: 3, list: [3], band: 1, law: 'sodoor-chek', status: 'linked', target: { law: 'sodoor-chek' } });
+  assert.equal(band.state, 'found');
+  assert.equal(band.articles[0].highlight, null);
+  assert.match(S.store()['sodoor-chek'].articles['3'].auditNotes.join(' '), /قانون تجارت است/);
 });
