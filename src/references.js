@@ -1819,7 +1819,7 @@
       }
       const statute = root.StatuteText
         ? root.StatuteText.lookup(Object.assign({}, ref, { target })) : null;
-      const precedent = direct && root.PrecedentText
+      const precedent = root.PrecedentText
         ? root.PrecedentText.lookup(ref) : null;
       const temporal = (registry.temporal || {})[String(ref.documentId || '').split(':')[0]];
       if (!(statute && statute.state === 'found') && !(precedent && precedent.state === 'found')) {

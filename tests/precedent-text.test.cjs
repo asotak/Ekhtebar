@@ -86,3 +86,9 @@ test('فایل‌های رأی در مانیفست آفلاین و صفحه اص
   assert.match(html, /src\/precedents\/unification\.js/);
   assert.match(html, /src\/precedent-text\.js/);
 });
+
+test('برگهٔ ارجاع بدون متغیر تعریف‌نشده متن رأی را می‌خواند (قفل خطای مرورگر)', () => {
+  const refs = read('src/references.js');
+  assert.ok(!/direct && root\.PrecedentText/.test(refs), 'ارجاع به direct تعریف‌نشده در برگه');
+  assert.match(refs, /const precedent = root\.PrecedentText/);
+});
