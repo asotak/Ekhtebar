@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v49",
-    "cache": "ek-v49-statute-esteghlal",
+    "app": "v50",
+    "cache": "ek-v50-statute-bar-vokala",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "1605d8894b9732bb0f2a320945a6d82109e09331419cbb8f3b3c04e8900ae278",
-        "size": 3907
+        "sha256": "55c8549e8099cc32f24be477dc9d6fcf3dbcb060e95713bc9e19068c1d285a51",
+        "size": 3958
       },
       {
         "url": "index.html",
-        "sha256": "1605d8894b9732bb0f2a320945a6d82109e09331419cbb8f3b3c04e8900ae278",
-        "size": 3907
+        "sha256": "55c8549e8099cc32f24be477dc9d6fcf3dbcb060e95713bc9e19068c1d285a51",
+        "size": 3958
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "d3398bf61a862b9a339d62e5c1201ab846fe9beb1f2f1f3e5e094df930b63820",
-        "size": 658
+        "sha256": "a04884b1b0383deb0d6968da7c7a5d36fa78724758f656b47427ffaf0518bc87",
+        "size": 659
       },
       {
         "url": "src/sw-update.js",
@@ -256,6 +256,11 @@
         "url": "src/statutes/shora.js",
         "sha256": "baf167c51cf47b6d82cc7b9811e78432c182d159f1c695d7dcb0dc2123c86c5a",
         "size": 76613
+      },
+      {
+        "url": "src/statutes/bar-vokala.js",
+        "sha256": "19ef3a9967bf292e1208639ecdc14dda09e541ed1f269ee25b2c2203dab3da70",
+        "size": 184301
       },
       {
         "url": "src/statute-text.js",

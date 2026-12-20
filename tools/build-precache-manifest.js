@@ -18,7 +18,7 @@ const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-
   'src/content/days-091-100.js', 'src/content/days-101-110.js', 'src/content/days-111-120.js',
   'src/content/days-121-130.js', 'src/content/days-131-140.js', 'src/content/days-141-150.js',
   'src/content/days-151-160.js', 'src/content/days-161-170.js', 'src/content/days-171-178.js',
-  'src/history.js', 'src/learning.js', 'src/core.js', 'src/reference-index.js', 'src/reference-registry.js', 'src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/tazirat.js', 'src/statutes/shora.js', 'src/statute-text.js', 'src/precedents/unification.js', 'src/precedents/advisory.js', 'src/precedent-text.js', 'src/references.js', 'src/reader.js', 'src/quiz.js',
+  'src/history.js', 'src/learning.js', 'src/core.js', 'src/reference-index.js', 'src/reference-registry.js', 'src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/tazirat.js', 'src/statutes/shora.js', 'src/statutes/bar-vokala.js', 'src/statute-text.js', 'src/precedents/unification.js', 'src/precedents/advisory.js', 'src/precedent-text.js', 'src/references.js', 'src/reader.js', 'src/quiz.js',
   'src/topic-ui.js', 'src/study.js', 'src/study-plan.js', 'src/exam.js', 'src/main.js'];
 
 function buildManifest() {
