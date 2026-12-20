@@ -26,12 +26,22 @@ require('../src/statutes/tazirat.js');
 require('../src/statutes/sodoor-chek.js');
 require('../src/statutes/elzam-sabt.js');
 require('../src/statutes/bar-keyfiyat.js');
+require('../src/statutes/isar.js');
+require('../src/statutes/civil-liability.js');
+require('../src/statutes/elzam-ayinname-3.js');
+require('../src/statutes/barname-sheshom.js');
+require('../src/statutes/afraz.js');
+require('../src/statutes/ejra.js');
+require('../src/statutes/elzam-ayinname-10.js');
+require('../src/statutes/bazar.js');
+require('../src/statutes/former-family.js');
+require('../src/statutes/malekiyat-sanati.js');
 const S = require('../src/statute-text.js');
 const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 
 test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
-  assert.deepEqual(S.enteredLaws(), ['acp', 'bar-ayinname', 'bar-keyfiyat', 'bar-vokala', 'civil', 'comm', 'cpp', 'elzam-sabt', 'eslahi-tejarat', 'family', 'hesbi', 'pen', 'sabt', 'shora', 'sodoor-chek', 'tazirat']);
+  assert.deepEqual(S.enteredLaws(), ['acp', 'afraz', 'bar-ayinname', 'bar-keyfiyat', 'bar-vokala', 'barname-sheshom', 'bazar', 'civil', 'civil-liability', 'comm', 'cpp', 'ejra', 'elzam-ayinname-10', 'elzam-ayinname-3', 'elzam-sabt', 'eslahi-tejarat', 'family', 'former-family', 'hesbi', 'isar', 'malekiyat-sanati', 'pen', 'sabt', 'shora', 'sodoor-chek', 'tazirat']);
   for (const law of S.enteredLaws()) {
     const meta = S.store()[law];
     assert.ok(meta.versionLabel && meta.checkedOn, law);
@@ -165,15 +175,15 @@ test('نصاب تازهٔ دادگاه صلح بدون متن رسمی بخشن�
 
 test('فایل هر قانون جدا، در index و precache آفلاین است', () => {
   const html = read('index.html');
-  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statutes/elzam-sabt.js', 'src/statutes/bar-keyfiyat.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statutes/elzam-sabt.js', 'src/statutes/bar-keyfiyat.js', 'src/statute-text.js', 'src/statutes/afraz.js', 'src/statutes/barname-sheshom.js', 'src/statutes/bazar.js', 'src/statutes/civil-liability.js', 'src/statutes/ejra.js', 'src/statutes/elzam-ayinname-10.js', 'src/statutes/elzam-ayinname-3.js', 'src/statutes/former-family.js', 'src/statutes/isar.js', 'src/statutes/malekiyat-sanati.js']) {
     assert.ok(html.includes(f), f + ' در index نیست');
   }
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
-  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statutes/elzam-sabt.js', 'src/statutes/bar-keyfiyat.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statutes/elzam-sabt.js', 'src/statutes/bar-keyfiyat.js', 'src/statute-text.js', 'src/statutes/afraz.js', 'src/statutes/barname-sheshom.js', 'src/statutes/bazar.js', 'src/statutes/civil-liability.js', 'src/statutes/ejra.js', 'src/statutes/elzam-ayinname-10.js', 'src/statutes/elzam-ayinname-3.js', 'src/statutes/former-family.js', 'src/statutes/isar.js', 'src/statutes/malekiyat-sanati.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v53');
+  assert.equal(manifest.app, 'v54');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -995,4 +1005,83 @@ test('هر بازهٔ ارجاع‌شدهٔ قانون کیفیت اخذ پرو�
     }
   }
   assert.equal(checked, 1);
+});
+
+test('دستهٔ رتبه‌های ۱۱ تا ۲۰ همهٔ ۹۷ لینک مستقیم را پوشش می‌دهد (missing صفر)', () => {
+  const expected = { isar: 14, 'civil-liability': 11, 'elzam-ayinname-3': 11, 'barname-sheshom': 10, afraz: 9, ejra: 9, 'elzam-ayinname-10': 9, bazar: 8, 'former-family': 8, 'malekiyat-sanati': 8 };
+  const checked = Object.fromEntries(Object.keys(expected).map(k => [k, 0]));
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || !checked.hasOwnProperty(law)) continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text} (${law})`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      checked[law]++;
+    }
+  }
+  assert.deepEqual(checked, expected);
+});
+
+test('دستهٔ رتبه‌های ۱۱ تا ۲۰ همهٔ بازه‌های ارجاع‌شده را کامل دارد (missing صفر)', () => {
+  const expected = { isar: 0, 'civil-liability': 0, 'elzam-ayinname-3': 4, 'barname-sheshom': 0, afraz: 0, ejra: 7, 'elzam-ayinname-10': 4, bazar: 10, 'former-family': 0, 'malekiyat-sanati': 7 };
+  const checked = Object.fromEntries(Object.keys(expected).map(k => [k, 0]));
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.kind !== 'article' || ref.to == null || !checked.hasOwnProperty(law)) continue;
+      const arts = S.store()[law].articles;
+      const missing = [];
+      for (let n = ref.article; n <= ref.to; n++) if (!arts[String(n)]) missing.push(n);
+      assert.deepEqual(missing, [], `روز ${d} ${ref.text} (${law}, ${ref.status}): عضو جاافتادهٔ بازه`);
+      checked[law]++;
+    }
+  }
+  assert.deepEqual(checked, expected);
+});
+
+test('جزء دقیق دستهٔ ۱۱ تا ۲۰: بند چ، تبصره‌ها و جزء ناموجود حدسی ساخته نمی‌شود', () => {
+  const band = S.lookup({ kind: 'article', article: 88, list: [88], bandLabel: 'چ', law: 'barname-sheshom', status: 'linked', target: { law: 'barname-sheshom' } });
+  assert.match(band.articles[0].highlight.text, /^چ- متن زیر به عنوان ماده \(۵۹\) مکرر/);
+  assert.equal(band.articles[0].segments.filter(x => x.highlighted).length, 1);
+  const bazar23 = S.lookup({ kind: 'article', article: 23, list: [23], tab: 1, law: 'bazar', status: 'linked', target: { law: 'bazar' } });
+  assert.match(bazar23.articles[0].highlight.text, /^تبصره ۱- عرضه عمومی/);
+  const bazar46 = S.lookup({ kind: 'article', article: 46, list: [46], tab: 1, law: 'bazar', status: 'choices', target: { law: 'bazar' } });
+  assert.equal(bazar46.probable, true);
+  assert.match(bazar46.articles[0].highlight.text, /^تبصره ۱- اشخاص زیر/);
+  const formerBand = S.lookup({ kind: 'article', article: 16, list: [16], band: 1, law: 'former-family', status: 'choices', target: { law: 'former-family' } });
+  assert.match(formerBand.articles[0].highlight.text, /^۱- رضایت همسر اول/);
+  for (const ref of [
+    { kind: 'article', article: 1, list: [1], tab: 4, law: 'elzam-ayinname-3', status: 'linked', target: { law: 'elzam-ayinname-3' } },
+    { kind: 'article', article: 3, list: [3], tab: 2, law: 'elzam-ayinname-3', status: 'choices', target: { law: 'elzam-ayinname-3' } },
+    { kind: 'article', article: 9, list: [9], tab: 3, law: 'elzam-ayinname-10', status: 'choices', target: { law: 'elzam-ayinname-10' } },
+    { kind: 'article', article: 47, list: [47], bandLabel: 'ت', law: 'bazar', status: 'choices', target: { law: 'bazar' } },
+  ]) {
+    const out = S.lookup(ref);
+    assert.equal(out.state, 'found');
+    assert.equal(out.articles[0].highlight, null, ref.law + ' مادهٔ ' + ref.article);
+    assert.match(S.store()[ref.law].articles[String(ref.article)].auditNotes.join(' '), /\[حل‌نشده از حیث مقصد ارجاع\]/);
+  }
+});
+
+test('اعتبار، متن سابق و مادهٔ واردنشدهٔ دستهٔ ۱۱ تا ۲۰ صریح است', () => {
+  assert.match(S.store().isar.articles['59'].currentText, /ماده ۵۹ مکرر \(الحاقی به موجب بند چ ماده ۸۸/);
+  assert.equal(S.store().isar.articles['13'].validity.amendedOn, '۱۳۹۷/۱۰/۲۲');
+  assert.ok(!S.store().isar.articles['13'].versions.some(v => v.status === 'former'));
+  assert.match(S.store().isar.articles['13'].auditNotes.join(' '), /\[حل‌نشده از حیث متن سابق کامل\]/);
+  assert.ok(S.store()['barname-sheshom'].articles['88'].versions.find(v => v.status === 'former').text.includes('ز- فرزندان شهدا'));
+  assert.ok(S.store()['barname-sheshom'].articles['88'].currentText.includes('ز- فرزندان و همسران شهدا'));
+  assert.ok(S.store()['elzam-ayinname-3'].articles['8'].versions.find(v => v.status === 'former').text.includes('سقف حق‌التحریر دفترخانه'));
+  assert.ok(!S.store()['elzam-ayinname-3'].articles['27'].versions.some(v => v.status === 'former'));
+  assert.equal(S.store()['elzam-ayinname-3'].articles['30'].validity.enactedOn, '۱۴۰۴/۸/۲۷');
+  assert.ok(S.store().bazar.articles['7'].versions.find(v => v.status === 'former').text.includes('مجوز تأسیس بورسها'));
+  assert.ok(!S.store().bazar.articles['19'].versions.some(v => v.status === 'former'));
+  assert.match(S.store()['former-family'].articles['15'].auditNotes.join(' '), /\[حل‌نشده از حیث بقای اعتبار\]/);
+  for (const [law, article] of [['isar', 1], ['barname-sheshom', 87], ['ejra', 1], ['former-family', 1], ['malekiyat-sanati', 1]]) {
+    const out = S.lookup({ kind: 'article', article, list: [article], law, status: 'linked', target: { law } });
+    assert.equal(out.state, 'not-added', law);
+    assert.deepEqual(out.missing, [article], law);
+  }
 });

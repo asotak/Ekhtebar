@@ -37,6 +37,8 @@
     let hit = null;
     if (ref.tab != null && ref.bandLabel) {
       hit = segs.find(s => s.kind === 'subclause' && s.note === ref.tab && s.label === ref.bandLabel);
+    } else if (ref.bandLabel) {
+      hit = segs.find(s => s.kind === 'clause-label' && s.label === ref.bandLabel);
     } else if (ref.tab != null) {
       hit = segs.find(s => s.kind === 'note' && s.number === ref.tab);
     } else if (ref.band != null) {

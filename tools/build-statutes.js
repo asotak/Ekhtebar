@@ -65,6 +65,7 @@ function segmentsOf(text) {
     if (m) { note = null; out.push({ kind: 'clause', number: Number(normalizeSearch(m[1])), text: t }); continue; }
     m = t.match(/^(الف|ب|پ|ت|ث|ج|چ|ح|خ|د|ذ|ر|ز|ژ|س|ش|ص|ض|ط|ظ|ع|غ|ف|ق|ک|گ|ل|م|ن|و|ه|ی)\s*-\s*(.*)$/);
     if (m && note !== null) { out.push({ kind: 'subclause', note, label: m[1], text: t }); continue; }
+    if (m) { out.push({ kind: 'clause-label', label: m[1], text: t }); continue; }
     out.push({ kind: note === null ? 'body' : 'note-body', note, text: t });
   }
   return out;
