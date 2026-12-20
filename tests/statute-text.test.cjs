@@ -46,12 +46,42 @@ require('../src/statutes/dafatir.js');
 require('../src/statutes/ejra-ayinname.js');
 require('../src/statutes/barname-haftom.js');
 require('../src/statutes/tejarat-electronic.js');
+require('../src/statutes/afraz-ayinname.js');
+require('../src/statutes/bar-sandoogh.js');
+require('../src/statutes/barname-panjom.js');
+require('../src/statutes/dalalan.js');
+require('../src/statutes/davari.js');
+require('../src/statutes/elzam-ayinname-tab10.js');
+require('../src/statutes/elzam-ayinname-tab3.js');
+require('../src/statutes/elzam-ayinname-tab8.js');
+require('../src/statutes/enteghal-mal-gheyr.js');
+require('../src/statutes/eshtebahat-sabti.js');
+require('../src/statutes/hadnegar.js');
+require('../src/statutes/javani-jamiat.js');
+require('../src/statutes/maliat.js');
+require('../src/statutes/masraf.js');
+require('../src/statutes/mokhadder.js');
+require('../src/statutes/owghaf.js');
+require('../src/statutes/pishforosh.js');
+require('../src/statutes/poolshooyi.js');
+require('../src/statutes/rafe-mavane.js');
+require('../src/statutes/rayane.js');
+require('../src/statutes/rent-1356.js');
+require('../src/statutes/rent-1376.js');
+require('../src/statutes/sabt-sherkat.js');
+require('../src/statutes/samandehi-maskan.js');
+require('../src/statutes/taavoni.js');
+require('../src/statutes/taeen-taklif.js');
+require('../src/statutes/tashil.js');
+require('../src/statutes/tosee-abzar.js');
+require('../src/statutes/zabitan-ayinname.js');
+require('../src/statutes/zamin-shahri.js');
 const S = require('../src/statute-text.js');
 const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 
 test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
-  assert.deepEqual(S.enteredLaws(), ['acp', 'afraz', 'bar-ayinname', 'bar-esteghlal', 'bar-keyfiyat', 'bar-vokala', 'barname-haftom', 'barname-sheshom', 'bazar', 'civil', 'civil-liability', 'comm', 'cpp', 'dafatir', 'ejra', 'ejra-ayinname', 'elzam-ayinname-10', 'elzam-ayinname-3', 'elzam-sabt', 'eslahi-tejarat', 'family', 'former-family', 'ghachagh', 'hesbi', 'isar', 'kahesh', 'mahkumiyat', 'malekiyat-sanati', 'pen', 'sabt', 'shora', 'sodoor-chek', 'tasfiye', 'tashdid', 'tazirat', 'tejarat-electronic']);
+  assert.deepEqual(S.enteredLaws(), ['acp', 'afraz', 'afraz-ayinname', 'bar-ayinname', 'bar-esteghlal', 'bar-keyfiyat', 'bar-sandoogh', 'bar-vokala', 'barname-haftom', 'barname-panjom', 'barname-sheshom', 'bazar', 'civil', 'civil-liability', 'comm', 'cpp', 'dafatir', 'dalalan', 'davari', 'ejra', 'ejra-ayinname', 'elzam-ayinname-10', 'elzam-ayinname-3', 'elzam-ayinname-tab10', 'elzam-ayinname-tab3', 'elzam-ayinname-tab8', 'elzam-sabt', 'enteghal-mal-gheyr', 'eshtebahat-sabti', 'eslahi-tejarat', 'family', 'former-family', 'ghachagh', 'hadnegar', 'hesbi', 'isar', 'javani-jamiat', 'kahesh', 'mahkumiyat', 'malekiyat-sanati', 'maliat', 'masraf', 'mokhadder', 'owghaf', 'pen', 'pishforosh', 'poolshooyi', 'rafe-mavane', 'rayane', 'rent-1356', 'rent-1376', 'sabt', 'sabt-sherkat', 'samandehi-maskan', 'shora', 'sodoor-chek', 'taavoni', 'taeen-taklif', 'tasfiye', 'tashdid', 'tashil', 'tazirat', 'tejarat-electronic', 'tosee-abzar', 'zabitan-ayinname', 'zamin-shahri']);
   for (const law of S.enteredLaws()) {
     const meta = S.store()[law];
     assert.ok(meta.versionLabel && meta.checkedOn, law);
@@ -193,7 +223,7 @@ test('فایل هر قانون جدا، در index و precache آفلاین اس
   for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statutes/elzam-sabt.js', 'src/statutes/bar-keyfiyat.js', 'src/statute-text.js', 'src/statutes/afraz.js', 'src/statutes/barname-sheshom.js', 'src/statutes/bazar.js', 'src/statutes/civil-liability.js', 'src/statutes/ejra.js', 'src/statutes/elzam-ayinname-10.js', 'src/statutes/elzam-ayinname-3.js', 'src/statutes/former-family.js', 'src/statutes/isar.js', 'src/statutes/malekiyat-sanati.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v56');
+  assert.equal(manifest.app, 'v57');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -1163,4 +1193,155 @@ test('دستهٔ رتبه‌های ۱ تا ۱۰: نسخ و تعدیل در مت�
   assert.equal(S.store().dafatir.articles['55'].validity.status, 'repealed');
   const note = S.lookup({ kind: 'article', article: 24, list: [24], tab: 1, law: 'mahkumiyat', status: 'linked', target: { law: 'mahkumiyat' } });
   assert.equal(note.articles[0].segments.filter(x => x.highlighted).length, 1);
+});
+
+test('دستهٔ رتبه‌های ۲۱ تا ۵۳: ۸۹ لینک مستقیمِ ۳۰ قانون واردشده missing صفر دارد', () => {
+  const expected = {
+    'rent-1356': 7, davari: 6, owghaf: 6, 'rafe-mavane': 6, 'javani-jamiat': 5,
+    'sabt-sherkat': 5, 'samandehi-maskan': 5, 'eshtebahat-sabti': 4, mokhadder: 4,
+    'rent-1376': 4, 'elzam-ayinname-tab10': 3, 'elzam-ayinname-tab3': 3, hadnegar: 3,
+    maliat: 3, 'taeen-taklif': 3, 'bar-sandoogh': 2, pishforosh: 2, poolshooyi: 2,
+    taavoni: 2, tashil: 2, 'zabitan-ayinname': 2, 'zamin-shahri': 2,
+    'afraz-ayinname': 1, 'barname-panjom': 1, dalalan: 1, 'elzam-ayinname-tab8': 1,
+    'enteghal-mal-gheyr': 1, masraf: 1, rayane: 1, 'tosee-abzar': 1,
+  };
+  const checked = Object.fromEntries(Object.keys(expected).map(k => [k, 0]));
+  const days = Object.fromEntries(Object.keys(expected).map(k => [k, new Set()]));
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || !checked.hasOwnProperty(law)) continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text} (${law})`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      checked[law]++; days[law].add(d);
+    }
+  }
+  assert.deepEqual(checked, expected);
+  assert.equal(Object.values(checked).reduce((a, b) => a + b, 0), 89);
+  assert.deepEqual([...days['rent-1356']], [18]);
+  assert.deepEqual([...days.davari], [80, 163]);
+  assert.deepEqual([...days.mokhadder], [109, 132]);
+  assert.deepEqual([...days.maliat], [18, 62]);
+  assert.deepEqual([...days['elzam-ayinname-tab3']], [153]);
+  assert.deepEqual([...days.tashil], [163, 165]);
+});
+
+test('دستهٔ رتبه‌های ۲۱ تا ۵۳: هر بازهٔ مستقیم همهٔ اعضایش را دارد (missing صفر)', () => {
+  const expected = { mokhadder: 1, 'enteghal-mal-gheyr': 1, 'afraz-ayinname': 1, 'elzam-ayinname-tab3': 1 };
+  const checked = Object.fromEntries(Object.keys(expected).map(k => [k, 0]));
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || ref.to == null || !checked.hasOwnProperty(law)) continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text} (${law})`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: عضو جاافتادهٔ بازه`);
+      assert.equal(out.articles.length, ref.to - ref.article + 1, `روز ${d} ${ref.text}`);
+      checked[law]++;
+    }
+  }
+  assert.deepEqual(checked, expected);
+});
+
+test('سه قانون واردنشدهٔ دم [حل‌نشده]‌اند و متن نادرست نشان نمی‌دهند', () => {
+  for (const law of ['sabt-ahval-ayinname', 'samane-ayinname', 'sabt-ayinname']) {
+    assert.ok(!S.enteredLaws().includes(law), law + ' نباید وارد شده باشد');
+  }
+  const expected = { 'sabt-ahval-ayinname': 8, 'samane-ayinname': 6, 'sabt-ayinname': 2 };
+  const checked = Object.fromEntries(Object.keys(expected).map(k => [k, 0]));
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || !checked.hasOwnProperty(law)) continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'not-added', `روز ${d} ${ref.text} (${law})`);
+      assert.deepEqual(out.articles, [], `روز ${d} ${ref.text}: متن نباید نشان داده شود`);
+      checked[law]++;
+    }
+  }
+  assert.deepEqual(checked, expected);
+});
+
+test('جزء دقیق دستهٔ ۲۱ تا ۵۳: بند، تبصره و بند حرفی همان جزء را مشخص می‌کند', () => {
+  const cases = [
+    [{ law: 'rent-1356', article: 14, band: 8 }, /^۸- در صورتی که مستأجر در مورد اجاره تعدی یا تفریط/],
+    [{ law: 'rent-1356', article: 19, tab: 1 }, /^تبصره ۱- در صورتی که مستأجر بدون رعایت مقررات/],
+    [{ law: 'owghaf', article: 1, band: 1 }, /^۱- اداره امور موقوفات عام/],
+    [{ law: 'javani-jamiat', article: 56, tab: 4 }, /^تبصره ۴- چنانچه پزشک یا ماما یا دارو فروش/],
+    [{ law: 'hadnegar', article: 1, band: 1 }, /^۱- حدنگار \(کاداستر\)/],
+    [{ law: 'tashil', article: 5, tab: 2 }, /^تبصره ۲- برای مشمولان بند «چ» ماده \(۸۸\)/],
+    [{ law: 'maliat', article: 169, tab: 9 }, /^تبصره ۹-$/],
+    [{ law: 'rafe-mavane', article: 28, bandLabel: 'الف' }, /^الف- به منظور کنترل و کاهش مخاطرات سامانه‌ای/],
+    [{ law: 'mokhadder', article: 45, bandLabel: 'الف' }, /^الف- مواردی که مباشر جرم/],
+    [{ law: 'rayane', article: 731, bandLabel: 'الف' }, /^الف- دسترسی به داده‌های مذکور/],
+  ];
+  for (const [ref, pattern] of cases) {
+    const out = S.lookup({ kind: 'article', list: [ref.article], status: 'linked', target: { law: ref.law }, ...ref });
+    assert.equal(out.state, 'found', ref.law + ' مادهٔ ' + ref.article);
+    assert.match(out.articles[0].highlight.text, pattern, ref.law + ' مادهٔ ' + ref.article);
+    assert.equal(out.articles[0].segments.filter(x => x.highlighted).length, 1, ref.law);
+  }
+  for (const ref of [
+    { law: 'rent-1356', article: 14, band: 99 },
+    { law: 'maliat', article: 169, tab: 99 },
+    { law: 'tashil', article: 5, tab: 99 },
+  ]) {
+    const out = S.lookup({ kind: 'article', list: [ref.article], status: 'linked', target: { law: ref.law }, ...ref });
+    assert.equal(out.state, 'found', ref.law);
+    assert.equal(out.articles[0].highlight, null, ref.law + ': جزء ناموجود حدسی ساخته نمی‌شود');
+  }
+});
+
+test('مادهٔ ۱۶۹ و ۱۶۹ مکرر مالیات‌ها در یک کلید عددی از هم جدایند', () => {
+  const a = S.store().maliat.articles['169'];
+  assert.match(a.currentText, /^ماده ۱۶۹- اشخاص حقوقی و صاحبان مشاغل/);
+  assert.match(a.currentText, /تبصره ۲ ماده ۱۶۹- \[منسوخه ۱۳۹۸\/۷\/۲۱\]/);
+  assert.match(a.currentText, /ماده ۱۶۹ مکرر- به منظور شفافیت فعالیت‌های اقتصادی/);
+  assert.match(a.currentText, /تبصره ۹-\n۱- وزارت راه و شهرسازی موظف است/);
+  assert.match(a.auditNotes.join(' '), /\[حل‌نشده از حیث متن سابق\]/);
+  assert.equal(a.validity.amendedOn, '۱۴۰۳/۲/۱۰');
+  const plain = S.lookup({ kind: 'article', article: 169, list: [169], law: 'maliat', status: 'linked', target: { law: 'maliat' } });
+  assert.equal(plain.state, 'found');
+  assert.deepEqual(plain.missing, []);
+});
+
+test('نسخ و متن سابق دستهٔ ۲۱ تا ۵۳ در متن جاری نمایش داده نمی‌شود', () => {
+  const barname = S.store()['barname-panjom'].articles['211'];
+  assert.equal(barname.validity.status, 'repealed');
+  assert.equal(barname.validity.repealedOn, '۱۳۹۹/۸/۵');
+  assert.match(barname.currentText, /منسوخ شده است و متن سابق آن نمایش داده نمی‌شود/);
+  assert.ok(barname.versions.find(v => v.status === 'former').text.includes('مرکز ملی داده‌های ثبتی'));
+  assert.ok(!barname.currentText.includes('مرکز ملی داده‌های ثبتی'));
+  const mok32 = S.store().mokhadder.articles['32'];
+  assert.equal(mok32.validity.status, 'repealed');
+  assert.equal(mok32.validity.repealedOn, '۱۳۹۲/۱۲/۴');
+  assert.ok(mok32.versions.some(v => v.status === 'former'));
+  const sherkat3 = S.store()['sabt-sherkat'].articles['3'];
+  assert.equal(sherkat3.validity.status, 'repealed');
+  assert.equal(sherkat3.validity.repealedOn, '۱۴۰۲/۷/۲۰');
+  assert.ok(sherkat3.versions.some(v => v.status === 'former'));
+  const maliat95 = S.store().maliat.articles['95'];
+  assert.equal(maliat95.validity.amendedOn, '۱۳۹۴/۴/۳۱');
+  assert.ok(maliat95.versions.find(v => v.status === 'former').text.includes('گروه‌های زیر'));
+  assert.ok(!maliat95.currentText.includes('گروه‌های زیر'));
+  assert.match(S.store().rayane.articles['731'].adjustment, /۲۰۰\.۰۰۰\.۰۰۰ تا ۶۰۰\.۰۰۰\.۰۰۰/);
+  assert.ok(S.store().rayane.articles['731'].currentText.includes('بیست میلیون'));
+  assert.ok(!S.store().rayane.articles['731'].currentText.includes('۲۰۰.۰۰۰.۰۰۰'));
+});
+
+test('مادهٔ واردنشدهٔ دستهٔ ۲۱ تا ۵۳ صریح not-added است و حل‌نشده متن نمی‌گیرد', () => {
+  for (const [law, article] of [['rent-1356', 1], ['davari', 1], ['maliat', 1], ['rayane', 729], ['tashil', 1], ['elzam-ayinname-tab3', 12]]) {
+    const out = S.lookup({ kind: 'article', article, list: [article], law, status: 'linked', target: { law } });
+    assert.equal(out.state, 'not-added', law);
+    assert.deepEqual(out.missing, [article], law);
+  }
+  const probable = S.lookup({ kind: 'article', article: 28, list: [28], law: 'rafe-mavane', status: 'choices', target: { law: 'rafe-mavane' } });
+  assert.equal(probable.state, 'found');
+  assert.equal(probable.probable, true);
+  assert.equal(S.lookup({ kind: 'article', article: 28, list: [28], law: 'rafe-mavane', status: 'unresolved' }).state, 'excluded');
+  assert.ok(S.search('صندوق تثبیت بازار سرمایه').some(h => h.law === 'rafe-mavane' && h.article === 28));
 });

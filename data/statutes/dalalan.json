@@ -1,0 +1,60 @@
+{
+  "law": "dalalan",
+  "label": "قانون راجع به دلالان",
+  "enacted": "۱۳۱۷/۱۲/۷",
+  "schemaVersion": 2,
+  "dataVersion": "dalalan-tail21-53.1",
+  "cacheName": "ek-statute-dalalan-v1",
+  "versionLabel": "قانون راجع به دلالان مصوب ۱۳۱۷/۱۲/۷، مادهٔ ارجاع‌شده (۱۳)؛ مقابله‌شده در ۲۹ آذر ۱۴۰۵",
+  "checkedOn": "۱۴۰۵/۹/۲۹",
+  "consolidatedThrough": "۱۴۰۵/۹/۲۹",
+  "validity": {
+    "enactedOn": "۱۳۱۷/۱۲/۷",
+    "amendedOn": "۱۳۲۰/۵/۲۶",
+    "repealedOn": null,
+    "lastConsolidatedOn": "۱۴۰۵/۹/۲۹"
+  },
+  "amendmentNote": "قانون راجع به دلالان مصوب ۱۳۱۷/۱۲/۷ مجلس شورای ملی، ۱۳ ماده؛ اصلاح مادهٔ ۱۰ در ۱۳۲۰/۵/۲۶ بیرون از مادهٔ واردشده است. فقط مادهٔ ۱۳ وارد شد. لینک مستقیم روز ۶۳ متن دارد.",
+  "amendmentsApplied": [],
+  "sources": [
+    {
+      "name": "پایگاه خبری اختبار",
+      "role": "متن کامل قانون؛ مبنای مادهٔ ۱۳",
+      "url": "https://www.ekhtebar.ir/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A8%D9%87-%D8%AF%D9%84%D8%A7%D9%84%D8%A7%D9%86/amp/"
+    },
+    {
+      "name": "حقوق‌یار دادنامه",
+      "role": "مقابلهٔ دوم مادهٔ ۱۳",
+      "url": "https://chapdadnameh.com/hoghooghyar/library/books/79"
+    }
+  ],
+  "audit": {
+    "status": "audited-local",
+    "auditedOn": "۱۴۰۵/۹/۲۹",
+    "complete": true,
+    "coverage": "complete-linked-and-range-articles",
+    "method": "متن رسمی مستقیم سامانهٔ ملی قوانین/مرکز پژوهش‌های مجلس در این مرحله واکشی نشد [حل‌نشده از حیث واکشی مستقیم رسمی]؛ مادهٔ ۱۳ از اختبار با مقابلهٔ حقوق‌یار دادنامه گرفته شد و یکسان بود. پوشش لینک مستقیم با قفل تست missing صفر.",
+    "releaseApproval": "pending-user"
+  },
+  "articles": {
+    "13": {
+      "article": 13,
+      "validity": {
+        "status": "current",
+        "enactedOn": "۱۳۱۷/۱۲/۷",
+        "amendedOn": null,
+        "repealedOn": null,
+        "lastConsolidatedOn": "۱۴۰۵/۹/۲۹"
+      },
+      "versions": [
+        {
+          "status": "current",
+          "validFrom": "۱۳۱۷/۱۲/۷",
+          "validTo": null,
+          "amendment": null,
+          "text": "مواد ۳۵۵ و ۳۵۶ قانون تجارت پس از انتشار آیین‌نامه‌های مربوط به حق‌الزحمه و دفاتر نسخ خواهد شد."
+        }
+      ]
+    }
+  }
+}

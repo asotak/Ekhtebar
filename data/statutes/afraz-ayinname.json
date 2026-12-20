@@ -1,0 +1,155 @@
+{
+  "law": "afraz-ayinname",
+  "label": "آیین‌نامهٔ قانون افراز و فروش املاک مشاع",
+  "enacted": "۱۳۵۸/۲/۲۰",
+  "schemaVersion": 2,
+  "dataVersion": "afraz-ayinname-tail21-53.1",
+  "cacheName": "ek-statute-afraz-ayinname-v1",
+  "versionLabel": "آیین‌نامهٔ قانون افراز و فروش املاک مشاع مصوب ۱۳۵۸/۲/۲۰، مواد ارجاع‌شده (۱ تا ۶)؛ مقابله‌شده در ۲۹ آذر ۱۴۰۵",
+  "checkedOn": "۱۴۰۵/۹/۲۹",
+  "consolidatedThrough": "۱۴۰۵/۹/۲۹",
+  "validity": {
+    "enactedOn": "۱۳۵۸/۲/۲۰",
+    "amendedOn": null,
+    "repealedOn": null,
+    "lastConsolidatedOn": "۱۴۰۵/۹/۲۹"
+  },
+  "amendmentNote": "آیین‌نامهٔ قانون افراز و فروش املاک مشاع، ۱۰ ماده؛ در بازنشرها «مصوب آذر ماه ۱۳۵۷» و «مصوب ۱۳۵۸/۲/۲۰» هر دو آمده و تاریخ دوم مبنای اعتبار قرار گرفت و اختلاف ثبت شد. قانون مادر مصوب ۱۳۵۷/۸/۲۲ است. فقط مواد ۱ تا ۶ وارد شد. لینک مستقیم روز ۱۴۸ (بازهٔ ۱ تا ۶) کامل متن دارد و جملهٔ دوم مادهٔ ۶ (طریقهٔ ابلاغ) در مقابله‌ها هست.",
+  "amendmentsApplied": [],
+  "sources": [
+    {
+      "name": "مؤسسه حقوقی قانونمند",
+      "role": "متن کامل آیین‌نامه؛ مبنای مواد ۱ تا ۶",
+      "url": "https://ghanoonmand.com/legal-references/instruments/partition-sale-co-owned-properties-regulation/"
+    },
+    {
+      "name": "حقوق‌یار دادنامه",
+      "role": "مقابلهٔ دوم مواد ۱ تا ۶ و جملهٔ دوم مادهٔ ۶ (چاپ جیبی دادگستری تهران ۱۴۰۳)",
+      "url": "https://chapdadnameh.com/hoghooghyar/library/books/62"
+    }
+  ],
+  "audit": {
+    "status": "audited-local",
+    "auditedOn": "۱۴۰۵/۹/۲۹",
+    "complete": true,
+    "coverage": "complete-linked-and-range-articles",
+    "method": "متن رسمی مستقیم سامانهٔ ملی قوانین/مرکز پژوهش‌های مجلس در این مرحله واکشی نشد [حل‌نشده از حیث واکشی مستقیم رسمی]؛ مواد ۱ تا ۶ از قانونمند با مقابلهٔ حقوق‌یار دادنامه گرفته شد و یکسان بود. تاریخ تصویب در بازنشرها اختلاف دارد [حل‌نشده از حیث تاریخ دقیق تصویب]. پوشش بازهٔ ۱ تا ۶ با قفل تست missing صفر.",
+    "releaseApproval": "pending-user"
+  },
+  "articles": {
+    "1": {
+      "article": 1,
+      "validity": {
+        "status": "current",
+        "enactedOn": "۱۳۵۸/۲/۲۰",
+        "amendedOn": null,
+        "repealedOn": null,
+        "lastConsolidatedOn": "۱۴۰۵/۹/۲۹"
+      },
+      "versions": [
+        {
+          "status": "current",
+          "validFrom": "۱۳۵۸/۲/۲۰",
+          "validTo": null,
+          "amendment": null,
+          "text": "مسئول هر واحد ثبتی با وصول درخواست افراز از طرف یک یا چند نفر از شرکاء ملک مشاعی که در حوزه ثبتی مزبور واقع شده رسیدگی به آن را به نماینده ثبت ارجاع می‌نماید."
+        }
+      ]
+    },
+    "2": {
+      "article": 2,
+      "validity": {
+        "status": "current",
+        "enactedOn": "۱۳۵۸/۲/۲۰",
+        "amendedOn": null,
+        "repealedOn": null,
+        "lastConsolidatedOn": "۱۴۰۵/۹/۲۹"
+      },
+      "versions": [
+        {
+          "status": "current",
+          "validFrom": "۱۳۵۸/۲/۲۰",
+          "validTo": null,
+          "amendment": null,
+          "text": "نماینده ثبت با مراجعه به پرونده ملک وضعیت ثبتی پلاک مزبور را ملاحظه و نسبت به خاتمه یافتن جریان ثبتی آن اعم از اینکه در دفتر املاک ثبت شده یا نه و دارای سند مالکیت معارض می‌باشد یا خیر اعلام نظر نموده پرونده را به نظر مسئول واحد ثبتی می‌رساند."
+        }
+      ]
+    },
+    "3": {
+      "article": 3,
+      "validity": {
+        "status": "current",
+        "enactedOn": "۱۳۵۸/۲/۲۰",
+        "amendedOn": null,
+        "repealedOn": null,
+        "lastConsolidatedOn": "۱۴۰۵/۹/۲۹"
+      },
+      "versions": [
+        {
+          "status": "current",
+          "validFrom": "۱۳۵۸/۲/۲۰",
+          "validTo": null,
+          "amendment": null,
+          "text": "پس از تأیید اینکه جریان ثبتی خاتمه یافته و ملک دارای سند مالکیت معارض نمی‌باشد مسئول واحد ثبتی به نقشه‌بردار ثبت مأموریت می‌دهد که با دعوت و حضور متقاضی و سایر شرکاء و نماینده ثبت محل را معاینه و با توجه به سوابق ثبتی و تصرفات و رعایت حقوق آنان نقشه ملک مورد افراز را ترسیم و به امضاء نماینده ثبت و کلیه شرکاء حاضر می‌رساند."
+        }
+      ]
+    },
+    "4": {
+      "article": 4,
+      "validity": {
+        "status": "current",
+        "enactedOn": "۱۳۵۸/۲/۲۰",
+        "amendedOn": null,
+        "repealedOn": null,
+        "lastConsolidatedOn": "۱۴۰۵/۹/۲۹"
+      },
+      "versions": [
+        {
+          "status": "current",
+          "validFrom": "۱۳۵۸/۲/۲۰",
+          "validTo": null,
+          "amendment": null,
+          "text": "نقشه‌بردار مکلف است پس از ترسیم نقشه به طوری که در تفکیک معمول است حدود و مساحت و مشخصات هر یک از قطعات تفکیکی را نیز تعیین و در صورت‌مجلس منعکس و به امضاء نماینده ثبت و شرکاء حاضر رسانیده و به مسئول واحد ثبتی تسلیم نماید."
+        }
+      ]
+    },
+    "5": {
+      "article": 5,
+      "validity": {
+        "status": "current",
+        "enactedOn": "۱۳۵۸/۲/۲۰",
+        "amendedOn": null,
+        "repealedOn": null,
+        "lastConsolidatedOn": "۱۴۰۵/۹/۲۹"
+      },
+      "versions": [
+        {
+          "status": "current",
+          "validFrom": "۱۳۵۸/۲/۲۰",
+          "validTo": null,
+          "amendment": null,
+          "text": "مسئول واحد ثبتی پس از رسیدگی و تطبیق درخواست با مقررات قانونی و ملاحظه صورت‌مجلس تنظیمی و نقشه افرازی و مطابقت آن با وضعیت و سوابق ثبتی تصمیم خود را مبنی بر رد یا قبول درخواست و نحوه افراز اعلام می‌نماید."
+        }
+      ]
+    },
+    "6": {
+      "article": 6,
+      "validity": {
+        "status": "current",
+        "enactedOn": "۱۳۵۸/۲/۲۰",
+        "amendedOn": null,
+        "repealedOn": null,
+        "lastConsolidatedOn": "۱۴۰۵/۹/۲۹"
+      },
+      "versions": [
+        {
+          "status": "current",
+          "validFrom": "۱۳۵۸/۲/۲۰",
+          "validTo": null,
+          "amendment": null,
+          "text": "تصمیم مسئول واحد ثبتی به ضمیمه یک نسخه از صورت‌مجلس و فتوکپی نقشه افرازی (در صورتی که ملک قابل افراز اعلام شود) به کلیه شرکاء ابلاغ می‌شود تا چنانچه اعتراضی داشته باشند وفق مقررات ماده ۲ قانون افراز و فروش املاک مشاع به دادگاه شهرستان محل وقوع ملک تسلیم نمایند.\nطریقه ابلاغ مطابق با مقررات ابلاغ در آیین‌نامه اجرای مفاد اسناد رسمی لازم‌الاجرا می‌باشد."
+        }
+      ]
+    }
+  }
+}
