@@ -12,6 +12,7 @@ const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 require('../src/statutes/acp.js');
 require('../src/statutes/civil.js');
+require('../src/statutes/cpp.js');
 require('../src/statutes/family.js');
 require('../src/statutes/shora.js');
 const S = require('../src/statute-text.js');
@@ -19,7 +20,7 @@ const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 
 test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
-  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'family', 'shora']);
+  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'cpp', 'family', 'shora']);
   for (const law of S.enteredLaws()) {
     const meta = S.store()[law];
     assert.ok(meta.versionLabel && meta.checkedOn, law);
@@ -44,6 +45,9 @@ test('دو قانون نمونه وارد شده‌اند و داده منبع �
   assert.equal(Object.keys(S.store().civil.articles).length, 1182);
   assert.equal(S.store().civil.audit.coverage, 'complete-linked-and-range-articles');
   assert.equal(S.store().civil.audit.complete, true);
+  assert.equal(Object.keys(S.store().cpp.articles).length, 699);
+  assert.equal(S.store().cpp.audit.coverage, 'complete-law-articles');
+  assert.equal(S.store().cpp.audit.complete, true);
   assert.equal(Object.keys(S.store().shora.articles).length, 16);
   assert.equal(Object.keys(S.store().family.articles).length, 32);
 });
@@ -122,15 +126,15 @@ test('نصاب تازهٔ دادگاه صلح بدون متن رسمی بخشن�
 
 test('فایل هر قانون جدا، در index و precache آفلاین است', () => {
   const html = read('index.html');
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/family.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/cpp.js', 'src/statutes/family.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
     assert.ok(html.includes(f), f + ' در index نیست');
   }
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/family.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/cpp.js', 'src/statutes/family.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v38');
+  assert.equal(manifest.app, 'v39');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -244,4 +248,46 @@ test('هر بازهٔ ارجاع‌شدهٔ مدنی/شوراها/حمایت خ�
   assert.equal(sample.articles.length, 16);
   assert.deepEqual(sample.missing, []);
   assert.equal(S.store().civil.articles['981'].validity.status, 'repealed');
+});
+
+
+test('قانون آیین دادرسی کیفری همهٔ ۴۶۵ لینک مستقیم را پوشش می‌دهد', () => {
+  let checked = 0;
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || law !== 'cpp') continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text}`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 465);
+  assert.equal(S.store().cpp.articles['569'].validity.status, 'repealed');
+  assert.ok(S.store().cpp.articles['569'].validity.repealedOn);
+  assert.equal(S.store().cpp.articles['66'].validity.status, 'amended');
+  assert.equal(S.store().cpp.articles['66'].validity.amendedOn, '۱۳۹۵/۱۱/۱۰');
+  assert.match(S.store().cpp.articles['529'].adjustment, /\[حل‌نشده/);
+  const later = S.lookup({ kind: 'article', article: 700, list: [700], law: 'cpp', status: 'linked', target: { law: 'cpp' } });
+  assert.equal(later.state, 'not-added');
+  assert.deepEqual(later.missing, [700]);
+});
+
+test('هر بازهٔ ارجاع‌شدهٔ آیین دادرسی کیفری همهٔ اعضایش را دارد (missing صفر)', () => {
+  let checked = 0;
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.kind !== 'article' || ref.to == null || law !== 'cpp') continue;
+      const arts = S.store().cpp.articles;
+      const missing = [];
+      for (let n = ref.article; n <= ref.to; n++) if (!arts[String(n)]) missing.push(n);
+      assert.deepEqual(missing, [], `روز ${d} ${ref.text} (${ref.status}): عضو جاافتادهٔ بازه`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 117);
 });
