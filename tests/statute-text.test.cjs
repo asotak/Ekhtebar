@@ -25,12 +25,13 @@ require('../src/statutes/shora.js');
 require('../src/statutes/tazirat.js');
 require('../src/statutes/sodoor-chek.js');
 require('../src/statutes/elzam-sabt.js');
+require('../src/statutes/bar-keyfiyat.js');
 const S = require('../src/statute-text.js');
 const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 
 test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
-  assert.deepEqual(S.enteredLaws(), ['acp', 'bar-ayinname', 'bar-vokala', 'civil', 'comm', 'cpp', 'elzam-sabt', 'eslahi-tejarat', 'family', 'hesbi', 'pen', 'sabt', 'shora', 'sodoor-chek', 'tazirat']);
+  assert.deepEqual(S.enteredLaws(), ['acp', 'bar-ayinname', 'bar-keyfiyat', 'bar-vokala', 'civil', 'comm', 'cpp', 'elzam-sabt', 'eslahi-tejarat', 'family', 'hesbi', 'pen', 'sabt', 'shora', 'sodoor-chek', 'tazirat']);
   for (const law of S.enteredLaws()) {
     const meta = S.store()[law];
     assert.ok(meta.versionLabel && meta.checkedOn, law);
@@ -81,6 +82,8 @@ test('دو قانون نمونه وارد شده‌اند و داده منبع �
   assert.equal(S.store().tazirat.audit.complete, true);
   assert.equal(Object.keys(S.store().shora.articles).length, 16);
   assert.equal(Object.keys(S.store().family.articles).length, 32);
+  assert.equal(S.store()['bar-keyfiyat'].audit.coverage, 'complete-law-articles');
+  assert.equal(S.store()['bar-keyfiyat'].audit.complete, true);
   assert.equal(S.store()['elzam-sabt'].audit.coverage, 'complete-law-articles');
   assert.equal(S.store()['elzam-sabt'].audit.complete, true);
   assert.equal(Object.keys(S.store()['sodoor-chek'].articles).length, 25);
@@ -162,15 +165,15 @@ test('نصاب تازهٔ دادگاه صلح بدون متن رسمی بخشن�
 
 test('فایل هر قانون جدا، در index و precache آفلاین است', () => {
   const html = read('index.html');
-  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statutes/elzam-sabt.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statutes/elzam-sabt.js', 'src/statutes/bar-keyfiyat.js', 'src/statute-text.js']) {
     assert.ok(html.includes(f), f + ' در index نیست');
   }
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
-  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statutes/elzam-sabt.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statutes/elzam-sabt.js', 'src/statutes/bar-keyfiyat.js', 'src/statute-text.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v52');
+  assert.equal(manifest.app, 'v53');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -929,4 +932,67 @@ test('هر بازهٔ ارجاع‌شدهٔ قانون الزام به ثبت ر
     }
   }
   assert.equal(checked, 5);
+});
+
+test('قانون کیفیت اخذ پروانه وکالت همهٔ ۶۶ لینک مستقیم را پوشش می‌دهد', () => {
+  let checked = 0; const days = new Set();
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || law !== 'bar-keyfiyat') continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text}`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      checked++; days.add(d);
+    }
+  }
+  assert.equal(checked, 66);
+  assert.deepEqual([...days], [163, 164, 165, 166, 167, 168, 171, 174, 176, 177, 178]);
+  const arts = S.store()['bar-keyfiyat'].articles;
+  assert.equal(Object.keys(arts).length, 7);
+  assert.equal(S.store()['bar-keyfiyat'].audit.coverage, 'complete-law-articles');
+  assert.equal(S.store()['bar-keyfiyat'].audit.complete, true);
+  // اصلاح تسهیل: نصاب علمی جای ظرفیت کمیسیون؛ متن سابق فقط در former
+  assert.equal(arts['1'].validity.status, 'amended');
+  assert.equal(arts['1'].validity.amendedOn, '۱۴۰۰/۱۲/۲۴');
+  assert.ok(arts['1'].currentText.includes('هفتاد درصد (۷۰٪)'));
+  assert.ok(arts['1'].currentText.includes('شصت درصد (۶۰٪)'));
+  assert.ok(!arts['1'].currentText.includes('کمیسیونی متشکل'));
+  assert.ok(arts['1'].versions.find(v => v.status === 'former').text.includes('کمیسیونی متشکل از رئیس کل دادگستری استان'));
+  assert.match(arts['1'].adjustment, /میانگین وزنی نمرات ترازشده/);
+  assert.match(arts['1'].auditNotes.join(' '), /۱۴۰۱\/۲\/۵/);
+  // نسخ جزئی مادهٔ ۳: متن ماده منسوخ، تبصره به استثنای نسخ باقی است (ردیف ۹۲ پیوست)
+  assert.equal(arts['3'].validity.status, 'amended');
+  assert.equal(arts['3'].validity.repealedOn, '۱۴۰۴/۸/۷');
+  assert.match(arts['3'].currentText, /به استثنای تبصره آن، منسوخ اعلام شده است/);
+  assert.ok(arts['3'].currentText.includes('تبصره- استفاده از این سهمیه مانع'));
+  assert.ok(!arts['3'].currentText.includes('سی درصد (۳۰٪) سهمیه'));
+  assert.ok(arts['3'].versions.find(v => v.status === 'former').text.includes('سی درصد (۳۰٪) سهمیه'));
+  assert.match(arts['3'].auditNotes.join(' '), /\[حل‌نشده از حیث اثر عملی تبصره\]/);
+  // تبصرهٔ دقیق برجسته می‌شود
+  const tab = S.lookup({ kind: 'article', article: 1, list: [1], tab: 2, law: 'bar-keyfiyat', status: 'linked', target: { law: 'bar-keyfiyat' } });
+  assert.match(tab.articles[0].highlight.text, /^تبصره ۲- برای مشمولان بند «چ»/);
+  const tab6 = S.lookup({ kind: 'article', article: 6, list: [6], tab: 4, law: 'bar-keyfiyat', status: 'linked', target: { law: 'bar-keyfiyat' } });
+  assert.match(tab6.articles[0].highlight.text, /^تبصره ۴- کسانی که دارای رتبه قضایی/);
+  const later = S.lookup({ kind: 'article', article: 8, list: [8], law: 'bar-keyfiyat', status: 'linked', target: { law: 'bar-keyfiyat' } });
+  assert.equal(later.state, 'not-added');
+  assert.deepEqual(later.missing, [8]);
+});
+
+test('هر بازهٔ ارجاع‌شدهٔ قانون کیفیت اخذ پروانه همهٔ اعضایش را دارد (missing صفر)', () => {
+  let checked = 0;
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.kind !== 'article' || ref.to == null || law !== 'bar-keyfiyat') continue;
+      const arts = S.store()['bar-keyfiyat'].articles;
+      const missing = [];
+      for (let n = ref.article; n <= ref.to; n++) if (!arts[String(n)]) missing.push(n);
+      assert.deepEqual(missing, [], `روز ${d} ${ref.text} (${ref.status}): عضو جاافتادهٔ بازه`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 1);
 });
