@@ -1798,7 +1798,7 @@
     const content = h('div', { class: 'ref-sheet' });
     App.sheet(ref.text, content);
 
-    function renderTarget(target, direct) {
+    function renderTarget(target) {
       content.innerHTML = '';
       const meta = [];
       if (ref.kind === 'article') meta.push((target.law ? lawLabel(target.law) : lawLabel(ref.law)) + ' · مادهٔ ' + fa(ref.article) + (ref.to ? ' تا ' + fa(ref.to) : ''));
@@ -1817,7 +1817,7 @@
         if (reg.t && reg.t.length) line += (days.length ? '؛ ' : '') + 'در تست‌های روزهای ' + reg.t.slice(0, 12).map(fa).join('، ') + (reg.t.length > 12 ? ' و بیشتر' : '');
         content.append(h('p', { class: 'ref-meta' }, line));
       }
-      const statute = direct && root.StatuteText
+      const statute = root.StatuteText
         ? root.StatuteText.lookup(Object.assign({}, ref, { target })) : null;
       const temporal = (registry.temporal || {})[String(ref.documentId || '').split(':')[0]];
       if (!(statute && statute.state === 'found')) {
@@ -1827,10 +1827,15 @@
       }
       if (statute && statute.state !== 'excluded') {
         if (statute.state === 'not-added') {
-          content.append(h('p', { class: 'ref-warn' }, 'متن قانون هنوز افزوده نشده است.'));
+          content.append(h('p', { class: 'ref-warn' },
+            (statute.probable ? 'مقصد احتمالی است و قطعی نیست؛ ' : '') + 'متن قانون هنوز افزوده نشده است.'));
         } else {
           const box = h('div', { class: 'ref-statute' });
           box.append(h('p', { class: 'ref-statute-head' }, 'متن قانون · ' + statute.meta.label));
+          if (statute.probable) {
+            box.append(h('p', { class: 'ref-warn' },
+              'مقصد احتمالی است و قطعی نیست؛ متن ماده قطعی است، نسبت دادنش به این ارجاع احتمالی است.'));
+          }
           box.append(h('p', { class: 'ref-meta' },
             statute.meta.versionLabel + ' · نسخهٔ داده ' + statute.meta.dataVersion + ' · منبع: ' + statute.meta.sources.map(x => x.name).join('؛ مقابله با ')));
           if (ref.tab != null || ref.band != null) {
@@ -1899,7 +1904,7 @@
       content.append(h('div', { class: 'row' },
         h('button', { class: 'btn', type: 'button', onclick: () => App.closeSheet() }, 'بستن')));
     } else {
-      renderTarget(ref.target, true);
+      renderTarget(ref.target);
     }
   }
 
