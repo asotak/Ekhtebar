@@ -10,6 +10,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 require('../src/precedents/unification.js');
+require('../src/precedents/advisory.js');
 const T = require('../src/precedent-text.js');
 const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
@@ -20,7 +21,7 @@ const ENTERED = [...BATCH1, ...BATCH2].sort((a, b) => a - b);
 const UNRESOLVED = [30, 597, 617, 746, 769, 824, 828, 834];
 
 test('مجموعه وحدت رویه وارد شده و داده منبع معتبر است', () => {
-  assert.deepEqual(T.enteredCollections(), ['unification']);
+  assert.deepEqual(T.enteredCollections(), ['advisory', 'unification']);
   const meta = T.store().unification;
   assert.equal(meta.kind, 'unification');
   assert.equal(meta.schemaVersion, 1);
@@ -129,9 +130,10 @@ test('جست‌وجو روی متن رأی کار می‌کند', () => {
 test('فایل‌های رأی در مانیفست آفلاین و صفحه اصلی‌اند', () => {
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
-  for (const u of ['src/precedents/unification.js', 'src/precedent-text.js']) assert.ok(urls.includes(u), u);
+  for (const u of ['src/precedents/unification.js', 'src/precedents/advisory.js', 'src/precedent-text.js']) assert.ok(urls.includes(u), u);
   const html = read('index.html');
   assert.match(html, /src\/precedents\/unification\.js/);
+  assert.match(html, /src\/precedents\/advisory\.js/);
   assert.match(html, /src\/precedent-text\.js/);
 });
 
@@ -139,4 +141,73 @@ test('برگهٔ ارجاع بدون متغیر تعریف‌نشده متن ر�
   const refs = read('src/references.js');
   assert.ok(!/direct && root\.PrecedentText/.test(refs), 'ارجاع به direct تعریف‌نشده در برگه');
   assert.match(refs, /const precedent = root\.PrecedentText/);
+});
+
+
+const ADV_ENTERED = { '7/1400/163': 5, '7/1401/26': 2, '7/1402/323': 3, '7/1402/405': 5 };
+const ADV_UNRESOLVED = ['1398/08/01', '1564/99/7', '7/1400/1202', '7/1400/1658',
+  '7/1401/489', '7/1401/1234', '7/1401/1254', '7/1403/528', '7/1403/557',
+  '7/1403/972', '7/1404/10', '7/1404/497', '7/1404/671', '7/94/530', '7/98/70'];
+
+test('مجموعه نظریات مشورتی دسته ۱: چهار رکورد کامل با منبع و یادداشت محدودیت', () => {
+  const meta = T.store().advisory;
+  assert.equal(meta.kind, 'advisory');
+  assert.equal(meta.schemaVersion, 1);
+  assert.ok(meta.versionLabel && meta.checkedOn && meta.dataVersion && meta.cacheName);
+  assert.ok(meta.cacheKey.includes(meta.contentHash));
+  assert.equal(meta.audit.status, 'audited-local');
+  assert.equal(meta.audit.releaseApproval, 'pending-user');
+  assert.deepEqual(Object.keys(meta.records).sort(), Object.keys(ADV_ENTERED).sort());
+  assert.deepEqual([...meta.audit.unresolved].sort(), [...ADV_UNRESOLVED].sort());
+  for (const [key, r] of Object.entries(meta.records)) {
+    assert.equal(r.number, key);
+    assert.equal(r.kind, 'advisory');
+    assert.ok(r.date && r.subject && r.issuer, 'نظریه ' + key);
+    assert.ok(r.question && r.answer.trim().length >= 50, 'نظریه ' + key + ': پرسش/پاسخ جدا');
+    assert.ok(['current', 'repealed', 'unknown'].includes(r.validity.status), 'نظریه ' + key);
+    assert.ok(r.validity.note, 'نظریه ' + key + ': یادداشت اعتبار صریح');
+    assert.ok(r.sources.length >= 2, 'نظریه ' + key + ': منبع ماهانه + مقابله دوم');
+    for (const s of r.sources) assert.match(s.url, /^https:\/\//);
+    assert.ok(r.auditNote && r.checkedOn && r.searchText, 'نظریه ' + key + ': محدودیت منبع/مقابله/جست‌وجو');
+  }
+  assert.match(meta.records['7/1402/323'].auditNote, /۱۴۰۲\/۶\/۶/);
+  assert.match(meta.records['7/1402/323'].auditNote, /۱۴۰۲\/۶\/۷/);
+});
+
+test('قفل پوشش نظریات: هر ۳۴ رخداد مستقیم در ۱۷۸ روز تعیین تکلیف شده است', () => {
+  let found = 0, notAdded = 0;
+  const perNumber = {};
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      if (ref.kind !== 'advisory') continue;
+      const out = T.lookup(ref);
+      if (ref.status !== 'linked') {
+        assert.equal(out.state, 'excluded', `روز ${d} نظریه ${ref.number} مقصد احتمالی/حل‌نشده متن نمی‌گیرد`);
+        continue;
+      }
+      perNumber[ref.number] = (perNumber[ref.number] || 0) + 1;
+      if (ADV_ENTERED[ref.number]) { assert.equal(out.state, 'found', `روز ${d} نظریه ${ref.number}`); found++; }
+      else {
+        assert.ok(ADV_UNRESOLVED.includes(ref.number), `روز ${d} نظریه ناشناخته ${ref.number}`);
+        assert.equal(out.state, 'not-added', `روز ${d} نظریه واردنشده ${ref.number}`);
+        notAdded++;
+      }
+    }
+  }
+  assert.equal(found, 15);
+  assert.equal(notAdded, 19);
+  assert.equal(found + notAdded, 34);
+  for (const [n, c] of Object.entries(ADV_ENTERED)) assert.equal(perNumber[n], c, 'رخداد نظریه ' + n);
+  assert.equal(Object.keys(perNumber).length, 19);
+});
+
+test('نظریه واردنشده و مقصد احتمالی متن نمی‌گیرند و پیام صریح باقی است', () => {
+  for (const n of ADV_UNRESOLVED)
+    assert.equal(T.lookup({ kind: 'advisory', number: n, status: 'linked' }).state, 'not-added', 'نظریه حل‌نشده ' + n);
+  assert.equal(T.lookup({ kind: 'advisory', number: '7/1402/405', status: 'choices' }).state, 'excluded');
+  assert.equal(T.lookup({ kind: 'advisory', number: '7/1402/405', status: 'unresolved' }).state, 'excluded');
+  assert.match(read('src/references.js'), /متن نظریهٔ مشورتی'\) \+ ' هنوز افزوده نشده است/);
+  const hits = T.search('نظریه مشورتی 7/1402/405');
+  assert.ok(hits.some(h => h.number === '7/1402/405'));
 });
