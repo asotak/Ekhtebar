@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v48",
-    "cache": "ek-v48-statute-tazirat",
+    "app": "v49",
+    "cache": "ek-v49-statute-esteghlal",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "2b5512ca0653b511c0f91d72b6a31db85d0c56307944025c5aef3c17d1e8cc1d",
-        "size": 3854
+        "sha256": "1605d8894b9732bb0f2a320945a6d82109e09331419cbb8f3b3c04e8900ae278",
+        "size": 3907
       },
       {
         "url": "index.html",
-        "sha256": "2b5512ca0653b511c0f91d72b6a31db85d0c56307944025c5aef3c17d1e8cc1d",
-        "size": 3854
+        "sha256": "1605d8894b9732bb0f2a320945a6d82109e09331419cbb8f3b3c04e8900ae278",
+        "size": 3907
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "8a55616b104c2dd5bc84928ed08149d54ac8428a8c39ad3fbe6dc62fa7fc1245",
-        "size": 656
+        "sha256": "d3398bf61a862b9a339d62e5c1201ab846fe9beb1f2f1f3e5e094df930b63820",
+        "size": 658
       },
       {
         "url": "src/sw-update.js",
@@ -201,6 +201,11 @@
         "url": "src/statutes/acp.js",
         "sha256": "1ab540ef338aa577890da30c8c7b16545ab4b4886accb8db0bc2cf586b998aa7",
         "size": 1219431
+      },
+      {
+        "url": "src/statutes/bar-ayinname.js",
+        "sha256": "b55a8436a35bff638eda083267e63c5643fd2f1ff57543e316751ffc31e39422",
+        "size": 657931
       },
       {
         "url": "src/statutes/civil.js",
