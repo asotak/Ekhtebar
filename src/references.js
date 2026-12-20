@@ -1800,10 +1800,14 @@
 
     function renderTarget(target) {
       content.innerHTML = '';
+      const precedent = root.PrecedentText
+        ? root.PrecedentText.lookup(ref) : null;
       const meta = [];
       if (ref.kind === 'article') meta.push((target.law ? lawLabel(target.law) : lawLabel(ref.law)) + ' · مادهٔ ' + fa(ref.article) + (ref.to ? ' تا ' + fa(ref.to) : ''));
       if (ref.kind === 'precedent') meta.push('رأی وحدت رویهٔ ' + fa(ref.number));
-      if (ref.kind === 'advisory') meta.push('نظریهٔ مشورتی ' + fa(ref.number));
+      /* کلید رخداد ممکن است تاریخ صدور یا شمارهٔ وارونه باشد؛ شمارهٔ واقعی رکورد نمایش داده می‌شود. */
+      if (ref.kind === 'advisory') meta.push('نظریهٔ مشورتی ' +
+        fa(precedent && precedent.state === 'found' ? precedent.record.number : ref.number));
       if (ref.kind === 'day') meta.push('روز ' + fa(ref.day));
       content.append(
         h('p', { class: 'ref-meta' }, meta.join(' · ')),
@@ -1819,8 +1823,6 @@
       }
       const statute = root.StatuteText
         ? root.StatuteText.lookup(Object.assign({}, ref, { target })) : null;
-      const precedent = root.PrecedentText
-        ? root.PrecedentText.lookup(ref) : null;
       const temporal = (registry.temporal || {})[String(ref.documentId || '').split(':')[0]];
       if (!(statute && statute.state === 'found') && !(precedent && precedent.state === 'found')) {
         content.append(h('p', { class: 'ref-meta' }, temporal

@@ -27,7 +27,15 @@ function validate(data, file) {
   const recs = data.records || {};
   if (!Object.keys(recs).length) bad('رکوردی نیست');
   for (const [key, r] of Object.entries(recs)) {
-    if (String(r.number) !== key) bad('کلید رکورد با شماره نمی‌خواند: ' + key);
+    /* کلید رخداد در متن روز ممکن است تاریخ صدور یا شمارهٔ وارونه باشد؛
+       در آن صورت occurrenceKey صریح لازم است و شمارهٔ واقعی جداگانه ثبت می‌شود. */
+    if (r.occurrenceKey != null) {
+      if (String(r.occurrenceKey) !== key) bad('کلید رخداد رکورد با کلید داده نمی‌خواند: ' + key);
+      if (String(r.number) === key) bad('کلید رخداد رکورد ' + key + ' با شماره یکی است و نباید جدا ثبت شود');
+      if (!r.auditNote || r.auditNote.indexOf(String(r.number)) < 0) {
+        bad('نگاشت کلید رخداد ' + key + ' به شمارهٔ واقعی در یادداشت ممیزی صریح نیست');
+      }
+    } else if (String(r.number) !== key) bad('کلید رکورد با شماره نمی‌خواند: ' + key);
     if (r.kind !== data.kind) bad('نوع رکورد ' + key + ' با مجموعه نمی‌خواند');
     if (!r.date || !r.subject || !r.issuer) bad('تاریخ/موضوع/مرجع رکورد ' + key + ' نیست');
     const v = r.validity || {};
@@ -59,7 +67,8 @@ function enrich(data) {
     const body = data.kind === 'unification'
       ? [r.sections.caseReport, r.sections.prosecutorOpinion, r.sections.ruling].filter(Boolean).join('\n')
       : r.question + '\n' + r.answer;
-    r.searchText = normalizeSearch(out.label + ' رأی وحدت رویه ' + r.number + ' نظریه مشورتی ' + r.number + ' ' + r.subject + ' ' + body);
+    r.searchText = normalizeSearch(out.label + ' رأی وحدت رویه ' + r.number + ' نظریه مشورتی ' + r.number +
+      (r.occurrenceKey ? ' ' + r.occurrenceKey : '') + ' ' + r.subject + ' ' + body);
   }
   out.contentHash = crypto.createHash('sha256')
     .update(JSON.stringify(data)).digest('hex').slice(0, 16);
