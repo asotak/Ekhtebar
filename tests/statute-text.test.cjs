@@ -1096,6 +1096,22 @@ test('اعتبار، متن سابق و مادهٔ واردنشدهٔ دستهٔ
   }
 });
 
+const TOP10 = {
+  mahkumiyat: { articles: 29, linked: 44, choices: 46, ranges: 0 },
+  'bar-esteghlal': { articles: 26, linked: 44, choices: 76, ranges: 3 },
+  tasfiye: { articles: 60, linked: 36, choices: 19, ranges: 4 },
+  kahesh: { articles: 15, linked: 29, choices: 4, ranges: 1 },
+  tashdid: { articles: 8, linked: 27, choices: 52, ranges: 2 },
+  ghachagh: { articles: 41, linked: 21, choices: 55, ranges: 0 },
+  dafatir: { articles: 76, linked: 21, choices: 32, ranges: 8 },
+  'ejra-ayinname': { articles: 203, linked: 19, choices: 83, ranges: 19 },
+  'barname-haftom': { articles: 4, linked: 19, choices: 10, ranges: 0 },
+  'tejarat-electronic': { articles: 53, linked: 18, choices: 85, ranges: 5 },
+};
+/* سه ناهنجاری مستند ارجاع؛ مادهٔ ساختگی ساخته نمی‌شود */
+const TOP10_ANOMALIES = { 'kahesh:104': true, 'tashdid:9': true, 'ghachagh:1367': true };
+
+
 test('دستهٔ رتبه‌های ۱ تا ۱۰: هر ۲۷۸ لینک مستقیم و مقصد احتمالی متن دارد و missing فقط سه ناهنجاری مستند است', () => {
   const stats = {};
   for (const law of Object.keys(TOP10)) {

@@ -64,7 +64,7 @@ test('entered real questions are indexed once, attributed, and outside core/rese
 
 test('app version is single-source and synced with cache and backup display', () => {
   const version = require('../src/version.js');
-  assert.deepEqual(version, { app: 'v56', cache: 'ek-ek-v56-statute-batch-top10', backupFormat: 1 });
+  assert.deepEqual(version, { app: 'v56', cache: 'ek-v56-statute-batch-top10', backupFormat: 1 });
   assert.match(version.cache, new RegExp('^ek-' + version.app + '-'));
   const sw = read('sw.js');
   assert.match(sw, /importScripts\('src\/version\.js', 'src\/precache-manifest\.js', 'src\/sw-update\.js'\)/);
