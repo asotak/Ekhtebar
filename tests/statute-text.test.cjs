@@ -11,6 +11,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 require('../src/statutes/acp.js');
+require('../src/statutes/bar-ayinname.js');
 require('../src/statutes/civil.js');
 require('../src/statutes/comm.js');
 require('../src/statutes/cpp.js');
@@ -26,7 +27,7 @@ const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 
 test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
-  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'comm', 'cpp', 'eslahi-tejarat', 'family', 'hesbi', 'pen', 'sabt', 'shora', 'tazirat']);
+  assert.deepEqual(S.enteredLaws(), ['acp', 'bar-ayinname', 'civil', 'comm', 'cpp', 'eslahi-tejarat', 'family', 'hesbi', 'pen', 'sabt', 'shora', 'tazirat']);
   for (const law of S.enteredLaws()) {
     const meta = S.store()[law];
     assert.ok(meta.versionLabel && meta.checkedOn, law);
@@ -45,6 +46,9 @@ test('دو قانون نمونه وارد شده‌اند و داده منبع �
       assert.ok(a.searchText && a.segments.length, law + ' ' + key + ': جست‌وجوپذیر');
     }
   }
+  assert.equal(Object.keys(S.store()['bar-ayinname'].articles).length, 164);
+  assert.equal(S.store()['bar-ayinname'].audit.coverage, 'complete-law-articles');
+  assert.equal(S.store()['bar-ayinname'].audit.complete, true);
   assert.equal(Object.keys(S.store().acp.articles).length, 494);
   assert.equal(S.store().acp.audit.coverage, 'complete-linked-articles');
   assert.equal(S.store().acp.audit.complete, true);
@@ -150,15 +154,15 @@ test('نصاب تازهٔ دادگاه صلح بدون متن رسمی بخشن�
 
 test('فایل هر قانون جدا، در index و precache آفلاین است', () => {
   const html = read('index.html');
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statute-text.js']) {
     assert.ok(html.includes(f), f + ' در index نیست');
   }
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statute-text.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v48');
+  assert.equal(manifest.app, 'v49');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -641,4 +645,63 @@ test('هر بازهٔ ارجاع‌شدهٔ تعزیرات همهٔ اعضایش
     }
   }
   assert.equal(checked, 28);
+});
+
+test('آیین‌نامهٔ اجرایی لایحهٔ استقلال همهٔ ۱۰۵ لینک مستقیم را پوشش می‌دهد', () => {
+  let checked = 0; const days = new Set();
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || law !== 'bar-ayinname') continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text}`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      checked++; days.add(d);
+    }
+  }
+  assert.equal(checked, 105);
+  assert.deepEqual([...days], [163, 164, 165, 166, 167, 168, 169, 170, 172, 173, 174, 176, 178]);
+  const arts = S.store()['bar-ayinname'].articles;
+  assert.equal(Object.keys(arts).length, 164);
+  assert.equal(S.store()['bar-ayinname'].audit.coverage, 'complete-law-articles');
+  assert.equal(S.store()['bar-ayinname'].audit.complete, true);
+  for (const n of ['2', '14', '16', '38', '41', '42', '46', '48', '52', '89', '91', '119', '127', '159', '161']) {
+    assert.equal(arts[n].validity.status, 'amended', n);
+    assert.equal(arts[n].validity.amendedOn, '۱۴۰۲/۴/۱۱', n);
+  }
+  for (const n of ['54', '56', '64', '122']) {
+    assert.equal(arts[n].validity.status, 'amended', n);
+    assert.equal(arts[n].validity.amendedOn, '۱۴۰۳/۳/۱۲', n);
+  }
+  assert.match(arts['38'].currentText, /نسخ صریح شده است/);
+  assert.ok(arts['38'].versions.find(v => v.status === 'former').text.includes('بیست‌وچهار سال کامل شمسی'));
+  assert.ok(!arts['38'].currentText.includes('بیست‌وچهار سال کامل شمسی'));
+  assert.ok(arts['54'].currentText.includes('در دو مرحله'));
+  assert.ok(arts['54'].versions.find(v => v.status === 'former').text.includes('در سه مرحله'));
+  assert.ok(arts['122'].currentText.includes('۱۳- چنانچه در مرحله اول کارآموزی'));
+  assert.ok(!arts['122'].currentText.includes('هشت ماه ابتدایی'));
+  assert.match(arts['125'].auditNotes.join(' '), /\[حل‌نشده\]/);
+  const band = S.lookup({ kind: 'article', article: 76, list: [76], band: 41, law: 'bar-ayinname', status: 'linked', target: { law: 'bar-ayinname' } });
+  assert.match(band.articles[0].highlight.text, /^۴۱- اطلاع‌رسانی استعفای خود/);
+  const later = S.lookup({ kind: 'article', article: 165, list: [165], law: 'bar-ayinname', status: 'linked', target: { law: 'bar-ayinname' } });
+  assert.equal(later.state, 'not-added');
+  assert.deepEqual(later.missing, [165]);
+});
+
+test('هر بازهٔ ارجاع‌شدهٔ آیین‌نامهٔ اجرایی لایحهٔ استقلال همهٔ اعضایش را دارد (missing صفر)', () => {
+  let checked = 0;
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.kind !== 'article' || ref.to == null || law !== 'bar-ayinname') continue;
+      const arts = S.store()['bar-ayinname'].articles;
+      const missing = [];
+      for (let n = ref.article; n <= ref.to; n++) if (!arts[String(n)]) missing.push(n);
+      assert.deepEqual(missing, [], `روز ${d} ${ref.text} (${ref.status}): عضو جاافتادهٔ بازه`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 34);
 });
