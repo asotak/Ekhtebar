@@ -18,13 +18,14 @@ require('../src/statutes/eslahi-tejarat.js');
 require('../src/statutes/family.js');
 require('../src/statutes/hesbi.js');
 require('../src/statutes/pen.js');
+require('../src/statutes/sabt.js');
 require('../src/statutes/shora.js');
 const S = require('../src/statute-text.js');
 const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 
 test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
-  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'comm', 'cpp', 'eslahi-tejarat', 'family', 'hesbi', 'pen', 'shora']);
+  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'comm', 'cpp', 'eslahi-tejarat', 'family', 'hesbi', 'pen', 'sabt', 'shora']);
   for (const law of S.enteredLaws()) {
     const meta = S.store()[law];
     assert.ok(meta.versionLabel && meta.checkedOn, law);
@@ -64,6 +65,9 @@ test('دو قانون نمونه وارد شده‌اند و داده منبع �
   assert.equal(Object.keys(S.store().pen.articles).length, 728);
   assert.equal(S.store().pen.audit.coverage, 'complete-law-articles');
   assert.equal(S.store().pen.audit.complete, true);
+  assert.equal(Object.keys(S.store().sabt.articles).length, 157);
+  assert.equal(S.store().sabt.audit.coverage, 'complete-law-articles');
+  assert.equal(S.store().sabt.audit.complete, true);
   assert.equal(Object.keys(S.store().shora.articles).length, 16);
   assert.equal(Object.keys(S.store().family.articles).length, 32);
 });
@@ -142,15 +146,15 @@ test('نصاب تازهٔ دادگاه صلح بدون متن رسمی بخشن�
 
 test('فایل هر قانون جدا، در index و precache آفلاین است', () => {
   const html = read('index.html');
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
     assert.ok(html.includes(f), f + ' در index نیست');
   }
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v46');
+  assert.equal(manifest.app, 'v47');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -501,4 +505,84 @@ test('هر بازهٔ ارجاع‌شدهٔ لایحهٔ اصلاحی قانون
     }
   }
   assert.equal(checked, 44);
+});
+
+test('قانون ثبت اسناد و املاک همهٔ ۱۴۷ لینک مستقیم را پوشش می‌دهد', () => {
+  let checked = 0; const days = new Set();
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || law !== 'sabt') continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text}`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      checked++; days.add(d);
+    }
+  }
+  assert.equal(checked, 147);
+  assert.deepEqual([...days], [62, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 161, 162, 178]);
+  const arts = S.store().sabt.articles;
+  for (const n of ['3', '4', '5']) {
+    assert.equal(arts[n].validity.status, 'repealed', n);
+    assert.match(arts[n].currentText, /ملغی شده است/, n);
+    assert.match(arts[n].adjustment, /\[حل‌نشده\]/, n);
+    assert.ok(!arts[n].currentText.includes('محقق ثبت'), n + ': متن سابق نمایش داده نمی‌شود');
+  }
+  assert.equal(arts['13'].validity.repealedOn, '۱۳۲۲/۳/۱۰');
+  assert.equal(arts['25'].validity.status, 'amended');
+  assert.equal(arts['25'].validity.amendedOn, '۱۳۵۱/۱۰/۱۸');
+  assert.ok(arts['25'].currentText.includes('مادهٔ ۲۵ مکرر'));
+  assert.ok(arts['18'].currentText.includes('مادهٔ ۱۸ مکرر'));
+  assert.equal(arts['34'].validity.amendedOn, '۱۴۰۲/۱۲/۲۲');
+  assert.ok(arts['34'].currentText.includes('هفتاد درصد'));
+  assert.match(arts['34'].currentText, /مادهٔ ۳۴ مکرر- \[به‌موجب قانون اصلاح ماده \(۳۴\)/);
+  assert.equal(arts['73'].validity.status, 'repealed');
+  assert.equal(arts['73'].validity.repealedOn, '۱۴۰۳/۲/۲۶');
+  for (const n of ['94', '96', '97', '98', '135', '156']) {
+    assert.equal(arts[n].validity.status, 'repealed', n);
+    assert.ok(arts[n].validity.repealedOn, n);
+  }
+  for (const n of ['147', '148']) {
+    assert.equal(arts[n].validity.status, 'repealed', n);
+    assert.match(arts[n].currentText, /منقضی شده است/, n);
+    assert.match(arts[n].adjustment, /\[حل‌نشده\]/, n);
+  }
+  assert.equal(arts['119'].validity.amendedOn, '۱۳۹۹/۱۲/۲۶');
+  assert.ok(arts['119'].currentText.includes('دو هزار (۲۰۰۰) ریال'));
+  assert.match(arts['119'].adjustment, /\[حل‌نشده\]/);
+  assert.equal(arts['142'].validity.enactedOn, '۱۳۵۱/۱۰/۱۸');
+  const band = S.lookup({ kind: 'article', article: 25, list: [25], band: 8, law: 'sabt', status: 'linked', target: { law: 'sabt' } });
+  assert.match(band.articles[0].highlight.text, /^۸- رسیدگی به اعتراضات اشخاص نسبت به نظریه رئیس ثبت/);
+  const note = S.lookup({ kind: 'article', article: 25, list: [25], tab: 4, law: 'sabt', status: 'linked', target: { law: 'sabt' } });
+  assert.match(note.articles[0].highlight.text, /^تبصره ۴- آراء هیئت نظارت فقط در مورد بندهای/);
+  const tab34 = S.lookup({ kind: 'article', article: 34, list: [34], tab: 4, law: 'sabt', status: 'linked', target: { law: 'sabt' } });
+  assert.match(tab34.articles[0].highlight.text, /^تبصره ۴- در راستای تسهیل در وصول مطالبات/);
+  assert.ok(S.search('شورای عالی ثبت').some(h => h.law === 'sabt' && h.article === 25));
+  const later = S.lookup({ kind: 'article', article: 158, list: [158], law: 'sabt', status: 'linked', target: { law: 'sabt' } });
+  assert.equal(later.state, 'not-added');
+  assert.deepEqual(later.missing, [158]);
+});
+
+test('هر بازهٔ ارجاع‌شدهٔ قانون ثبت همهٔ اعضایش را دارد (missing صفر)', () => {
+  let checked = 0;
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.kind !== 'article' || ref.to == null || law !== 'sabt') continue;
+      const arts = S.store().sabt.articles;
+      const missing = [];
+      for (let n = ref.article; n <= ref.to; n++) if (!arts[String(n)]) missing.push(n);
+      assert.deepEqual(missing, [], `روز ${d} ${ref.text} (${ref.status}): عضو جاافتادهٔ بازه`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 30);
+  const probable = S.lookup({ kind: 'article', article: 27, to: 33, list: [27], law: 'sabt', status: 'choices', reason: 'conservative-unverified-law', target: { law: 'sabt' } });
+  assert.equal(probable.state, 'found');
+  assert.equal(probable.probable, true);
+  assert.equal(probable.articles.length, 7);
+  assert.deepEqual(probable.missing, []);
+  assert.equal(S.lookup({ kind: 'article', article: 22, list: [22], law: 'sabt', status: 'unresolved' }).state, 'excluded');
 });
