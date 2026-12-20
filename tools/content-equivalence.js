@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 'use strict';
-/* Deterministic equivalence manifest for the Markdown-source migration.
-   It proves content, keys, content identities, topic assignment and
-   core/reserve splits did not move. It does not prove legal correctness. */
+/* Historical equivalence manifest for the Markdown-source migration.
+   It proved, at that time and against baselineCommit, that content, keys,
+   content identities, topic assignment and core/reserve splits did not move.
+   It is an archived proof, not a current zero-change claim: content has
+   since changed in separately approved batches, so --check is expected to
+   differ today. Do not regenerate the baseline to make it pass; current
+   build synchrony is checked by the build tools in CI. */
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -121,7 +125,7 @@ if (require.main === module) {
   if (checkOnly) {
     const expected = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     if (JSON.stringify(current) !== JSON.stringify(expected)) {
-      console.error('Content equivalence manifest differs from baseline.');
+      console.error('Content equivalence manifest differs from the archived historical baseline (expected after later approved content changes; see content-src/BASELINE-ARCHIVE.md).');
       process.exitCode = 1;
     } else {
       console.log('Content equivalence manifest matches baseline (' + current.totals.days + ' days, ' +
