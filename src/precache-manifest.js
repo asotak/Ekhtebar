@@ -3,8 +3,8 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v54",
-    "cache": "ek-v54-statute-batch-11-20",
+    "app": "v55",
+    "cache": "ek-v55-advisory-batch2",
     "backupFormat": 1,
     "files": [
       {
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "d5b76ba72ea8e9b4baf722b1c5129e0ad331daf73d6c08b2c8011ed1c73dc2b4",
-        "size": 660
+        "sha256": "26a23adbe36877b2825263c3e5c0fb2a61c64dbb95c1bba824295498b37672b4",
+        "size": 656
       },
       {
         "url": "src/sw-update.js",
@@ -339,8 +339,8 @@
       },
       {
         "url": "src/precedents/advisory.js",
-        "sha256": "198c63396aea1ee2d6b21498a86758027cf6aa081bd6651770caddf43bdc51c7",
-        "size": 53804
+        "sha256": "1836b813742fd453240fe4790c780ccddc9d1db582e1e0929bab2906ae99c109",
+        "size": 100927
       },
       {
         "url": "src/precedent-text.js",
@@ -349,8 +349,8 @@
       },
       {
         "url": "src/references.js",
-        "sha256": "6558227917d7c99d174793a05f0e0eb85252f16bb59cff250778bd464b9615cd",
-        "size": 205686
+        "sha256": "4765c749eb2b21b3f5fe74212649f8c49773a54801318322cef10c3a0d4433dc",
+        "size": 205943
       },
       {
         "url": "src/reader.js",

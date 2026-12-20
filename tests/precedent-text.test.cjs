@@ -144,12 +144,14 @@ test('برگهٔ ارجاع بدون متغیر تعریف‌نشده متن ر�
 });
 
 
-const ADV_ENTERED = { '7/1400/163': 5, '7/1401/26': 2, '7/1402/323': 3, '7/1402/405': 5 };
-const ADV_UNRESOLVED = ['1398/08/01', '1564/99/7', '7/1400/1202', '7/1400/1658',
-  '7/1401/489', '7/1401/1234', '7/1401/1254', '7/1403/528', '7/1403/557',
-  '7/1403/972', '7/1404/10', '7/1404/497', '7/1404/671', '7/94/530', '7/98/70'];
+const ADV_ENTERED = { '7/1400/163': 5, '7/1401/26': 2, '7/1402/323': 3, '7/1402/405': 5,
+  '1398/08/01': 1, '1564/99/7': 1, '7/1400/1658': 3, '7/1404/497': 1, '7/1404/671': 1 };
+const ADV_UNRESOLVED = ['7/1400/1202', '7/1401/489', '7/1401/1234', '7/1401/1254',
+  '7/1403/528', '7/1403/557', '7/1403/972', '7/1404/10', '7/94/530', '7/98/70'];
+/* دو کلید رخداد غیراستاندارد و شمارهٔ واقعی آن‌ها؛ نگاشت صریح، نه حدس. */
+const ADV_ALIAS = { '1398/08/01': '7/98/1073', '1564/99/7': '7/99/1564' };
 
-test('مجموعه نظریات مشورتی دسته ۱: چهار رکورد کامل با منبع و یادداشت محدودیت', () => {
+test('مجموعه نظریات مشورتی دسته ۲: نه رکورد کامل با منبع و یادداشت محدودیت', () => {
   const meta = T.store().advisory;
   assert.equal(meta.kind, 'advisory');
   assert.equal(meta.schemaVersion, 1);
@@ -160,7 +162,16 @@ test('مجموعه نظریات مشورتی دسته ۱: چهار رکورد ک
   assert.deepEqual(Object.keys(meta.records).sort(), Object.keys(ADV_ENTERED).sort());
   assert.deepEqual([...meta.audit.unresolved].sort(), [...ADV_UNRESOLVED].sort());
   for (const [key, r] of Object.entries(meta.records)) {
-    assert.equal(r.number, key);
+    if (ADV_ALIAS[key]) {
+      assert.equal(r.occurrenceKey, key, 'کلید رخداد نظریه ' + key);
+      assert.equal(r.number, ADV_ALIAS[key], 'شماره واقعی نظریه ' + key);
+      assert.ok(r.auditNote.includes(r.number), 'نگاشت صریح نظریه ' + key);
+      assert.ok(r.searchText.includes(key) && r.searchText.includes(r.number),
+        'جست‌وجو با هر دو صورت نظریه ' + key);
+    } else {
+      assert.equal(r.number, key);
+      assert.equal(r.occurrenceKey, undefined, 'کلید رخداد جدا فقط برای دو مورد غیراستاندارد: ' + key);
+    }
     assert.equal(r.kind, 'advisory');
     assert.ok(r.date && r.subject && r.issuer, 'نظریه ' + key);
     assert.ok(r.question && r.answer.trim().length >= 50, 'نظریه ' + key + ': پرسش/پاسخ جدا');
@@ -172,6 +183,12 @@ test('مجموعه نظریات مشورتی دسته ۱: چهار رکورد ک
   }
   assert.match(meta.records['7/1402/323'].auditNote, /۱۴۰۲\/۶\/۶/);
   assert.match(meta.records['7/1402/323'].auditNote, /۱۴۰۲\/۶\/۷/);
+  /* اختلاف داخلی ۸۱۱/۸۱۸ عیناً می‌ماند و حدساً اصلاح نمی‌شود. */
+  assert.match(meta.records['7/1400/1658'].question, /۸۱۱/);
+  assert.match(meta.records['7/1400/1658'].answer, /۸۱۸/);
+  assert.match(meta.records['7/1400/1658'].auditNote, /حل‌نشده از حیث تطابق شمارهٔ رأی/);
+  assert.equal(meta.dataVersion, '2');
+  assert.equal(meta.audit.coverage, 'batch2-partial-9-of-19');
 });
 
 test('قفل پوشش نظریات: هر ۳۴ رخداد مستقیم در ۱۷۸ روز تعیین تکلیف شده است', () => {
@@ -195,8 +212,8 @@ test('قفل پوشش نظریات: هر ۳۴ رخداد مستقیم در ۱۷�
       }
     }
   }
-  assert.equal(found, 15);
-  assert.equal(notAdded, 19);
+  assert.equal(found, 22);
+  assert.equal(notAdded, 12);
   assert.equal(found + notAdded, 34);
   for (const [n, c] of Object.entries(ADV_ENTERED)) assert.equal(perNumber[n], c, 'رخداد نظریه ' + n);
   assert.equal(Object.keys(perNumber).length, 19);
@@ -210,4 +227,10 @@ test('نظریه واردنشده و مقصد احتمالی متن نمی‌گ�
   assert.match(read('src/references.js'), /متن نظریهٔ مشورتی'\) \+ ' هنوز افزوده نشده است/);
   const hits = T.search('نظریه مشورتی 7/1402/405');
   assert.ok(hits.some(h => h.number === '7/1402/405'));
+  /* جست‌وجو با شمارهٔ واقعی و با کلید رخداد هر دو به همان رکورد می‌رسند. */
+  assert.ok(T.search('7/98/1073').some(h => h.number === '7/98/1073'));
+  assert.ok(T.search('1398/08/01').some(h => h.number === '7/98/1073'));
+  assert.ok(T.search('1564/99/7').some(h => h.number === '7/99/1564'));
+  /* سربرگ برگه شمارهٔ واقعی رکورد را نشان می‌دهد، نه کلید تاریخ/وارونه را. */
+  assert.match(read('src/references.js'), /precedent\.record\.number : ref\.number/);
 });
