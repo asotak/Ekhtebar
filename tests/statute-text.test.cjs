@@ -12,6 +12,7 @@ const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 require('../src/statutes/acp.js');
 require('../src/statutes/civil.js');
+require('../src/statutes/comm.js');
 require('../src/statutes/cpp.js');
 require('../src/statutes/family.js');
 require('../src/statutes/hesbi.js');
@@ -22,7 +23,7 @@ const P = require('../src/references.js');
 const index = require('../src/reference-index.js');
 
 test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
-  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'cpp', 'family', 'hesbi', 'pen', 'shora']);
+  assert.deepEqual(S.enteredLaws(), ['acp', 'civil', 'comm', 'cpp', 'family', 'hesbi', 'pen', 'shora']);
   for (const law of S.enteredLaws()) {
     const meta = S.store()[law];
     assert.ok(meta.versionLabel && meta.checkedOn, law);
@@ -50,6 +51,9 @@ test('دو قانون نمونه وارد شده‌اند و داده منبع �
   assert.equal(Object.keys(S.store().cpp.articles).length, 699);
   assert.equal(S.store().cpp.audit.coverage, 'complete-law-articles');
   assert.equal(S.store().cpp.audit.complete, true);
+  assert.equal(Object.keys(S.store().comm.articles).length, 600);
+  assert.equal(S.store().comm.audit.coverage, 'complete-law-articles');
+  assert.equal(S.store().comm.audit.complete, true);
   assert.equal(Object.keys(S.store().hesbi.articles).length, 378);
   assert.equal(S.store().hesbi.audit.coverage, 'complete-law-articles');
   assert.equal(S.store().hesbi.audit.complete, true);
@@ -134,15 +138,15 @@ test('نصاب تازهٔ دادگاه صلح بدون متن رسمی بخشن�
 
 test('فایل هر قانون جدا، در index و precache آفلاین است', () => {
   const html = read('index.html');
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/cpp.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
     assert.ok(html.includes(f), f + ' در index نیست');
   }
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
-  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/cpp.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+  for (const f of ['src/statutes/acp.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v42');
+  assert.equal(manifest.app, 'v43');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -385,4 +389,55 @@ test('هر بازهٔ ارجاع‌شدهٔ مجازات اسلامی همهٔ �
     }
   }
   assert.equal(checked, 42);
+});
+
+test('قانون تجارت همهٔ ۲۷۱ لینک مستقیم را پوشش می‌دهد', () => {
+  let checked = 0; const days = new Set();
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || law !== 'comm') continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text}`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      checked++; days.add(d);
+    }
+  }
+  assert.equal(checked, 271);
+  assert.deepEqual([...days], [1, 13, 30, 62, 63, 64, 65, 66, 67, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 174]);
+  for (const n of ['21', '88', '355', '356', '543']) {
+    assert.equal(S.store().comm.articles[n].validity.status, 'repealed', n);
+    assert.ok(S.store().comm.articles[n].validity.repealedOn, n);
+  }
+  for (const n of ['28', '51', '57', '84', '89', '92']) {
+    assert.equal(S.store().comm.articles[n].validity.status, 'current', n);
+  }
+  assert.equal(S.store().comm.articles['93'].validity.status, 'amended');
+  assert.match(S.store().comm.articles['93'].currentText, /بند ۴ به موجب قانون فهرست/);
+  assert.equal(S.store().comm.articles['286'].validity.status, 'amended');
+  assert.equal(S.store().comm.articles['286'].validity.amendedOn, '۱۳۵۸/۱۰/۲۶');
+  assert.match(S.store().comm.articles['286'].currentText, /یک سال/);
+  assert.match(S.store().comm.articles['15'].adjustment, /۳۳٬۰۰۰٬۰۰۰ تا ۲۰۰٬۰۰۰٬۰۰۰/);
+  assert.match(S.store().comm.articles['89'].adjustment, /\[حل‌نشده\]/);
+  const later = S.lookup({ kind: 'article', article: 601, list: [601], law: 'comm', status: 'linked', target: { law: 'comm' } });
+  assert.equal(later.state, 'not-added');
+  assert.deepEqual(later.missing, [601]);
+});
+
+test('هر بازهٔ ارجاع‌شدهٔ قانون تجارت همهٔ اعضایش را دارد (missing صفر)', () => {
+  let checked = 0;
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.kind !== 'article' || ref.to == null || law !== 'comm') continue;
+      const arts = S.store().comm.articles;
+      const missing = [];
+      for (let n = ref.article; n <= ref.to; n++) if (!arts[String(n)]) missing.push(n);
+      assert.deepEqual(missing, [], `روز ${d} ${ref.text} (${ref.status}): عضو جاافتادهٔ بازه`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 102);
 });

@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v42",
-    "cache": "ek-v42-statute-pen",
+    "app": "v43",
+    "cache": "ek-v43-statute-comm",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "961fa11ef4f8bcc9e98a27509e39de284e2bfea7f952ef4a7e5842671a9e20c8",
-        "size": 3610
+        "sha256": "3267d9a6b3124202d4d56f758dc271cc7de64661bc7eb5f93d3dd3cb0b2d2c88",
+        "size": 3655
       },
       {
         "url": "index.html",
-        "sha256": "961fa11ef4f8bcc9e98a27509e39de284e2bfea7f952ef4a7e5842671a9e20c8",
-        "size": 3610
+        "sha256": "3267d9a6b3124202d4d56f758dc271cc7de64661bc7eb5f93d3dd3cb0b2d2c88",
+        "size": 3655
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "0a072745beddf66745a6ff94f6584dd549033e7ed0c6784e4c765e48909278a4",
-        "size": 652
+        "sha256": "5a3abf471e3ffabad02b775c3d1a3a8088e9a7eedf8cb8192d2892593955b899",
+        "size": 653
       },
       {
         "url": "src/sw-update.js",
@@ -206,6 +206,11 @@
         "url": "src/statutes/civil.js",
         "sha256": "4aea0383691592359269914d8db4968178d7bc11563a646c4959149297f0bb8f",
         "size": 1982921
+      },
+      {
+        "url": "src/statutes/comm.js",
+        "sha256": "6ccee881b6676a8804cd134729d4caa0129c3fc674fe8bdacf8e5eebb183d20f",
+        "size": 1439899
       },
       {
         "url": "src/statutes/cpp.js",
