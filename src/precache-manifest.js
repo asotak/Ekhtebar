@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v41",
-    "cache": "ek-v41-statute-hesbi",
+    "app": "v42",
+    "cache": "ek-v42-statute-pen",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "ffc804e2077c851b9561c1def9c6ce16b7db6d40297bf4550513e2d91c3770bd",
-        "size": 3566
+        "sha256": "961fa11ef4f8bcc9e98a27509e39de284e2bfea7f952ef4a7e5842671a9e20c8",
+        "size": 3610
       },
       {
         "url": "index.html",
-        "sha256": "ffc804e2077c851b9561c1def9c6ce16b7db6d40297bf4550513e2d91c3770bd",
-        "size": 3566
+        "sha256": "961fa11ef4f8bcc9e98a27509e39de284e2bfea7f952ef4a7e5842671a9e20c8",
+        "size": 3610
       },
       {
         "url": "manifest.webmanifest",
@@ -44,8 +44,8 @@
       },
       {
         "url": "src/version.js",
-        "sha256": "7740e9b115ba990585ea244f639304e10aba9774359eb897020eac8fc2d195f5",
-        "size": 654
+        "sha256": "0a072745beddf66745a6ff94f6584dd549033e7ed0c6784e4c765e48909278a4",
+        "size": 652
       },
       {
         "url": "src/sw-update.js",
@@ -221,6 +221,11 @@
         "url": "src/statutes/hesbi.js",
         "sha256": "ba49390edddffa06a1c319a64f3746e0997751dbe24e03dc17b886c45f91c1a8",
         "size": 740249
+      },
+      {
+        "url": "src/statutes/pen.js",
+        "sha256": "f857f32ecefc7d99b9641830ea3636f79a0f9138e52a4a507c76dbf606f357c0",
+        "size": 1750082
       },
       {
         "url": "src/statutes/shora.js",
