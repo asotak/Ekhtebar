@@ -1798,7 +1798,7 @@
     const content = h('div', { class: 'ref-sheet' });
     App.sheet(ref.text, content);
 
-    function renderTarget(target) {
+    function renderTarget(target, direct) {
       content.innerHTML = '';
       const meta = [];
       if (ref.kind === 'article') meta.push((target.law ? lawLabel(target.law) : lawLabel(ref.law)) + ' · مادهٔ ' + fa(ref.article) + (ref.to ? ' تا ' + fa(ref.to) : ''));
@@ -1817,10 +1817,41 @@
         if (reg.t && reg.t.length) line += (days.length ? '؛ ' : '') + 'در تست‌های روزهای ' + reg.t.slice(0, 12).map(fa).join('، ') + (reg.t.length > 12 ? ' و بیشتر' : '');
         content.append(h('p', { class: 'ref-meta' }, line));
       }
+      const statute = direct && root.StatuteText
+        ? root.StatuteText.lookup(Object.assign({}, ref, { target })) : null;
       const temporal = (registry.temporal || {})[String(ref.documentId || '').split(':')[0]];
-      content.append(h('p', { class: 'ref-meta' }, temporal
-        ? 'نسخهٔ زمانی: تصویب ' + temporal.enacted + ' (از سرتیتر متن فعلی)؛ اصلاح/لازم‌الاجرا/تنقیح: نامعلوم [حل‌نشده]'
-        : 'نسخهٔ زمانی این مستند در نمونه تنقیح نشده است [حل‌نشده]؛ متن تاریخی و جاری جدا نگه داشته می‌شوند.'));
+      if (!(statute && statute.state === 'found')) {
+        content.append(h('p', { class: 'ref-meta' }, temporal
+          ? 'نسخهٔ زمانی: تصویب ' + temporal.enacted + ' (از سرتیتر متن فعلی)؛ اصلاح/لازم‌الاجرا/تنقیح: نامعلوم [حل‌نشده]'
+          : 'نسخهٔ زمانی این مستند در نمونه تنقیح نشده است [حل‌نشده]؛ متن تاریخی و جاری جدا نگه داشته می‌شوند.'));
+      }
+      if (statute && statute.state !== 'excluded') {
+        if (statute.state === 'not-added') {
+          content.append(h('p', { class: 'ref-warn' }, 'متن قانون هنوز افزوده نشده است.'));
+        } else {
+          const box = h('div', { class: 'ref-statute' });
+          box.append(h('p', { class: 'ref-statute-head' }, 'متن قانون · ' + statute.meta.label));
+          box.append(h('p', { class: 'ref-meta' },
+            statute.meta.versionLabel + ' · نسخهٔ داده ' + statute.meta.dataVersion + ' · منبع: ' + statute.meta.sources.map(x => x.name).join('؛ مقابله با ')));
+          if (ref.tab != null || ref.band != null) {
+            box.append(h('p', { class: 'ref-meta' }, 'ارجاع به ' +
+              (ref.tab != null ? 'تبصرهٔ ' + fa(ref.tab) : 'بند ' + fa(ref.band)) +
+              ' این ماده است؛ متن کامل ماده آمده است.'));
+          }
+          for (const a of statute.articles) {
+            box.append(h('p', { class: 'ref-statute-art' }, 'مادهٔ ' + fa(a.article)));
+            for (const seg of a.segments) {
+              box.append(h('p', { class: seg.highlighted ? 'ref-statute-hit' : null }, seg.text));
+            }
+            if (a.adjustment) box.append(h('p', { class: 'ref-warn' }, a.adjustment));
+          }
+          if (statute.missing.length) {
+            box.append(h('p', { class: 'ref-warn' },
+              'متن مادهٔ ' + statute.missing.map(fa).join('، ') + ' هنوز افزوده نشده است.'));
+          }
+          content.append(box);
+        }
+      }
       if (tags.length) {
         content.append(h('p', { class: 'ref-warn' },
           'در متن مبدأ این ارجاع برچسب ' + tags.join(' ') + ' آمده است؛ نسبت یا نتیجهٔ آن قطعی جلوه داده نمی‌شود.'));
@@ -1868,7 +1899,7 @@
       content.append(h('div', { class: 'row' },
         h('button', { class: 'btn', type: 'button', onclick: () => App.closeSheet() }, 'بستن')));
     } else {
-      renderTarget(ref.target);
+      renderTarget(ref.target, true);
     }
   }
 

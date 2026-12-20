@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v33",
-    "cache": "ek-v33-audit-fixes-2345",
+    "app": "v34",
+    "cache": "ek-v34-statute-text-stage0-1",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "027eaae0a3dd21bf8cf9113819f95318d45641b250071549eb1f210c9abc1e57",
-        "size": 3149
+        "sha256": "e9b11da275adb0da21364872bed21922791c40018f251e7388699e98e4dc04ad",
+        "size": 3286
       },
       {
         "url": "index.html",
-        "sha256": "027eaae0a3dd21bf8cf9113819f95318d45641b250071549eb1f210c9abc1e57",
-        "size": 3149
+        "sha256": "e9b11da275adb0da21364872bed21922791c40018f251e7388699e98e4dc04ad",
+        "size": 3286
       },
       {
         "url": "manifest.webmanifest",
@@ -39,13 +39,13 @@
       },
       {
         "url": "src/app.css",
-        "sha256": "7e5a0ec4a5e4c688eb90b6773f51a82eab820ce05a6312daf3a89b922e089204",
-        "size": 24846
+        "sha256": "a9d854f1123a3248c8b838172366409309d9b3a6ee7949b5bada56ecc6d72b59",
+        "size": 25254
       },
       {
         "url": "src/version.js",
-        "sha256": "03f4a2d94af16a2b51174402a7918ecfb4c56657d181c86b38751929f7aa1b12",
-        "size": 657
+        "sha256": "34e21ae4450f561e4226abbc06097d9bf4faf045c42b18f0c9cedbbe8f717e23",
+        "size": 662
       },
       {
         "url": "src/sw-update.js",
@@ -198,9 +198,24 @@
         "size": 359180
       },
       {
+        "url": "src/statutes/family.js",
+        "sha256": "ea140727e1150c4049764e5ceb85b9194948dec01602288a7ad051132b5b5c12",
+        "size": 103888
+      },
+      {
+        "url": "src/statutes/shora.js",
+        "sha256": "baf167c51cf47b6d82cc7b9811e78432c182d159f1c695d7dcb0dc2123c86c5a",
+        "size": 76613
+      },
+      {
+        "url": "src/statute-text.js",
+        "sha256": "877de63f6d6a70db605d5d42e4529a08efd67ac6956d3a0625271eecac8ea54e",
+        "size": 4607
+      },
+      {
         "url": "src/references.js",
-        "sha256": "4e0564512cc442d743da10e58575037e7a4ce67c07333f2678e4fac6e1d89901",
-        "size": 200766
+        "sha256": "cddd74c96d4c58fe763ced558a4fa439eebcd4634f344a53ddf47f74033d8a40",
+        "size": 202596
       },
       {
         "url": "src/reader.js",

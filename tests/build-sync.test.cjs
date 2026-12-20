@@ -1,5 +1,5 @@
 'use strict';
-// Build-synchrony gate (audit item 3): the five generated-artifact --check
+// Build-synchrony gate (audit item 3): the generated-artifact --check
 // commands run inside the test suite so every CI run verifies them, without
 // needing workflow-file changes. A drift in any generated file fails here.
 const test = require('node:test');
@@ -14,6 +14,7 @@ const checks = [
   'build-reference-index',
   'build-reference-registry',
   'build-precache-manifest',
+  'build-statutes',
 ];
 
 for (const name of checks) {

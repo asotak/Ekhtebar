@@ -1,0 +1,141 @@
+'use strict';
+/* متن قانون در برگهٔ ارجاع — مرحله صفر و یک (شوراها + حمایت خانواده).
+   قفل‌ها: هر لینک مستقیمِ قانون واردشده متن دارد؛ مقصد احتمالی/حل‌نشده و
+   رأی/نظریه متن نمی‌گیرد؛ قانون واردنشده صریح «هنوز افزوده نشده» است. */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+require('../src/statutes/family.js');
+require('../src/statutes/shora.js');
+const S = require('../src/statute-text.js');
+const P = require('../src/references.js');
+const index = require('../src/reference-index.js');
+
+test('دو قانون نمونه وارد شده‌اند و داده منبع معتبر است', () => {
+  assert.deepEqual(S.enteredLaws(), ['family', 'shora']);
+  for (const law of S.enteredLaws()) {
+    const meta = S.store()[law];
+    assert.ok(meta.versionLabel && meta.checkedOn, law);
+    assert.ok(meta.sources.length >= 2, law + ': منبع رسمی + مقابله');
+    assert.equal(meta.schemaVersion, 2);
+    assert.ok(meta.dataVersion && meta.cacheName && meta.cacheKey.includes(meta.contentHash), law);
+    for (const k of ['enactedOn', 'amendedOn', 'repealedOn', 'lastConsolidatedOn']) assert.ok(k in meta.validity, law + ' ' + k);
+    assert.equal(meta.audit.status, 'audited-local', law + ': ممیزی مستقل');
+    assert.equal(meta.audit.releaseApproval, 'pending-user', law + ': تا تأیید، وارد نسخه اصلی نمی‌شود');
+    for (const [key, a] of Object.entries(meta.articles)) {
+      assert.equal(String(a.article), key);
+      assert.ok(a.currentText.trim().length > 10, law + ' مادهٔ ' + key);
+      assert.equal(a.validity.status, 'current');
+      for (const k of ['enactedOn', 'amendedOn', 'repealedOn', 'lastConsolidatedOn']) assert.ok(k in a.validity, law + ' ' + key + ' ' + k);
+      assert.equal(a.versions.filter(v => v.status === 'current').length, 1);
+      assert.ok(a.searchText && a.segments.length, law + ' ' + key + ': جست‌وجوپذیر');
+    }
+  }
+  assert.equal(Object.keys(S.store().shora.articles).length, 16);
+  assert.equal(Object.keys(S.store().family.articles).length, 32);
+});
+
+test('هر لینک مستقیم شوراها و حمایت خانواده متن ماده دارد (پوشش کامل ۱۷۸ روز)', () => {
+  let checked = { shora: 0, family: 0 };
+  for (let d = 1; d <= 178; d++) {
+    const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
+    for (const ref of P.analyzeMarkdown(md, d, index).refs) {
+      const law = (ref.target && ref.target.law) || ref.law;
+      if (ref.status !== 'linked' || ref.kind !== 'article' || !checked.hasOwnProperty(law)) continue;
+      const out = S.lookup(ref);
+      assert.equal(out.state, 'found', `روز ${d} ${ref.text} (${law})`);
+      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      checked[law]++;
+    }
+  }
+  assert.deepEqual(checked, { shora: 142, family: 103 });
+});
+
+test('مقصد احتمالی، حل‌نشده، رأی و نظریه متن قانون نمی‌گیرند', () => {
+  const base = { kind: 'article', article: 12, list: [12], law: 'shora', target: { law: 'shora', day: 36 } };
+  assert.equal(S.lookup({ ...base, status: 'choices' }).state, 'excluded');
+  assert.equal(S.lookup({ ...base, status: 'unresolved' }).state, 'excluded');
+  assert.equal(S.lookup({ kind: 'precedent', number: 30, status: 'linked' }).state, 'excluded');
+  assert.equal(S.lookup({ kind: 'advisory', number: 1, status: 'linked' }).state, 'excluded');
+  assert.equal(S.lookup({ kind: 'day', day: 36, status: 'linked' }).state, 'excluded');
+});
+
+test('قانون واردنشده صریح «هنوز افزوده نشده» است، نه سکوت', () => {
+  const out = S.lookup({ kind: 'article', article: 1207, list: [1207], law: 'civil', status: 'linked', target: { law: 'civil', day: 1 } });
+  assert.equal(out.state, 'not-added');
+  assert.deepEqual(out.missing, [1207]);
+  assert.match(read('src/references.js'), /متن قانون هنوز افزوده نشده است/);
+});
+
+test('بازه و فهرست چندماده‌ای همهٔ مواد را می‌آورد', () => {
+  const range = S.lookup({ kind: 'article', article: 24, to: 34, list: [24], law: 'family', status: 'linked', target: { law: 'family' } });
+  assert.equal(range.state, 'found');
+  assert.equal(range.articles.length, 11);
+  assert.deepEqual(range.missing, []);
+  const list = S.lookup({ kind: 'article', article: 4, list: [4, 12, 14, 36, 41], law: 'shora', status: 'linked', target: { law: 'shora' } });
+  assert.deepEqual(list.articles.map(a => a.article), [4, 12, 14, 36, 41]);
+});
+
+test('نصاب تازهٔ دادگاه صلح بدون متن رسمی بخشنامه جایگزین متن ماده نشده است [حل‌نشده]', () => {
+  const a12 = S.store().shora.articles['12'];
+  assert.match(a12.currentText, /یک میلیارد/);
+  assert.match(a12.adjustment, /سه میلیارد و پانصد میلیون ریال/);
+  assert.match(a12.adjustment, /\[حل‌نشده\]/);
+});
+
+test('فایل هر قانون جدا، در index و precache آفلاین است', () => {
+  const html = read('index.html');
+  for (const f of ['src/statutes/family.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+    assert.ok(html.includes(f), f + ' در index نیست');
+  }
+  const manifest = require('../src/precache-manifest.js');
+  const urls = manifest.files.map(f => f.url);
+  for (const f of ['src/statutes/family.js', 'src/statutes/shora.js', 'src/statute-text.js']) {
+    assert.ok(urls.includes(f), f + ' در precache نیست');
+  }
+  assert.equal(manifest.app, 'v34');
+});
+
+test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
+  const meta = S.store().shora;
+  const original = meta.articles['14'];
+  meta.articles['14'] = { ...original, versions: [
+    { status: 'former', validFrom: '۱۴۰۰/۱/۱', validTo: '۱۴۰۲/۶/۲۲', amendment: 'نسخ قانون سابق', text: 'متن قبلی آزمایشی که نباید دیده شود.' },
+    ...original.versions,
+  ] };
+  try {
+    const out = S.lookup({ kind: 'article', article: 14, list: [14], law: 'shora', status: 'linked', target: { law: 'shora' } });
+    assert.equal(out.state, 'found');
+    assert.ok(!JSON.stringify(out.articles).includes('متن قبلی آزمایشی'));
+  } finally { meta.articles['14'] = original; }
+});
+
+test('ارجاع دقیق به بند، تبصره و بند داخل تبصره همان جزء را مشخص می‌کند', () => {
+  const band = S.lookup({ kind: 'article', article: 12, list: [12], band: 11, law: 'shora', status: 'linked', target: { law: 'shora' } });
+  assert.match(band.articles[0].highlight.text, /^۱۱- دعاوی اصلاح شناسنامه/);
+  assert.equal(band.articles[0].segments.filter(x => x.highlighted).length, 1);
+  const note = S.lookup({ kind: 'article', article: 12, list: [12], tab: 5, law: 'shora', status: 'linked', target: { law: 'shora' } });
+  assert.match(note.articles[0].highlight.text, /^تبصره ۵-/);
+  const sub = S.lookup({ kind: 'article', article: 12, list: [12], tab: 5, bandLabel: 'ج', law: 'shora', status: 'linked', target: { law: 'shora' } });
+  assert.match(sub.articles[0].highlight.text, /^ج- جرائم عمدی تعزیری/);
+  const fam = S.lookup({ kind: 'article', article: 4, list: [4], band: 15, law: 'family', status: 'linked', target: { law: 'family' } });
+  assert.match(fam.articles[0].highlight.text, /^۱۵- امور راجع به غایب/);
+});
+
+test('داده از اول جست‌وجوپذیر است، بدون تب قوانین', () => {
+  const hits = S.search('دادگاه صلح');
+  assert.ok(hits.some(h => h.law === 'shora' && h.article === 12));
+  assert.ok(S.search('حضانت').some(h => h.law === 'family'));
+  assert.deepEqual(S.search('عبارت ناموجود xyz'), []);
+});
+
+test('نسخه و کش هر قانون مستقل است', () => {
+  const a = S.store().shora; const b = S.store().family;
+  assert.notEqual(a.dataVersion, b.dataVersion);
+  assert.notEqual(a.cacheName, b.cacheName);
+  assert.notEqual(a.cacheKey, b.cacheKey);
+});
