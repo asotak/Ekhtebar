@@ -6,6 +6,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { validateAudit, validateSources } = require('./source-roles.js');
 
 const root = path.join(__dirname, '..');
 const srcDir = path.join(root, 'data', 'precedents');
@@ -20,9 +21,7 @@ function validate(data, file) {
   if (!['unification', 'advisory'].includes(data.kind)) bad('kind نامعلوم است');
   if (data.schemaVersion !== 1) bad('schemaVersion باید ۱ باشد');
   if (!data.dataVersion || !data.cacheName) bad('نسخه و کش مستقل مجموعه لازم است');
-  if (!data.audit || data.audit.status !== 'audited-local' || !data.audit.releaseApproval) {
-    bad('ممیزی مستقل و وضعیت تأیید انتشار ثبت نشده است');
-  }
+  validateAudit(data.audit, bad);
   if (!data.versionLabel || !data.checkedOn) bad('برچسب نسخه و تاریخ مقابله لازم است');
   const recs = data.records || {};
   if (!Object.keys(recs).length) bad('رکوردی نیست');
@@ -41,8 +40,7 @@ function validate(data, file) {
     const v = r.validity || {};
     if (!['current', 'repealed', 'unknown'].includes(v.status)) bad('وضعیت اعتبار رکورد ' + key + ' نامعلوم است');
     if (!v.note) bad('یادداشت اعتبار رکورد ' + key + ' نیست؛ سکوت مجاز نیست');
-    if (!Array.isArray(r.sources) || r.sources.length < 2) bad('رکورد ' + key + ' دست‌کم دو منبع می‌خواهد');
-    for (const s of r.sources) if (!s.name || !/^https:\/\//.test(s.url || '')) bad('منبع رکورد ' + key + ' بدون نام/نشانی معتبر');
+    validateSources(r.sources, file + ':' + key, bad);
     if (!r.checkedOn) bad('تاریخ مقابله رکورد ' + key + ' نیست');
     if (data.kind === 'unification') {
       const sec = r.sections || {};
@@ -63,13 +61,7 @@ function normalizeSearch(s) {
 }
 function enrich(data) {
   const out = JSON.parse(JSON.stringify(data));
-  for (const r of Object.values(out.records)) {
-    const body = data.kind === 'unification'
-      ? [r.sections.caseReport, r.sections.prosecutorOpinion, r.sections.ruling].filter(Boolean).join('\n')
-      : r.question + '\n' + r.answer;
-    r.searchText = normalizeSearch(out.label + ' رأی وحدت رویه ' + r.number + ' نظریه مشورتی ' + r.number +
-      (r.occurrenceKey ? ' ' + r.occurrenceKey : '') + ' ' + r.subject + ' ' + body);
-  }
+  for (const r of Object.values(out.records)) delete r.searchText; // زمان جست‌وجو ساخته می‌شود، در خروجی تکرار نمی‌شود
   out.contentHash = crypto.createHash('sha256')
     .update(JSON.stringify(data)).digest('hex').slice(0, 16);
   out.cacheKey = out.cacheName + '-' + out.contentHash;

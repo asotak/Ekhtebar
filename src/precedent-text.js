@@ -6,7 +6,22 @@
 (function (root) {
   'use strict';
 
-  function store() { return root.__EK_PRECEDENTS || {}; }
+  function store() {
+    const st = root.__EK_PRECEDENTS || {};
+    for (const meta of Object.values(st)) {
+      if (meta._decorated) continue; meta._decorated = true;
+      for (const r of Object.values(meta.records || {})) {
+        Object.defineProperty(r, 'searchText', { enumerable: false, get() {
+          const body = meta.kind === 'unification'
+            ? [r.sections.caseReport, r.sections.prosecutorOpinion, r.sections.ruling].filter(Boolean).join('\n')
+            : r.question + '\n' + r.answer;
+          return normalizeSearch(meta.label + ' رأی وحدت رویه ' + r.number + ' نظریه مشورتی ' + r.number +
+            (r.occurrenceKey ? ' ' + r.occurrenceKey : '') + ' ' + r.subject + ' ' + body);
+        } });
+      }
+    }
+    return st;
+  }
   function enteredCollections() { return Object.keys(store()).sort(); }
   function normalizeSearch(s) {
     return String(s || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
@@ -32,7 +47,12 @@
     for (const collection of enteredCollections()) {
       const meta = store()[collection];
       for (const r of Object.values(meta.records)) {
-        if ((r.searchText || '').indexOf(q) < 0) continue;
+        const bodyAll = meta.kind === 'unification'
+          ? [r.sections.caseReport, r.sections.prosecutorOpinion, r.sections.ruling].filter(Boolean).join('\n')
+          : r.question + '\n' + r.answer;
+        const hay = normalizeSearch(meta.label + ' رأی وحدت رویه ' + r.number + ' نظریه مشورتی ' + r.number +
+          (r.occurrenceKey ? ' ' + r.occurrenceKey : '') + ' ' + r.subject + ' ' + bodyAll);
+        if (hay.indexOf(q) < 0) continue;
         const body = meta.kind === 'unification' ? r.sections.ruling : r.answer;
         out.push({
           collection, label: meta.label, number: r.number, subject: r.subject,

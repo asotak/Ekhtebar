@@ -16,7 +16,7 @@
   App.view.write = async function (el, params) {
     const q = new URLSearchParams(params.q || ''); const onlyDay = q.get('day') ? +q.get('day') : null; const scope = q.get('scope'); const mixed = q.get('mixed') === '1';
     const sub = params[0];
-    if (sub === 'item') return writeItem(el, decodeURIComponent(params[1]), mixed);
+    if (sub === 'item') { let id=''; try { id = decodeURIComponent(params[1] || ''); } catch (e) { id=''; } return writeItem(el, id, mixed, q); }
     if (sub === 'exam') return App.view.exam(el, ['written']); // مسیر کهنهٔ شبیه‌سازی تایپی، حالا همان جلسهٔ واقعی روی کاغذ
     el.append(h('h1', { class: 'ph' }, 'تمرین نوشتن'));
     el.append(h('p', { class: 'mut' }, 'تمرین تایپی تک‌سؤالی برای ساختن پاسخ است؛ جلسهٔ واقعی روی کاغذ و داخل کادر در بخش «تمرین آزمون واقعی» برگزار می‌شود. دستورالعمل کانون تعداد سؤال، مدت جلسه و اندازهٔ کادر را مشخص نکرده است.'));
@@ -40,15 +40,15 @@
     list.forEach((w, idx) => {
       if (!mixed && w.day !== cur) { cur = w.day; el.append(h('h3', { class: 'gh2' }, 'روز ' + fa(w.day) + ' · ' + (w.dayTitle || ''))); }
       const g = lastGrade(w.stableId || w.id);
-      el.append(h('a', { class: 'li', href: '#/write/item/' + encodeURIComponent(w.id) + (mixed ? '?mixed=1' : '') }, h('span', { class: 'kd k-' + w.kind }, KIND[w.kind]), h('span', { class: 'lt' }, mixed ? 'مسئلهٔ بدون برچسب ' + fa(idx + 1) : (w.title || '—')), g ? h('span', { class: 'badge g-' + g }, GL[g]) : null));
+      el.append(h('a', { class: 'li', href: '#/write/item/' + encodeURIComponent(w.id) + '?' + new URLSearchParams(Object.assign(mixed ? {mixed:'1'} : {}, onlyDay ? {day:String(onlyDay)} : {}, scope ? {scope} : {})).toString() }, h('span', { class: 'kd k-' + w.kind }, KIND[w.kind] || 'تمرین'), h('span', { class: 'lt' }, mixed ? 'مسئلهٔ بدون برچسب ' + fa(idx + 1) : (w.title || '—')), g ? h('span', { class: 'badge g-' + g }, GL[g]) : null));
     });
   };
 
-  async function writeItem(el, id, mixed) {
+  async function writeItem(el, id, mixed, q) { q = q || new URLSearchParams(); const listHash = '#/write' + (mixed ? '?mixed=1' : q.get('day') ? '?day=' + encodeURIComponent(q.get('day')) + (q.get('scope') ? '&scope=' + encodeURIComponent(q.get('scope')) : '') : '');
     const day = +id.split(':')[0]; const p = await App.getParsed(day); const it = p.written.find(x => x.id === id);
     if (!it) { el.append(h('div', { class: 'empty' }, 'این تمرین پیدا نشد.', h('a', { href: '#/write' }, ' بازگشت'))); return; }
     const m = App.metaOf(day) || {};
-    el.append(h('div', { class: 'rbar' }, h('a', { class: 'icon', href: '#/write', 'aria-label': 'بازگشت' }, '›'), h('div', { class: 'rtitle' }, h('span', { class: 'dn' }, mixed ? 'بدون برچسب' : 'روز ' + fa(day)), h('span', { class: 't' }, mixed ? KIND[it.kind] + ' · درس و مبحث پس از پاسخ' : KIND[it.kind] + ' · ' + (it.title || '')))));
+    el.append(h('div', { class: 'rbar' }, h('button', { class: 'icon', type: 'button', 'aria-label': 'بازگشت', onclick: () => App.navBack(listHash) }, '›'), h('div', { class: 'rtitle' }, h('span', { class: 'dn' }, mixed ? 'بدون برچسب' : 'روز ' + fa(day)), h('span', { class: 't' }, mixed ? (KIND[it.kind] || 'تمرین') + ' · درس و مبحث پس از پاسخ' : (KIND[it.kind] || 'تمرین') + ' · ' + (it.title || '')))));
     el.append(h('article', { class: 'md card', html: App.mdToHtml(it.prompt) }));
     const st = App.S.wr[it.stableId] || (App.S.wr[it.stableId] = { draft: '', hist: [], legacyId: id });
     const ta = h('textarea', { rows: 9, placeholder: 'پاسخت را بنویس (حدود پنج خط)…', oninput: () => { st.draft = ta.value; App.save(); } }, st.draft || '');
@@ -62,7 +62,7 @@
     const reveal = h('button', { class: 'btn pri lg', onclick: () => {
       reveal.remove();
       if (it.answer) ansBox.append(h('div', { class: 'card ans' }, h('b', null, 'پاسخ نمونهٔ تحلیلی'), App.realAnswerDisclaimer(), h('article', { class: 'md', html: App.mdToHtml(it.answer) })));
-      else ansBox.append(h('div', { class: 'card ans' }, App.realAnswerDisclaimer(), h('p', null, 'پاسخ این مورد در بخش دیگری از همین روز است.'), h('a', { class: 'btn', target: '_blank', href: '#/day/' + day + '?j=' + encodeURIComponent(it.answerHead || it.title) }, it.answerHead ? 'رفتن به «' + it.answerHead.slice(0, 40) + '»' : 'باز کردن روز')));
+      else ansBox.append(h('div', { class: 'card ans' }, App.realAnswerDisclaimer(), h('p', null, 'پاسخ این مورد در بخش دیگری از همین روز است.'), h('a', { class: 'btn', href: '#/day/' + day + '?j=' + encodeURIComponent(it.answerHead || it.title) }, it.answerHead ? 'رفتن به «' + it.answerHead.slice(0, 40) + '»' : 'باز کردن روز')));
       ansBox.append(h('div', { class: 'card' }, h('b', null, 'خودارزیابی'), h('div', { class: 'row rate' },
         ['weak', 'part', 'full'].map(g => h('button', { class: 'btn ' + (g === 'weak' ? 'bad' : g === 'full' ? 'good' : ''), onclick: () => grade(g) }, GL[g])))));
     } }, 'نمایش پاسخ نمونه');
@@ -74,7 +74,7 @@
       if (g === 'full') { if (App.S.rev[key]) App.rateReview(key, 'good'); }
       else if (!App.S.rev[key]) App.addReview(key, { t: 'w', day, ref: it.stableId, legacyRef: id }, App.addDays(App.today(), g === 'weak' ? 1 : 3));
       else { App.S.rev[key].due = App.addDays(App.today(), g === 'weak' ? 1 : 3); }
-      App.save(); App.toast(g === 'full' ? 'ثبت شد' : 'به صف مرور اضافه شد'); setTimeout(() => { location.hash = '#/write' + (id ? '?day=' + day : ''); }, 600);
+      App.save(); App.toast(g === 'full' ? 'ثبت شد' : 'به صف مرور اضافه شد'); setTimeout(() => { location.hash = listHash; }, 600);
     }
   }
 
@@ -159,7 +159,7 @@
       : h('p', { class: 'mut' }, 'بعد از حل چند تست، اینجا مواد پراشتباه نشان داده می‌شود. شمارهٔ ماده از متن سؤال و توضیح پاسخ برداشته می‌شود و ممکن است برای بعضی تست‌ها خالی باشد.'));
 
     // فعالیت ۱۴ روز
-    const act = []; for (let i = 13; i >= 0; i--) { const d = App.addDays(App.today(), -i); act.push({ d, a: App.S.act[d] || { r: 0, q: 0, v: 0 } }); }
+    const act = []; for (let i = 13; i >= 0; i--) { const d = App.addDays(App.today(), -i); const raw = App.S.act[d] || {}; act.push({ d, a: { r: +raw.r || 0, q: +raw.q || 0, v: +raw.v || 0 } }); }
     const mx = Math.max(1, ...act.map(x => x.a.q + x.a.v * 1));
     el.append(h('h2', { class: 'gh' }, 'فعالیت ۱۴ روز اخیر'), h('div', { class: 'card' }, h('div', { class: 'bars sm' }, act.map(x => h('div', { class: 'bar' }, h('i', { style: 'height:' + Math.round((x.a.q + x.a.v) / mx * 60) + 'px' }), h('span', null, fa(x.a.q + x.a.v)), h('small', null, fa(App.jal(x.d).slice(-2)))))),
       h('p', { class: 'mut' }, 'تعداد تست و مرور هر روز. روزهای خوانده‌شده در این دو هفته: ' + fa(act.reduce((s, x) => s + x.a.r, 0)))));

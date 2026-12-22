@@ -19,13 +19,15 @@
   "sources": [
     {
       "name": "مرکز پژوهش‌های مجلس شورای اسلامی",
-      "role": "متن رسمی قانون برنامهٔ پنجم؛ مبنای مادهٔ ۲۱۱",
-      "url": "https://rc.majlis.ir/fa/law/show/790196"
+      "url": "https://rc.majlis.ir/fa/law/show/790196",
+      "role": "official",
+      "roleNote": "متن رسمی قانون برنامهٔ پنجم؛ مبنای مادهٔ ۲۱۱"
     },
     {
       "name": "ویکی حقوق",
-      "role": "مقابلهٔ دوم مادهٔ ۲۱۱ و برچسب نسخ ۱۳۹۹/۸/۵",
-      "url": "https://wikihoghoogh.net/wiki/%D9%85%D8%A7%D8%AF%D9%87_211_%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87_%D9%BE%D9%86%D8%AC_%D8%B3%D8%A7%D9%84%D9%87_%D9%BE%D9%86%D8%AC%D9%85_%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D8%AC%D9%85%D9%87%D9%88%D8%B1%DB%8C_%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86"
+      "url": "https://wikihoghoogh.net/wiki/%D9%85%D8%A7%D8%AF%D9%87_211_%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87_%D9%BE%D9%86%D8%AC_%D8%B3%D8%A7%D9%84%D9%87_%D9%BE%D9%86%D8%AC%D9%85_%D8%AA%D9%88%D8%B3%D8%B9%D9%87_%D8%AC%D9%85%D9%87%D9%88%D8%B1%DB%8C_%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "role": "cross-check",
+      "roleNote": "مقابلهٔ دوم مادهٔ ۲۱۱ و برچسب نسخ ۱۳۹۹/۸/۵"
     }
   ],
   "audit": {
@@ -34,7 +36,10 @@
     "complete": true,
     "coverage": "complete-linked-and-range-articles",
     "method": "مادهٔ ۲۱۱ از متن رسمی مرکز پژوهش‌ها با مقابلهٔ ویکی حقوق گرفته شد. نام و متن رسمی قانون ناسخ مستقیم واکشی نشد [حل‌نشده از حیث واکشی مستقیم رسمی قانون ناسخ]. پوشش لینک مستقیم روز ۱۳۳ با قفل تست missing صفر و متن سابق نمایش داده نمی‌شود.",
-    "releaseApproval": "pending-user"
+    "releaseApproval": "approved",
+    "approvedOn": "2026-12-20",
+    "approvedBy": "user",
+    "approvalNote": "هر دسته در ۲۰۲۶-۱۲-۲۰ با دستور صریح جداگانهٔ کاربر ادغام و منتشر شد و به v58 رسید؛ این ثبت، فرادادهٔ کهنهٔ pending-user را اصلاح می‌کند"
   },
   "articles": {
     "211": {

@@ -90,7 +90,7 @@ test('دو قانون نمونه وارد شده‌اند و داده منبع �
     assert.ok(meta.dataVersion && meta.cacheName && meta.cacheKey.includes(meta.contentHash), law);
     for (const k of ['enactedOn', 'amendedOn', 'repealedOn', 'lastConsolidatedOn']) assert.ok(k in meta.validity, law + ' ' + k);
     assert.equal(meta.audit.status, 'audited-local', law + ': ممیزی مستقل');
-    assert.equal(meta.audit.releaseApproval, 'pending-user', law + ': تا تأیید، وارد نسخه اصلی نمی‌شود');
+    assert.equal(meta.audit.releaseApproval, 'approved', law + ': تأیید انتشار ثبت شده است'); assert.ok(meta.audit.approvedOn && meta.audit.approvedBy, law + ': تاریخ/تأییدکننده');
     for (const [key, a] of Object.entries(meta.articles)) {
       assert.equal(String(a.article), key);
       assert.ok(a.currentText.trim().length > 10, law + ' مادهٔ ' + key);
@@ -223,7 +223,7 @@ test('فایل هر قانون جدا، در index و precache آفلاین اس
   for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statutes/elzam-sabt.js', 'src/statutes/bar-keyfiyat.js', 'src/statute-text.js', 'src/statutes/afraz.js', 'src/statutes/barname-sheshom.js', 'src/statutes/bazar.js', 'src/statutes/civil-liability.js', 'src/statutes/ejra.js', 'src/statutes/elzam-ayinname-10.js', 'src/statutes/elzam-ayinname-3.js', 'src/statutes/former-family.js', 'src/statutes/isar.js', 'src/statutes/malekiyat-sanati.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v58');
+  assert.equal(manifest.app, 'v59');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {

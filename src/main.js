@@ -80,6 +80,14 @@
     const parts = p.split('/').filter(Boolean);
     return { name: parts[0] || 'home', params: Object.assign(parts.slice(1), { q: q || '' }) };
   }
+  // پشتهٔ ناوبری داخل برنامه: برگشت باید به مبدأ واقعی (مرور، جست‌وجو، آزمون…) و همان اسکرول برگردد.
+  App._navStack = [];
+  App._scrollByHash = {};
+  App.navBack = function (fallback) {
+    if (App._navStack.length > 1) { history.back(); return true; }
+    location.hash = fallback || '#/';
+    return false;
+  };
   App.route = async function (keepScroll) {
     // جلسهٔ نوشتاری یا شفاهی در جریان: هیچ مسیر دیگری داخل برنامه باز نمی‌شود تا جلسه تمام یا لغو شود.
     if (App.examLocked) {
@@ -102,6 +110,15 @@
       return;
     }
     const y = scrollY;
+    const curHash = location.hash || '#/';
+    const stack = App._navStack;
+    let restoreY = null;
+    if (stack.length && stack[stack.length - 1] !== curHash) {
+      App._scrollByHash[stack[stack.length - 1]] = y;
+      if (stack.length > 1 && stack[stack.length - 2] === curHash) { stack.pop(); restoreY = App._scrollByHash[curHash]; }
+      else stack.push(curHash);
+    } else if (!stack.length) stack.push(curHash);
+    App._restoreY = restoreY;
     if (curCleanup) { try { curCleanup(); } catch (e) { } curCleanup = null; }
     if (App.cleanup) { try { App.cleanup(); } catch (e) { } App.cleanup = null; }
     App.closeSheet && App.closeSheet();
@@ -116,7 +133,7 @@
       else if (name === 'topic') r = await App.view.topic(el, params);
       else if (name === 'topic-quiz') r = await App.view.topicQuiz(el, params);
       else if (name === 'day') r = await App.view.day(el, params);
-      else if (name === 'quiz') r = await App.view.quizDay(el, params.slice(1));
+      else if (name === 'quiz') { const qp = params.slice(1); qp.q = params.q; r = await App.view.quizDay(el, qp); }
       else if (name === 'tests') r = await App.view.tests(el, params);
       else if (name === 'review') r = await App.view.review(el);
       else if (name === 'write') r = await App.view.write(el, params);
@@ -133,9 +150,9 @@
       if (typeof r === 'function') curCleanup = r;
     } catch (e) {
       console.error(e);
-      el.append(h('div', { class: 'empty' }, 'خطا در نمایش این صفحه: ' + (e && e.message), h('br'), h('a', { href: '#/' }, 'بازگشت به خانه')));
+      el.append(h('div', { class: 'empty' }, 'خطا در نمایش این صفحه.', h('br'), h('a', { href: '#/' }, 'بازگشت به خانه')));
     }
-    if (name !== 'day') scrollTo(0, keepScroll ? y : 0);
+    if (name !== 'day') scrollTo(0, keepScroll ? y : (restoreY != null ? restoreY : 0));
     updBadge();
   };
   function navOf(n) { return ({ home: 'home', plan: 'home', lib: 'lib', topics: 'lib', day: 'lib', review: 'review', tests: 'tests', quiz: 'tests' })[n] || 'more'; }
@@ -160,7 +177,7 @@
     if (!next && firstUnread) next = { day: firstUnread, why: 'مطالعهٔ اختیاری · شروع مطالعه' };
     if (next) {
       const m = App.metaOf(next.day); const c = App.course(App.courseOf(next.day));
-      el.append(h('a', { class: 'card cont', href: '#/day/' + next.day }, h('span', { class: 'tag' }, next.why), h('b', { class: 'big' }, 'روز ' + fa(next.day) + ' · ' + m.title), h('span', { class: 'mut' }, c.name + ' · ادامه ←')));
+      el.append(h('a', { class: 'card cont', href: '#/day/' + next.day }, h('span', { class: 'tag' }, next.why), h('b', { class: 'big' }, 'روز ' + fa(next.day) + ' · ' + (m.title || '')), h('span', { class: 'mut' }, c.name + ' · ادامه ←')));
     }
     const due = App.dueCount();
     let n = 0, ok = 0; Object.values(S.att).forEach(A => Object.values(A).forEach(r => { n++; if (r.f.c) ok++; }));
@@ -193,7 +210,7 @@
     const chips = h('div', { class: 'chips' }, h('a', { class: 'chip' + (!cid ? ' on' : ''), href: '#/lib' }, 'همه'));
     App.COURSES.forEach(c => { if (days.some(d => App.courseOf(d) === c.id)) chips.append(h('a', { class: 'chip' + (cid === c.id ? ' on' : ''), href: '#/lib/' + c.id }, c.name)); });
     el.append(chips);
-    const flt = h('input', { type: 'search', placeholder: 'فیلتر عنوان یا شمارهٔ روز…', class: 'flt' });
+    const flt = h('input', { type: 'search', placeholder: 'فیلتر عنوان یا شمارهٔ روز…', class: 'flt', value: new URLSearchParams(params.q || '').get('f') || '' });
     el.append(flt);
     const box = h('div'); el.append(box);
     const S = App.S;
@@ -215,7 +232,7 @@
       });
       if (!box.children.length) box.append(h('div', { class: 'empty' }, 'موردی پیدا نشد.'));
     }
-    flt.addEventListener('input', draw); draw();
+    flt.addEventListener('input', () => { const base = '#/lib' + (cid ? '/' + cid : ''); try { history.replaceState(null, '', base + (flt.value.trim() ? '?f=' + encodeURIComponent(flt.value.trim()) : '')); } catch (e) {} if (App._navStack.length) App._navStack[App._navStack.length - 1] = location.hash; draw(); }); draw();
   }
 
   /* ---------- مطالعهٔ موضوعی ---------- */
@@ -263,16 +280,21 @@
 
   /* ---------- جست‌وجو ---------- */
   async function search(el, params) {
+    const routeVersion = App.routeVersion || 0;
     const q0 = new URLSearchParams(params.q || '');
     el.append(h('h1', { class: 'ph' }, 'جست‌وجو'));
     const inp = h('input', { type: 'search', class: 'flt', placeholder: 'مثلاً: ماده ۱۹، تعدد، اعسار، ۴۱۲…', value: q0.get('q') || '' });
     const cs = h('select', null, h('option', { value: '' }, 'همهٔ دروس'), App.COURSES.filter(c => App.days().some(d => App.courseOf(d) === c.id)).map(c => h('option', { value: c.id, selected: q0.get('c') === c.id ? true : null }, c.name)));
     const out = h('div'); const st = h('p', { class: 'mut' });
     el.append(h('div', { class: 'two' }, inp, cs), st, out);
-    if (!App.search) { st.textContent = 'در حال ساخت فهرست جست‌وجو…'; await App.buildSearch((i, n) => { st.textContent = 'در حال ساخت فهرست جست‌وجو… ' + fa(i) + ' از ' + fa(n); }); st.textContent = ''; }
+    if (!App.search) { st.textContent = 'در حال ساخت فهرست جست‌وجو…'; await App.buildSearch((i, n) => { st.textContent = 'در حال ساخت فهرست جست‌وجو… ' + fa(i) + ' از ' + fa(n); }); if (routeVersion !== (App.routeVersion || 0)) return; st.textContent = ''; }
     let t = null;
     function go() {
-      out.innerHTML = ''; const q = inp.value.trim(); if (q.length < 2) { st.textContent = 'دست‌کم دو حرف بنویس.'; return; }
+      if (routeVersion !== (App.routeVersion || 0)) return;
+      out.innerHTML = ''; const q = inp.value.trim();
+      try { history.replaceState(null, '', '#/search' + (q || cs.value ? '?q=' + encodeURIComponent(q) + (cs.value ? '&c=' + encodeURIComponent(cs.value) : '') : '')); } catch (e) {}
+      if (App._navStack.length) App._navStack[App._navStack.length - 1] = location.hash;
+      if (q.length < 2) { st.textContent = 'دست‌کم دو حرف بنویس.'; return; }
       const res = App.runSearch(q, { course: cs.value }); st.textContent = fa(res.length) + ' نتیجه' + (res.length > 80 ? ' (۸۰ مورد اول)' : '');
       const words = window.Parser.norm(q).split(' ').filter(Boolean);
       let cur = null;
@@ -584,7 +606,7 @@
     if (close) close.focus();
   }
   function closeMenu() {
-    if (!menuRoot) return;
+    if (!menuRoot || !menuRoot.classList.contains('is-open')) return;
     menuRoot.classList.remove('is-open');
     menuRoot.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('menu-open');
@@ -617,6 +639,7 @@
     addEventListener('pagehide', () => App.flush());
     document.addEventListener('visibilitychange', () => { if (document.hidden) App.flush(); });
     await App.route();
+    if (App.pruneAnswerlessCards) App.pruneAnswerlessCards().catch(() => {});
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       // به‌روزرسانی خودکار: نسخهٔ جدید خودش فعال می‌شود و صفحه فقط یک بار بازبارگذاری می‌شود؛
       // در نصب اول (بدون کنترل‌کنندهٔ قبلی) بازبارگذاری نداریم تا حلقه ساخته نشود.

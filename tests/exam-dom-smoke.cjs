@@ -103,9 +103,9 @@ const fresh = () => { viewEl.innerHTML = ''; return viewEl; };
   findBtn(rem, 'سه روز دیگر').click();
   assert.equal(App.renderBackupReminder(new El('div')), false, 'snoozed');
 
-  // written setup: civil has no real questions, fallback is announced
+  // written setup: entered real questions are counted, defaults stay practice-only
   await App.view.exam(fresh(), ['written']);
-  assert.match(texts(viewEl), /سؤال واقعی در جزوه نیست/);
+  assert.match(texts(viewEl), /سؤال واقعی یکتا هست/);
   assert.match(texts(viewEl), /پیش‌فرض تمرینی، نه رسمی/);
   const selects = viewEl.querySelectorAll('select');
   selects[0].value = 'cpp';

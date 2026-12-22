@@ -19,13 +19,15 @@
   "sources": [
     {
       "name": "مرکز پژوهش‌های مجلس شورای اسلامی",
-      "role": "متن رسمی آیین‌نامهٔ ابلاغی ۱۳۹۸/۶/۶؛ مبنای مواد ۲ و ۱۸",
-      "url": "https://rc.majlis.ir/fa/law/show/1264870"
+      "url": "https://rc.majlis.ir/fa/law/show/1264870",
+      "role": "official",
+      "roleNote": "متن رسمی آیین‌نامهٔ ابلاغی ۱۳۹۸/۶/۶؛ مبنای مواد ۲ و ۱۸"
     },
     {
       "name": "داتا — سامانه هوشمند قوانین",
-      "role": "مقابلهٔ دوم مواد ۲ و ۱۸",
-      "url": "https://datta.ir/library/8057978581279822294"
+      "url": "https://datta.ir/library/8057978581279822294",
+      "role": "cross-check",
+      "roleNote": "مقابلهٔ دوم مواد ۲ و ۱۸"
     }
   ],
   "audit": {
@@ -34,7 +36,10 @@
     "complete": true,
     "coverage": "complete-linked-and-range-articles",
     "method": "مواد ۲ و ۱۸ از متن رسمی مرکز پژوهش‌ها با مقابلهٔ داتا گرفته شد و یکسان بود. دامنهٔ تغییر ۱۴۰۲/۱/۹ ثبت‌شده در داتا بر مواد واردشده ثابت نشد [حل‌نشده]. پوشش هر ۲ لینک مستقیم با قفل تست missing صفر.",
-    "releaseApproval": "pending-user"
+    "releaseApproval": "approved",
+    "approvedOn": "2026-12-20",
+    "approvedBy": "user",
+    "approvalNote": "هر دسته در ۲۰۲۶-۱۲-۲۰ با دستور صریح جداگانهٔ کاربر ادغام و منتشر شد و به v58 رسید؛ این ثبت، فرادادهٔ کهنهٔ pending-user را اصلاح می‌کند"
   },
   "articles": {
     "2": {

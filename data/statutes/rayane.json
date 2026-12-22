@@ -19,13 +19,19 @@
   "sources": [
     {
       "name": "پایگاه خبری اختبار",
-      "role": "متن قانون جرایم رایانه‌ای و مادهٔ ۷۳۱ (مادهٔ ۳) و تعدیل جزای نقدی؛ مبنای مادهٔ واردشده",
-      "url": "https://www.ekhtebar.ir/%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%ac%d8%b1%d8%a7%db%8c%d9%85-%d8%b1%d8%a7%db%8c%d8%a7%d9%86%d9%87-%d8%a7%db%8c-%d9%88-%d9%81%d9%87%d8%b1%d8%b3%d8%aa-%d9%85%d8%b5%d8%a7%d8%af%db%8c%d9%82-%d9%85%d8%ad/amp/"
+      "url": "https://www.ekhtebar.ir/%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%ac%d8%b1%d8%a7%db%8c%d9%85-%d8%b1%d8%a7%db%8c%d8%a7%d9%86%d9%87-%d8%a7%db%8c-%d9%88-%d9%81%d9%87%d8%b1%d8%b3%d8%aa-%d9%85%d8%b5%d8%a7%d8%af%db%8c%d9%82-%d9%85%d8%ad/amp/",
+      "role": "republication",
+      "roleNote": "متن قانون جرایم رایانه‌ای و مادهٔ ۷۳۱ (مادهٔ ۳) و تعدیل جزای نقدی؛ مبنای مادهٔ واردشده",
+      "exception": {
+        "type": "no-official-source-in-record",
+        "basis": "در رکورد موجود منبع اولیه روی میزبان رسمی نیست؛ متن با مقابلهٔ دوم در v58 منتشر شده و واکشی رسمی جداگانه برای تصمیم کاربر باز است"
+      }
     },
     {
       "name": "دادنگر",
-      "role": "مقابلهٔ دوم مادهٔ ۳ قانون جرایم رایانه‌ای",
-      "url": "https://dadnegarlaw.ir/laws/rayane/"
+      "url": "https://dadnegarlaw.ir/laws/rayane/",
+      "role": "cross-check",
+      "roleNote": "مقابلهٔ دوم مادهٔ ۳ قانون جرایم رایانه‌ای"
     }
   ],
   "audit": {
@@ -34,7 +40,10 @@
     "complete": true,
     "coverage": "complete-linked-and-range-articles",
     "method": "متن رسمی مستقیم سامانهٔ ملی قوانین/مرکز پژوهش‌های مجلس در این مرحله واکشی نشد [حل‌نشده از حیث واکشی مستقیم رسمی]؛ ماده از اختبار با مقابلهٔ دادنگر گرفته شد؛ بازنشرهایی که مبلغ تعدیل‌شده را در متن جایگزین و برچسب اصلاحی ۱۴۰۳/۳/۳۰ زده‌اند مبنا نیستند و تعدیل فقط در adjustment است. پوشش لینک مستقیم با قفل تست missing صفر.",
-    "releaseApproval": "pending-user"
+    "releaseApproval": "approved",
+    "approvedOn": "2026-12-20",
+    "approvedBy": "user",
+    "approvalNote": "هر دسته در ۲۰۲۶-۱۲-۲۰ با دستور صریح جداگانهٔ کاربر ادغام و منتشر شد و به v58 رسید؛ این ثبت، فرادادهٔ کهنهٔ pending-user را اصلاح می‌کند"
   },
   "articles": {
     "731": {

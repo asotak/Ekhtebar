@@ -578,12 +578,12 @@
     const box = h('div', { class: 'ans' }, h('b', null, 'پاسخ نمونهٔ تحلیلی'), App.realAnswerDisclaimer());
     if (it.answer) box.append(h('article', { class: 'md', html: App.mdToHtml(it.answer) }));
     else box.append(h('p', { class: 'mut' }, 'برای این مورد پاسخ نمونهٔ جدا در متن نیامده و راهنمایش در بخش دیگری از همان روز است.'),
-      h('a', { class: 'btn sm', target: '_blank', href: '#/day/' + it.day + '?j=' + encodeURIComponent(it.answerHead || it.title) },
+      h('a', { class: 'btn sm', href: '#/day/' + it.day + '?j=' + encodeURIComponent(it.answerHead || it.title) },
         it.answerHead ? 'رفتن به «' + it.answerHead.slice(0, 40) + '» در روز ' + fa(it.day) : 'باز کردن روز ' + fa(it.day)));
     return box;
   }
   function kindLabel(it) {
-    return it.fallback ? 'جایگزین تمرینی · ' + KIND[it.kind] + ' (سؤال واقعی کافی برای این درس در جزوه نیست)' : KIND[it.kind];
+    const label = KIND[it.kind] || 'تمرین'; return it.fallback ? 'جایگزین تمرینی · ' + label + ' (سؤال واقعی کافی برای این درس در جزوه نیست)' : label;
   }
 
   function blockedView(el, blocking) {

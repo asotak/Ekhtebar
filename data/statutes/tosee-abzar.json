@@ -19,13 +19,15 @@
   "sources": [
     {
       "name": "مرکز پژوهش‌های مجلس شورای اسلامی",
-      "role": "متن رسمی قانون؛ مبنای مادهٔ ۵",
-      "url": "https://rc.majlis.ir/fa/law/show/136006"
+      "url": "https://rc.majlis.ir/fa/law/show/136006",
+      "role": "official",
+      "roleNote": "متن رسمی قانون؛ مبنای مادهٔ ۵"
     },
     {
       "name": "دادنگر",
-      "role": "مقابلهٔ دوم مادهٔ ۵ (ادعای تطبیق با سامانهٔ ملی قوانین)",
-      "url": "https://dadnegarlaw.ir/laws/abzarha/"
+      "url": "https://dadnegarlaw.ir/laws/abzarha/",
+      "role": "cross-check",
+      "roleNote": "مقابلهٔ دوم مادهٔ ۵ (ادعای تطبیق با سامانهٔ ملی قوانین)"
     }
   ],
   "audit": {
@@ -34,7 +36,10 @@
     "complete": true,
     "coverage": "complete-linked-and-range-articles",
     "method": "مادهٔ ۵ از متن رسمی مرکز پژوهش‌ها با مقابلهٔ دادنگر گرفته شد و یکسان بود. پوشش لینک مستقیم با قفل تست missing صفر.",
-    "releaseApproval": "pending-user"
+    "releaseApproval": "approved",
+    "approvedOn": "2026-12-20",
+    "approvedBy": "user",
+    "approvalNote": "هر دسته در ۲۰۲۶-۱۲-۲۰ با دستور صریح جداگانهٔ کاربر ادغام و منتشر شد و به v58 رسید؛ این ثبت، فرادادهٔ کهنهٔ pending-user را اصلاح می‌کند"
   },
   "articles": {
     "5": {
