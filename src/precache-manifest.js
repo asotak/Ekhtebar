@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v58",
-    "cache": "ek-v58-precedent-rest",
+    "app": "v59",
+    "cache": "ek-v59-technical-audit",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "7cc757b40003b8a0e0111bc527731afd0350b6e7ef36e88fc78a9366751b07a6",
-        "size": 6768
+        "sha256": "4fb513c021866baf8ea5939ef583e3f7248109de6d3e78f8aec7f4131789b00d",
+        "size": 6717
       },
       {
         "url": "index.html",
-        "sha256": "7cc757b40003b8a0e0111bc527731afd0350b6e7ef36e88fc78a9366751b07a6",
-        "size": 6768
+        "sha256": "4fb513c021866baf8ea5939ef583e3f7248109de6d3e78f8aec7f4131789b00d",
+        "size": 6717
       },
       {
         "url": "manifest.webmanifest",
@@ -39,13 +39,13 @@
       },
       {
         "url": "src/app.css",
-        "sha256": "039d2506939f2cd848613bd7ccd91b6dbc91a76d71a8497a2371683365784b2b",
-        "size": 25663
+        "sha256": "e557c3c2c09f161424fedbab34e480f1864db627bf5adab7eed83a20b29d1b84",
+        "size": 26527
       },
       {
         "url": "src/version.js",
-        "sha256": "7e8c546d2099bde5df83c94b2ebaabab5dde46e8e9bcc95a7e9ebadf691c195e",
-        "size": 655
+        "sha256": "69f41ed7f0f7b5e139b7b718150cd010f294a11a0f3b5fc14339742da5ba152c",
+        "size": 656
       },
       {
         "url": "src/sw-update.js",
@@ -179,13 +179,13 @@
       },
       {
         "url": "src/learning.js",
-        "sha256": "8e9a4315ce7f8e26b2cc9676d9d8ec52e2237188a49e3561f51d54ca7590ff97",
-        "size": 19584
+        "sha256": "619ce91eed521b7004601dcb06199cb4207bb53b065b50fff8f806d294041d18",
+        "size": 19698
       },
       {
         "url": "src/core.js",
-        "sha256": "877cd62f74aa36af67828154180ea6c1ae207fdebbfac2104ec34f8ef9ef65b9",
-        "size": 16034
+        "sha256": "b6eabf2f9527ed34a01a18c76447dc26d05ee37ba3e9cde6aab085fbc06f4d82",
+        "size": 16443
       },
       {
         "url": "src/reference-index.js",
@@ -199,353 +199,353 @@
       },
       {
         "url": "src/statutes/acp.js",
-        "sha256": "7a13d24f1d631abd1e9984f3cdbc50111fa54ff3db22442f3df235bdc795a275",
-        "size": 1219918
+        "sha256": "161a0b73de00087c021262b7772f3c3aeec04a1c87f3b5bb2e9342d8e9564181",
+        "size": 425936
       },
       {
         "url": "src/statutes/bar-ayinname.js",
-        "sha256": "883c5579aac549703f9fc4bfd07e10a6f4d38b1a787d307c1d5e4f738fe05584",
-        "size": 658051
+        "sha256": "c1220127b785e3536268ba8fbcb098475cca5df4faaa7d40f6e86d5fa4da0306",
+        "size": 214928
       },
       {
         "url": "src/statutes/civil.js",
-        "sha256": "056d75a1aa7f8441c58d92a783d90a9daea342cd9875b50ec189dfc96a82cd45",
-        "size": 1982996
+        "sha256": "aa98daf69d76897d2a25125ed6bd0b95ee4bf79e9b9ab2b6bb5a17ae1d41d003",
+        "size": 879989
       },
       {
         "url": "src/statutes/comm.js",
-        "sha256": "0b02af815a455d559a21b1ecc98ce203ec406839d9f095b671541c77b0fd6e62",
-        "size": 1440099
+        "sha256": "c5fb8a7fd503e2b28ded2770645bd0cc0cc05228e0dd9196bd3cfd3dc04e5e22",
+        "size": 654826
       },
       {
         "url": "src/statutes/cpp.js",
-        "sha256": "979148c7cd4858f32dbe2956de4af4b52448d859d58a0d5cf7ab2dfc4a306573",
-        "size": 2309626
+        "sha256": "8d15d7cfca8c60f830f8dcd60dc39b817998f41539dd471e311aac66334c6a50",
+        "size": 825234
       },
       {
         "url": "src/statutes/eslahi-tejarat.js",
-        "sha256": "b16073cd6495a0f65b14083ad7b1d45e51c78c3f034a35a2a5233b900f5e79a1",
-        "size": 924228
+        "sha256": "c5eea82548a0a4e11c126b350ba7af3af6f49bd31d77a9a1f834c2060b149b45",
+        "size": 326597
       },
       {
         "url": "src/statutes/family.js",
-        "sha256": "ea140727e1150c4049764e5ceb85b9194948dec01602288a7ad051132b5b5c12",
-        "size": 103888
+        "sha256": "4c1caa7551040e10980e6888f51db2f72082f380141dc17769dc50f9fff04564",
+        "size": 32768
       },
       {
         "url": "src/statutes/hesbi.js",
-        "sha256": "4c8d8fd5a6f47b04d0318825c4bfecac6cbb7bd5db884858449bba99e738c1de",
-        "size": 740302
+        "sha256": "1c84cb602e3ecf12b94429327ce70f31933c0b43cb131c9a8e569b7ac6d87b8c",
+        "size": 307029
       },
       {
         "url": "src/statutes/pen.js",
-        "sha256": "76ce51cce22966277540a4866f73a9c463d0970667adc859af8afc80de750b1b",
-        "size": 1750144
+        "sha256": "bbca47f975e9678f626b59dbe7c674b2a9d5860edd26f502e355e48790a591c5",
+        "size": 562704
       },
       {
         "url": "src/statutes/sabt.js",
-        "sha256": "fe904531f246b2a4f44b7788faedf08457cd1a933a2e8a19e89d567c8caf8ed1",
-        "size": 520116
+        "sha256": "7131c4818b6dabb5f4f3330cb185298124535f92b72474d99bc8b0bf4ceaa677",
+        "size": 174363
       },
       {
         "url": "src/statutes/tazirat.js",
-        "sha256": "8e9934c37d84ab6bdbc431d4d7c86a047225f8dcbc3df8bf013a2803d936ca03",
-        "size": 798935
+        "sha256": "85b1a204dfa93182203c96b6bef8a74b3d1ff08bcd5c39846d08000e2b08ef95",
+        "size": 270966
       },
       {
         "url": "src/statutes/shora.js",
-        "sha256": "baf167c51cf47b6d82cc7b9811e78432c182d159f1c695d7dcb0dc2123c86c5a",
-        "size": 76613
+        "sha256": "35f746dbf13d25d7459abc9dc107514060260117a43bfda49ce971c3c51f449a",
+        "size": 23712
       },
       {
         "url": "src/statutes/bar-vokala.js",
-        "sha256": "19ef3a9967bf292e1208639ecdc14dda09e541ed1f269ee25b2c2203dab3da70",
-        "size": 184301
+        "sha256": "59aef86432172c84dcd426cc53c7f4a0f47fd2494a818e9632f9e849d9b74143",
+        "size": 76548
       },
       {
         "url": "src/statutes/sodoor-chek.js",
-        "sha256": "5cc8e16aeea949ad4ecd07c0d48d59916ddb87b715657c4f835e11f66eafb171",
-        "size": 218777
+        "sha256": "f716fa1048c699ce89d7957afa686f5b17542c551e25f7f07e183cb063edfaeb",
+        "size": 90012
       },
       {
         "url": "src/statutes/elzam-sabt.js",
-        "sha256": "5b322a391785565d00f637a3975cf20202012be7881a6b8c6461bd99e041cf2c",
-        "size": 200513
+        "sha256": "c8a70a6b5bf0739f476d91ac2cbda969885820c80f7d4eca19c1400803f66e42",
+        "size": 57647
       },
       {
         "url": "src/statutes/bar-keyfiyat.js",
-        "sha256": "6f7fe8a4769c1e0c58ced2df22d4fe65da347804c64b46c899d7773e90180cf7",
-        "size": 56776
+        "sha256": "f3f2422e40743f394cc7c76aba67034cfc202295cc88e7e629517d4f10ebfb7f",
+        "size": 24366
       },
       {
         "url": "src/statutes/isar.js",
-        "sha256": "cf22ad737153ceee7992c5dd87f15f85c4336a9dbdbf22d7bdde23533c02e07f",
-        "size": 20635
+        "sha256": "a0979dbc877c92493f19a2d0eab37c6b804811e551a89f8982a0ec1785ec95ca",
+        "size": 10874
       },
       {
         "url": "src/statutes/civil-liability.js",
-        "sha256": "4123483dcf4efc1ecf56b7482759caf0fb4aaed199bccf62289ddd8c6abb5011",
-        "size": 47503
+        "sha256": "fe78de23d215e88f5e6e635c182996fa0c5e62890b2b132ff74f6b450009d67b",
+        "size": 17961
       },
       {
         "url": "src/statutes/elzam-ayinname-3.js",
-        "sha256": "426f80bb0f8a13ae8977126587b3c913a37893c71a1e50835510a68442778134",
-        "size": 154007
+        "sha256": "4ffda790c2c059ff01e1df37d6390c498dbd0988e05ad06394f6db138e983a3f",
+        "size": 53952
       },
       {
         "url": "src/statutes/barname-sheshom.js",
-        "sha256": "478e5157bfcfc0271f5289c4e1380ce7f2d76e953f787964fc54bb86d662d52c",
-        "size": 67799
+        "sha256": "3b9c0175ccd3795301c2018d49303840981cfd6b4d7ff385508835589b12f500",
+        "size": 29912
       },
       {
         "url": "src/statutes/afraz.js",
-        "sha256": "eb055df85ad60b4e4e851168df1c15675dd80d0e809862bcfcda0eba5ad37d95",
-        "size": 15278
+        "sha256": "c14625f74510a9e0ad0d1e4244034d21926c354f2c11e49b863452e0210ffa17",
+        "size": 7946
       },
       {
         "url": "src/statutes/ejra.js",
-        "sha256": "cd0b30fa3eec447d784d374415b2b94632d5a89f540b91cc1e3443a6c7c4c7d1",
-        "size": 13321
+        "sha256": "8547f284a0b931c681b54e92fea6813f9ffe61de66ec8fcc3d57abcb9f245878",
+        "size": 6670
       },
       {
         "url": "src/statutes/elzam-ayinname-10.js",
-        "sha256": "1ba057aa5e5261c7701356bf3820f2ebcef993662ab9884b9d04d42d2896a10c",
-        "size": 160090
+        "sha256": "4e4de36b9f68524b9e25df83c404ddec9936fbe31109609843d57ea875abbc6f",
+        "size": 48305
       },
       {
         "url": "src/statutes/bazar.js",
-        "sha256": "39acbe8297d540d6333de0d643825218c929e83bdc45c53ebf3663f874205d21",
-        "size": 237798
+        "sha256": "2ffd2609df97b4f7cdeb8d0ba34f5b8e62fc86744e412e166c022dea5d709135",
+        "size": 76243
       },
       {
         "url": "src/statutes/former-family.js",
-        "sha256": "cbe29caed04bef2dd3022a8c3795a7e072eb1f8503c4a15c00c3cb15b9611ead",
-        "size": 23828
+        "sha256": "6f919b54883500e24e6d3e3bdaea5cb690859874dcd3835b3343f14da187d6af",
+        "size": 10613
       },
       {
         "url": "src/statutes/malekiyat-sanati.js",
-        "sha256": "99e0ee2fece7da63312ac07cd75bf528e77d90b7a533d85df742609eff053761",
-        "size": 100466
+        "sha256": "60117252360df6e03c3d5dc1598ea36a34e4b500d6b6624e43abaed9d5b7ef10",
+        "size": 32828
       },
       {
         "url": "src/statutes/mahkumiyat.js",
-        "sha256": "dd2ff11cf28bca4130ec349402eaa89711cd499f382d606f43a6a611f05586b9",
-        "size": 108823
+        "sha256": "777947e7b423ae11ac4c0dcc616c7268372102b9b1039f822624943fb3337a19",
+        "size": 33973
       },
       {
         "url": "src/statutes/bar-esteghlal.js",
-        "sha256": "a7312167367104de45e84b5d2f4ac4aebcdd89dfc3469a9e859d43ed5bac37cd",
-        "size": 97252
+        "sha256": "858083a09414537470591d9edaa6633c9ccaff72991ce54efc44c7bcd9cc76f5",
+        "size": 32095
       },
       {
         "url": "src/statutes/tasfiye.js",
-        "sha256": "7090597ce0ca4009612110578357ce00b54a46faae3230f704828774481e68b8",
-        "size": 149142
+        "sha256": "967f6c0270f3357e046e0e506b66ab31fab50dffac7ad9acad82a070e288b6ce",
+        "size": 51722
       },
       {
         "url": "src/statutes/kahesh.js",
-        "sha256": "5221e85443188d5888da16805faa02ee3de34c8b3fd2e284546cad7dab3a0748",
-        "size": 80463
+        "sha256": "c66a4796306fa295d3be55a8dde2abd71dbffe4a5ee9c15b8001b8323592a8c0",
+        "size": 24840
       },
       {
         "url": "src/statutes/tashdid.js",
-        "sha256": "148fde2f5c0d028c0c1bd639190d19a258fa7d260419d05015d4bc0be6ef8d55",
-        "size": 76534
+        "sha256": "5f04b158e41feda1806356a048c5751987a0f6b41e75af41854af7c87e9fe29b",
+        "size": 31516
       },
       {
         "url": "src/statutes/ghachagh.js",
-        "sha256": "d94d8a36dd0ea7191b1b2432d13b91ed3bf0691a48abeebb0f63ed75785b04c8",
-        "size": 346548
+        "sha256": "b763821b91cd4762009f57dab3b9b193ac4d34bd69eb8ebd38d1d73c1f1409dc",
+        "size": 100676
       },
       {
         "url": "src/statutes/dafatir.js",
-        "sha256": "5182b81620f6e9e81ff5b7b378d73a5b556863580d858339b8779f13fa9094eb",
-        "size": 240526
+        "sha256": "17751fca2bea85fbaca9a56cdad32fb48fb7ace46e2701e65a87d9aa3d95fd8b",
+        "size": 79479
       },
       {
         "url": "src/statutes/ejra-ayinname.js",
-        "sha256": "64072757de712f56ae1081e7dd9de6248c07179f3f7e9108a100be57016739d7",
-        "size": 657882
+        "sha256": "72ec72edc826caeab2af8afb1f7461e4e48fb7a7ecd2b09d77a9f99485f11c45",
+        "size": 198418
       },
       {
         "url": "src/statutes/barname-haftom.js",
-        "sha256": "03005279bb8458a8a542fb5844b5d63c3679c1c781bf3902071a7f39c78a1ca7",
-        "size": 117777
+        "sha256": "b1e5c5e44fa69c26ae69b8924ea60c9586c8996e648803ee669e2d02f9602837",
+        "size": 33091
       },
       {
         "url": "src/statutes/tejarat-electronic.js",
-        "sha256": "c4e7fba73ba34cb963ad4530abece748dbde0f1611e6dd4c5f5c09b87af8de27",
-        "size": 163721
+        "sha256": "a6ee2c23a12a60feb6fd20091df3a3795bb3d8951de8877ff8e8bc6c48a0e2a3",
+        "size": 56226
       },
       {
         "url": "src/statutes/afraz-ayinname.js",
-        "sha256": "73795cdeaab44c0abcf803d3970dabcf8dfd04474b74367f13d5a4ae5f195b0b",
-        "size": 16462
+        "sha256": "b8dc04157d8fc43bd1431b913884bebe97bbff2936022532a77742ea4890c6f0",
+        "size": 7933
       },
       {
         "url": "src/statutes/bar-sandoogh.js",
-        "sha256": "7d7fafd58432cf0cae9527b503c9a4e98dc33c1bf9bf2d7bc6d6c5b586a9e323",
-        "size": 4106
+        "sha256": "1910273e8a8d6eb27f69a825a612f9d631ccda38e153904aaa6a6a887d6f2b9c",
+        "size": 3988
       },
       {
         "url": "src/statutes/barname-panjom.js",
-        "sha256": "4640343b0f2f62e9b49b7c180c2bca88a4ec7b2610322fc21b01d0568a04cff7",
-        "size": 20793
+        "sha256": "38eb875dfe2f686ea4f565ef9b6709df0a849e98e106f3e44233770c07ef9293",
+        "size": 20568
       },
       {
         "url": "src/statutes/dalalan.js",
-        "sha256": "ad320c69fb890bfb885c4fa7e6231479a308f5efbbf318d6feb3221cd9c26033",
-        "size": 3475
+        "sha256": "315fdfcae8b41783d7f60b59ae459f39a2c494eeb5762acc7911767a2a65ee5c",
+        "size": 3469
       },
       {
         "url": "src/statutes/davari.js",
-        "sha256": "2ebb99bee758030308a480fca9cf65c3d12200339c37eb215df4fe5c2c1bdddf",
-        "size": 15009
+        "sha256": "a1dc2016b226408306341f1d6d00242102a0816a80c7070f300b01f9cbfe997d",
+        "size": 7696
       },
       {
         "url": "src/statutes/elzam-ayinname-tab10.js",
-        "sha256": "2619508f3b3244ce1e0f21d1f8120617dd19ce7833673c3d0583c861d0f3ca6d",
-        "size": 19261
+        "sha256": "8d08840233f091f6681dc233038835af2493b63113f16f55fd7968b67798301a",
+        "size": 8931
       },
       {
         "url": "src/statutes/elzam-ayinname-tab3.js",
-        "sha256": "231f42af58c3a0564fa140884f765b5f8c838a7497ca78e29d9b3bc75c243b61",
-        "size": 75985
+        "sha256": "3cf1a6206cc0de6441b9d0efdc51529312137e92ba122d71b30929b84f41bdd2",
+        "size": 23555
       },
       {
         "url": "src/statutes/elzam-ayinname-tab8.js",
-        "sha256": "bc7814888492007425b5e2cde8200821e0a018ee450bedcf08ed76ddabe6b812",
-        "size": 7042
+        "sha256": "d061ce174989d6907bb1f61224d43df264e1a1dae26f2879bd6a34b915afacef",
+        "size": 5049
       },
       {
         "url": "src/statutes/enteghal-mal-gheyr.js",
-        "sha256": "7f00eb21532413a095621d2209cf1023e12ad2df3f6c9c3bd40f03fabcd07fcc",
-        "size": 26998
+        "sha256": "b84ff537a1da07266d1a9d82a9c2a49f73fc3daf6f8aeba6cb356ff9dbb89857",
+        "size": 10825
       },
       {
         "url": "src/statutes/eshtebahat-sabti.js",
-        "sha256": "1797f019ea71ede528be026eb8b661eabda4c1a76e046152279a9d86266485d2",
-        "size": 13272
+        "sha256": "126bbd208a4aa221234ba8c8ab22c9fd1b40918cc6aaa551814d74a6e48675fd",
+        "size": 7015
       },
       {
         "url": "src/statutes/hadnegar.js",
-        "sha256": "af885c4885fc3a50f91b6541739e41d9e1655cf6cc6d3f4a31e1e070bd55afec",
-        "size": 14872
+        "sha256": "be2920d4cce6f81530c5bb46152b400887d684c2dbb5186dfc2a0e67b4d27261",
+        "size": 6667
       },
       {
         "url": "src/statutes/javani-jamiat.js",
-        "sha256": "06501df8191d5853c729a5c4d73459342a6b95978724855dadbd748937eaa331",
-        "size": 33741
+        "sha256": "1d0c8cae30de5ee69e3da4ac1591fc94d91c142ac0e184102a1480126c4b58c7",
+        "size": 12579
       },
       {
         "url": "src/statutes/maliat.js",
-        "sha256": "cefbbdb4ae0e0b1a5d7cf6cc9fa230173337e78bed8986b688980d886252717f",
-        "size": 147703
+        "sha256": "a18982a7cf7bc6c79575f792ded38b14455c494710c0be48f8bbeb806ba37cb0",
+        "size": 43354
       },
       {
         "url": "src/statutes/masraf.js",
-        "sha256": "ad02e6ffea0b6445d5c5d3d3a75c2cf653888969514f1d3429e5aa671f8ec43e",
-        "size": 13459
+        "sha256": "06397ba25b1f3fbf284bab66d73c99372eb90b417606a196f005488eb1dcfe0e",
+        "size": 6014
       },
       {
         "url": "src/statutes/mokhadder.js",
-        "sha256": "bfb59667f151e9e01cde7b1fa9c0fa22f5f50face1d1faf631b8a8575cbf9a8b",
-        "size": 43037
+        "sha256": "11a737e2d5fe408d13b9b3b971971354896a3cfd6e55ac599a1ef748e154d192",
+        "size": 16358
       },
       {
         "url": "src/statutes/owghaf.js",
-        "sha256": "f057ccf872291d44c6024e1db2b08d94124ce2b5992159b65096b57cdda9c8c6",
-        "size": 41361
+        "sha256": "2c324f6d7818743e03e95977a5fb4a88e8ecbbd3a7c2d094f4b5f3eaa076b22f",
+        "size": 14597
       },
       {
         "url": "src/statutes/pishforosh.js",
-        "sha256": "5d0cc2951fe0ea05199b3d2695d468a6cfcc9ac8ba139241cf79b4cdf1f68740",
-        "size": 9966
+        "sha256": "1e877616f0e6ef45fe4c23de3b43ee5249bce7a634cfc59ae157e61148771241",
+        "size": 5855
       },
       {
         "url": "src/statutes/poolshooyi.js",
-        "sha256": "33ae00cabe8afb232d202f62f56a40091034475ed6d4a5aa5be928cb5d2f3f66",
-        "size": 9496
+        "sha256": "e22b72b19c1c62dd14db90a91255e19f7d67a91178e0b2d5ae355ce3b8ac3fa6",
+        "size": 5718
       },
       {
         "url": "src/statutes/rafe-mavane.js",
-        "sha256": "7b5e7d84fa4ef91c3df97dd4d1f334f5188b8c8a70172d7556af1e18b7cec497",
-        "size": 19352
+        "sha256": "c05d0a1d90eb9db4b4a2be5e6152a5cd30fb73e2985615c8aca15afc433506b7",
+        "size": 7821
       },
       {
         "url": "src/statutes/rayane.js",
-        "sha256": "f6fe72c57a9fc434f66da2439c50c06906b20d84adcb0894ebb0649a1a388dfc",
-        "size": 11242
+        "sha256": "1d520e232cbbd4294468285a2936b42bcddb81219cba60c729e38edcca568805",
+        "size": 6131
       },
       {
         "url": "src/statutes/rent-1356.js",
-        "sha256": "e4e0ec64d5c7458db271d66be4833a2457affa6c544060aad7e54d723530d398",
-        "size": 52709
+        "sha256": "e1449348a9fd5568cac0d5662921e5555de0e2be3e4be4e5241203eb7794b30b",
+        "size": 17940
       },
       {
         "url": "src/statutes/rent-1376.js",
-        "sha256": "f301ba98b1740d1a902967d8c62b686b001960f69ff9c9c0e6fd8ba6a79f2a49",
-        "size": 10271
+        "sha256": "a309551ea766e16766c66286232413c648f87d9499aa3e394776e1f649eabfca",
+        "size": 5902
       },
       {
         "url": "src/statutes/sabt-sherkat.js",
-        "sha256": "8445dcb16dd6194491cf75117e47fa910d5630a39fcd1c9391828b59461f0260",
-        "size": 7212
+        "sha256": "66ee84f65f64acf4c976bee8bbe938fc3b4dc9977c55a6992e3bd819979b9a94",
+        "size": 6648
       },
       {
         "url": "src/statutes/samandehi-maskan.js",
-        "sha256": "364b7609308b5c531d3577c067bd45f21e7a5e06df6c49f83b6e6950b4734e74",
-        "size": 49378
+        "sha256": "88e3b281e8a137c1133f947bd8c3656c50d02a85ab86de941909b625e27f29c1",
+        "size": 16031
       },
       {
         "url": "src/statutes/taavoni.js",
-        "sha256": "533213fd208031c4a3e03ecbc24cee171016d5c4e71eafce2230170a8438640e",
-        "size": 4504
+        "sha256": "36d039662a1db0d07e7d384f16c2afd41fd18d424b0f8cdd6837a148b30878ac",
+        "size": 3698
       },
       {
         "url": "src/statutes/taeen-taklif.js",
-        "sha256": "923802973aed7f2bc9b00a3a411cd8bfac24f402105d39bda41deeb3a0e8a917",
-        "size": 10112
+        "sha256": "f5d49a3bca57d3bb706cfb0c3f958af205a4694cb7e6e447b0f795ac1906b6d3",
+        "size": 4872
       },
       {
         "url": "src/statutes/tashil.js",
-        "sha256": "18240334ece492531d214eaccf7ad56726b606a3ed2b0c97bdadba962b243204",
-        "size": 10560
+        "sha256": "bae9a6e9c61098ee8dd01c748c1d67431751e9c22e0c293198186d80d7a9b2f6",
+        "size": 5454
       },
       {
         "url": "src/statutes/tosee-abzar.js",
-        "sha256": "51f8aacf5eac68d72a559abf55277e39ebe720da112dc4e9b36fb89d5f0a18fe",
-        "size": 4521
+        "sha256": "3b700441ccd38b10d5e9b0a36caa3d5ca3dccc03c84b5a22665ecbe653cd01d7",
+        "size": 3555
       },
       {
         "url": "src/statutes/zabitan-ayinname.js",
-        "sha256": "2f8cf4d93f2388d62432938d99fa1672e6429502dee4b398df1ee6729ab30685",
-        "size": 9846
+        "sha256": "9029121aaba07384713cebe76b2d86f9cd19662906af281246d72f804fc1dd4f",
+        "size": 5345
       },
       {
         "url": "src/statutes/zamin-shahri.js",
-        "sha256": "697103985af9a8020c87353164c42379549e03c2648e04124a5accfd9c125e5b",
-        "size": 9513
+        "sha256": "79cdb0738185077186ed93701603f7aee7efef6030f976e7d2239981e3f46f64",
+        "size": 5096
       },
       {
         "url": "src/statute-text.js",
-        "sha256": "82a0c3a30aa2a1fcf17e160af58ea95451745e581ebfa971564414bd69699660",
-        "size": 5115
+        "sha256": "de5fd5e7ab51b9ebd09f44d919c0801859a083946ecf999689fd51e6bde62c49",
+        "size": 7192
       },
       {
         "url": "src/precedents/unification.js",
-        "sha256": "e3efc8df3fa3d02c891c67978e3527eb9dee4f5c2823764eb8e99bb8b5f9d6dc",
-        "size": 725008
+        "sha256": "e66a41fd15cd8777422761ce3bc96d4c6824fc2b55f9bcfae19d56f5856f88a8",
+        "size": 439298
       },
       {
         "url": "src/precedents/advisory.js",
-        "sha256": "1836b813742fd453240fe4790c780ccddc9d1db582e1e0929bab2906ae99c109",
-        "size": 100927
+        "sha256": "511b933df1872e4cc4752032e3230b37bcfb46ff3513bf8f8052fb4359e8810d",
+        "size": 65703
       },
       {
         "url": "src/precedent-text.js",
-        "sha256": "496b19c01e79f73bac7d37144b9b6c9d6e7f63c83672a2784ba74e7df20018bf",
-        "size": 2401
+        "sha256": "a9a883f383a44752da54091ee27d3137d90fcc78ce05855f498ca95f5d331494",
+        "size": 3538
       },
       {
         "url": "src/references.js",
@@ -554,23 +554,23 @@
       },
       {
         "url": "src/reader.js",
-        "sha256": "0eec594a100951bd6b3d563a5c42a9b0f27d159f05f2556e898a7406b00aabb0",
-        "size": 26419
+        "sha256": "6123f866cf308a077054c9cda5743504e7abf0005191d14b271df420e08a5aec",
+        "size": 27158
       },
       {
         "url": "src/quiz.js",
-        "sha256": "da48a58f83711bcb798616cba69fbf7947035f983fc09257baefdb4fb2de49c0",
-        "size": 35087
+        "sha256": "c515eea3940e737450b3aaee8970b26a2339cdda37bad91cf03dd4cdc829e756",
+        "size": 37476
       },
       {
         "url": "src/topic-ui.js",
-        "sha256": "63a634055bec6e031854b0df71b20b51be75896e13b2ed54a1c97fbb318fd79f",
-        "size": 11036
+        "sha256": "0cbfb8a466df81d98167bb9ff7ca65980af60891868a9ef4e836bc86ba53f379",
+        "size": 11124
       },
       {
         "url": "src/study.js",
-        "sha256": "52116ba2463a36f123c963f4df6d7f6484584267c73870296952383902833908",
-        "size": 21429
+        "sha256": "136b1ed74fc45a9e3abb653b6e92aa0afc72dbf3e75c6386aaedeeef6987d2a6",
+        "size": 21920
       },
       {
         "url": "src/study-plan.js",
@@ -579,13 +579,13 @@
       },
       {
         "url": "src/exam.js",
-        "sha256": "30f09b7b10a6dbf9b6f3d587d768d9353db2fa5141e9de2dc5d1a1722f3959c7",
-        "size": 73316
+        "sha256": "5cbf18659491f50ca7c0e8b514b7f7bbc7aa0ce234043fdfe1d98351cbeebe20",
+        "size": 73327
       },
       {
         "url": "src/main.js",
-        "sha256": "49978b02896fa1e4551504f5551eaa56303808f04a13d4016673ac155409d588",
-        "size": 52634
+        "sha256": "5ab175560f8176bd418145545258395445da5c2548ec13eebf4e03d9f73896e1",
+        "size": 54434
       }
     ]
   };

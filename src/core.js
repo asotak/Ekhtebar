@@ -5,24 +5,29 @@
 
   /* ---------- ابزار ---------- */
   const FAD = '۰۱۲۳۴۵۶۷۸۹';
-  App.fa = n => String(n).replace(/\d/g, d => FAD[d]);
+  App.fa = n => (typeof n === 'number' && !Number.isFinite(n)) || n == null ? '—' : String(n).replace(/\d/g, d => FAD[d]);
   App.$ = (s, r) => (r || document).querySelector(s);
   App.$$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   App.h = function (tag, attrs, ...kids) {
     const e = document.createElement(tag);
     if (attrs) for (const k in attrs) {
       const v = attrs[k];
-      if (v == null || v === false) continue;
+      if (v == null || v === false || (typeof v === 'number' && !Number.isFinite(v))) continue;
       if (k === 'class') e.className = v;
       else if (k === 'html') e.innerHTML = v;
       else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
-      else if (k === 'dataset') Object.assign(e.dataset, v);
+      else if (k === 'dataset') { for (const dk in v) if (v[dk] != null && v[dk] !== false) e.dataset[dk] = v[dk]; }
       else e.setAttribute(k, v === true ? '' : v);
     }
-    kids.flat(Infinity).forEach(c => { if (c == null || c === false) return; e.append(c.nodeType ? c : document.createTextNode(c)); });
+    kids.flat(Infinity).forEach(c => {
+      if (c == null || c === false || c === true) return;
+      if (typeof c === 'number' && !Number.isFinite(c)) c = '—';
+      if (typeof c === 'object' && !c.nodeType) return; // هرگز [object Object] روی صفحه نیاید
+      e.append(c.nodeType ? c : document.createTextNode(String(c)));
+    });
     return e;
   };
-  App.esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  App.esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   App.toast = function (msg, ms) {
     let t = App.$('#toast'); if (!t) { t = App.h('div', { id: 'toast' }); document.body.append(t); }
     t.textContent = msg; t.classList.add('on'); clearTimeout(App._tt);

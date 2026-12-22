@@ -98,6 +98,7 @@
     sheetScrollY = null;
   }
   App.closeSheet = closeSheet;
+  addEventListener('keydown', ev => { if (ev.key === 'Escape') closeSheet(); });
 
   function editNote(ann, body, day, afterSave) {
     const ta = h('textarea', { rows: 5, placeholder: 'یادداشت…' }, ann.note || '');
@@ -163,7 +164,7 @@
     const tocBtn = h('button', { class: 'icon', 'aria-label': 'فهرست مطالب', onclick: () => toggleToc() }, '☰');
     const menuBtn = h('button', { class: 'icon', 'aria-label': 'ابزارها', onclick: openMenu }, '⋯');
     const bar = h('div', { class: 'rbar' },
-      h('a', { class: 'icon', href: '#/lib/' + course.id, 'aria-label': 'بازگشت' }, '›'),
+      h('button', { class: 'icon', type: 'button', 'aria-label': 'بازگشت', onclick: () => App.navBack('#/lib/' + course.id) }, '›'),
       h('div', { class: 'rtitle' }, h('span', { class: 'dn', style: 'background:' + course.c }, 'روز ' + fa(day)), h('span', { class: 't' }, (meta.title || '') + (meta.imported ? ' · نسخهٔ واردشده' : ''))),
       tocBtn, menuBtn);
     const prog = h('div', { class: 'rprog' }, h('i'));
@@ -269,6 +270,8 @@
       toc.classList.remove('on'); tocBg.classList.remove('on');
       document.body.classList.remove('toc-open');
     }
+    const onTocKey = ev => { if (ev.key === 'Escape') closeToc(); };
+    addEventListener('keydown', onTocKey);
 
     // پایین صفحه
     const prev = App.days().filter(d => d < day).pop(), next = App.days().find(d => d > day);
@@ -279,14 +282,14 @@
         parsed.written.some(w => w.kind !== 'real') ? h('a', { class: 'btn', href: '#/write?day=' + day + '&scope=core' }, 'پروندهٔ هسته · ۱ از ' + fa(parsed.written.filter(w => w.kind !== 'real').length)) : null,
         parsed.written.some(w => w.kind === 'real') ? h('a', { class: 'btn', href: '#/write?day=' + day + '&scope=real' }, 'سؤال واقعی · ' + fa(parsed.written.filter(w => w.kind === 'real').length)) : null),
       h('div', { class: 'row sb' },
-        prev ? h('a', { class: 'btn ghost', href: '#/day/' + prev }, '→ روز ' + fa(prev)) : h('span'),
-        next ? h('a', { class: 'btn ghost', href: '#/day/' + next }, 'روز ' + fa(next) + ' ←') : h('span')));
+        prev ? h('a', { class: 'btn ghost', href: '#/day/' + prev + '?top=1' }, '→ روز ' + fa(prev)) : h('span'),
+        next ? h('a', { class: 'btn ghost', href: '#/day/' + next + '?top=1' }, 'روز ' + fa(next) + ' ←') : h('span')));
 
     function openMenu() {
       const it = (txt, fn) => h('button', { class: 'menu-i', onclick: () => { closeSheet(); fn(); } }, txt);
       const items = [
         it('یادداشت‌ها و هایلایت‌های این روز (' + fa(App.S.ann.filter(a => a.day === day).length) + ')', () => { location.hash = '#/notes?day=' + day; }),
-        parsed.cards.length + parsed.golds.length ? it('افزودن آگاهانهٔ همهٔ فلش‌کارت‌ها و نکات این روز به مرور (' + fa(parsed.cards.length + parsed.golds.length) + ')', () => { const n = App.addDayCards(day, parsed, true, true); App.toast(n ? fa(n) + ' مورد اضافه شد' : 'همه قبلاً اضافه شده بود'); }) : null,
+        parsed.cards.filter(c => c.back && String(c.back).trim()).length + parsed.golds.length ? it('افزودن آگاهانهٔ همهٔ فلش‌کارت‌ها و نکات این روز به مرور (' + fa(parsed.cards.filter(c => c.back && String(c.back).trim()).length + parsed.golds.length) + ')', () => { const n = App.addDayCards(day, parsed, true, true); App.toast(n ? fa(n) + ' مورد اضافه شد' : 'همه قبلاً اضافه شده بود'); }) : null,
         it('بزرگ‌تر کردن متن', () => { setFs(+1); }),
         it('کوچک‌تر کردن متن', () => { setFs(-1); }),
       ].filter(Boolean);
@@ -367,14 +370,16 @@
     document.addEventListener('visibilitychange', onStudyVisibility);
     addEventListener('pagehide', onStudyPageHide);
 
-    const sessionCard = App.renderSessionCard ? App.renderSessionCard(day, +(q.get('cycle') || 1), parsed) : null;
-    el.append(bar, prog, tocBg, toc, sessionCard, notices, body, foot, selBar);
+    const cycle = [1, 2, 3].includes(+q.get('cycle')) ? +q.get('cycle') : 1;
+    const sessionCard = !refMode && App.renderSessionCard ? App.renderSessionCard(day, cycle, parsed) : null;
+    el.append(bar, prog, tocBg, toc); if (sessionCard) el.append(sessionCard); el.append(notices, body, foot, selBar);
     const refNav = window.ReferenceLinks
       ? window.ReferenceLinks.prepare(day, q, body, revealAll, isHidden) : null;
     App.view.day.refresh = () => { App.route(true); };
 
     // رفتن به بخش یا جمله
     const jump = q.get('j');
+    const savedPosition = App.S.last && App.S.last.day === day ? App.S.last : studyDay.lastPosition;
     requestAnimationFrame(() => {
       if (refNav && refNav.restore()) { onScroll(); return; }
       if (jump) {
@@ -383,13 +388,14 @@
         const hit = cands.find(c => window.Parser.norm(c.textContent).includes(nj.slice(0, 60)));
         if (hit) { if (revealAll && isHidden(hit)) revealAll(); hit.scrollIntoView({ block: 'center' }); hit.classList.add('flash'); setTimeout(() => hit.classList.remove('flash'), 2600); }
       } else if (!q.get('top')) {
-        const savedPosition = App.S.last && App.S.last.day === day ? App.S.last : studyDay.lastPosition;
         scrollTo(0, savedPosition && savedPosition.y || 0);
       } else scrollTo(0, 0);
       onScroll();
     });
-    App.S.last = App.S.last && App.S.last.day === day ? App.S.last : { day, y: 0 };
-    return () => { closeToc(); if (refNav) refNav.cleanup(); settleStudy(); removeEventListener('scroll', onScroll); removeEventListener('pagehide', onStudyPageHide); document.removeEventListener('visibilitychange', onStudyVisibility); document.removeEventListener('selectionchange', onSel); clearTimeout(st); };
+    if (!refMode && !(App.S.last && App.S.last.day === day)) App.S.last = { day, y: 0 };
+    return () => { closeToc(); removeEventListener('keydown', onTocKey); if (refNav) refNav.cleanup();
+      if (!refMode && st) { const pos = { y: Math.round(scrollY), heading: studySession ? studySession.lastHeading : '', updatedAt: Date.now() }; studyDay.lastPosition = pos; App.S.last = Object.assign({ day }, pos); App.save(); }
+      settleStudy(); removeEventListener('scroll', onScroll); removeEventListener('pagehide', onStudyPageHide); document.removeEventListener('visibilitychange', onStudyVisibility); document.removeEventListener('selectionchange', onSel); clearTimeout(st); };
   };
 
   /* ---------- فهرست یادداشت‌ها ---------- */

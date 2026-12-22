@@ -147,7 +147,7 @@
     return out;
   }
   function selectAutoCards(parsed, existingKeys, limit) {
-    const cards = ((parsed && parsed.cards) || []).map(c => ({ key: 'c:' + c.stableId, item: c, t: 'c' }));
+    const cards = ((parsed && parsed.cards) || []).filter(c => c && c.back && String(c.back).trim()).map(c => ({ key: 'c:' + c.stableId, item: c, t: 'c' })); // کارت بدون پاسخ وارد مرور نمی‌شود
     const golds = ((parsed && parsed.goldItems) || []).map(g => ({ key: 'n:' + g.stableId, item: g, t: 'n' }));
     const fresh = cards.concat(golds).filter(x => !(existingKeys && existingKeys[x.key]));
     const max = Math.max(0, limit == null ? 5 : +limit);

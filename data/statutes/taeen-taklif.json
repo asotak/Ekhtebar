@@ -19,13 +19,15 @@
   "sources": [
     {
       "name": "مرکز پژوهش‌های مجلس شورای اسلامی",
-      "role": "نسخهٔ چاپی رسمی قانون؛ مبنای مادهٔ ۳",
-      "url": "https://rc.majlis.ir/fa/law/print_version/803559"
+      "url": "https://rc.majlis.ir/fa/law/print_version/803559",
+      "role": "official",
+      "roleNote": "نسخهٔ چاپی رسمی قانون؛ مبنای مادهٔ ۳"
     },
     {
       "name": "دادنگر",
-      "role": "مقابلهٔ دوم مادهٔ ۳ (ادعای تطبیق با سامانهٔ ملی قوانین)",
-      "url": "https://dadnegarlaw.ir/laws/faqed-sanad/"
+      "url": "https://dadnegarlaw.ir/laws/faqed-sanad/",
+      "role": "cross-check",
+      "roleNote": "مقابلهٔ دوم مادهٔ ۳ (ادعای تطبیق با سامانهٔ ملی قوانین)"
     }
   ],
   "audit": {
@@ -34,7 +36,10 @@
     "complete": true,
     "coverage": "complete-linked-and-range-articles",
     "method": "مادهٔ ۳ از متن رسمی مرکز پژوهش‌ها با مقابلهٔ دادنگر گرفته شد؛ اختلاف فقط در رسم‌الخط (هیأت/هیئت، صورتمجلس) بود. پوشش هر ۳ لینک مستقیم با قفل تست missing صفر.",
-    "releaseApproval": "pending-user"
+    "releaseApproval": "approved",
+    "approvedOn": "2026-12-20",
+    "approvedBy": "user",
+    "approvalNote": "هر دسته در ۲۰۲۶-۱۲-۲۰ با دستور صریح جداگانهٔ کاربر ادغام و منتشر شد و به v58 رسید؛ این ثبت، فرادادهٔ کهنهٔ pending-user را اصلاح می‌کند"
   },
   "articles": {
     "3": {

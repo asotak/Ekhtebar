@@ -26,7 +26,7 @@
   App.addDayCards = function (day, parsed, now, all) {
     let n = 0; const due = now ? App.today() : App.addDays(App.today(), 1);
     const selected = all || !window.LearningPure
-      ? (parsed.cards || []).map(c => ({ key: 'c:' + c.stableId, item: c, t: 'c' }))
+      ? (parsed.cards || []).filter(c => c && c.back && String(c.back).trim()).map(c => ({ key: 'c:' + c.stableId, item: c, t: 'c' }))
           .concat((parsed.goldItems || []).map(g => ({ key: 'n:' + g.stableId, item: g, t: 'n' })))
       : window.LearningPure.selectAutoCards(parsed, App.S.rev, 5);
     selected.forEach(x => {
@@ -73,6 +73,22 @@
     });
   };
   App.dueCount = function () { return App.selectedDueList().length; };
+  // کارت‌های بدون پاسخی که پیش‌تر وارد صف شده‌اند بایگانی می‌شوند؛ سابقه حذف نمی‌شود و نمره‌ای ثبت نمی‌شود.
+  App.pruneAnswerlessCards = async function () {
+    const keys = Object.keys(App.S.rev).filter(k => App.S.rev[k] && App.S.rev[k].t === 'c');
+    if (!keys.length) return 0;
+    const byDay = {};
+    keys.forEach(k => { const d = App.S.rev[k].day; (byDay[d] = byDay[d] || []).push(k); });
+    let n = 0;
+    for (const d of Object.keys(byDay)) {
+      let parsed = null;
+      try { parsed = await App.getParsed(+d); } catch (e) { continue; }
+      const answerless = new Set((parsed.cards || []).filter(c => !c.back || !String(c.back).trim()).map(c => c.stableId));
+      byDay[d].forEach(k => { if (App.S.rev[k] && answerless.has(App.S.rev[k].ref)) { App.archiveReview(k); n++; } });
+    }
+    if (n) App.save();
+    return n;
+  };
   App.setHoliday = function (on) {
     if (on && !App.S.holiday) { App.S.holiday = { start: App.today() }; }
     else if (!on && App.S.holiday) {
@@ -83,7 +99,11 @@
     App.save();
   };
 
-  App.view.review = async function (el) {
+  App.view.review = async function (el, params) {
+    const routeVersion = App.routeVersion || 0;
+    if (App.pruneAnswerlessCards) await App.pruneAnswerlessCards();
+    if (routeVersion !== (App.routeVersion || 0)) return;
+    if (App._reviewSession && App._reviewSession.queue.length) { runReview(el, null, true); return; }
     const all = Object.keys(App.S.rev).length; const due = App.dueList(); const selected = App.selectedDueList(); const cap = App.S.settings.cap;
     const n = selected.length;
     el.append(h('h1', { class: 'ph' }, 'مرور'));
@@ -103,21 +123,27 @@
       h('div', { class: 'bars' }, fc.map((v, i) => h('div', { class: 'bar' }, h('i', { style: 'height:' + Math.round(v / mx * 70) + 'px' }), h('span', null, fa(v)), h('small', null, i === 0 ? 'امروز' : i === 1 ? 'فردا' : fa(i)))))));
     const types = { c: 'فلش‌کارت', n: 'نکتهٔ طلایی', q: 'تست اشتباه/مردد', s: 'بخش علامت‌خورده', w: 'نوشتن' };
     const cnt = {}; Object.values(App.S.rev).forEach(x => cnt[x.t] = (cnt[x.t] || 0) + 1);
-    if (all) el.append(h('p', { class: 'mut' }, 'ترکیب صف: ' + Object.keys(cnt).map(k => types[k] + ' ' + fa(cnt[k])).join(' · ')));
+    if (all) el.append(h('p', { class: 'mut' }, 'ترکیب صف: ' + Object.keys(cnt).map(k => (types[k] || 'مورد مرور') + ' ' + fa(cnt[k])).join(' · ')));
   };
 
-  async function runReview(el, keys) {
-    let queue = keys.slice(); const again = {}; let done = 0; const total = keys.length;
+  async function runReview(el, keys, resume) {
+    if (!resume || !App._reviewSession) {
+      App._reviewSession = { queue: keys.slice(), again: {}, done: 0, total: keys.length, revealed: false, answered: null };
+    }
+    const session = App._reviewSession;
+    const renderVersion = App.routeVersion || 0;
+    const stale = () => renderVersion !== (App.routeVersion || 0) || App._reviewSession !== session;
+    let queue = session.queue; const again = session.again; let done = session.done; const total = session.total;
     const root = $('#view');
     async function step() {
       root.innerHTML = '';
-      if (!queue.length) {
+      if (!queue.length) { App._reviewSession = null;
         root.append(h('div', { class: 'card big c' }, h('div', { class: 'stat' }, h('b', null, '✓'), h('span', null, 'مرور امروز تمام شد')), h('p', { class: 'mut' }, fa(done) + ' مورد مرور شد.'), h('a', { class: 'btn pri', href: '#/' }, 'خانه')));
         return;
       }
       const key = queue[0]; const it = App.S.rev[key];
       if (!it) { queue.shift(); return step(); }
-      const head = h('div', { class: 'rv-h' }, h('span', null, fa(done + 1) + ' از ' + fa(total)), h('a', { href: '#/review', class: 'x' }, 'خروج'));
+      const head = h('div', { class: 'rv-h' }, h('span', null, fa(done + 1) + ' از ' + fa(total)), h('button', { type: 'button', class: 'x', onclick: () => { App._reviewSession = null; App.route(true); } }, 'خروج'));
       const card = h('div', { class: 'card rv' });
       root.append(head, h('div', { class: 'progress' }, h('i', { style: 'width:' + Math.round(done / total * 100) + '%' })), card);
       const m = App.metaOf(it.day) || {};
@@ -127,43 +153,50 @@
         h('button', { class: 'btn pri', onclick: () => grade('good') }, 'خوب'),
         h('button', { class: 'btn good', onclick: () => grade('easy') }, 'آسان'));
       function grade(g) {
-        rate(key, g);
+        rate(key, g); session.revealed = false; session.answered = null;
         queue.shift();
         if (g === 'again') { again[key] = (again[key] || 0) + 1; if (again[key] <= 2) queue.push(key); }
         else done++;
         if (g === 'again' && again[key] > 2) done++;
+        session.done = done;
         step();
       }
       if (it.t === 'c' || it.t === 'n') {
-        const p = await App.getParsed(it.day);
+        const p = await App.getParsed(it.day); if (stale()) return;
         const c = it.t === 'c' ? p.cards.find(x => x.stableId === it.ref) : (() => { const g = (p.goldItems || []).find(x => x.stableId === it.ref); return g ? { front: g.text, back: '' } : null; })();
-        if (!c) { App.archiveReview(key); queue.shift(); return step(); }
+        if (!c || (it.t === 'c' && (!c.back || !String(c.back).trim()))) { App.archiveReview(key); queue.shift(); session.done = done; return step(); }
         if (it.t === 'n') {
           card.append(h('div', { class: 'tag' }, 'نکتهٔ طلایی'), h('div', { class: 'front' }, c.front), src, h('p', { class: 'mut' }, 'آیا این نکته را کامل می‌دانی؟'), btns());
         } else {
           const back = h('div', { class: 'back' });
-          const show = h('button', { class: 'btn pri lg', onclick: () => { show.replaceWith(back); back.append(c.back ? h('div', null, c.back) : h('p', { class: 'mut' }, 'برای این کارت پاسخ نوشته نشده است. پاسخ را در ذهنت بگو و برای بررسی، متن همین روز را باز کن.'), src, btns()); } }, 'نمایش پاسخ');
-          card.append(h('div', { class: 'tag' }, 'فلش‌کارت'), h('div', { class: 'front' }, c.front), show);
+          const reveal = () => { session.revealed = true; back.append(h('div', null, c.back), src, btns()); };
+          const show = h('button', { class: 'btn pri lg', onclick: () => { show.replaceWith(back); reveal(); } }, 'نمایش پاسخ');
+          card.append(h('div', { class: 'tag' }, 'فلش‌کارت'), h('div', { class: 'front' }, c.front), session.revealed ? back : show);
+          if (session.revealed) reveal();
         }
       } else if (it.t === 'q') {
-        const p = await App.getParsed(it.day); const t = p.tests.find(x => x.stableId === it.ref);
+        const p = await App.getParsed(it.day); if (stale()) return; const t = p.tests.find(x => x.stableId === it.ref);
         if (!t) { App.archiveReview(key); queue.shift(); return step(); }
         card.append(h('div', { class: 'tag' }, 'تست اشتباه'), h('div', { class: 'front' }, t.q));
         let answered = false; const box = h('div', { class: 'opts' });
-        t.opts.forEach((o, i) => box.append(h('button', { class: 'opt', onclick: ev => {
-          if (answered) return; answered = true;
-          $$('.opt', box).forEach((b, j) => { b.disabled = true; if (j + 1 === t.ans) b.classList.add('ok'); });
-          if (i + 1 !== t.ans) ev.currentTarget.classList.add('no');
-          card.append(t.expl ? h('p', { class: 'expl' }, t.expl) : null,
-            h('button', { class: 'btn sm', onclick: async () => App.copyVerdict(await App.makeWrongVerdict(it.day, t, i + 1)) }, 'محک'),
+        const showAnswer = chosen => {
+          $$('.opt', box).forEach((b, j) => { b.disabled = true; if (j + 1 === t.ans) b.classList.add('ok'); if (j + 1 === chosen && chosen !== t.ans) b.classList.add('no'); });
+          if (t.expl) card.append(h('p', { class: 'expl' }, t.expl));
+          card.append(
+            h('button', { class: 'btn sm', onclick: async () => App.copyVerdict(await App.makeWrongVerdict(it.day, t, chosen)) }, 'محک'),
             src, btns());
-          const rr = recordAttempt(it.day, t, i + 1, false, true);
+        };
+        t.opts.forEach((o, i) => box.append(h('button', { class: 'opt', onclick: () => {
+          if (answered) return; answered = true; session.answered = { key, chosen: i + 1 };
+          showAnswer(i + 1);
+          recordAttempt(it.day, t, i + 1, false, true);
         } }, h('b', null, LETTER[i]), h('span', null, o))));
         card.append(box);
+        if (session.answered && session.answered.key === key) { answered = true; showAnswer(session.answered.chosen); }
       } else {
         const lnk = it.t === 'w' ? '#/write/item/' + encodeURIComponent(it.legacyRef || it.ref) : '#/day/' + it.day + '?j=' + encodeURIComponent(it.ref);
         card.append(h('div', { class: 'tag' }, it.t === 'w' ? 'تمرین نوشتن' : 'بخش علامت‌خورده'), h('div', { class: 'front' }, it.t === 'w' ? ((await writtenTitle(it.ref)) || it.ref) : it.ref), src,
-          h('p', { class: 'mut' }, 'اول از حفظ بگو یا بنویس، بعد متن را ببین.'), h('a', { class: 'btn', href: lnk, target: '_blank' }, 'باز کردن'), btns());
+          h('p', { class: 'mut' }, 'اول از حفظ بگو یا بنویس، بعد متن را ببین.'), h('a', { class: 'btn', href: lnk }, 'باز کردن'), btns());
       }
     }
     step();
@@ -228,7 +261,7 @@
 
   /* ================= آزمون یک روز ================= */
   App.view.quizDay = async function (el, params) {
-    const day = +params[0]; const allQs = await questionsOf(day); const m = App.metaOf(day) || {};
+    const day = +params[0]; if (!Number.isInteger(day) || day < 1 || day > 178) { el.append(h('div', { class: 'empty' }, 'روز آزمون معتبر نیست.', h('a', { href: '#/tests' }, ' بازگشت به آزمون‌ها'))); return; } const allQs = await questionsOf(day); const m = App.metaOf(day) || {};
     const query = new URLSearchParams(params.q || '');
     const split = window.LearningPure ? window.LearningPure.splitCoreReserve(allQs, day, 'test') : { core: allQs, reserve: [] };
     let scope = ['core', 'reserve', 'all'].includes(query.get('scope')) ? query.get('scope') : 'core';
@@ -396,8 +429,10 @@
       card.append(box);
       if (!exam && locked[i]) {
         $$('.opt', box).forEach((b, k) => { b.disabled = true; b.classList.remove('sel'); if (k + 1 === q.ans) b.classList.add('ok'); else if (k + 1 === ans[i]) b.classList.add('no'); });
-        card.append(h('div', { class: 'fb ' + (ans[i] === q.ans ? 'ok' : 'no') }, ans[i] === q.ans ? 'درست ✓' : 'نادرست؛ پاسخ درست: ' + LETTER[q.ans - 1]), q.expl ? h('p', { class: 'expl' }, q.expl) : null,
-          h('a', { class: 'mut', href: '#/day/' + q.day, target: '_blank' }, 'باز کردن درس روز ' + fa(q.day) + (m.title ? ' · ' + m.title : '')));
+        card.append(h('div', { class: 'fb ' + (ans[i] === q.ans ? 'ok' : 'no') }, ans[i] === q.ans ? 'درست ✓' : 'نادرست؛ پاسخ درست: ' + LETTER[q.ans - 1]));
+        if (q.expl) card.append(h('p', { class: 'expl' }, q.expl));
+        card.append(
+          h('a', { class: 'mut', href: '#/day/' + q.day }, 'باز کردن درس روز ' + fa(q.day) + (m.title ? ' · ' + m.title : '')));
       }
       const nav = h('div', { class: 'row sb' },
         h('button', { class: 'btn ghost', disabled: i === 0 ? true : null, onclick: () => { i--; draw(); } }, '→ قبلی'),

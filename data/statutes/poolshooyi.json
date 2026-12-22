@@ -21,13 +21,19 @@
   "sources": [
     {
       "name": "دادنگر",
-      "role": "متن کامل قانون (ادعای تطبیق با سامانهٔ ملی قوانین در ۱۴۰۵/۸/۱۲)؛ مبنای مواد ۶ و ۱۱",
-      "url": "https://dadnegarlaw.ir/laws/pulshoyi/"
+      "url": "https://dadnegarlaw.ir/laws/pulshoyi/",
+      "role": "republication",
+      "roleNote": "متن کامل قانون (ادعای تطبیق با سامانهٔ ملی قوانین در ۱۴۰۵/۸/۱۲)؛ مبنای مواد ۶ و ۱۱",
+      "exception": {
+        "type": "no-official-source-in-record",
+        "basis": "در رکورد موجود منبع اولیه روی میزبان رسمی نیست؛ متن با مقابلهٔ دوم در v58 منتشر شده و واکشی رسمی جداگانه برای تصمیم کاربر باز است"
+      }
     },
     {
       "name": "سفیر حقوق",
-      "role": "مقابلهٔ دوم مواد ۶ و ۱۱ اصلاحی",
-      "url": "https://safir-hoghogh.com/laws/%d9%82%d8%a7%d9%86%d9%88%d9%86-%d9%85%d8%a8%d8%a7%d8%b1%d8%b2%d9%87-%d8%a8%d8%a7-%d9%85%d9%88%d8%a7%d8%ba%d8%b4%d9%88%db%8c%db%8c/"
+      "url": "https://safir-hoghogh.com/laws/%d9%82%d8%a7%d9%86%d9%88%d9%86-%d9%85%d8%a8%d8%a7%d8%b1%d8%b2%d9%87-%d8%a8%d8%a7-%d9%85%d9%88%d8%a7%d8%ba%d8%b4%d9%88%db%8c%db%8c/",
+      "role": "cross-check",
+      "roleNote": "مقابلهٔ دوم مواد ۶ و ۱۱ اصلاحی"
     }
   ],
   "audit": {
@@ -36,7 +42,10 @@
     "complete": true,
     "coverage": "complete-linked-and-range-articles",
     "method": "متن رسمی مستقیم سامانهٔ ملی قوانین/مرکز پژوهش‌های مجلس در این مرحله واکشی نشد [حل‌نشده از حیث واکشی مستقیم رسمی]؛ مواد ۶ و ۱۱ از دادنگر با مقابلهٔ سفیر حقوق گرفته شد و یکسان بود. متن سابق مواد پیش از اصلاح ۱۳۹۷ با مقابلهٔ کافی ثابت نشد و former ساخته نشد [حل‌نشده از حیث متن سابق]. پوشش هر ۲ لینک مستقیم با قفل تست missing صفر.",
-    "releaseApproval": "pending-user"
+    "releaseApproval": "approved",
+    "approvedOn": "2026-12-20",
+    "approvedBy": "user",
+    "approvalNote": "هر دسته در ۲۰۲۶-۱۲-۲۰ با دستور صریح جداگانهٔ کاربر ادغام و منتشر شد و به v58 رسید؛ این ثبت، فرادادهٔ کهنهٔ pending-user را اصلاح می‌کند"
   },
   "articles": {
     "6": {
