@@ -129,6 +129,7 @@
       extra: {},            // day → meta (روزهای واردشده)
       courses: {},          // day → courseId (بازنویسی)
       final: {},            // key → true (بررسی‌شده در مرور نهایی)
+      quizSession: null, // جلسهٔ آزمون تستی نیمه‌کاره؛ در پشتیبان می‌آید، پشتیبان قدیمی بدون آن هم برمی‌گردد
       exam: { v: 1, sessions: [], oral: [], drills: [], errors: [], scores: {}, backup: {}, checklist: {}, activeWritten: null, activeOral: null }, // تمرین آزمون واقعی؛ افزایشی، بدون دست خوردن به دادهٔ قبلی
     };
   }
@@ -252,6 +253,7 @@
       if (!App.S[k] || typeof App.S[k] !== 'object' || Array.isArray(App.S[k])) App.S[k] = def[k];
     }
     if (!Array.isArray(App.S.ann)) App.S.ann = [];
+    if (window.QuizSessionPure) window.QuizSessionPure.ensureSession(App.S); else if (!App.S.quizSession || typeof App.S.quizSession !== 'object') App.S.quizSession = null;
     if (window.HistoryPure && window.HistoryPure.ensureArchive) window.HistoryPure.ensureArchive(App.S);
     if (window.HistoryPure && window.HistoryPure.transferReorderedQuestions) {
       const transferred = window.HistoryPure.transferReorderedQuestions(App.S);

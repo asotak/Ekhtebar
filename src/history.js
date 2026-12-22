@@ -49,6 +49,7 @@
       (isObj(L.reserveOverrides) && Object.keys(L.reserveOverrides).length) || (Array.isArray(L.mixed) && L.mixed.length));
     if (hasLearning) archive.learning.push({ v: 1, archivedAt, reason: m.reason || 'fresh-restart', start: m.start || null, exam: m.exam || null, state: clone(L) });
     S.learning = { v: 1, sessions: {}, reviewLog: [], wellbeing: {}, minimumDays: {}, reserveOverrides: {}, mixed: [] };
+    S.quizSession = null; // شروع تازه جلسهٔ آزمون نیمه‌کاره را هم می‌بندد؛ سابقهٔ ثبت‌شده دست نمی‌خورد
     S.rev = {};
     // تعطیلی، وضعیت زمان‌بندی همان صف قبلی است؛ اگر بماند، مرورهای تازهٔ بعد از شروع هم پنهان می‌شوند.
     S.holiday = null;
