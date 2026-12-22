@@ -16,7 +16,7 @@ test('core پیش از learning بارگذاری می‌شود و هیچ اسک�
   assert.ok(html.indexOf('src/core.js') < html.indexOf('src/learning.js'), 'learning بدون App مرده می‌ماند');
   const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(scripts).size, scripts.length, 'اسکریپت تکراری: ' + scripts.filter((s, i) => scripts.indexOf(s) !== i));
-  assert.equal(scripts.length, 108);
+  assert.equal(scripts.length, 109); // + quiz-session.js در v60
 });
 
 test('کارت بدون پاسخ: شمارش کل و حذف از انتخاب خودکار', () => {

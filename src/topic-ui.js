@@ -133,7 +133,7 @@
       h('button', { class: 'btn pri lg', onclick: () => {
         const pool = qs.slice(); if (shuffle) pool.sort(() => Math.random() - 0.5);
         el.innerHTML = '';
-        App.runQuiz(el, pool, { mode: modeSelect.value, minutes: Math.max(1, +minutes.value || 1), title: 'آزمون مبحث · ' + topic.title, topicId: id });
+        App.runQuiz(el, pool, { mode: modeSelect.value, minutes: Math.max(1, +minutes.value || 1), title: 'آزمون مبحث · ' + topic.title, topicId: id, kind: 'topic' });
       } }, 'شروع آزمون')));
   };
 })();
