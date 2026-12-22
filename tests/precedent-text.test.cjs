@@ -32,7 +32,7 @@ test('مجموعه وحدت رویه وارد شده و داده منبع معت
   assert.ok(meta.versionLabel && meta.checkedOn);
   assert.ok(meta.dataVersion && meta.cacheName && meta.cacheKey.includes(meta.contentHash));
   assert.equal(meta.audit.status, 'audited-local');
-  assert.equal(meta.audit.releaseApproval, 'pending-user');
+  assert.equal(meta.audit.releaseApproval, 'approved'); assert.ok(meta.audit.approvedOn && meta.audit.approvedBy);
   assert.deepEqual(Object.keys(meta.records).map(Number).sort((a, b) => a - b), ENTERED);
   assert.equal(meta.dataVersion, '3');
   assert.deepEqual(meta.audit.unresolved, UNRESOLVED);
@@ -220,7 +220,7 @@ test('مجموعه نظریات مشورتی دسته ۲: نه رکورد کام
   assert.ok(meta.versionLabel && meta.checkedOn && meta.dataVersion && meta.cacheName);
   assert.ok(meta.cacheKey.includes(meta.contentHash));
   assert.equal(meta.audit.status, 'audited-local');
-  assert.equal(meta.audit.releaseApproval, 'pending-user');
+  assert.equal(meta.audit.releaseApproval, 'approved'); assert.ok(meta.audit.approvedOn && meta.audit.approvedBy);
   assert.deepEqual(Object.keys(meta.records).sort(), Object.keys(ADV_ENTERED).sort());
   assert.deepEqual([...meta.audit.unresolved].sort(), [...ADV_UNRESOLVED].sort());
   for (const [key, r] of Object.entries(meta.records)) {

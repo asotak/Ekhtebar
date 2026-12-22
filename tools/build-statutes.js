@@ -6,6 +6,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { validateAudit, validateSources } = require('./source-roles.js');
 
 const root = path.join(__dirname, '..');
 const srcDir = path.join(root, 'data', 'statutes');
@@ -24,12 +25,9 @@ function validate(data, file) {
     if (!(k in v)) bad('فیلد اعتبار جدا نیست: ' + k);
   }
   if (!v.enactedOn || !v.lastConsolidatedOn) bad('تاریخ تصویب/آخرین تنقیح لازم است');
-  if (!data.audit || data.audit.status !== 'audited-local' || !data.audit.releaseApproval) {
-    bad('ممیزی مستقل قانون و وضعیت تأیید انتشار ثبت نشده است');
-  }
+  validateAudit(data.audit, bad);
   if (!data.versionLabel || !data.checkedOn) bad('برچسب نسخه و تاریخ مقابله لازم است');
-  if (!Array.isArray(data.sources) || data.sources.length < 2) bad('دست‌کم دو منبع (رسمی + مقابله) لازم است');
-  for (const s of data.sources) if (!s.name || !/^https:\/\//.test(s.url || '')) bad('منبع بدون نام/نشانی معتبر');
+  validateSources(data.sources, file, bad);
   const arts = data.articles || {};
   if (!Object.keys(arts).length) bad('ماده‌ای نیست');
   for (const [key, a] of Object.entries(arts)) {
@@ -72,11 +70,9 @@ function segmentsOf(text) {
 }
 function enrich(data) {
   const out = JSON.parse(JSON.stringify(data));
+  // متن جاری، بخش‌بندی و متن جست‌وجو در خروجی تکرار نمی‌شود؛ زمان نمایش از versions ساخته می‌شود.
   for (const a of Object.values(out.articles)) {
-    const current = a.versions.find(x => x.status === 'current');
-    a.currentText = current.text;
-    a.segments = segmentsOf(current.text);
-    a.searchText = normalizeSearch(out.label + ' ماده ' + a.article + ' ' + current.text);
+    delete a.currentText; delete a.segments; delete a.searchText;
   }
   out.contentHash = crypto.createHash('sha256')
     .update(JSON.stringify(data)).digest('hex').slice(0, 16);

@@ -85,7 +85,7 @@
     if (!box.children.length) box.append(h('div', { class: 'empty' }, 'مبحثی برای نمایش وجود ندارد.'));
   };
   App.view.topic = async function (el, params) {
-    const id = decodeURIComponent(params[0] || ''), topic = await findTopic(id);
+    let id = ''; try { id = decodeURIComponent(params[0] || ''); } catch (e) { id = ''; } const topic = await findTopic(id);
     if (!topic) { el.append(h('div', { class: 'empty' }, 'این مبحث در فهرست ثبت نشده است.', h('a', { href: '#/topics' }, ' بازگشت به مباحث'))); return; }
     el.append(h('div', { class: 'loading' }, 'در حال آماده‌سازی مبحث…'));
     let resolved;
@@ -114,7 +114,7 @@
     });
   };
   App.view.topicQuiz = async function (el, params) {
-    const id = decodeURIComponent(params[0] || ''), topic = await findTopic(id);
+    let id = ''; try { id = decodeURIComponent(params[0] || ''); } catch (e) { id = ''; } const topic = await findTopic(id);
     if (!topic) { el.append(h('div', { class: 'empty' }, 'این مبحث پیدا نشد.', h('a', { href: '#/topics' }, ' بازگشت'))); return; }
     el.append(h('h1', { class: 'ph' }, 'آزمون مبحث · ' + topic.title),
       h('p', { class: 'mut' }, 'فقط تست‌هایی انتخاب می‌شوند که در محدودهٔ منبع همین مبحث قرار دارند.'));
