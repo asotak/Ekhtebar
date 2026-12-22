@@ -19,13 +19,19 @@
   "sources": [
     {
       "name": "مؤسسه حقوقی قانونمند",
-      "role": "متن کامل آیین‌نامه؛ مبنای مواد ۱ تا ۶",
-      "url": "https://ghanoonmand.com/legal-references/instruments/partition-sale-co-owned-properties-regulation/"
+      "url": "https://ghanoonmand.com/legal-references/instruments/partition-sale-co-owned-properties-regulation/",
+      "role": "republication",
+      "roleNote": "متن کامل آیین‌نامه؛ مبنای مواد ۱ تا ۶",
+      "exception": {
+        "type": "no-official-source-in-record",
+        "basis": "در رکورد موجود منبع اولیه روی میزبان رسمی نیست؛ متن با مقابلهٔ دوم در v58 منتشر شده و واکشی رسمی جداگانه برای تصمیم کاربر باز است"
+      }
     },
     {
       "name": "حقوق‌یار دادنامه",
-      "role": "مقابلهٔ دوم مواد ۱ تا ۶ و جملهٔ دوم مادهٔ ۶ (چاپ جیبی دادگستری تهران ۱۴۰۳)",
-      "url": "https://chapdadnameh.com/hoghooghyar/library/books/62"
+      "url": "https://chapdadnameh.com/hoghooghyar/library/books/62",
+      "role": "cross-check",
+      "roleNote": "مقابلهٔ دوم مواد ۱ تا ۶ و جملهٔ دوم مادهٔ ۶ (چاپ جیبی دادگستری تهران ۱۴۰۳)"
     }
   ],
   "audit": {
@@ -34,7 +40,10 @@
     "complete": true,
     "coverage": "complete-linked-and-range-articles",
     "method": "متن رسمی مستقیم سامانهٔ ملی قوانین/مرکز پژوهش‌های مجلس در این مرحله واکشی نشد [حل‌نشده از حیث واکشی مستقیم رسمی]؛ مواد ۱ تا ۶ از قانونمند با مقابلهٔ حقوق‌یار دادنامه گرفته شد و یکسان بود. تاریخ تصویب در بازنشرها اختلاف دارد [حل‌نشده از حیث تاریخ دقیق تصویب]. پوشش بازهٔ ۱ تا ۶ با قفل تست missing صفر.",
-    "releaseApproval": "pending-user"
+    "releaseApproval": "approved",
+    "approvedOn": "2026-12-20",
+    "approvedBy": "user",
+    "approvalNote": "هر دسته در ۲۰۲۶-۱۲-۲۰ با دستور صریح جداگانهٔ کاربر ادغام و منتشر شد و به v58 رسید؛ این ثبت، فرادادهٔ کهنهٔ pending-user را اصلاح می‌کند"
   },
   "articles": {
     "1": {
