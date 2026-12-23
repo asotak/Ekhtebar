@@ -108,3 +108,9 @@ test('visible wiring: confidence, mixed unlabeled, session, dashboard, oral, cac
   assert.match(read('sw.js'), /self\.AppVersion\.cache/);
   assert.match(read('src/precache-manifest.js'), /src\/learning\.js/);
 });
+
+test('learning step title and hint render on separate lines (phone screenshot 2026-12-23)', () => {
+  const css = read('src/app.css');
+  assert.match(css, /\.learning-step b\{display:block/);
+  assert.match(css, /\.learning-step small\{display:block/);
+});
