@@ -281,7 +281,7 @@
   function parseWritten(lines, headings, day) {
     const items = [];
     const segs = segments(lines, headings);
-    const isWrSeg = x => WR.test(x.h.text) && !/منبع/.test(x.h.text) &&
+    const isWrSeg = x => WR.test(x.h.text) && !/افزودهٔ آموزشی|منبع/.test(x.h.text) &&
       !/جدول پوشش|مبنا از صفر|مقایسه|دام‌ها|نظریه|رویه|نکتهٔ طلایی|نکات طلایی|مرور سریع|پاسخنامه/.test(x.h.text);
     segs.forEach((s, si) => {
       const t = s.h.text;
@@ -386,7 +386,14 @@
 
   /* ---------- تحلیل کامل یک روز ---------- */
   function parseDay(md, day) {
-    const lines = md.replace(/\r\n/g, '\n').split('\n');
+    let lines = md.replace(/\r\n/g, '\n').split('\n');
+    // مسیر مؤلف‌محور افزوده برای نمایش است، نه تست/پروندهٔ تاریخی؛ تا نشانگر پایان آن از پارس هویت کنار گذاشته می‌شود.
+    const markerIdx = lines.findIndex(l => l.includes('<!-- /author-path -->'));
+    if (markerIdx > 0 && markerIdx < 200) {
+      const startIdx = lines.findIndex(l => /^#{1,4}\s+.*(?:افزودهٔ آموزشی|مسیر یادگیری مؤلف‌محور|پروندهٔ مرکزی و نخ روایی)/.test(l));
+      if (startIdx >= 0 && startIdx < markerIdx) lines = lines.slice(0, startIdx).concat(Array(markerIdx + 1 - startIdx).fill(''), lines.slice(markerIdx + 1));
+    }
+    lines = lines.map(l => /^>.*\[(?:افزودهٔ آموزشی|پل آموزشی)/.test(l.trim()) ? '' : l);
     const headings = getHeadings(lines);
     const h1 = headings.find(h => h.level === 1);
     const allSets = parseQuestionSets(lines);

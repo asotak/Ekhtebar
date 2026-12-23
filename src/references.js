@@ -280,7 +280,7 @@
     return null;
   }
 
-  const EXCLUDED = /تست‌های تألیفی|تمرین تستی|تست‌ها|سؤال‌های واقعی|سوال‌های واقعی|سؤالات واقعی|سوالات واقعی|سؤال واقعی|پاسخنامه|کلید تست|فلش‌کارت|تمرین شفاهی|خودآزمایی|آزمون\s*[0-9۰-۹]+\s*(?:سؤالی|سوالی|تستی)|آزمون(?:\s+\S+){0,3}:\s*[0-9۰-۹]+\s*تست|(?:^|\/)\s*[0-9۰-۹]+[-.]\s*[0-9۰-۹]+\s*تست(?:\s|$|\/)|تمرین تستی،\s*[0-9۰-۹]+\s*سؤال|آزمون جامع|ایستگاه شفاهی/;
+  const EXCLUDED = /افزودهٔ آموزشی|مسیر یادگیری مؤلف‌محور|پروندهٔ مرکزی و نخ روایی|تست‌های تألیفی|تمرین تستی|تست‌ها|سؤال‌های واقعی|سوال‌های واقعی|سؤالات واقعی|سوالات واقعی|سؤال واقعی|پاسخنامه|کلید تست|فلش‌کارت|تمرین شفاهی|خودآزمایی|آزمون\s*[0-9۰-۹]+\s*(?:سؤالی|سوالی|تستی)|آزمون(?:\s+\S+){0,3}:\s*[0-9۰-۹]+\s*تست|(?:^|\/)\s*[0-9۰-۹]+[-.]\s*[0-9۰-۹]+\s*تست(?:\s|$|\/)|تمرین تستی،\s*[0-9۰-۹]+\s*سؤال|آزمون جامع|ایستگاه شفاهی/;
   function isExcludedSection(trail) {
     // عنوان روز («آزمون جامع» در H1 روزهای ۹۰ و ۱۳۷) کل روز را حذف نمی‌کند.
     const tr = trail || []; const t = (tr.length > 1 && /^روز\s/.test(tr[0] || '') ? tr.slice(1) : tr).join(' / ');
@@ -1560,7 +1560,7 @@
   /* شمارش روی Markdown: همان قواعد بخش‌های مجاز/ممنوع نمایش. */
   function analyzeMarkdown(md, sourceDay, index) {
     const lines = String(md || '').split(/\n/);
-    let trail = []; let inFence = false; const refs = [];
+    let trail = []; let inFence = false; const refs = []; let inAuthor = false; let authorLevel = 0;
     let block = []; let blockStart = 0; let offset = 0;
     const flush = () => {
       if (!block.length) return;
@@ -1576,7 +1576,11 @@
       const lineStart = offset; offset += line.length + 1;
       if (/^```/.test(line)) { flush(); inFence = !inFence; continue; }
       if (inFence) continue;
+      if (line.includes('<!-- /author-path -->')) { flush(); inAuthor = false; authorLevel = 0; continue; }
       const hm = line.match(/^(#{1,4})\s+(.*)$/);
+      if (hm && /افزودهٔ آموزشی|مسیر یادگیری مؤلف‌محور|پروندهٔ مرکزی و نخ روایی/.test(hm[2])) { inAuthor = true; authorLevel = hm[1].length; }
+      else if (inAuthor && hm && hm[1].length <= authorLevel) { inAuthor = false; authorLevel = 0; }
+      if (inAuthor) continue;
       if (hm) {
         flush();
         const lvl = hm[1].length;
@@ -1584,6 +1588,7 @@
         continue;
       }
       if (!line.trim()) { flush(); continue; }
+      if (/\[(?:افزودهٔ آموزشی|پل آموزشی)[^\]]*\]|\[اصلاح حقوقی[^\]]*\]/.test(line)) { flush(); continue; }
       if (/^\|?[\s:|-]+\|?$/.test(line) && line.includes('-')) continue;
       if (line.trim().startsWith('|')) { flush(); blockStart = lineStart; block.push(line); flush(); continue; }
       if (!block.length) blockStart = lineStart;
@@ -1690,6 +1695,7 @@
         continue;
       }
       if (isExcludedSection(trail)) continue;
+      if (/\[(?:افزودهٔ آموزشی|پل آموزشی)[^\]]*\]/.test(block.textContent.slice(0,80))) continue;
       if (block.closest('table') && tag !== 'td' && tag !== 'th') continue;
       const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, {
         acceptNode: n => n.parentNode.closest('a,code,pre,mark.hl,.tg,.hact,.ref-link,button')

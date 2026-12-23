@@ -77,6 +77,7 @@ function buildIndex() {
   const seenInterval = new Map();
   const seenSecondary = new Set();
   const addInterval = (law, from, to, day, heading, priority, anchor, exact) => {
+    if (/افزودهٔ آموزشی|مسیر یادگیری مؤلف‌محور|پروندهٔ مرکزی/.test(heading || '')) return;
     if (!law || !from || !to || to < from || to - from > 400) return;
     if (law === 'hesbi' && (from > 378 || day < 138)) return;
     if (day === 134 && /مرحله/.test(heading)) return;
@@ -106,6 +107,7 @@ function buildIndex() {
     intervals.push(rec);
   };
   const addNamed = (table, key, day, heading, priority, anchor) => {
+    if (/افزودهٔ آموزشی|مسیر یادگیری مؤلف‌محور|پروندهٔ مرکزی/.test(heading || '')) return;
     const list = table[key] || (table[key] = []);
     if (list.some(t => t.day === day && P.norm(t.heading) === P.norm(heading))) return;
     list.push({ day, heading, priority, anchor: anchor || heading });
@@ -118,13 +120,17 @@ function buildIndex() {
     const h1 = (lines.find(l => /^#\s+/.test(l)) || '').replace(/^#\s+/, '').trim();
     days[day] = { title: h1, heading: h1, course: P.courseOfDay(day) };
     const primary = dayPrimaryLaw(day, h1, md);
-    let trail = []; let currentLaw = null; let seenH2 = false; const reviewDay = /مرور\s+(?:نیمه|جامع|مواد)|مرور جامع/.test(h1);
+    let trail = []; let currentLaw = null; let seenH2 = false; let inAuthor = false; let authorLevel = 0; const reviewDay = /مرور\s+(?:نیمه|جامع|مواد)|مرور جامع/.test(h1);
     let inFence = false;
 
     for (const line of lines) {
       if (/^```/.test(line)) { inFence = !inFence; continue; }
       if (inFence) continue;
       const hm = line.match(/^(#{1,4})\s+(.*)$/);
+      if (line.includes('<!-- /author-path -->')) { inAuthor = false; authorLevel = 0; trail = [trail[0]]; currentLaw = null; seenH2 = false; continue; }
+      if (hm && /افزودهٔ آموزشی|مسیر یادگیری مؤلف‌محور|پروندهٔ مرکزی و نخ روایی/.test(hm[2])) { inAuthor = true; authorLevel = hm[1].length; }
+      else if (inAuthor && hm && hm[1].length <= authorLevel) { inAuthor = false; authorLevel = 0; }
+      if (inAuthor) continue;
       if (hm) {
         const lvl = hm[1].length;
         const heading = hm[2].trim();
@@ -204,6 +210,7 @@ function buildIndex() {
         continue;
       }
       if (!line.trim() || P.isExcludedSection(trail)) continue;
+      if (/\[(?:افزودهٔ آموزشی|پل آموزشی)\]|\[اصلاح حقوقی\]/.test(line)) continue;
       const heading = trail.filter(Boolean).pop() || h1;
       // مقصدهای خوشه‌ای بولد و پوشش: در روزهای مدنی/آ.د.م سرتیتر ماده‌ای نیست،
       // اما برچسب بولد یا ردیف پوشش، محل تدریس بازه را صریح می‌گوید.

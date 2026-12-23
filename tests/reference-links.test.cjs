@@ -99,9 +99,9 @@ test('گزیدهٔ برگه از بخش مقصد می‌آید و برچسب ا�
   assert.match(ex, /اثبات رشد/);
 });
 
-test('نسخهٔ v61، قالب پشتیبان ۱ و فایل‌های ارجاع در مانیفست آفلاین‌اند', () => {
+test('نسخهٔ v62، قالب پشتیبان ۱ و فایل‌های ارجاع در مانیفست آفلاین‌اند', () => {
   assert.deepEqual(require('../src/version.js'),
-    { app: 'v61', cache: 'ek-v61-learning-step-spacing', backupFormat: 1 });
+    { app: 'v62', cache: 'ek-v62-author-teaching-rewrite', backupFormat: 1 });
   const manifest = require('../src/precache-manifest.js');
   const urls = manifest.files.map(f => f.url);
   assert.ok(urls.includes('src/reference-index.js'));
@@ -479,7 +479,7 @@ test('ممیزی ۱۷۱ روز fresh6: خانواده‌های باقی‌مان
   assert.equal(at(79, 32).law, 'comm'); assert.equal(at(65, 121).target.day, 67);
   // جزا: سابق، مطبوعات، شمارهٔ اصلی رایانه‌ای و بافت یکتا
   assert.equal(at(88, 52).status, 'unresolved'); assert.equal(at(88, 52).reason, 'former-law');
-  assert.equal(at(99, 10).law, 'matbuat'); assert.equal(at(83, 147).target.day, 103);
+  assert.equal(at(99, 10).law, 'matbuat'); assert.equal(at(83, 78).target.day, 103); // v62: ترتیب روز ۸۳ با افزوده‌های مؤلف‌محور جابه‌جا شد؛ همان ارجاع مادهٔ ۷۳۱
   assert.ok(analyzeDay(108).refs.some(r => r.law === 'ekhlal')); assert.ok(analyzeDay(110).refs.some(r => r.law === 'ghachagh-insan'));
   assert.equal(at(89, 5).law, 'pen'); assert.equal(at(108, 98).law, 'ghachagh');
   // آیین دادرسی کیفری و ثبت: قانون روز ۱۲۳، آیین‌نامه‌ها و مقصد ساختگی
@@ -797,7 +797,7 @@ test('ممیزی ۱۷۱ روز fresh18: خانواده‌های نظام‌من�
   assert.equal(at(146, 30).law, 'ejra-vahad-tolidi');
   assert.equal(at(151, 28).law, 'tamin-ejtemaei');
   assert.equal(at(110, 24).law, 'sodoor-chek');
-  assert.ok(at(83, 81).choices.some(c => (c.members || []).includes(677)));
+  assert.ok(at(83, 58).choices.some(c => (c.members || []).includes(677))); // v62: همان ارجاع ۷۴۶ و ۶۷۷، ترتیب تازه
   assert.equal(at(64, 85).status, 'choices');
   assert.equal(at(65, 174).status, 'choices' /* محافظه‌کارانه: قانون صریح نیست */);
 });
@@ -955,5 +955,5 @@ test('فعال‌سازی مرحله‌ای: لینک مستقیم محافظه�
       }
     }
   }
-  assert.deepEqual([linked, choices, unresolved, probable], [5700, 9790, 332, 8900]);  // v33: نکته‌های طلایی ۶۲ تا ۸۱;
+  assert.deepEqual([linked, choices, unresolved, probable], [5701, 9809, 332, 8915]);  // v62: +۲۰ ارجاع افزودهٔ روز ۸۳ با مقصد ممیزی‌شده؛ انتخاب‌ها احتمالی و شفاف‌اند
 });
