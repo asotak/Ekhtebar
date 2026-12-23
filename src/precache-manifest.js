@@ -3,8 +3,8 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v60",
-    "cache": "ek-v60-quiz-session",
+    "app": "v61",
+    "cache": "ek-v61-learning-step-spacing",
     "backupFormat": 1,
     "files": [
       {
@@ -39,13 +39,13 @@
       },
       {
         "url": "src/app.css",
-        "sha256": "e557c3c2c09f161424fedbab34e480f1864db627bf5adab7eed83a20b29d1b84",
-        "size": 26527
+        "sha256": "cf8cd8a23cd202b2ffdd9adab4001e99bd0d4ce3f5fc13aa0d0f0cee202fa99c",
+        "size": 26699
       },
       {
         "url": "src/version.js",
-        "sha256": "8d846fa4238c7b452e5c2ea0409528ebe0a66c7d9b3045e6925e0d5a0a101b6e",
-        "size": 653
+        "sha256": "375b8332325cf7f3c9c915f3945abd919052ba762cee30706870a3b092ec4437",
+        "size": 662
       },
       {
         "url": "src/sw-update.js",

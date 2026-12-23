@@ -324,6 +324,9 @@ body.exam-locked #view{padding-top:16px}
 
 /* یادگیری فعال P0+P1 */
 .learning-session,.learning-dashboard,.learning-mixed,.learning-minimum{border-inline-start:4px solid var(--gold)}
+.learning-step>span{flex:1;min-width:0}
+.learning-step b{display:block;line-height:1.6}
+.learning-step small{display:block;color:var(--mut);line-height:1.8;margin-top:2px}
 .session-steps{margin:.6rem 0;padding-inline-start:1.2rem}.session-steps li{margin:.55rem 0}
 .session-steps textarea,.confidence{margin-top:.35rem}
 .confidence .segb{flex:1}.learning-dashboard .tiles{margin:.6rem 0}
