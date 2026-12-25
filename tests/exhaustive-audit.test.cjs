@@ -92,8 +92,8 @@ test('day 1 has no ماده ۲۵۸ test/case; day 36 labels reported adjustment 
   const md = loadDays();
   const d1 = Parser.parseDay(md['001'], 1);
   assert.ok(!d1.tests.some(t => t.q.includes('۲۵۸')));
-  assert.ok(d1.tests[15].q.includes('سفیه'));
-  assert.equal(d1.tests[15].ans, 3);
+  assert.ok(d1.tests.some(t => t.q.includes('سفیه'))); // v63: تست‌های روز ۱ بازنویسی مؤلف شدند
+  assert.equal(d1.tests[15].ans, 2);
   assert.ok(md['036'].includes('سه‌ونیم میلیارد ریال از ۱ دی ۱۴۰۵'));
   assert.ok(md['036'].includes('[تأییدنشده]'));
   const d36 = Parser.parseDay(md['036'], 36);

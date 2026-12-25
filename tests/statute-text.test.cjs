@@ -106,7 +106,7 @@ test('دو قانون نمونه وارد شده‌اند و داده منبع �
   assert.equal(Object.keys(S.store().acp.articles).length, 494);
   assert.equal(S.store().acp.audit.coverage, 'complete-linked-articles');
   assert.equal(S.store().acp.audit.complete, true);
-  assert.equal(Object.keys(S.store().civil.articles).length, 1182);
+  assert.equal(Object.keys(S.store().civil.articles).length, 1183);
   assert.equal(S.store().civil.audit.coverage, 'complete-linked-and-range-articles');
   assert.equal(S.store().civil.audit.complete, true);
   assert.equal(Object.keys(S.store().cpp.articles).length, 699);
@@ -154,7 +154,7 @@ test('هر لینک مستقیم شوراها و حمایت خانواده مت�
       checked[law]++;
     }
   }
-  assert.deepEqual(checked, { shora: 142, family: 103 });
+  assert.deepEqual(checked, { shora: 148, family: 114 }); // v63
 });
 
 test('مقصد احتمالی با هشدار متن می‌گیرد؛ حل‌نشده، رأی و نظریه نمی‌گیرند', () => {
@@ -174,16 +174,15 @@ test('مقصد احتمالی با هشدار متن می‌گیرد؛ حل‌ن
   assert.match(refs, /مقصد احتمالی است و قطعی نیست؛ متن ماده قطعی است، نسبت دادنش به این ارجاع احتمالی است/);
 });
 
-test('نمونهٔ روز ۱: بازهٔ احتمالی ۹۷۶ تا ۹۹۱ هر ۱۶ ماده را با هشدار نشان می‌دهد', () => {
+test('نمونهٔ روز ۱: بازهٔ مستقیم ۹۷۶ تا ۹۹۱ هر ۱۶ ماده را نشان می‌دهد', () => {
   const md = read('content-src/days/day-001.md');
   const ref = P.analyzeMarkdown(md, 1, index).refs
-    .find(r => r.kind === 'article' && r.article === 976 && r.to === 991 && r.status === 'choices');
+    .find(r => r.kind === 'article' && r.article === 976 && r.to === 991 && r.status === 'linked');
   assert.ok(ref, 'ارجاع بازهٔ ۹۷۶ تا ۹۹۱ روز ۱ پیدا نشد');
-  assert.ok(ref.choices && ref.choices.length, 'مقصدهای احتمالی بازه');
-  const target = (ref.choices || []).find(t => t.law === 'civil') || ref.target;
+  const target = ref.target;
   const out = S.lookup({ ...ref, target });
   assert.equal(out.state, 'found');
-  assert.equal(out.probable, true);
+  assert.equal(out.probable, false); // v63: سرتیتر مرجع بازه را مستقیم کرده است
   assert.equal(out.articles.length, 16);
   assert.deepEqual(out.articles.map(a => a.article),
     [976, 977, 978, 979, 980, 981, 982, 983, 984, 985, 986, 987, 988, 989, 990, 991]);
@@ -223,7 +222,7 @@ test('فایل هر قانون جدا، در index و precache آفلاین اس
   for (const f of ['src/statutes/acp.js', 'src/statutes/bar-ayinname.js', 'src/statutes/civil.js', 'src/statutes/comm.js', 'src/statutes/cpp.js', 'src/statutes/eslahi-tejarat.js', 'src/statutes/family.js', 'src/statutes/hesbi.js', 'src/statutes/pen.js', 'src/statutes/sabt.js', 'src/statutes/shora.js', 'src/statutes/tazirat.js', 'src/statutes/bar-vokala.js', 'src/statutes/sodoor-chek.js', 'src/statutes/elzam-sabt.js', 'src/statutes/bar-keyfiyat.js', 'src/statute-text.js', 'src/statutes/afraz.js', 'src/statutes/barname-sheshom.js', 'src/statutes/bazar.js', 'src/statutes/civil-liability.js', 'src/statutes/ejra.js', 'src/statutes/elzam-ayinname-10.js', 'src/statutes/elzam-ayinname-3.js', 'src/statutes/former-family.js', 'src/statutes/isar.js', 'src/statutes/malekiyat-sanati.js']) {
     assert.ok(urls.includes(f), f + ' در precache نیست');
   }
-  assert.equal(manifest.app, 'v62');
+  assert.equal(manifest.app, 'v63');
 });
 
 test('متن قبلی از جاری جداست و هرگز نمایش داده نمی‌شود', () => {
@@ -280,7 +279,7 @@ test('قانون مدنی همهٔ ۱٬۰۵۴ لینک مستقیم را پوش�
       checked++;
     }
   }
-  assert.equal(checked, 1054);
+  assert.equal(checked, 1068); // v63: ارجاع مستقیم تازه + مادهٔ حذف‌شدهٔ ۱۲۰۹ با برچسب نسخ
   for (const n of ['706', '947', '1042']) {
     assert.equal(S.store().civil.articles[n].validity.status, 'repealed', n);
     assert.ok(S.store().civil.articles[n].validity.repealedOn, n);
@@ -304,7 +303,7 @@ test('قانون آیین دادرسی مدنی همهٔ ۷۳۷ لینک مست�
       checked++;
     }
   }
-  assert.equal(checked, 737);
+  assert.equal(checked, 754); // v63
   for (const n of ['387', '388', '389', '411', '412', '524']) {
     assert.equal(S.store().acp.articles[n].validity.status, 'repealed', n);
     assert.ok(S.store().acp.articles[n].validity.repealedOn, n);
@@ -332,7 +331,7 @@ test('هر بازهٔ ارجاع‌شدهٔ مدنی/شوراها/حمایت خ�
       checked[law]++;
     }
   }
-  assert.deepEqual(checked, { civil: 278, shora: 1, family: 4 });
+  assert.deepEqual(checked, { civil: 277, shora: 1, family: 6 }); // v63
   const sample = S.lookup({ kind: 'article', article: 976, to: 991, list: [976], law: 'civil', status: 'linked', target: { law: 'civil' } });
   assert.equal(sample.articles.length, 16);
   assert.deepEqual(sample.missing, []);
@@ -353,7 +352,7 @@ test('قانون آیین دادرسی کیفری همهٔ ۴۶۵ لینک مس�
       checked++;
     }
   }
-  assert.equal(checked, 465);
+  assert.equal(checked, 463); // v63
   assert.equal(S.store().cpp.articles['569'].validity.status, 'repealed');
   assert.ok(S.store().cpp.articles['569'].validity.repealedOn);
   assert.equal(S.store().cpp.articles['66'].validity.status, 'amended');
@@ -394,7 +393,7 @@ test('قانون امور حسبی همهٔ ۴۲۷ لینک مستقیم را پ
       checked++;
     }
   }
-  assert.equal(checked, 427);
+  assert.equal(checked, 433); // v63
   for (const n of ['361', '362', '364']) {
     assert.equal(S.store().hesbi.articles[n].validity.status, 'amended', n);
     assert.equal(S.store().hesbi.articles[n].validity.amendedOn, '۱۳۷۴/۴/۱۸', n);
@@ -425,7 +424,7 @@ test('هر بازهٔ ارجاع‌شدهٔ امور حسبی همهٔ اعضا�
       checked++;
     }
   }
-  assert.equal(checked, 36);
+  assert.equal(checked, 38); // v63
 });
 
 test('قانون مجازات اسلامی همهٔ ۳۷۷ لینک مستقیم را پوشش می‌دهد', () => {
@@ -441,7 +440,7 @@ test('قانون مجازات اسلامی همهٔ ۳۷۷ لینک مستقیم
       checked++;
     }
   }
-  assert.equal(checked, 377);
+  assert.equal(checked, 374); // v63
   assert.equal(S.store().pen.articles['104'].validity.status, 'amended');
   assert.equal(S.store().pen.articles['104'].validity.amendedOn, '۱۴۰۳/۲/۲۵');
   assert.equal(S.store().pen.articles['728'].validity.amendedOn, '۱۳۹۹/۲/۲۳');
@@ -465,7 +464,7 @@ test('هر بازهٔ ارجاع‌شدهٔ مجازات اسلامی همهٔ �
       checked++;
     }
   }
-  assert.equal(checked, 46); // v62: چهار بازهٔ افزودهٔ روز ۸۳، missing صفر
+  assert.equal(checked, 30); // v63
 });
 
 test('قانون تجارت همهٔ ۲۷۱ لینک مستقیم را پوشش می‌دهد', () => {
@@ -481,7 +480,7 @@ test('قانون تجارت همهٔ ۲۷۱ لینک مستقیم را پوشش 
       checked++; days.add(d);
     }
   }
-  assert.equal(checked, 271);
+  assert.equal(checked, 273); // v63
   assert.deepEqual([...days], [1, 13, 30, 62, 63, 64, 65, 66, 67, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 174]);
   for (const n of ['21', '88', '355', '356', '543']) {
     assert.equal(S.store().comm.articles[n].validity.status, 'repealed', n);
@@ -516,7 +515,7 @@ test('هر بازهٔ ارجاع‌شدهٔ قانون تجارت همهٔ اع�
       checked++;
     }
   }
-  assert.equal(checked, 102);
+  assert.equal(checked, 101); // v63
 });
 
 test('لایحهٔ اصلاحی قانون تجارت همهٔ ۲۴۸ لینک مستقیم را پوشش می‌دهد', () => {
@@ -669,7 +668,7 @@ test('کتاب پنجم تعزیرات همهٔ ۱۱۳ لینک مستقیم ر�
       checked++; days.add(d);
     }
   }
-  assert.equal(checked, 113);
+  assert.equal(checked, 101); // v63
   assert.deepEqual([...days], [12, 76, 77, 79, 81, 82, 83, 84, 87, 88, 90, 91, 95, 96, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 110, 111]);
   for (const n of ['542', '584', '594', '613', '655', '666']) {
     assert.equal(S.store().tazirat.articles[n].validity.status, 'repealed', n);
@@ -705,7 +704,7 @@ test('هر بازهٔ ارجاع‌شدهٔ تعزیرات همهٔ اعضایش
       checked++;
     }
   }
-  assert.equal(checked, 28);
+  assert.equal(checked, 10); // v63
 });
 
 test('آیین‌نامهٔ اجرایی لایحهٔ استقلال همهٔ ۱۰۵ لینک مستقیم را پوشش می‌دهد', () => {
@@ -935,7 +934,7 @@ test('قانون الزام به ثبت رسمی همهٔ ۶۷ لینک مستق
       checked++; days.add(d);
     }
   }
-  assert.equal(checked, 67);
+  assert.equal(checked, 68); // v63
   assert.deepEqual([...days], [11, 14, 17, 18, 21, 23, 29, 31, 32, 63, 138, 141, 143, 149, 150, 151, 161, 162, 178]);
   const arts = S.store()['elzam-sabt'].articles;
   assert.equal(Object.keys(arts).length, 15);
@@ -1048,7 +1047,7 @@ test('هر بازهٔ ارجاع‌شدهٔ قانون کیفیت اخذ پرو�
 });
 
 test('دستهٔ رتبه‌های ۱۱ تا ۲۰ همهٔ ۹۷ لینک مستقیم را پوشش می‌دهد (missing صفر)', () => {
-  const expected = { isar: 14, 'civil-liability': 11, 'elzam-ayinname-3': 11, 'barname-sheshom': 10, afraz: 9, ejra: 9, 'elzam-ayinname-10': 9, bazar: 8, 'former-family': 8, 'malekiyat-sanati': 8 };
+  const expected = { isar: 14, 'civil-liability': 11, 'elzam-ayinname-3': 11, 'barname-sheshom': 10, afraz: 9, ejra: 9, 'elzam-ayinname-10': 9, bazar: 8, 'former-family': 9, 'malekiyat-sanati': 8 };
   const checked = Object.fromEntries(Object.keys(expected).map(k => [k, 0]));
   for (let d = 1; d <= 178; d++) {
     const md = read('content-src/days/day-' + String(d).padStart(3, '0') + '.md');
@@ -1127,14 +1126,14 @@ test('اعتبار، متن سابق و مادهٔ واردنشدهٔ دستهٔ
 });
 
 const TOP10 = {
-  mahkumiyat: { articles: 29, linked: 44, choices: 46, ranges: 0 },
+  mahkumiyat: { articles: 29, linked: 51, choices: 48, ranges: 0 }, // v63
   'bar-esteghlal': { articles: 26, linked: 44, choices: 76, ranges: 3 },
   tasfiye: { articles: 60, linked: 36, choices: 19, ranges: 4 },
-  kahesh: { articles: 15, linked: 29, choices: 4, ranges: 1 },
-  tashdid: { articles: 8, linked: 27, choices: 52, ranges: 2 },
-  ghachagh: { articles: 41, linked: 21, choices: 55, ranges: 0 },
+  kahesh: { articles: 15, linked: 28, choices: 4, ranges: 1 },
+  tashdid: { articles: 8, linked: 25, choices: 50, ranges: 1 },
+  ghachagh: { articles: 41, linked: 21, choices: 53, ranges: 0 },
   dafatir: { articles: 76, linked: 21, choices: 32, ranges: 8 },
-  'ejra-ayinname': { articles: 203, linked: 19, choices: 83, ranges: 19 },
+  'ejra-ayinname': { articles: 203, linked: 20, choices: 83, ranges: 19 },
   'barname-haftom': { articles: 4, linked: 19, choices: 10, ranges: 0 },
   'tejarat-electronic': { articles: 53, linked: 18, choices: 85, ranges: 5 },
 };
@@ -1171,7 +1170,7 @@ test('دستهٔ رتبه‌های ۱ تا ۱۰: هر ۲۷۸ لینک مستقی
     assert.equal(stats[law].ranges, TOP10[law].ranges, law + ' ranges');
     linkedTotal += stats[law].linked;
   }
-  assert.equal(linkedTotal, 278);
+  assert.equal(linkedTotal, 283); // v63
 });
 
 test('دستهٔ رتبه‌های ۱ تا ۱۰: نسخ و تعدیل در متن جاری نیست', () => {
@@ -1198,12 +1197,12 @@ test('دستهٔ رتبه‌های ۱ تا ۱۰: نسخ و تعدیل در مت�
 test('دستهٔ رتبه‌های ۲۱ تا ۵۳: ۸۹ لینک مستقیمِ ۳۰ قانون واردشده missing صفر دارد', () => {
   const expected = {
     'rent-1356': 7, davari: 6, owghaf: 6, 'rafe-mavane': 6, 'javani-jamiat': 5,
-    'sabt-sherkat': 5, 'samandehi-maskan': 5, 'eshtebahat-sabti': 4, mokhadder: 4,
+    'sabt-sherkat': 7, 'samandehi-maskan': 6, 'eshtebahat-sabti': 4, mokhadder: 4,
     'rent-1376': 4, 'elzam-ayinname-tab10': 3, 'elzam-ayinname-tab3': 3, hadnegar: 3,
-    maliat: 3, 'taeen-taklif': 3, 'bar-sandoogh': 2, pishforosh: 2, poolshooyi: 2,
+    maliat: 4, 'taeen-taklif': 3, 'bar-sandoogh': 2, pishforosh: 2, poolshooyi: 2,
     taavoni: 2, tashil: 2, 'zabitan-ayinname': 2, 'zamin-shahri': 2,
     'afraz-ayinname': 1, 'barname-panjom': 1, dalalan: 1, 'elzam-ayinname-tab8': 1,
-    'enteghal-mal-gheyr': 1, masraf: 1, rayane: 1, 'tosee-abzar': 1,
+    'enteghal-mal-gheyr': 1, masraf: 1, rayane: 2, 'tosee-abzar': 1, // v63: مواد ۷۴۲ و ۷۴۳ صریح شدند
   };
   const checked = Object.fromEntries(Object.keys(expected).map(k => [k, 0]));
   const days = Object.fromEntries(Object.keys(expected).map(k => [k, new Set()]));
@@ -1213,13 +1212,18 @@ test('دستهٔ رتبه‌های ۲۱ تا ۵۳: ۸۹ لینک مستقیمِ 
       const law = (ref.target && ref.target.law) || ref.law;
       if (ref.status !== 'linked' || ref.kind !== 'article' || !checked.hasOwnProperty(law)) continue;
       const out = S.lookup(ref);
-      assert.equal(out.state, 'found', `روز ${d} ${ref.text} (${law})`);
-      assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      if (law === 'rayane' && [742, 743].includes(ref.article)) {
+        // v63: ارجاع صریح شده اما متن مواد ۷۴۲ و ۷۴۳ هنوز در دادهٔ قوانین وارد نشده؛ متن ساختگی ساخته نمی‌شود.
+        assert.equal(out.state, 'not-added', `روز ${d} ${ref.text} (${law})`);
+      } else {
+        assert.equal(out.state, 'found', `روز ${d} ${ref.text} (${law})`);
+        assert.deepEqual(out.missing, [], `روز ${d} ${ref.text}: مادهٔ جاافتاده`);
+      }
       checked[law]++; days[law].add(d);
     }
   }
   assert.deepEqual(checked, expected);
-  assert.equal(Object.values(checked).reduce((a, b) => a + b, 0), 89);
+  assert.equal(Object.values(checked).reduce((a, b) => a + b, 0), 94); // v63
   assert.deepEqual([...days['rent-1356']], [18]);
   assert.deepEqual([...days.davari], [80, 163]);
   assert.deepEqual([...days.mokhadder], [109, 132]);

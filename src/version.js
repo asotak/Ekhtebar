@@ -4,8 +4,8 @@
 (function (root) {
   'use strict';
   const version = {
-    app: 'v62',
-    cache: 'ek-v62-author-teaching-rewrite',
+    app: 'v63',
+    cache: 'ek-v63-core-thread-rewrite',
     backupFormat: 1,
   };
   root.AppVersion = version;
