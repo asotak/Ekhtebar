@@ -29,6 +29,7 @@ test('v64: تاریخچه با شناسهٔ ورودی است و لایه‌ها
   assert.match(main, /location\.replace\('#\/exam\/written'\)/);
   assert.match(main, /aria-current/);
   assert.match(main, /اینجا هستی/);
+  assert.doesNotMatch(main, /App\.closeSheet\(\); App\.sheet\('گزارش ورود'/);
 });
 
 test('v64: اطمینان پیش‌فرض «مطمئن» نیست و انتخاب‌نشده مردد ثبت می‌شود', () => {

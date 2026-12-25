@@ -692,7 +692,9 @@
         rep.push({ message: 'روز ' + fa(d) + ' ' + (old ? '(جایگزین شد؛ پشتیبان ذخیره شد)' : '(جدید)') + ': ' + fa(p.counts.tests) + ' تست، ' + fa(p.counts.cards + p.counts.golds) + ' کارت، ' + fa(p.written.length) + ' تمرین نوشتن' + (p.issues.length ? ' — هشدار: ' + p.issues.join('؛ ') : '') });
       }
       if (!await App.flush()) rep.push({ message: 'ذخیرهٔ اطلاعات روزهای واردشده کامل نشد؛ فضای دستگاه را بررسی کن' }); await App.loadIndex();
-      App.closeSheet(); App.sheet('گزارش ورود', h('div', null, rep.map(t => h('p', null, t.message)), h('button', { class: 'btn pri', onclick: () => { App.closeSheet(); App.route(); } }, 'بستن')));
+      // App.sheet خودش برگهٔ تأیید را بدون history.back() با گزارش جایگزین می‌کند؛
+      // بستن دستی پیش از آن، برگشتِ در صف را به بستن گزارش تازه تبدیل می‌کرد.
+      App.sheet('گزارش ورود', h('div', null, rep.map(t => h('p', null, t.message)), h('button', { class: 'btn pri', onclick: () => { App._overlayRouteClear = true; App.closeSheet(); App.route(); } }, 'بستن')));
     } }, 'وارد کن');
     App.sheet('تأیید ورود فایل‌ها', h('div', null, h('p', { class: 'mut' }, 'شمارهٔ روز و درس هر فایل را بررسی کن.'), tb, go));
   }
