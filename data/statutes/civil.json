@@ -22208,6 +22208,28 @@
         }
       ]
     },
+    "1209": {
+      "article": 1209,
+      "auditNotes": [
+        "ماده در اصلاح ۱۳۷۰ قانون مدنی حذف شده و متن جاری ندارد؛ در روز ۱ فقط برای هشدار حذف آمده و مبنای حکم جاری نیست."
+      ],
+      "validity": {
+        "amendedOn": "۱۳۷۰/۰۸/۱۴",
+        "enactedOn": "۱۳۰۷/۲/۱۸",
+        "lastConsolidatedOn": "۱۴۰۵/۹/۲۹",
+        "repealedOn": "۱۳۷۰/۰۸/۱۴",
+        "status": "repealed"
+      },
+      "versions": [
+        {
+          "amendment": "اصلاح ۱۳۷۰/۰۸/۱۴",
+          "status": "current",
+          "text": "[در اصلاح ۱۳۷۰ قانون مدنی حذف شده است و متن جاری ندارد.]",
+          "validFrom": "۱۳۷۰/۰۸/۱۴",
+          "validTo": null
+        }
+      ]
+    },
     "1210": {
       "article": 1210,
       "auditNotes": [
@@ -24897,10 +24919,10 @@
     "approvedBy": "user",
     "approvalNote": "هر دسته در ۲۰۲۶-۱۲-۲۰ با دستور صریح جداگانهٔ کاربر ادغام و منتشر شد و به v58 رسید؛ این ثبت، فرادادهٔ کهنهٔ pending-user را اصلاح می‌کند"
   },
-  "cacheName": "ek-statute-civil-v2",
+  "cacheName": "ek-statute-civil-v3",
   "checkedOn": "۱۴۰۵/۹/۲۹",
   "consolidatedThrough": "۱۴۰۵/۹/۲۹",
-  "dataVersion": "civil-complete.2",
+  "dataVersion": "civil-complete.3",
   "enacted": "۱۳۰۷/۲/۱۸",
   "label": "قانون مدنی",
   "law": "civil",
