@@ -80,51 +80,133 @@
     const parts = p.split('/').filter(Boolean);
     return { name: parts[0] || 'home', params: Object.assign(parts.slice(1), { q: q || '' }) };
   }
-  // پشتهٔ ناوبری داخل برنامه: برگشت باید به مبدأ واقعی (مرور، جست‌وجو، آزمون…) و همان اسکرول برگردد.
-  App._navStack = [];
-  App._scrollByHash = {};
+  // پشتهٔ ناوبری داخل برنامه: هر ورودی تاریخچه شناسهٔ خودش را دارد تا حرکت
+  // روبه‌جلو A←B←A با Back اشتباه گرفته نشود و اسکرول هر ورودی جدا بماند.
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { }
+  App._navStack = []; // [{id, hash, y}]
+  App._navIndex = -1;
+  App._navSeq = 0;
+  App._pendingTraversal = null;
+  const navEntryId = () => { try { const st = history.state; return st && st.ekEntry ? st.ekEntry : null; } catch (e) { return null; } };
+  const stampEntry = id => { try { history.replaceState({ ekEntry: id }, '', location.href); } catch (e) { } };
+  App.replaceHash = function (hash) {
+    try { history.replaceState(history.state, '', hash); } catch (e) { }
+    const cur = App._navStack[App._navIndex]; if (cur) cur.hash = hash;
+  };
   App.navBack = function (fallback) {
-    if (App._navStack.length > 1) { history.back(); return true; }
-    location.hash = fallback || '#/';
+    if (App._navIndex > 0) { history.back(); return true; }
+    // ورودی قبلی داخل برنامه نداریم (reload/deep link): مقصد جای همین ورودی
+    // می‌نشیند تا Back بعدی چرخهٔ درس↔فهرست نسازد.
+    try { location.replace(fallback || '#/'); } catch (e) { location.hash = fallback || '#/'; }
     return false;
   };
+  // نوار مقصدهای روشن: کاربر از هر جلسه‌ای بداند خانه، درس، تست و پرونده کجاست.
+  App.contextNav = function (items, label) {
+    return h('nav', { class: 'ctxnav', 'aria-label': label || 'مقصدهای این بخش' },
+      items.filter(Boolean).map(x => h('a', {
+        class: 'ctxnav-i' + (x.current ? ' on' : ''), href: x.href,
+        'aria-current': x.current ? 'page' : null,
+      }, x.label)));
+  };
+  // لایه‌های روی صفحه (برگه، فهرست مطالب، منو) ورودی تاریخچه می‌گیرند تا Back
+  // اندروید/مرورگر اول همان لایه را ببندد، نه اینکه کاربر را از صفحه بیرون ببرد.
+  App._overlays = [];
+  App.overlayOpened = function (close) {
+    if (App._overlays.includes(close)) return;
+    App._overlays.push(close);
+    try { history.pushState({ ekOverlay: App._overlays.length, ekEntry: navEntryId() }, '', location.href); } catch (e) { }
+  };
+  App.overlayClosed = function (close, fromPop) {
+    const i = App._overlays.lastIndexOf(close);
+    if (i < 0) return;
+    App._overlays.splice(i, 1);
+    if (!fromPop && !App._overlayRouteClear) { try { history.back(); } catch (e) { } }
+  };
+  addEventListener('popstate', ev => {
+    const st = ev.state || {};
+    if (st.ekOverlay) {
+      // جلو رفتن به ورودی لایهٔ بسته‌شده یا برگشت روی آن از صفحهٔ بعد:
+      // لایه‌ای برای بازکردن نیست؛ یک قدم دیگر عقب می‌رویم تا تله ساخته نشود.
+      if (!App._overlays.length) { try { history.back(); } catch (e) { } }
+      return;
+    }
+    const close = App._overlays[App._overlays.length - 1];
+    if (close) { close(true); return; }
+    App._pendingTraversal = st.ekEntry || null;
+  });
   App.route = async function (keepScroll) {
     // جلسهٔ نوشتاری یا شفاهی در جریان: هیچ مسیر دیگری داخل برنامه باز نمی‌شود تا جلسه تمام یا لغو شود.
     if (App.examLocked) {
-      if (location.hash !== App.examLockedHash) history.replaceState(null, '', App.examLockedHash);
+      if (location.hash !== App.examLockedHash) history.replaceState({ ekEntry: navEntryId() }, '', App.examLockedHash);
       return;
     }
     // هر ناوبری شناسهٔ تازه می‌گیرد تا پاسخ async مسیر قبلی نتواند نمای جدید را بازنویسی کند.
     App.routeVersion = (App.routeVersion || 0) + 1;
-    const el = view(); const { name, params } = parseHash();
+    const version = App.routeVersion;
+    const host = view(); const { name, params } = parseHash();
     // پس از بازبارگذاری هم جلسهٔ تمام‌نشده اول برمی‌گردد تا جست‌وجو و یادداشت وسط جلسه باز نشود.
+    // replace است، نه push، تا Back تلهٔ خانه↔جلسه نسازد.
     const activeExam = App.S && App.S.exam && App.S.exam.activeWritten;
     if (activeExam && Date.now() < activeExam.endsAt && !(name === 'exam' && params[0] === 'written') && !(name === 'write' && params[0] === 'exam')) {
-      location.hash = '#/exam/written';
+      try { location.replace('#/exam/written'); } catch (e) { location.hash = '#/exam/written'; }
       return;
     }
     const activeOral = App.S && App.S.exam && App.S.exam.activeOral && window.ExamPure
       ? window.ExamPure.oralStatus(App.S.exam.activeOral, Date.now()) : null;
     if (activeOral && activeOral.phase !== 'ended' && !(name === 'exam' && params[0] === 'oral')) {
-      location.hash = '#/exam/oral';
+      try { location.replace('#/exam/oral'); } catch (e) { location.hash = '#/exam/oral'; }
       return;
     }
     const y = scrollY;
     const curHash = location.hash || '#/';
     const stack = App._navStack;
     let restoreY = null;
-    if (stack.length && stack[stack.length - 1] !== curHash) {
-      App._scrollByHash[stack[stack.length - 1]] = y;
-      if (stack.length > 1 && stack[stack.length - 2] === curHash) { stack.pop(); restoreY = App._scrollByHash[curHash]; }
-      else stack.push(curHash);
-    } else if (!stack.length) stack.push(curHash);
+    const traversalId = App._pendingTraversal; App._pendingTraversal = null;
+    const current = stack[App._navIndex];
+    if (current && current.hash === curHash && !traversalId) {
+      // همان ورودی (route(true) یا تازه‌سازی نما): اسکرول فعلی حفظ می‌شود.
+      current.y = y;
+    } else if (traversalId && stack.some(e => e.id === traversalId)) {
+      if (current) current.y = y;
+      App._navIndex = stack.findIndex(e => e.id === traversalId);
+      const dest = stack[App._navIndex];
+      dest.hash = curHash;
+      restoreY = dest.y;
+    } else if (traversalId || !stack.length) {
+      // ورودی ناشناخته: reload، deep link یا تاریخچهٔ پیش از اجرای برنامه.
+      const id = traversalId || navEntryId() || ('e' + (++App._navSeq));
+      App._navStack = [{ id, hash: curHash, y: 0 }];
+      App._navIndex = 0;
+      if (!navEntryId()) stampEntry(id);
+    } else {
+      // حرکت روبه‌جلو با hash تازه؛ حتی اگر مقصد با صفحهٔ قبلی یکی باشد.
+      if (current) current.y = y;
+      stack.length = App._navIndex + 1;
+      const id = 'e' + (++App._navSeq) + '-' + Date.now().toString(36);
+      stack.push({ id, hash: curHash, y: 0 });
+      App._navIndex = stack.length - 1;
+      stampEntry(id);
+    }
     App._restoreY = restoreY;
     if (curCleanup) { try { curCleanup(); } catch (e) { } curCleanup = null; }
     if (App.cleanup) { try { App.cleanup(); } catch (e) { } App.cleanup = null; }
+    // ناوبری تازه لایه‌ها را می‌بندد؛ ورودی تاریخچهٔ لایه نباید Back بعدی را بخورد.
+    App._overlayRouteClear = true;
+    closeMenu(false, true);
     App.closeSheet && App.closeSheet();
-    el.innerHTML = '';
+    App._overlays.length = 0;
+    App._overlayRouteClear = false;
+    // هر نما در ظرف خودش ساخته می‌شود؛ پاسخ async مسیر قدیمی داخل ظرف
+    // جداشده می‌نویسد و نمی‌تواند صفحهٔ تازه را آلوده کند.
+    const el = h('div', { class: 'route-view' });
+    host.innerHTML = '';
+    host.append(el);
     document.body.dataset.page = name;
-    $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.n === navOf(name)));
+    $$('#nav a').forEach(a => {
+      const on = a.dataset.n === navOf(name);
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
     try {
       let r;
       if (name === 'home') r = await home(el);
@@ -146,17 +228,27 @@
       else if (name === 'plan') r = await App.view.plan(el);
       else if (name === 'search') r = await search(el, params);
       else if (name === 'more') r = await more(el);
-      else if (name === 'settings') r = await settings(el);
+      else if (name === 'settings') r = await settings(el, params);
       else el.append(h('div', { class: 'empty' }, 'صفحه پیدا نشد.', h('a', { href: '#/' }, ' خانه')));
+      if (version !== App.routeVersion) {
+        // مسیر قدیمی تمام شد؛ cleanup خودش را همین‌جا اجرا کن، صفحهٔ تازه را دست نزن.
+        if (typeof r === 'function') { try { r(); } catch (e) { } }
+        return;
+      }
       if (typeof r === 'function') curCleanup = r;
     } catch (e) {
+      if (version !== App.routeVersion) return;
       console.error(e);
-      el.append(h('div', { class: 'empty' }, 'خطا در نمایش این صفحه.', h('br'), h('a', { href: '#/' }, 'بازگشت به خانه')));
+      el.innerHTML = '';
+      el.append(h('div', { class: 'empty' }, 'خطا در نمایش این صفحه.', h('br'),
+        h('button', { class: 'btn', type: 'button', onclick: () => App.route(true) }, 'تلاش دوباره'), ' ',
+        h('a', { href: '#/' }, 'بازگشت به خانه')));
     }
+    if (version !== App.routeVersion) return;
     if (name !== 'day') scrollTo(0, keepScroll ? y : (restoreY != null ? restoreY : 0));
     updBadge();
   };
-  function navOf(n) { return ({ home: 'home', plan: 'home', lib: 'lib', topics: 'lib', day: 'lib', review: 'review', tests: 'tests', quiz: 'tests' })[n] || 'more'; }
+  function navOf(n) { return ({ home: 'home', lib: 'lib', topics: 'lib', topic: 'lib', 'topic-quiz': 'lib', day: 'lib', review: 'review', tests: 'tests', quiz: 'tests' })[n] || 'more'; }
   function updBadge() {
     const n = App.dueCount(); const b = $('#nav a[data-n=review] .nb');
     if (b) { b.textContent = n ? fa(n > 99 ? '99+' : n) : ''; b.style.display = n ? '' : 'none'; }
@@ -185,10 +277,10 @@
     let n = 0, ok = 0; Object.values(S.att).forEach(A => Object.values(A).forEach(r => { n++; if (r.f.c) ok++; }));
     const left = App.diffDays(App.today(), S.settings.goal);
     el.append(h('div', { class: 'tiles' },
-      h('a', { class: 'tile' + (due ? ' hot' : ''), href: '#/review' }, h('b', null, fa(due)), h('span', null, 'بازگشت امروز')),
+      h('a', { class: 'tile' + (due ? ' hot' : ''), href: '#/review' }, h('b', null, fa(due)), h('span', null, 'مرور امروز')),
       h('a', { class: 'tile', href: '#/lib' }, h('b', null, fa(readN) + '/' + fa(days.length)), h('span', null, 'روز خوانده‌شده')),
       h('a', { class: 'tile', href: '#/stats' }, h('b', null, n ? fa(Math.round(ok / n * 100)) + '٪' : '—'), h('span', null, 'درستی تست‌ها، بار اول')),
-      h('a', { class: 'tile', href: '#/settings' }, h('b', null, left >= 0 ? fa(left) : '—'), h('span', null, left >= 0 ? 'روز تا آزمون تقریبی' : 'آزمون گذشته'))));
+      h('a', { class: 'tile', href: '#/plan' }, h('b', null, left >= 0 ? fa(left) : '—'), h('span', null, left >= 0 ? 'روز تا آزمون تقریبی' : 'آزمون گذشته'))));
     // سرعت
     const act14 = []; for (let i = 0; i < 14; i++) act14.push((S.act[App.addDays(App.today(), -i)] || {}).r || 0);
     const rd14 = act14.reduce((a, b) => a + b, 0); const unread = days.length - readN;
@@ -202,7 +294,7 @@
       el.append(h('a', { class: 'cp', href: '#/lib/' + c.id }, h('div', { class: 'rowline' }, h('span', null, h('span', { class: 'dot', style: 'background:' + c.c }), c.name), h('span', { class: 'mut' }, fa(r) + ' از ' + fa(ds.length))), h('div', { class: 'progress' }, h('i', { style: 'width:' + Math.round(r / ds.length * 100) + '%;background:' + c.c }))));
     });
     el.append(h('h2', { class: 'gh' }, 'میان‌بُر'), h('div', { class: 'quick' },
-      h('a', { class: 'btn', href: '#/search' }, 'جست‌وجو در همهٔ روزها'), h('a', { class: 'btn', href: '#/exam' }, 'تمرین آزمون واقعی'), h('a', { class: 'btn', href: '#/write' }, 'تمرین نوشتن'), h('a', { class: 'btn', href: '#/final' }, 'مرور نهایی'), h('a', { class: 'btn', href: '#/notes' }, 'یادداشت‌ها')));
+      h('a', { class: 'btn', href: '#/search' }, 'جست‌وجو در همهٔ روزها'), h('a', { class: 'btn', href: '#/exam' }, 'تمرین آزمون واقعی'), h('a', { class: 'btn', href: '#/write' }, 'تمرین نوشتن'), h('a', { class: 'btn', href: '#/final' }, 'مرور نهایی'), h('a', { class: 'btn', href: '#/notes' }, 'یادداشت‌ها و نشان‌ها')));
   }
 
   /* ---------- کتابخانه ---------- */
@@ -229,12 +321,12 @@
           box.append(h('a', { class: 'day' + (S.read[d] ? ' rd' : ''), href: '#/day/' + d },
             h('span', { class: 'dnum', style: S.read[d] ? 'background:' + c.c + ';color:#fff' : 'border-color:' + c.c + ';color:' + c.c }, S.read[d] ? '✓' : fa(d)),
             h('span', { class: 'dt' }, h('b', null, (S.read[d] ? 'روز ' + fa(d) + ' · ' : '') + (m.title || '')), h('small', null, [m.counts && m.counts.tests ? fa(m.counts.tests) + ' تست' : '', (m.counts && (m.counts.cards + m.counts.golds)) ? fa(m.counts.cards + m.counts.golds) + ' کارت' : '', m.written && m.written.length ? fa(m.written.length) + ' تمرین نوشتن' : ''].filter(Boolean).join(' · '))),
-            h('span', { class: 'dbadges' }, a ? h('span', { class: 'badge ' + (a.pct < 50 ? 'bad' : a.pct < 75 ? 'mid' : 'ok') }, fa(a.pct) + '٪') : null, mk ? h('span', { class: 'badge' }, '★' + fa(mk)) : null, nn ? h('span', { class: 'badge' }, '✎' + fa(nn)) : null)));
+            h('span', { class: 'dbadges' }, a ? h('span', { class: 'badge ' + (a.pct < 50 ? 'bad' : a.pct < 75 ? 'mid' : 'ok') }, fa(a.pct) + '٪') : null, mk ? h('span', { class: 'badge', title: 'بخش علامت‌خورده' }, '★ ' + fa(mk)) : null, nn ? h('span', { class: 'badge', title: 'یادداشت و هایلایت' }, '✎ ' + fa(nn)) : null)));
         });
       });
-      if (!box.children.length) box.append(h('div', { class: 'empty' }, 'موردی پیدا نشد.'));
+      if (!box.children.length) box.append(h('div', { class: 'empty' }, cid && !App.COURSES.some(c => c.id === cid) ? 'چنین درسی نیست.' : 'موردی پیدا نشد.', flt.value ? h('button', { class: 'btn sm', type: 'button', onclick: () => { flt.value = ''; App.replaceHash('#/lib' + (cid ? '/' + cid : '')); draw(); } }, 'پاک‌کردن فیلتر') : h('a', { href: '#/lib' }, ' همهٔ درس‌ها')));
     }
-    flt.addEventListener('input', () => { const base = '#/lib' + (cid ? '/' + cid : ''); try { history.replaceState(null, '', base + (flt.value.trim() ? '?f=' + encodeURIComponent(flt.value.trim()) : '')); } catch (e) {} if (App._navStack.length) App._navStack[App._navStack.length - 1] = location.hash; draw(); }); draw();
+    flt.addEventListener('input', () => { const base = '#/lib' + (cid ? '/' + cid : ''); App.replaceHash(base + (flt.value.trim() ? '?f=' + encodeURIComponent(flt.value.trim()) : '')); draw(); }); draw();
   }
 
   /* ---------- مطالعهٔ موضوعی ---------- */
@@ -284,7 +376,7 @@
   async function search(el, params) {
     const routeVersion = App.routeVersion || 0;
     const q0 = new URLSearchParams(params.q || '');
-    el.append(h('h1', { class: 'ph' }, 'جست‌وجو'));
+    el.append(h('h1', { class: 'ph' }, 'جست‌وجو در روزها'), h('p', { class: 'mut' }, 'فقط متن ۱۷۸ روز جست‌وجو می‌شود؛ متن قانون و رأی داخل برگهٔ ارجاع هر روز است.'));
     const inp = h('input', { type: 'search', class: 'flt', placeholder: 'مثلاً: ماده ۱۹، تعدد، اعسار، ۴۱۲…', value: q0.get('q') || '' });
     const cs = h('select', null, h('option', { value: '' }, 'همهٔ دروس'), App.COURSES.filter(c => App.days().some(d => App.courseOf(d) === c.id)).map(c => h('option', { value: c.id, selected: q0.get('c') === c.id ? true : null }, c.name)));
     const out = h('div'); const st = h('p', { class: 'mut' });
@@ -294,10 +386,10 @@
     function go() {
       if (routeVersion !== (App.routeVersion || 0)) return;
       out.innerHTML = ''; const q = inp.value.trim();
-      try { history.replaceState(null, '', '#/search' + (q || cs.value ? '?q=' + encodeURIComponent(q) + (cs.value ? '&c=' + encodeURIComponent(cs.value) : '') : '')); } catch (e) {}
-      if (App._navStack.length) App._navStack[App._navStack.length - 1] = location.hash;
+      App.replaceHash('#/search' + (q || cs.value ? '?q=' + encodeURIComponent(q) + (cs.value ? '&c=' + encodeURIComponent(cs.value) : '') : ''));
       if (q.length < 2) { st.textContent = 'دست‌کم دو حرف بنویس.'; return; }
       const res = App.runSearch(q, { course: cs.value }); st.textContent = fa(res.length) + ' نتیجه' + (res.length > 80 ? ' (۸۰ مورد اول)' : '');
+      if (!res.length) out.append(h('div', { class: 'empty' }, 'نتیجه‌ای پیدا نشد. عبارت کوتاه‌تر یا شکل دیگری از واژه را امتحان کن؛ جست‌وجو فقط متن روزهاست.', h('button', { class: 'btn sm', type: 'button', onclick: () => { inp.value = ''; cs.value = ''; go(); inp.focus(); } }, 'پاک‌کردن جست‌وجو و صافی درس')));
       const words = window.Parser.norm(q).split(' ').filter(Boolean);
       let cur = null;
       res.slice(0, 80).forEach(b => {
@@ -319,7 +411,7 @@
     el.append(h('h1', { class: 'ph' }, 'سابقه و ادامهٔ مطالعه'),
       h('p', { class: 'mut' }, 'دفعات ورود به مطالعه، زمان فعال خواندن و آخرین محل توقف هر روز در این بخش ثبت می‌شود.'));
     if (!rows.length) {
-      el.append(h('div', { class: 'empty' }, 'هنوز سابقه‌ای ثبت نشده است. با بازکردن یک روز و مطالعهٔ آن، سابقه در اینجا نمایش داده می‌شود.'));
+      el.append(h('div', { class: 'empty' }, 'هنوز سابقه‌ای ثبت نشده است. با بازکردن یک روز و مطالعهٔ آن، سابقه در اینجا نمایش داده می‌شود.', h('a', { class: 'btn pri sm', href: '#/lib' }, 'رفتن به درس‌ها')));
       return;
     }
     const fmtDate = ts => ts ? new Date(ts).toLocaleString('fa-IR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
@@ -364,21 +456,21 @@
   let deferredInstall = null;
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
 
-  async function settings(el) {
+  async function settings(el, params) {
     await App.loadPlan(); const S = App.S; const st = S.settings;
     el.append(h('h1', { class: 'ph' }, 'تنظیمات'));
     const seg = h('div', { class: 'seg' });
-    [['auto', 'خودکار'], ['light', 'روشن'], ['dark', 'تیره']].forEach(([v, l]) => seg.append(h('button', { class: 'segb' + (st.theme === v ? ' on' : ''), onclick: ev => { st.theme = v; document.documentElement.dataset.theme = v; $$('.segb', seg).forEach(b => b.classList.remove('on')); ev.currentTarget.classList.add('on'); App.save(); } }, l)));
-    const fs = h('input', { type: 'range', min: 13, max: 26, value: st.fs, oninput: () => { st.fs = +fs.value; document.documentElement.style.setProperty('--fs', st.fs + 'px'); App.save(); } });
+    [['auto', 'خودکار'], ['light', 'روشن'], ['dark', 'تیره']].forEach(([v, l]) => seg.append(h('button', { class: 'segb' + (st.theme === v ? ' on' : ''), type: 'button', 'aria-pressed': st.theme === v ? 'true' : 'false', onclick: ev => { st.theme = v; document.documentElement.dataset.theme = v; $$('.segb', seg).forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }); ev.currentTarget.classList.add('on'); ev.currentTarget.setAttribute('aria-pressed', 'true'); App.save(); } }, l)));
+    const fsVal = h('span', { class: 'mut' }, fa(st.fs) + ' پیکسل'); const fs = h('input', { type: 'range', min: 13, max: 26, value: st.fs, oninput: () => { st.fs = +fs.value; fsVal.textContent = fa(st.fs) + ' پیکسل'; document.documentElement.style.setProperty('--fs', st.fs + 'px'); App.save(); } });
     const goal = h('input', { type: 'date', value: st.goal, onchange: async () => { const plan = await App.loadPlan(); if (!goal.value || !await App.setPlanDates(plan.start, goal.value)) { goal.value = st.goal; App.toast('تاریخ آزمون باید بعد از شروع برنامه باشد'); return; } gl.textContent = App.jal(st.goal, true); App.toast('تاریخ آزمون و برنامه همگام شد'); } });
     const gl = h('span', { class: 'mut' }, App.jal(st.goal, true));
-    const cap = h('input', { type: 'number', min: 5, max: 300, value: st.cap, onchange: () => { st.cap = Math.max(5, +cap.value || 40); App.save(); } });
+    const cap = h('input', { type: 'number', min: 5, max: 300, value: st.cap, onchange: () => { st.cap = Math.max(5, Math.min(300, +cap.value || 40)); cap.value = st.cap; App.save(); } });
     const ac = h('input', { type: 'checkbox', checked: st.autoCards ? true : null, onchange: () => { st.autoCards = ac.checked; App.save(); } });
-    const reviewMinutes = h('input', { type: 'number', min: 5, max: 120, value: st.reviewMinutes == null ? 20 : st.reviewMinutes, onchange: () => { st.reviewMinutes = Math.max(5, Math.min(120, +reviewMinutes.value || 20)); App.save(); } });
+    const reviewMinutes = h('input', { type: 'number', min: 5, max: 120, value: st.reviewMinutes == null ? 20 : st.reviewMinutes, onchange: () => { st.reviewMinutes = Math.max(5, Math.min(120, +reviewMinutes.value || 20)); reviewMinutes.value = st.reviewMinutes; App.save(); } });
     const produceFirst = h('input', { type: 'checkbox', checked: st.produceFirst ? true : null, onchange: () => { st.produceFirst = produceFirst.checked; App.save(); } });
     el.append(h('div', { class: 'card' },
       h('label', { class: 'fld' }, 'ظاهر', seg),
-      h('label', { class: 'fld' }, 'اندازهٔ متن درس', fs),
+      h('label', { class: 'fld' }, 'اندازهٔ متن درس و تست', fs, fsVal),
       h('label', { class: 'fld' }, 'تاریخ تقریبی آزمون اختبار (میلادی در ورودی؛ با برنامه سه‌دوره‌ای یکی است)', goal, gl),
       h('label', { class: 'fld' }, 'حداکثر مورد بازگشت روزانه', cap),
       h('label', { class: 'fld' }, 'سقف زمانی بازگشت روزانه (دقیقه)', reviewMinutes),
@@ -396,8 +488,10 @@
         h('span', null, 'روز ' + fa(m.day) + ' · ' + (m.title || '')),
         h('button', { class: 'btn sm', onclick: async () => {
           if (!confirm('روز ' + fa(m.day) + ' به نسخهٔ داخلی برنامه برگردد؟ نسخهٔ واردشده حذف می‌شود؛ پیشرفت و یادداشت می‌ماند.')) return;
-          await App.idb.del('x:' + m.day); delete App.S.extra[m.day]; App.invalidate(m.day);
-          await App.flush(); await App.loadIndex(); App.toast('به نسخهٔ داخلی برگشت'); App.route(true);
+          if (await App.idb.del('x:' + m.day) === false) { App.toast('حذف نسخهٔ واردشده انجام نشد؛ چیزی عوض نشد'); return; }
+          delete App.S.extra[m.day]; App.invalidate(m.day);
+          if (!await App.flush()) { App.toast('ذخیره‌سازی انجام نشد؛ برنامه را دوباره باز کن و بررسی کن'); return; }
+          await App.loadIndex(); App.toast('به نسخهٔ داخلی برگشت'); App.route(true);
         } }, 'بازگشت به نسخهٔ داخلی'))));
       el.append(card);
     }
@@ -413,14 +507,16 @@
 
     // پشتیبان
     const bfile = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', onchange: ev => importBackup(ev.target.files[0]) });
-    el.append(h('div', { class: 'card' }, h('b', null, 'پشتیبان‌گیری'), h('p', { class: 'mut' }, 'همهٔ پیشرفت، یادداشت، مرور، جلسه‌های تمرینی، کارنامه و روزهای واردشده فقط روی همین دستگاه ذخیره است. برنامه هر هفت روز یادآوری می‌کند؛ برای انتقال به دستگاه دیگر هم از همین استفاده کن.' + (App.examState().backup.lastBackupAt ? ' آخرین پشتیبان ثبت‌شده: ' + App.jal(App.dateOfTs(App.examState().backup.lastBackupAt), true) + '.' : ' هنوز پشتیبانی ثبت نشده است.')),
+    const backupCard = h('div', { class: 'card', id: 'backup-card' }, h('b', null, 'پشتیبان‌گیری'), h('p', { class: 'mut' }, 'همهٔ پیشرفت، یادداشت، مرور، جلسه‌های تمرینی، کارنامه و روزهای واردشده فقط روی همین دستگاه ذخیره است. برنامه هر هفت روز یادآوری می‌کند؛ برای انتقال به دستگاه دیگر هم از همین استفاده کن.' + (App.examState().backup.lastBackupAt ? ' آخرین پشتیبان ثبت‌شده: ' + App.jal(App.dateOfTs(App.examState().backup.lastBackupAt), true) + '.' : ' هنوز پشتیبانی ثبت نشده است.')),
       h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: async () => { try { await exportBackup(); } catch (e) { App.toast('پشتیبان‌گیری انجام نشد: ' + e.message); } } }, 'دریافت فایل پشتیبان'), h('button', { class: 'btn', onclick: () => bfile.click() }, 'بازیابی از فایل'), bfile),
-      h('p', { class: 'mut c' }, 'نسخه برنامه ' + ((window.AppVersion || {}).app || 'نامعلوم') + ' | قالب پشتیبان ' + fa((window.AppVersion || {}).backupFormat || 1))));
+      h('p', { class: 'mut c' }, 'نسخه برنامه ' + ((window.AppVersion || {}).app || 'نامعلوم') + ' | قالب پشتیبان ' + fa((window.AppVersion || {}).backupFormat || 1)));
+    el.append(backupCard);
+    if (new URLSearchParams((params && params.q) || '').get('backup') === '1') setTimeout(() => backupCard.scrollIntoView({ block: 'start' }), 50);
 
     if (deferredInstall) el.append(h('div', { class: 'card' }, h('b', null, 'نصب روی صفحهٔ اصلی'), h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: async () => { deferredInstall.prompt(); deferredInstall = null; } }, 'نصب برنامه'))));
     else el.append(h('p', { class: 'mut' }, 'برای نصب: در Chrome گزینهٔ «افزودن به صفحهٔ اصلی» و در Safari گزینهٔ Share ← «Add to Home Screen».'));
 
-    el.append(h('div', { class: 'card' }, h('b', null, 'پاک‌کردن'), h('p', { class: 'mut' }, 'پاک‌کردن پیشرفت، یادداشت و مرور (روزهای واردشده باقی می‌ماند).'), h('button', { class: 'btn bad', onclick: async () => { if (confirm('همهٔ پیشرفت و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.') && confirm('مطمئنی؟ بهتر است اول پشتیبان بگیری.')) { const ex = App.S.extra; App.S = Object.assign({}, App.S, { read: {}, study: {}, att: {}, rev: {}, ann: [], wr: {}, marks: {}, act: {}, last: null, final: {}, holiday: null, learning: { v: 1, sessions: {}, reviewLog: [], wellbeing: {}, minimumDays: {}, reserveOverrides: {}, mixed: [] }, quizSession: null, exam: window.ExamPure.emptyExam() }); App.S.extra = ex; App.topicState = { schemaVersion: 1, topics: {} }; await Promise.all([App.flush(), App.saveTopicState(), App.clearPlan()]); location.hash = '#/'; location.reload(); } } }, 'پاک‌کردن پیشرفت')));
+    el.append(h('div', { class: 'card' }, h('b', null, 'پاک‌کردن'), h('p', { class: 'mut' }, 'پاک‌کردن پیشرفت، یادداشت، مرور و بایگانی سابقه (روزهای واردشده و تنظیمات باقی می‌ماند).'), h('button', { class: 'btn bad', onclick: async () => { if (confirm('همهٔ پیشرفت و یادداشت‌ها پاک شود؟ این کار برگشت‌پذیر نیست.') && confirm('مطمئنی؟ بهتر است اول پشتیبان بگیری.')) { const ex = App.S.extra; App.S = Object.assign({}, App.S, { read: {}, study: {}, att: {}, rev: {}, ann: [], wr: {}, marks: {}, act: {}, last: null, final: {}, holiday: null, archive: { v: 1, att: {}, rev: {}, wr: {}, topics: {}, reviewQueues: [], learning: [] }, learning: { v: 1, sessions: {}, reviewLog: [], wellbeing: {}, minimumDays: {}, reserveOverrides: {}, mixed: [] }, quizSession: null, exam: window.ExamPure.emptyExam() }); App.S.extra = ex; App.topicState = { schemaVersion: 1, topics: {} }; const okClear = await Promise.all([App.flush(), App.saveTopicState(), App.clearPlan()]); for (const k of await App.idb.keys()) if (/^(pre-restore|preimport):/.test(String(k))) await App.idb.del(k); if (okClear.includes(false)) { App.toast('بخشی از پاک‌کردن ذخیره نشد؛ فضای دستگاه را بررسی کن'); return; } location.hash = '#/'; location.reload(); } } }, 'پاک‌کردن پیشرفت')));
     const tot = App.idx.reduce((s, m) => s + ((m.counts && m.counts.tests) || 0), 0);
     el.append(h('p', { class: 'mut c' }, 'نسخه برنامه ' + ((window.AppVersion || {}).app || 'نامعلوم') + ' · ' + fa(App.idx.length) + ' روز · ' + fa(tot) + ' تست'));
   }
@@ -432,7 +528,8 @@
     const exam = App.examState();
     const previous = exam.backup;
     try {
-      await Promise.all([App.flush(), App.saveTopicState()]);
+      const flushed = await Promise.all([App.flush(), App.saveTopicState()]);
+      if (flushed.includes(false)) throw new Error('ذخیره‌سازی روی دستگاه کامل نشد');
       const keys = (await App.idb.keys()).filter(k => String(k).startsWith('x:')); const extra = {};
       for (const k of keys) extra[k] = await App.idb.get(k);
       const payload = window.ExamPure.backupPayload({ state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra, contentVersion: (window.AppVersion || {}).cache || null });
@@ -440,31 +537,52 @@
       download('ekhtebar-backup-' + App.today() + '.json', blob);
       // زمان پشتیبان فقط پس از ساخته شدن فایل و شروع دانلود ثبت می‌شود، نه پیش از آن.
       exam.backup = Object.assign({}, exam.backup, { lastBackupAt: Date.now(), snoozeUntil: null });
-      App.save(); await App.flush();
+      App.save(); if (!await App.flush()) throw new Error('ثبت زمان پشتیبان ذخیره نشد؛ فایل ساخته شد ولی یادآوری خاموش نشد');
     } catch (e) { exam.backup = previous; throw e; }
-    App.toast('فایل پشتیبان ساخته شد');
+    App.toast('فایل پشتیبان ساخته شد؛ ذخیره‌شدنش را در پوشهٔ دانلود بررسی کن', 4500);
   }
   async function importBackup(f) {
     if (!f) return;
     try {
+      if (f.size > 64 * 1024 * 1024) throw new Error('فایل پشتیبان بیش از حد بزرگ است');
       const data = window.ExamPure.restoreBackupData(JSON.parse(await f.text()));
       const summary = 'اطلاعات فعلی با این پشتیبان جایگزین شود؟' +
         (data.at ? '\nتاریخ پشتیبان: ' + App.jal(App.dateOfTs(data.at), true) : '') +
         '\nبرنامهٔ مطالعه: ' + (data.studyPlan ? 'از پشتیبان' : 'فعلی نگه داشته می‌شود') +
         '\nپیشرفت مباحث: ' + (data.topicState ? 'از پشتیبان' : 'فعلی نگه داشته می‌شود') +
+        (data.appVersion ? '\nنسخهٔ برنامهٔ پشتیبان: ' + data.appVersion : '') +
+        '\nروز خوانده‌شده در پشتیبان: ' + fa(Object.keys(data.state.read || {}).length) + ' · پاسخ ثبت‌شده: ' + fa(Object.values(data.state.att || {}).reduce((s, d) => s + Object.keys(d || {}).length, 0)) +
         '\nروزهای واردشده در پشتیبان: ' + fa(Object.keys(data.extra).length) +
         '\nپیش از بازیابی، از وضعیت فعلی یک نسخهٔ داخلی نگه داشته می‌شود.';
       if (!confirm(summary)) return;
       // نسخهٔ داخلی پیش از بازیابی + مجموعهٔ دقیق روزهای واردشده (حذف غایب‌ها)
-      await App.flush();
+      if (!await App.flush()) throw new Error('ذخیرهٔ وضعیت فعلی کامل نشد؛ بازیابی شروع نشد');
       const curKeys = (await App.idb.keys()).filter(k => String(k).startsWith('x:'));
       const curExtra = {}; for (const k of curKeys) curExtra[k] = await App.idb.get(k);
-      await App.idb.set('pre-restore:' + Date.now(), { state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra: curExtra });
-      for (const k of curKeys) if (!(k in data.extra)) await App.idb.del(k);
-      for (const k in data.extra) await App.idb.set(k, data.extra[k]);
-      await App.idb.set('state', data.state);
-      if (data.topicState) await App.idb.set('topicState', data.topicState);
-      if (data.studyPlan) await App.restorePlan(data.studyPlan);
+      const snapshot = { state: App.S, topicState: App.topicState, studyPlan: await App.planSnapshot(), extra: curExtra };
+      const must = async (ok, what) => { if (ok === false) throw new Error('نوشتن ' + what + ' انجام نشد'); };
+      await must(await App.idb.set('pre-restore:' + Date.now(), snapshot), 'نسخهٔ داخلی پیش از بازیابی');
+      // نسخه‌های داخلی قدیمی انباشته نمی‌شوند؛ فقط دو تای آخر می‌ماند.
+      const olds = (await App.idb.keys()).filter(k => /^pre-restore:/.test(String(k))).sort();
+      for (const k of olds.slice(0, Math.max(0, olds.length - 2))) await App.idb.del(k);
+      try {
+        for (const k of curKeys) if (!(k in data.extra)) await must(await App.idb.del(k), k);
+        for (const k in data.extra) await must(await App.idb.set(k, data.extra[k]), k);
+        await must(await App.idb.set('state', data.state), 'پیشرفت');
+        if (data.topicState) await must(await App.idb.set('topicState', data.topicState), 'پیشرفت مباحث');
+        if (data.studyPlan && await App.restorePlan(data.studyPlan) === false) throw new Error('نوشتن برنامهٔ مطالعه انجام نشد');
+      } catch (e) {
+        // تلاش برای برگرداندن وضعیت پیش از بازیابی؛ اگر آن هم نشد، صریح می‌گوییم.
+        let rolled = true;
+        try {
+          for (const k of (await App.idb.keys()).filter(k => String(k).startsWith('x:'))) if (!(k in curExtra)) rolled = await App.idb.del(k) !== false && rolled;
+          for (const k in curExtra) rolled = await App.idb.set(k, curExtra[k]) !== false && rolled;
+          rolled = await App.idb.set('state', snapshot.state) !== false && rolled;
+          rolled = await App.idb.set('topicState', snapshot.topicState) !== false && rolled;
+          if (snapshot.studyPlan) rolled = await App.restorePlan(snapshot.studyPlan) !== false && rolled;
+        } catch (_) { rolled = false; }
+        throw new Error(e.message + (rolled ? '؛ وضعیت قبلی برگردانده شد' : '؛ برگرداندن وضعیت قبلی هم کامل نشد، از فایل پشتیبان دوباره بازیابی کن'));
+      }
       location.reload();
     } catch (e) { alert('بازیابی انجام نشد: ' + e.message); }
   }
@@ -473,7 +591,8 @@
   function guessCourse(d) { for (const c of App.COURSES) if (c.from && d >= c.from && d <= c.to) return c.id; return 'other'; }
   async function importFiles(files) {
     if (!files.length) return;
-    const items = [];
+    if (files.length > 400) { App.toast('تعداد فایل‌ها بیش از حد است'); return; }
+    const items = []; let totalChars = 0;
     for (const f of files) {
       if (/\.zip$/i.test(f.name)) {
         try {
@@ -481,9 +600,9 @@
           const z = await JSZip.loadAsync(f);
           const names = Object.keys(z.files).filter(name => !z.files[name].dir && /\.(md|txt)$/i.test(name) && !/__MACOSX|\/\./.test(name));
           if (names.length > 400) { App.toast('تعداد فایل‌های ZIP بیش از حد است: ' + f.name); continue; }
-          for (const name of names) { const e = z.files[name]; const text = await e.async('string'); if (text.length > 2 * 1024 * 1024) { App.toast('فایل بیش از حد بزرگ رد شد: ' + name); continue; } items.push({ name: name.split('/').pop(), text }); }
+          for (const name of names) { const e = z.files[name]; const text = await e.async('string'); if (text.length > 2 * 1024 * 1024 || totalChars + text.length > 32 * 1024 * 1024) { App.toast('فایل بیش از حد بزرگ رد شد: ' + name); continue; } totalChars += text.length; items.push({ name: name.split('/').pop(), text }); }
         } catch (e) { App.toast('ZIP خوانده نشد: ' + f.name); }
-      } else items.push({ name: f.name, text: await f.text() });
+      } else { if (f.size > 2 * 1024 * 1024 || totalChars + f.size > 32 * 1024 * 1024) { App.toast('فایل بیش از حد بزرگ رد شد: ' + f.name); continue; } const text = await f.text(); totalChars += text.length; items.push({ name: f.name, text }); }
     }
     const rows = items.map(it => {
       const d = window.Parser.dayFromName(it.name) || window.Parser.dayFromText(it.text) || '';
@@ -535,8 +654,10 @@
         try {
           await exportBackup();
           for (const item of replacements) {
-            await App.idb.set('preimport:' + item.d + ':' + Date.now(), item.backup);
+            if (await App.idb.set('preimport:' + item.d + ':' + Date.now(), item.backup) === false) throw new Error('نسخهٔ داخلی روز ' + fa(item.d) + ' ذخیره نشد');
           }
+          const oldPre = (await App.idb.keys()).filter(k => /^preimport:/.test(String(k))).sort();
+          for (const k of oldPre.slice(0, Math.max(0, oldPre.length - 10))) await App.idb.del(k);
         } catch (e) {
           go.disabled = false;
           App.toast('پشتیبان‌گیری انجام نشد؛ هیچ روزی جایگزین نشد: ' + e.message);
@@ -566,12 +687,14 @@
           continue;
         }
         const meta = { day: d, title: window.Parser.shortTitle(p.title, r.name) || ('روز ' + d), subtitle: p.subtitle, size: r.text.length, counts: p.counts, warn: p.warn, issues: p.issues, course: r.course, written: p.written.map(w => ({ id: w.id, stableId: w.stableId, kind: w.kind, title: w.title, a: !!w.answer })), imported: true, importedAt: Date.now() };
-        await App.idb.set('x:' + d, { md: r.text });
+        if (await App.idb.set('x:' + d, { md: r.text }) === false) { rep.push({ message: 'روز ' + fa(d) + ': متن ذخیره نشد؛ وارد نشد' }); continue; }
         App.S.extra[d] = meta; App.invalidate(d);
         rep.push({ message: 'روز ' + fa(d) + ' ' + (old ? '(جایگزین شد؛ پشتیبان ذخیره شد)' : '(جدید)') + ': ' + fa(p.counts.tests) + ' تست، ' + fa(p.counts.cards + p.counts.golds) + ' کارت، ' + fa(p.written.length) + ' تمرین نوشتن' + (p.issues.length ? ' — هشدار: ' + p.issues.join('؛ ') : '') });
       }
-      await App.flush(); await App.loadIndex();
-      App.closeSheet(); App.sheet('گزارش ورود', h('div', null, rep.map(t => h('p', null, t.message)), h('button', { class: 'btn pri', onclick: () => { App.closeSheet(); App.route(); } }, 'بستن')));
+      if (!await App.flush()) rep.push({ message: 'ذخیرهٔ اطلاعات روزهای واردشده کامل نشد؛ فضای دستگاه را بررسی کن' }); await App.loadIndex();
+      // App.sheet خودش برگهٔ تأیید را بدون history.back() با گزارش جایگزین می‌کند؛
+      // بستن دستی پیش از آن، برگشتِ در صف را به بستن گزارش تازه تبدیل می‌کرد.
+      App.sheet('گزارش ورود', h('div', null, rep.map(t => h('p', null, t.message)), h('button', { class: 'btn pri', onclick: () => { App._overlayRouteClear = true; App.closeSheet(); App.route(); } }, 'بستن')));
     } }, 'وارد کن');
     App.sheet('تأیید ورود فایل‌ها', h('div', null, h('p', { class: 'mut' }, 'شمارهٔ روز و درس هر فایل را بررسی کن.'), tb, go));
   }
@@ -579,7 +702,13 @@
   /* ---------- منوی اصلی ---------- */
   let menuRoot = null;
   function menuLink(href, label, icon) {
-    return h('a', { class: 'menu-link', href, onclick: closeMenu }, h('span', { class: 'menu-icon', 'aria-hidden': 'true' }, icon), h('span', null, label));
+    const current = (location.hash || '#/') === href || (href !== '#/' && (location.hash || '').startsWith(href + '/'));
+    return h('a', { class: 'menu-link' + (current ? ' on' : ''), href, 'aria-current': current ? 'page' : null,
+      onclick: ev => {
+        const same = (location.hash || '#/') === href;
+        App._overlayRouteClear = true; closeMenu(false, true); App._overlayRouteClear = false;
+        if (same) { ev.preventDefault(); scrollTo(0, 0); }
+      } }, h('span', { class: 'menu-icon', 'aria-hidden': 'true' }, icon), h('span', null, label), current ? h('span', { class: 'badge ok' }, 'اینجا هستی') : null);
   }
   function menuGroup(label, links) {
     return h('section', { class: 'menu-group' }, h('h2', null, label), ...links.map(x => menuLink(x[0], x[1], x[2])));
@@ -590,15 +719,17 @@
       h('aside', { class: 'menu-drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'منوی اصلی', onclick: ev => ev.stopPropagation() },
         h('div', { class: 'menu-head' }, h('div', null, h('b', null, 'اختبار من'), h('small', null, 'دسترسی سریع به امکانات')), h('button', { class: 'menu-close', type: 'button', 'aria-label': 'بستن منو', onclick: closeMenu }, '×')),
         h('nav', { class: 'menu-list', 'aria-label': 'امکانات برنامه' },
-          menuGroup('فضای اصلی', [['#/', 'خانه', '⌂'], ['#/plan', 'برنامهٔ سه‌دوره‌ای', '◷'], ['#/lib', 'درس‌ها و منابع', '▤'], ['#/review', 'مرور', '↻'], ['#/tests', 'آزمون', '✓']]),
-          menuGroup('مطالعه و تمرین', [['#/topics', 'مطالعه موضوعی', '▦'], ['#/exam', 'تمرین آزمون واقعی', '◷'], ['#/write', 'تمرین نوشتن', '✎'], ['#/search', 'جست‌وجو در مطالب', '⌕'], ['#/study-history', 'سابقه و ادامهٔ مطالعه', '◷']]),
-          menuGroup('مرور و ارزیابی', [['#/exam/report', 'کارنامهٔ تمرینی', '▥'], ['#/exam/errors', 'دفتر خطا', '✎'], ['#/stats', 'آمار عملکرد', '▥'], ['#/final', 'مرور نهایی', '◉'], ['#/notes', 'یادداشت‌ها و نشان‌ها', '☆']]),
+          menuGroup('فضای اصلی', [['#/', 'خانه', '⌂'], ['#/plan', 'برنامهٔ سه‌دوره‌ای', '◷'], ['#/lib', 'درس‌ها', '▤'], ['#/review', 'مرور امروز', '↻'], ['#/tests', 'آزمون‌ها', '✓']]),
+          menuGroup('مطالعه و تمرین', [['#/topics', 'مطالعهٔ موضوعی', '▦'], ['#/exam', 'تمرین آزمون واقعی', '◷'], ['#/write', 'تمرین نوشتن', '✎'], ['#/search', 'جست‌وجو در روزها', '⌕'], ['#/study-history', 'سابقه و ادامهٔ مطالعه', '◷']]),
+          menuGroup('مرور و ارزیابی', [['#/exam/report', 'کارنامهٔ تمرینی', '▥'], ['#/exam/errors', 'دفتر خطا بر پایهٔ علت', '✎'], ['#/stats', 'آمار و نقاط قوت و ضعف', '▥'], ['#/final', 'مرور نهایی', '◉'], ['#/notes', 'یادداشت‌ها، هایلایت‌ها و نشان‌ها', '☆']]),
           menuGroup('مدیریت', [['#/settings', 'تنظیمات و پشتیبان‌گیری', '⚙']]))));
     menuRoot.addEventListener('click', ev => { if (ev.target === menuRoot) closeMenu(); });
     document.body.append(menuRoot);
   }
   function openMenu() {
+    if (menuRoot && !menuRoot.classList.contains('is-open')) { menuRoot.remove(); menuRoot = null; }
     buildMenu();
+    if (!menuRoot.classList.contains('is-open')) App.overlayOpened(closeMenu);
     menuRoot.classList.add('is-open');
     menuRoot.setAttribute('aria-hidden', 'false');
     document.body.classList.add('menu-open');
@@ -607,13 +738,14 @@
     const close = menuRoot.querySelector('.menu-close');
     if (close) close.focus();
   }
-  function closeMenu() {
+  function closeMenu(fromPop, navigating) {
     if (!menuRoot || !menuRoot.classList.contains('is-open')) return;
+    App.overlayClosed(closeMenu, fromPop === true);
     menuRoot.classList.remove('is-open');
     menuRoot.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('menu-open');
     const toggle = $('#menubtn');
-    if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); }
+    if (toggle) { toggle.setAttribute('aria-expanded', 'false'); if (!navigating) toggle.focus(); }
   }
 
   /* ---------- راه‌اندازی ---------- */
@@ -623,12 +755,12 @@
       navItem('home', '#/', 'خانه', 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'),
       navItem('lib', '#/lib', 'درس‌ها', 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7M8 11h7'),
       navItem('review', '#/review', 'مرور', 'M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2', true),
-      navItem('tests', '#/tests', 'آزمون', 'M9 11l3 3 8-8M5 5h9M5 10h2M5 15h9M5 20h14'));
+      navItem('tests', '#/tests', 'آزمون‌ها', 'M9 11l3 3 8-8M5 5h9M5 10h2M5 15h9M5 20h14'));
     $('#menubtn').addEventListener('click', openMenu);
     $('#sbtn').addEventListener('click', () => { location.hash = '#/search'; });
     addEventListener('keydown', ev => {
       if (!menuRoot || !menuRoot.classList.contains('is-open')) return;
-      if (ev.key === 'Escape') { closeMenu(); return; }
+      if (ev.key === 'Escape') { if (App._overlays[App._overlays.length - 1] === closeMenu) closeMenu(); return; }
       if (ev.key === 'Tab') {
         const focusable = Array.from(menuRoot.querySelectorAll('a[href],button:not([disabled])'));
         if (!focusable.length) return;
@@ -637,7 +769,7 @@
         else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
       }
     });
-    addEventListener('hashchange', () => { closeMenu(); App.route(); });
+    addEventListener('hashchange', () => { App.route(); });
     addEventListener('pagehide', () => App.flush());
     document.addEventListener('visibilitychange', () => { if (document.hidden) App.flush(); });
     await App.route();
@@ -650,11 +782,14 @@
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (!hadController || reloadingForUpdate) return;
         const ex = (App.S && App.S.exam) || {};
-        const inSession = (ex.activeWritten && Date.now() < ex.activeWritten.endsAt) ||
+        const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName || '');
+        const busy = App.examLocked || App._overlays.length || typing ||
+          (App.S && App.S.quizSession) || (App.S && App.S.reviewSession) ||
+          (ex.activeWritten && Date.now() < ex.activeWritten.endsAt) ||
           (ex.activeOral && ['thinking', 'speaking'].includes(ex.activeOral.phase));
-        if (inSession) { App.toast('نسخهٔ جدید آماده است؛ پس از پایان جلسه برنامه را ببند و باز کن'); return; }
+        if (busy) { App.toast('نسخهٔ جدید آماده است؛ پس از پایان این کار برنامه را ببند و باز کن', 6000); return; }
         reloadingForUpdate = true;
-        location.reload();
+        Promise.resolve(App.flush && App.flush()).catch(() => {}).then(() => location.reload());
       });
       navigator.serviceWorker.addEventListener('message', event => {
         const data = event.data || {};
@@ -671,14 +806,22 @@
           reg.addEventListener('updatefound', () => App.toast('به‌روزرسانی در حال آماده‌شدن است…', 4000));
           return reg.update();
         })
-        .catch(() => { });
+        .catch(() => { App.toast('بررسی به‌روزرسانی انجام نشد؛ نسخهٔ فعلی و داده‌ات سر جایش است', 6000); });
     }
   }
   function navItem(n, href, label, path, badge) {
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width', '24'); svg.setAttribute('height', '24');
     const p = document.createElementNS(ns, 'path'); p.setAttribute('d', path); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', '1.8'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); svg.append(p);
-    return h('a', { href, 'data-n': n }, svg, h('span', null, label), badge ? h('i', { class: 'nb', style: 'display:none' }) : null);
+    return h('a', { href, 'data-n': n, onclick: ev => { if ((location.hash || '#/') === href) { ev.preventDefault(); scrollTo(0, 0); } } }, svg, h('span', null, label), badge ? h('i', { class: 'nb', style: 'display:none' }) : null);
   }
-  start();
+  start().catch(e => {
+    console.error(e);
+    const host = view();
+    if (host) {
+      host.innerHTML = '';
+      host.append(h('div', { class: 'empty', role: 'alert' }, 'برنامه باز نشد. داده‌ات پاک نشده است؛ دوباره تلاش کن.',
+        h('br'), h('button', { class: 'btn pri', type: 'button', onclick: () => location.reload() }, 'تلاش دوباره')));
+    }
+  });
 })();

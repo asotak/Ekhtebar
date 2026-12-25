@@ -388,12 +388,19 @@
         throw new Error('فایل پشتیبان معتبر نیست: archive.reviewQueues');
       }
     }
-    if (st.ann != null && !Array.isArray(st.ann)) throw new Error('فایل پشتیبان معتبر نیست: ann');
+    if (st.ann != null && (!Array.isArray(st.ann) || st.ann.some(a => !isObj(a) || typeof a.quote !== 'string'))) throw new Error('فایل پشتیبان معتبر نیست: ann');
+    if (st.settings != null) {
+      const sg = st.settings;
+      if (sg.fs != null && !(+sg.fs >= 13 && +sg.fs <= 26)) throw new Error('فایل پشتیبان معتبر نیست: settings.fs');
+      if (sg.theme != null && !['auto', 'light', 'dark'].includes(sg.theme)) throw new Error('فایل پشتیبان معتبر نیست: settings.theme');
+      if (sg.cap != null && !(+sg.cap >= 5 && +sg.cap <= 300)) throw new Error('فایل پشتیبان معتبر نیست: settings.cap');
+    }
+    if (st.exam != null && !isObj(st.exam)) throw new Error('فایل پشتیبان معتبر نیست: exam');
     const extra = {};
     Object.keys(j.extra || {}).forEach(k => {
       const m = /^x:(\d{1,3})$/.exec(String(k));
       const v = j.extra[k];
-      if (m && +m[1] >= 1 && +m[1] <= 999 && isObj(v) && typeof v.md === 'string') extra[k] = clone(v);
+      if (m && +m[1] >= 1 && +m[1] <= 999 && isObj(v) && typeof v.md === 'string' && v.md.length <= 2 * 1024 * 1024) extra[k] = clone(v);
     });
     return {
       state: clone(j.state),
@@ -674,8 +681,13 @@
     App.cleanup = () => clearInterval(tm);
     el.append(h('div', { class: 'qtop exam-top' },
       h('b', null, 'جلسهٔ نوشتاری · ' + App.course(active.course).name), timer,
-      h('button', { class: 'btn sm', type: 'button', onclick: () => { if (confirm('جلسه تمام شود و پاسخ‌های نمونهٔ تحلیلی نمایش داده شود؟')) finish(); } }, 'پایان جلسه')));
-    el.append(h('p', { class: 'exam-rules-strip' }, 'روی کاغذ، داخل کادر هر سؤال، با خودکار آبی یا مشکی و بدون خط‌خوردگی بنویس. فقط مجموعهٔ تمیز کانون؛ پاسخ نمونه پس از پایان جلسه می‌آید.'));
+      h('button', { class: 'btn sm', type: 'button', onclick: () => { if (confirm('جلسه تمام شود و پاسخ‌های نمونهٔ تحلیلی نمایش داده شود؟')) finish(); } }, 'پایان جلسه'),
+      h('button', { class: 'btn sm ghost', type: 'button', onclick: () => {
+        if (!confirm('جلسه بدون نمایش پاسخ و بدون ثبت نمره لغو شود؟')) return;
+        clearInterval(tm); App.cleanup = null; unlockUI();
+        App.examState().activeWritten = null; App.save(); App.route();
+      } }, 'لغو جلسه')));
+    el.append(h('p', { class: 'exam-rules-strip' }, 'جلسه قفل است: منو، جست‌وجو و ناوبری تا پایان یا لغو جلسه بسته‌اند و دکمهٔ برگشت گوشی جلسه را ترک نمی‌کند. روی کاغذ، داخل کادر هر سؤال، با خودکار آبی یا مشکی و بدون خط‌خوردگی بنویس. فقط مجموعهٔ تمیز کانون؛ پاسخ نمونه پس از پایان جلسه می‌آید.'));
     items.forEach((it, k) => el.append(h('div', { class: 'card' },
       h('div', { class: 'qn' }, 'سؤال ' + fa(k + 1) + ' از ' + fa(items.length) + ' · ' + kindLabel(it)),
       h('article', { class: 'md', html: App.mdToHtml(it.prompt) }))));
@@ -896,6 +908,7 @@
     paint();
     el.append(h('div', { class: 'qtop exam-top' }, h('span', null, phaseEl, ' · ' + App.course(it.course).name), timer, mainBtn),
       hint,
+      h('p', { class: 'exam-rules-strip' }, 'شفاهی قفل است: منو، جست‌وجو و ناوبری تا پایان یا لغو بسته‌اند و دکمهٔ برگشت گوشی جلسه را ترک نمی‌کند.'),
       h('div', { class: 'card' }, h('div', { class: 'qn' }, kindLabel(it)),
         h('article', { class: 'md', html: App.mdToHtml(it.prompt) })),
       h('div', { class: 'row c' }, h('button', { class: 'btn ghost sm', type: 'button', onclick: () => {
@@ -1017,7 +1030,7 @@
             e.day && (e.source === 'written' || e.source === 'oral') && e.ref
               ? h('a', { class: 'btn sm', href: '#/write/item/' + encodeURIComponent(e.ref) }, 'همان سؤال')
               : e.day ? h('a', { class: 'btn sm', href: '#/day/' + e.day }, 'روز ' + fa(e.day)) : null,
-            h('a', { class: 'btn sm', href: '#/review' }, 'صف مرور'),
+            h('a', { class: 'btn sm', href: '#/review' }, 'مرور امروز'),
             h('button', { class: 'btn sm ghost', type: 'button', onclick: () => {
               E.errors = E.errors.filter(x => x.id !== e.id); App.save(); App.route(true);
             } }, 'حذف این خطا'))));
@@ -1084,7 +1097,7 @@
       h('p', { class: 'mut' }, (last ? 'آخرین پشتیبان ثبت‌شده ' + App.jal(dateOf(last), true) + ' بوده است.' : 'هنوز پشتیبانی در این برنامه ثبت نشده است.') +
         ' همهٔ پیشرفت، یادداشت، مرور، جلسه‌ها و کارنامه فقط روی همین دستگاه است؛ هر ' + fa(BACKUP_INTERVAL_DAYS) + ' روز یک بار یادآوری می‌کنم.'),
       h('div', { class: 'row' },
-        h('a', { class: 'btn pri', href: '#/settings' }, 'رفتن به پشتیبان‌گیری'),
+        h('a', { class: 'btn pri', href: '#/settings?backup=1' }, 'رفتن به پشتیبان‌گیری'),
         h('button', { class: 'btn', type: 'button', onclick: () => { E.backup = snoozeBackup(E.backup, 3); App.save(); card.remove(); } }, 'سه روز دیگر یادآوری کن'),
         h('button', { class: 'btn ghost', type: 'button', onclick: () => { E.backup = snoozeBackup(E.backup, BACKUP_INTERVAL_DAYS); App.save(); card.remove(); } }, 'بستن تا هفتهٔ بعد')));
     el.append(card);
@@ -1100,6 +1113,12 @@
     if (sub === 'errors') return errorsView(el);
     if (sub === 'sheet') return sheetView(el);
     if (sub === 'checklist') return checklistView(el);
+    if (sub) {
+      el.append(h('div', { class: 'empty' }, 'این بخش تمرین آزمون پیدا نشد.',
+        h('a', { class: 'btn sm', href: '#/exam' }, 'تمرین آزمون واقعی'),
+        h('a', { class: 'btn sm', href: '#/' }, '⌂ خانه')));
+      return;
+    }
     return examHub(el);
   };
 })(typeof window !== 'undefined' ? window : globalThis);

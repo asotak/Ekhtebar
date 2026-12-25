@@ -399,7 +399,7 @@
     const h1 = headings.find(h => h.level === 1);
     const allSets = parseQuestionSets(lines);
     const sets = allSets.filter(st => st.length >= 4);
-    const droppedSets = allSets.length - sets.length;
+    const droppedSets = allSets.filter(st => st.length < 4 && st.some(q => q.opts.length >= 4)).length;
     const keys = parseKeyTables(lines).concat(parseKeyLines(lines)).concat(parseKeyColumn(lines, headings));
     const used = new Set(); const tests = []; const issues = [];
     if (droppedSets) issues.push(droppedSets + ' مجموعهٔ کمتر از ۴ تست کنار گذاشته شد');

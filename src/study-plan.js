@@ -292,7 +292,7 @@
     return saveQueue;
   };
   App.planSnapshot = async function () { await App.loadPlan(); await saveQueue; return JSON.parse(JSON.stringify(cache)); };
-  App.restorePlan = async function (raw) { cache = normalizeState(raw, App.today()); await App.savePlan(); }; // همگام‌سازی هدف پس از بارگذاری دوباره انجام می‌شود
+  App.restorePlan = async function (raw) { cache = normalizeState(raw, App.today()); return App.savePlan(); }; // همگام‌سازی هدف پس از بارگذاری دوباره انجام می‌شود
   App.freshRestartPlan = async function (start, exam) {
     await App.loadPlan();
     const next = freshRestart(cache, start, exam);
@@ -313,7 +313,7 @@
     await App.loadPlan();
     const today = App.today();
     const exam = cache.exam > today ? cache.exam : defaultState(today).exam;
-    cache = freshRestart(cache, today, exam); syncGoal(); await App.savePlan();
+    cache = freshRestart(cache, today, exam); syncGoal(); return App.savePlan();
   };
 
   // عبور از نیمه‌شب در برنامهٔ باز: وضعیت امروز خودکار تازه می‌شود.
@@ -336,9 +336,10 @@
       future
         ? h('span', { class: 'badge' }, isDone ? '✓ جلوتر انجام شده' : 'پیش‌نمایش')
         : h('button', {
-          class: 'btn sm' + (isDone ? ' good' : ' pri'), type: 'button',
-          onclick: async () => { cache = toggleDone(cache, it.id, Date.now(), App.today()); await App.savePlan(); rerender(); },
-        }, isDone ? '✓ انجام شد' : 'انجام شد'));
+          class: 'btn sm' + (isDone ? ' good' : ' pri'), type: 'button', 'aria-pressed': isDone ? 'true' : 'false',
+          title: isDone ? 'برداشتن تیک انجام‌شده' : 'ثبت انجام‌شدن این واحد',
+          onclick: async () => { if (isDone && !confirm('تیک انجام‌شدن این واحد برداشته شود؟')) return; cache = toggleDone(cache, it.id, Date.now(), App.today()); if (await App.savePlan() === false) App.toast('ذخیرهٔ برنامه انجام نشد'); rerender(); },
+        }, isDone ? '✓ انجام شد · برداشتن تیک' : 'انجام شد'));
   }
 
   function groupedItems(items, st, rerender) {
@@ -446,8 +447,8 @@
           h('span', { class: 'badge ' + (minDone ? 'ok' : '') }, minDone ? 'ثبت شده' : 'برای روز بیماری/کاری سنگین')),
         h('p', { class: 'mut' }, minPlan.tasks.join('؛ ') + '. ' + minPlan.rule),
         st.overdue.length ? h('p', { class: 'mut' }, 'پخش شفاف عقب‌مانده‌ها: ' + minPlan.spread.slice(0, 7).map(x => courseName(x.unit) + ' روز ' + fa(x.unit) + ' ← ' + (x.suggestedOffset ? fa(x.suggestedOffset) + ' روز بعد' : 'امروز')).join('، ') + (st.overdue.length > 7 ? ' و بقیه با همین ریتم' : '') + '. تاریخ و تیک برنامه خودکار عوض نمی‌شود.') : null,
-        h('div', { class: 'row' }, h('a', { class: 'btn sm', href: '#/review' }, 'بازگشت‌های امروز'),
-          h('a', { class: 'btn sm', href: '#/tests?mixed=1' }, 'یک مسئلهٔ کوتاه'),
+        h('div', { class: 'row' }, h('a', { class: 'btn sm', href: '#/review' }, 'مرور امروز'),
+          h('a', { class: 'btn sm', href: '#/tests?mixed=1' }, 'مسئله‌های مخلوط'),
           h('button', { class: 'btn sm' + (minDone ? ' good' : ''), type: 'button', onclick: () => {
             if (!L) return;
             if (L.minimumDays[today]) delete L.minimumDays[today]; else L.minimumDays[today] = Date.now();
@@ -459,7 +460,11 @@
     if (st.overdue.length) {
       el.append(h('h2', { class: 'gh' }, 'عقب‌مانده‌ها · ' + fa(st.overdue.length) + ' واحد'));
       st.overdue.slice(0, 30).forEach(it => el.append(itemRow(it, st, rerender)));
-      if (st.overdue.length > 30) el.append(h('p', { class: 'mut' }, 'و ' + fa(st.overdue.length - 30) + ' واحد دیگر؛ اول قدیمی‌ترین‌ها را تمام کن.'));
+      if (st.overdue.length > 30) {
+        const rest = h('details', { class: 'wd' }, h('summary', null, 'نمایش ' + fa(st.overdue.length - 30) + ' واحد عقب‌ماندهٔ دیگر'));
+        st.overdue.slice(30).forEach(it => rest.append(itemRow(it, st, rerender)));
+        el.append(rest, h('p', { class: 'mut' }, 'اول قدیمی‌ترین‌ها را تمام کن.'));
+      }
     }
 
     // مرور فاصله‌دار و آزمون هفتگی: انجام‌نشده‌ها تا انجام باقی می‌مانند
@@ -471,23 +476,23 @@
           h('span', { class: 'mut' }, 'موعد: ' + App.jal(r.dueDate, true) + ' · واحدهای ' + App.jal(r.date, true))),
         h('p', { class: 'mut' }, 'بدون خواندن دوبارهٔ کل واحد انجامش بده: ' + r.units.map(it => courseName(it.unit) + ' روز ' + fa(it.unit)).join('، ') + (r.mandatoryDone < r.units.length ? ' · توجه: تکلیف اجباری ' + fa(r.units.length - r.mandatoryDone) + ' واحد از این‌ها هنوز تیک نخورده است.' : '')),
         h('div', { class: 'row' },
-          h('a', { class: 'btn sm', href: '#/review' }, 'صف بازگشت'),
-          r.back === 10 ? h('a', { class: 'btn sm', href: '#/tests?mixed=1' }, 'مسئلهٔ مخلوط') : null,
+          h('a', { class: 'btn sm', href: '#/review' }, 'مرور امروز'),
+          r.back === 10 ? h('a', { class: 'btn sm', href: '#/tests?mixed=1' }, 'مسئله‌های مخلوط') : null,
           r.back === 21 ? h('a', { class: 'btn sm', href: '#/exam/oral' }, 'شفاهی کوتاه') : null,
           ...r.units.map(it => h('a', { class: 'btn sm ghost', href: '#/day/' + it.unit + '?cycle=' + it.cycle }, courseName(it.unit) + ' · روز ' + fa(it.unit))),
-          h('button', { class: 'btn sm good', type: 'button', onclick: async () => { cache.reviewDone[r.key] = Date.now(); if (App.recordReturnResult) App.recordReturnResult(r.units, r.back, 'pass'); await App.savePlan(); rerender(); } }, 'عبور کرد'),
-          h('button', { class: 'btn sm bad', type: 'button', onclick: async () => { cache.reviewDone[r.key] = Date.now(); if (App.recordReturnResult) App.recordReturnResult(r.units, r.back, 'retry'); await App.savePlan(); rerender(); } }, 'نیاز به بازگشت'),
+          h('button', { class: 'btn sm good', type: 'button', disabled: r.done ? true : null, title: 'بازیابی موفق بود؛ این بازگشت بسته می‌شود', onclick: async () => { if (r.done) return; cache.reviewDone[r.key] = Date.now(); if (App.recordReturnResult) App.recordReturnResult(r.units, r.back, 'pass'); await App.savePlan(); rerender(); } }, 'عبور کرد'),
+          h('button', { class: 'btn sm bad', type: 'button', disabled: r.done ? true : null, title: 'بازیابی موفق نبود؛ برای بازگشت کوتاه‌تر ثبت می‌شود و این موعد بسته می‌شود', onclick: async () => { if (r.done) return; cache.reviewDone[r.key] = Date.now(); if (App.recordReturnResult) App.recordReturnResult(r.units, r.back, 'retry'); await App.savePlan(); rerender(); } }, 'نیاز به بازگشت'),
           h('button', { class: 'btn sm' + (r.done ? ' good' : ''), type: 'button', onclick: async () => {
             if (cache.reviewDone[r.key] || cache.reviewDone[r.legacyKey]) { delete cache.reviewDone[r.key]; delete cache.reviewDone[r.legacyKey]; }
             else cache.reviewDone[r.key] = Date.now();
             await App.savePlan(); rerender();
-          } }, r.done ? '✓ مرور شد' : 'مرور شد'))));
+          } }, r.done ? 'برداشتن تیک مرور' : 'فقط تیک مرور'))));
     });
     st.mocks.forEach(m => el.append(h('div', { class: 'card' },
       h('b', null, 'جلسهٔ نوشتاری هفتگی ' + fa(m.week) + (m.overdue ? ' · عقب‌افتاده از ' + App.jal(m.date, true) : ' · ' + App.jal(m.date, true))),
       h('p', { class: 'mut' }, 'یک جلسهٔ نوشتاری واقعی از یک درس در هر هفته، روی کاغذ و داخل کادر، فقط با مجموعهٔ تمیز کانون؛ درس‌ها را هفته به هفته بچرخان تا هر هفت درس نوبتشان برسد. دستورالعمل کانون تعداد سؤال و مدت جلسه را مشخص نکرده و عددهای برنامه تمرینی‌اند، نه رسمی.'),
       h('div', { class: 'row' },
-        h('a', { class: 'btn pri sm', href: '#/exam/written' }, 'شروع جلسهٔ نوشتاری'),
+        h('a', { class: 'btn pri sm', href: '#/exam/written' }, 'تنظیم جلسهٔ نوشتاری واقعی'),
         h('button', { class: 'btn sm' + (m.done ? ' good' : ''), type: 'button', onclick: async () => {
           if (cache.mockDone[m.key] || cache.mockDone[m.legacyKey]) { delete cache.mockDone[m.key]; delete cache.mockDone[m.legacyKey]; }
           else cache.mockDone[m.key] = Date.now();

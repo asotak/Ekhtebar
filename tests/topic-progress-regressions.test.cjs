@@ -16,7 +16,7 @@ test('backup restore restores topic progress and safely handles older backups', 
   assert.match(main, /window\.ExamPure\.restoreBackupData/);
   assert.match(exam, /j\.topicState\s*&&\s*j\.topicState\.schemaVersion\s*===\s*1/);
   assert.match(exam, /topicState: j\.topicState[\s\S]*?: null/);
-  assert.match(main, /if \(data\.topicState\) await App\.idb\.set\('topicState', data\.topicState\)/);
+  assert.match(main, /if \(data\.topicState\) await must\(await App\.idb\.set\('topicState', data\.topicState\)/);
 });
 
 test('clear progress resets topic progress but retains imported days', () => {

@@ -29,7 +29,7 @@
   };
   App.esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   App.toast = function (msg, ms) {
-    let t = App.$('#toast'); if (!t) { t = App.h('div', { id: 'toast' }); document.body.append(t); }
+    let t = App.$('#toast'); if (!t) { t = App.h('div', { id: 'toast', role: 'status', 'aria-live': 'polite' }); document.body.append(t); }
     t.textContent = msg; t.classList.add('on'); clearTimeout(App._tt);
     App._tt = setTimeout(() => t.classList.remove('on'), ms || 2400);
   };
@@ -62,8 +62,9 @@
       try {
         const rq = indexedDB.open('ekhtebar', 1);
         rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
-        rq.onsuccess = () => res(rq.result);
+        rq.onsuccess = () => { const d = rq.result; d.onversionchange = () => { try { d.close(); } catch (e) {} if (db === d) db = null; }; d.onclose = () => { if (db === d) db = null; }; res(d); };
         rq.onerror = () => res(null);
+        rq.onblocked = () => res(null);
       } catch (e) { res(null); }
     });
   }
@@ -90,8 +91,8 @@
       });
     },
     del(k) {
-      if (!db) { try { localStorage.removeItem('ek:' + k); } catch (e) { } return Promise.resolve(); }
-      return new Promise(res => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').delete(k); tx.oncomplete = () => res(); tx.onerror = () => res(); });
+      if (!db) { try { localStorage.removeItem('ek:' + k); return Promise.resolve(true); } catch (e) { return Promise.resolve(false); } }
+      return new Promise(res => { try { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').delete(k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); } catch (e) { res(false); } });
     },
     keys() {
       if (!db) return Promise.resolve(Object.keys(localStorage).filter(k => k.startsWith('ek:')).map(k => k.slice(3)));
@@ -130,6 +131,7 @@
       courses: {},          // day → courseId (بازنویسی)
       final: {},            // key → true (بررسی‌شده در مرور نهایی)
       quizSession: null, // جلسهٔ آزمون تستی نیمه‌کاره؛ در پشتیبان می‌آید، پشتیبان قدیمی بدون آن هم برمی‌گردد
+      reviewSession: null, // صف مرور نیمه‌کاره؛ پشتیبان قدیمی بدون آن هم برمی‌گردد
       exam: { v: 1, sessions: [], oral: [], drills: [], errors: [], scores: {}, backup: {}, checklist: {}, activeWritten: null, activeOral: null }, // تمرین آزمون واقعی؛ افزایشی، بدون دست خوردن به دادهٔ قبلی
     };
   }
@@ -180,7 +182,7 @@
     else {
       if (window.__EK && window.__EK.md[App.pad3(day)] != null) t = window.__EK.md[App.pad3(day)];
     }
-    if (t == null) t = '# روز ' + App.fa(day) + '\n\nمحتوای این روز بارگذاری نشد. اینترنت را بررسی کن و صفحه را دوباره باز کن.';
+    if (t == null) return '# روز ' + App.fa(day) + '\n\nمحتوای این روز بارگذاری نشد. اینترنت را بررسی کن و صفحه را دوباره باز کن.';
     App.md.set(day, t); return t;
   };
   App.getParsed = async function (day) {
@@ -266,6 +268,14 @@
     if (window.LearningPure && window.LearningPure.ensureLearning) window.LearningPure.ensureLearning(App.S);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(App.S.settings.goal || '')) App.S.settings.goal = def.settings.goal;
     if (App.S.settings.goal === '2027-03-20' || App.S.settings.goal === '2027-04-21') App.S.settings.goal = def.settings.goal; // هدف پیش‌فرض قدیمی با تاریخ آزمون برنامه یکی شد
+    // دادهٔ بازیابی‌شده/قدیمی نباید با تنظیم یا یادداشت خراب نما را بشکند.
+    const stg = App.S.settings || (App.S.settings = {});
+    if (!['auto', 'light', 'dark'].includes(stg.theme)) stg.theme = 'auto';
+    stg.fs = Math.max(13, Math.min(26, +stg.fs || 17));
+    stg.cap = Math.max(5, Math.min(300, +stg.cap || 40));
+    stg.reviewMinutes = Math.max(5, Math.min(120, +stg.reviewMinutes || 20));
+    if (!Array.isArray(App.S.ann)) App.S.ann = [];
+    App.S.ann = App.S.ann.filter(a => a && typeof a === 'object' && typeof a.quote === 'string');
     await App.loadIndex();
     // مهاجرت یک‌بارهٔ هویت سابقه؛ فقط روزهایی که سابقه دارند parse می‌شوند.
     if (window.HistoryPure && !(App.S.historyV >= 2)) {

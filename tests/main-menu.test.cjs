@@ -18,7 +18,7 @@ test('categorized menu exposes existing destinations without changing the primar
   }
   assert.match(main, /navItem\('tests'/);
   assert.doesNotMatch(main, /navItem\('more'/);
-  assert.match(main, /if \(name === 'settings'\) r = await settings\(el\)/);
+  assert.match(main, /if \(name === 'settings'\) r = await settings\(el, params\)/);
 });
 
 test('menu closes on Escape and traps keyboard focus while open', () => {
