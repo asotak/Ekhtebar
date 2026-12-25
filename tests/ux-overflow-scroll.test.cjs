@@ -23,6 +23,7 @@ test('برگه ارجاع و فهرست مطالب اسکرول پس‌زمین�
   assert.match(reader, /classList\.remove\('sheet-open'\)/);
   assert.match(reader, /sheetScrollY = window\.scrollY/);
   assert.match(reader, /window\.scrollTo\(0, sheetScrollY\)/);
-  assert.match(reader, /classList\.toggle\('toc-open', open\)/);
-  assert.match(reader, /return \(\) => \{ closeToc\(\);/);
+  assert.match(reader, /classList\.add\('toc-open'\)/);
+  assert.match(reader, /classList\.remove\('toc-open'\)/);
+  assert.match(reader, /return \(\) => \{ App\._overlayRouteClear = true; closeToc\(\);/);
 });

@@ -280,7 +280,7 @@ test('real manifest, version, cache and sw marker are in sync; progress storage 
   const version = require('../src/version.js');
   const manifest = require('../src/precache-manifest.js');
   const tool = require('../tools/build-precache-manifest.js');
-  assert.deepEqual(version, { app: 'v63', cache: 'ek-v63-core-thread-rewrite', backupFormat: 1 });
+  assert.deepEqual(version, { app: 'v64', cache: 'ek-v64-nav-ux-all-days', backupFormat: 1 });
   assert.deepEqual(manifest, tool.buildManifest());
   assert.equal(manifest.app, version.app);
   assert.equal(manifest.cache, version.cache);
@@ -294,7 +294,7 @@ test('real manifest, version, cache and sw marker are in sync; progress storage 
   const main = fs.readFileSync(path.join(root, 'src/main.js'), 'utf8');
   assert.match(main, /EK_UPDATE_DOWNLOADING/);
   assert.match(main, /EK_UPDATE_READY/);
-  assert.match(main, /نسخهٔ جدید آماده است؛ پس از پایان جلسه/);
+  assert.match(main, /نسخهٔ جدید آماده است؛ پس از پایان این کار/);
   const updaterSource = fs.readFileSync(path.join(root, 'src/sw-update.js'), 'utf8');
   assert.doesNotMatch(updaterSource, /indexedDB|localStorage/);
 });

@@ -297,7 +297,10 @@
       } catch (error) {
         // کش ناقص پاک می‌شود، skipWaiting نمی‌شود و نسخهٔ قبلی فعال می‌ماند.
         await deps.caches.delete(stagingName).catch(() => {});
-        await deps.caches.delete(cacheName).catch(() => {}); // مقصد کاملِ همین مانیفست بالاتر برگشته بود
+        // کش مقصد ناقص فقط وقتی تنها پناه آفلاین است می‌ماند؛ اگر نسخهٔ قبلی
+        // روی دستگاه هست، مقصد ناقص پاک می‌شود تا activate آن را سالم جا نزند.
+        const hasOther = (await deps.caches.keys()).some(n => n.startsWith('ek-') && n !== cacheName && !n.endsWith('-staging'));
+        if (!targetExisted || hasOther) await deps.caches.delete(cacheName).catch(() => {});
         await notify('EK_UPDATE_FAILED', { app: manifest.app });
         throw error;
       }
@@ -319,7 +322,11 @@
           if (name.startsWith('ek-') && name !== cacheName) await deps.caches.delete(name);
         }
       }
-      if (deps.clients && deps.clients.claim) await deps.clients.claim();
+      // کش تازه ناقص است و نسخهٔ قبلی روی دستگاه هست: کنترل صفحه‌های باز را
+      // نمی‌گیریم تا همان نسخهٔ سالم قبلی پاسخ بدهد؛ با بازبارگذاری بعدی و
+      // کامل‌شدن کش، کنترل منتقل می‌شود.
+      const hasOld = (await deps.caches.keys()).some(n => n.startsWith('ek-') && n !== cacheName && !n.endsWith('-staging'));
+      if ((complete || !hasOld) && deps.clients && deps.clients.claim) await deps.clients.claim();
     }
 
     function relativePath(url) {
@@ -339,23 +346,31 @@
       const core = new Set(manifest.files.map(f => f.url));
       const isCore = rel === '' || core.has(rel) || rel === MANIFEST_ENTRY;
       const cache = await deps.caches.open(manifest.cache);
-      const hit = await cache.match(request, { ignoreSearch: true }) ||
+      const runtimeOk = !isCore && !new URL(request.url).search && /\.(?:png|jpg|jpeg|webp|svg|ico|css|js|json|webmanifest)$/i.test(rel);
+      const putRuntime = async response => {
+        if (!runtimeOk || !response || !response.ok) return;
+        await cache.put(request, response.clone()).catch(() => {});
+        try {
+          const keys = await cache.keys();
+          const extra = keys.filter(r => { const p = relativePath(r.url); return p && !core.has(p) && p !== MANIFEST_ENTRY; });
+          for (const r of extra.slice(0, Math.max(0, extra.length - 60))) await cache.delete(r);
+        } catch (_) {}
+      };
+      let hit = await cache.match(request, { ignoreSearch: true }) ||
         (request.mode === 'navigate' && !/\.[a-z0-9]+$/i.test(rel) ? (await cache.match(abs('./'), { ignoreSearch: true }) || await cache.match(abs('index.html'), { ignoreSearch: true })) : null);
       if (hit) {
-        if (!isCore) {
+        if (runtimeOk) {
           // فقط فایل بیرون از CORE در پس‌زمینه تازه می‌شود؛ runtime هرگز
-          // فایل CORE، نسخه یا مانیفست را بازنویسی نمی‌کند.
-          const refresh = deps.fetch(request).then(async response => {
-            if (response && response.ok) await cache.put(request, response.clone());
-          }).catch(() => {});
+          // فایل CORE، نسخه یا مانیفست را بازنویسی نمی‌کند و سقف دارد.
+          const refresh = deps.fetch(request).then(putRuntime).catch(() => {});
           if (waitUntil) waitUntil(refresh);
         }
         return hit;
       }
       try {
         const response = await deps.fetch(request);
-        if (response && response.ok && !isCore) {
-          await cache.put(request, response.clone()).catch(() => {});
+        if (response && response.ok && runtimeOk) {
+          await putRuntime(response);
         } else if (response && response.ok && isCore && rel !== MANIFEST_ENTRY) {
           // خودترمیمی: فایل CORE گمشده فقط با تطبیق هش مانیفست دوباره کش می‌شود.
           const file = manifest.files.find(f => f.url === rel || (rel === '' && f.url === './'));
@@ -370,6 +385,14 @@
         }
         return response;
       } catch (_) {
+        // آفلاین و فایل در کش تازه نیست: نسخهٔ قبلی روی دستگاه آخرین پناه است.
+        for (const name of await deps.caches.keys()) {
+          if (!name.startsWith('ek-') || name === manifest.cache || name.endsWith('-staging')) continue;
+          const old = await deps.caches.open(name);
+          const oldHit = await old.match(request, { ignoreSearch: true }) ||
+            (request.mode === 'navigate' ? await old.match(abs('./'), { ignoreSearch: true }) || await old.match(abs('index.html'), { ignoreSearch: true }) : null);
+          if (oldHit) return oldHit;
+        }
         return new deps.Response('آفلاین', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8' } });
       }
     }

@@ -1,4 +1,4 @@
-/* precache-manifest: v63 466f5d8535743d9c48e2014ef4b3099ccf16b1c21c9d9d28f06be7f77ba4ae06 */
+/* precache-manifest: v64 e4187650a9224c702c2e53efa94d44e2e39e8acb58e2671db9f6fb5e81477042 */
 importScripts('src/version.js', 'src/precache-manifest.js', 'src/sw-update.js');
 const VER = self.AppVersion.cache;
 const MANIFEST = self.PrecacheManifest;

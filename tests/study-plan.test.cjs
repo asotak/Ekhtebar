@@ -103,7 +103,7 @@ test('plan UI is wired, optional study stays free, cache includes new file', () 
   assert.match(main, /name === 'plan'/);
   assert.match(main, /'#\/plan', 'برنامهٔ سه‌دوره‌ای'/);
   assert.match(main, /studyPlan: await App\.planSnapshot\(\)/);
-  assert.match(main, /if \(data\.studyPlan\) await App\.restorePlan\(data\.studyPlan\)/);
+  assert.match(main, /if \(data\.studyPlan && await App\.restorePlan\(data\.studyPlan\) === false\)/);
   assert.match(ui, /مطالعهٔ اختیاری/);
   assert.match(ui, /href: '#\/lib'/);
   assert.match(ui, /انجام شد/);

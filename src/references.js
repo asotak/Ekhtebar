@@ -1764,7 +1764,15 @@
 
   function mountReturn(day, body, revealAll, isHidden) {
     const App = root.App; if (!App) return null;
-    const stack = loadStack();
+    let stack = loadStack();
+    // پشتهٔ کهنه یا بازگشت با Back به مبدأ، دکمهٔ شبح نمی‌سازد.
+    while (stack.length) {
+      const top = stack[stack.length - 1];
+      const fresh = !top.ts || Date.now() - top.ts < 30 * 60 * 1000;
+      if (fresh && (top.destDay == null || top.destDay === day)) break;
+      if (top.day === day && top.destDay !== day) { stack.pop(); saveStack(stack); continue; }
+      return null;
+    }
     if (!stack.length) return null;
     const origin = stack[stack.length - 1];
     const btn = App.h('button', {
@@ -1785,7 +1793,7 @@
           }
         } else {
           try { sessionStorage.setItem(pendingKey, JSON.stringify(entry)); } catch (e) { /* ignore */ }
-          location.hash = '#/day/' + entry.day + '?refreturn=1';
+          try { location.replace('#/day/' + entry.day + '?refreturn=1'); } catch (e) { location.hash = '#/day/' + entry.day + '?refreturn=1'; }
         }
       },
     }, 'بازگشت به مطلب اصلی' + (origin.day !== day ? ' · روز ' + App.fa(origin.day) : ''));
@@ -1796,7 +1804,7 @@
     const App = root.App; const { h, fa } = App;
     const ref = payload.ref;
     const origin = {
-      day, y: Math.round(window.scrollY),
+      day, destDay: null, ts: Date.now(), y: Math.round(window.scrollY),
       refId: originEl && originEl.dataset ? originEl.dataset.refId : null,
       refText: ref.text, block: (payload.sourceParagraph || '').slice(0, 160),
     };
@@ -1917,10 +1925,11 @@
         if (exTags.length) ex.append(h('p', { class: 'ref-warn' }, 'برچسب اطمینان در گزیده: ' + exTags.join(' ')));
       }).catch(() => { ex.textContent = 'گزیدهٔ مبحث بارگذاری نشد.'; });
       content.append(h('div', { class: 'row' },
+        ref.status === 'choices' ? h('button', { class: 'btn', type: 'button', onclick: () => renderChoices() }, 'بازگشت به فهرست مقصدها') : null,
         h('button', {
           class: 'btn pri', type: 'button',
           onclick: () => {
-            const s = loadStack(); s.push(origin); saveStack(s);
+            const s = loadStack(); s.push(Object.assign({}, origin, { destDay: target.day, ts: Date.now() })); saveStack(s);
             App.closeSheet();
             if (target.day === day) {
               scrollToTarget(body, target, ref, revealAll, isHidden);
@@ -1937,7 +1946,8 @@
       ));
     }
 
-    if (ref.status === 'choices') {
+    function renderChoices() {
+      content.innerHTML = '';
       content.append(h('p', { class: 'ref-warn' },
         ref.reason === 'conservative-unverified-law'
           ? 'قانون این ارجاع در متن صریح نیامده است؛ مقصد احتمالی است و قطعی نیست:'
@@ -1949,6 +1959,9 @@
       });
       content.append(h('div', { class: 'row' },
         h('button', { class: 'btn', type: 'button', onclick: () => App.closeSheet() }, 'بستن')));
+    }
+    if (ref.status === 'choices') {
+      renderChoices();
     } else {
       renderTarget(ref.target);
     }

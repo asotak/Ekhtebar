@@ -361,3 +361,26 @@ body.exam-locked #view{padding-top:16px}
 .selbar{max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
 .learning-session,.learning-dashboard,.learning-mixed,.learning-minimum{border-inline-start:4px solid var(--gold)}
 @media(max-width:480px){.two{grid-template-columns:1fr}.imp-r{grid-template-columns:24px 1fr 64px}.imp-r select{grid-column:2/4}}
+
+/* ناوبری مقصد روشن و برگشت نام‌دار (v64) */
+.ctxnav{position:sticky;top:calc(101px + env(safe-area-inset-top));z-index:14;display:flex;gap:6px;overflow-x:auto;padding:7px 2px;background:var(--bg);scrollbar-width:none}
+.ctxnav::-webkit-scrollbar{display:none}
+.ctxnav-i{flex:1 0 auto;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--surf);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600;min-height:40px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.ctxnav-i.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.backbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;min-height:40px;cursor:pointer;white-space:nowrap}
+.qtop{flex-wrap:wrap}
+.qtop .qtitle{flex:1 1 100%;display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0}
+.qnav{position:sticky;bottom:calc(var(--nav) + 8px + env(safe-area-inset-bottom));z-index:16;display:flex;gap:8px;background:var(--bg);padding:8px 0}
+.qnav .btn{flex:1;min-height:50px;font-size:16px}
+@media(min-width:900px){.ctxnav{top:calc(147px + env(safe-area-inset-top))}.qnav{bottom:12px}}
+.pb{width:42px;height:42px}.ha{min-width:40px;min-height:40px}.chip{min-height:40px;display:inline-flex;align-items:center}.segb{min-height:44px}.x{min-width:44px;min-height:44px}
+
+#menubtn{width:auto;padding:0 12px;gap:6px;font-size:15px;font-weight:700}
+.menu-link.on{background:var(--gold2);font-weight:700}
+.menu-link .badge{margin-inline-start:auto}
+.ref-link{padding:2px 1px}
+.ref-probable::after{content:" (احتمالی)";font-size:.78em;font-weight:700}
+.expl{font-size:calc(var(--fs) - 1px)}
+.sheet{font-size:calc(var(--fs) - 1px)}
+.toc-i{min-height:42px;display:flex;align-items:center}
+.tw{box-shadow:inset 12px 0 12px -12px #0003}

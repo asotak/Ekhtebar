@@ -287,7 +287,7 @@ test('exam UI is wired, locked during sessions, disclaimed, cached and printable
   assert.match(main, /name === 'exam'\) r = await App\.view\.exam/);
   assert.match(main, /'#\/exam', 'تمرین آزمون واقعی'/);
   assert.match(main, /if \(App\.examLocked\)/);
-  assert.match(main, /history\.replaceState\(null, '', App\.examLockedHash\)/);
+  assert.match(main, /history\.replaceState\(\{ ekEntry: navEntryId\(\) \}, '', App\.examLockedHash\)/);
   assert.match(main, /App\.renderBackupReminder\(el\)/);
   assert.match(main, /lastBackupAt: Date\.now\(\)/);
   assert.match(css, /body\.exam-locked #top,body\.exam-locked #nav/);

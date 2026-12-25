@@ -39,11 +39,13 @@
   }
   App.view.topicsIndex = async function (el, params) {
     const cid = params[0] || '';
+    el.append(h('h1', { class: 'ph' }, 'مطالعهٔ موضوعی'), h('div', { class: 'loading' }, 'در حال آماده‌سازی فهرست مباحث…'));
     const topics = await allTopics();
+    el.innerHTML = '';
     const checked = window.TopicLayer.validate(manifest, { courses: App.COURSES, days: App.days() });
     el.append(h('h1', { class: 'ph' }, 'مطالعهٔ موضوعی'),
       h('p', { class: 'mut' }, 'هر مبحث صفحهٔ مطالعه، آزمون و سابقهٔ پیشرفت مستقل دارد. مسیر مطالعهٔ روزانه همچنان جداگانه حفظ شده است.'));
-    if (!checked.valid) { el.append(h('div', { class: 'empty' }, 'فهرست مباحث نیاز به اصلاح دارد: ' + checked.errors.join('؛ '))); return; }
+    if (!checked.valid) { el.append(h('div', { class: 'empty' }, 'فهرست مباحث نیاز به اصلاح دارد: ' + checked.errors.join('؛ '), h('a', { class: 'btn sm', href: '#/lib' }, 'درس‌ها'), h('a', { class: 'btn sm', href: '#/' }, '⌂ خانه'))); return; }
     const courses = App.COURSES.filter(c => topics.some(t => t.courseId === c.id && t.kind === 'topic') || c.from > 0);
     const chips = h('div', { class: 'chips' }, h('a', { class: 'chip' + (!cid ? ' on' : ''), href: '#/topics' }, 'همهٔ دروس'));
     courses.forEach(c => chips.append(h('a', { class: 'chip' + (cid === c.id ? ' on' : ''), href: '#/topics/' + c.id }, c.name)));
@@ -82,7 +84,7 @@
       };
       (children.get('') || []).forEach(topic => renderTopic(topic, 0));
     });
-    if (!box.children.length) box.append(h('div', { class: 'empty' }, 'مبحثی برای نمایش وجود ندارد.'));
+    if (!box.children.length) box.append(h('div', { class: 'empty' }, cid && !App.COURSES.some(c => c.id === cid) ? 'چنین درسی نیست.' : 'مبحثی برای نمایش وجود ندارد.', h('a', { class: 'btn sm', href: '#/topics' }, 'همهٔ مباحث')));
   };
   App.view.topic = async function (el, params) {
     let id = ''; try { id = decodeURIComponent(params[0] || ''); } catch (e) { id = ''; } const topic = await findTopic(id);
@@ -114,25 +116,28 @@
     });
   };
   App.view.topicQuiz = async function (el, params) {
-    let id = ''; try { id = decodeURIComponent(params[0] || ''); } catch (e) { id = ''; } const topic = await findTopic(id);
+    let id = ''; try { id = decodeURIComponent(params[0] || ''); } catch (e) { id = ''; }
+    el.append(h('div', { class: 'loading' }, 'در حال آماده‌سازی آزمون مبحث…'));
+    const topic = await findTopic(id);
+    el.innerHTML = '';
     if (!topic) { el.append(h('div', { class: 'empty' }, 'این مبحث پیدا نشد.', h('a', { href: '#/topics' }, ' بازگشت'))); return; }
     el.append(h('h1', { class: 'ph' }, 'آزمون مبحث · ' + topic.title),
       h('p', { class: 'mut' }, 'فقط تست‌هایی انتخاب می‌شوند که در محدودهٔ منبع همین مبحث قرار دارند.'));
     let resolved, qs;
     try { resolved = await resolveTopic(topic); qs = await questionsFor(resolved); }
-    catch (e) { el.append(h('div', { class: 'empty' }, e.message)); return; }
+    catch (e) { el.append(h('div', { class: 'empty' }, e.message, h('a', { class: 'btn sm', href: '#/topic/' + encodeURIComponent(id) }, 'بازگشت به مبحث'), h('a', { class: 'btn sm', href: '#/topics' }, 'همهٔ مباحث'))); return; }
     if (!qs.length) { el.append(h('div', { class: 'empty' }, 'در محدودهٔ منبع این مبحث تستِ دارای کلید پاسخ پیدا نشد.',
       h('a', { href: '#/topic/' + encodeURIComponent(id) }, ' بازگشت به مطالعهٔ مبحث'))); return; }
     const modeSelect = h('select', null, h('option', { value: 'practice' }, 'تمرین با پاسخ فوری'), h('option', { value: 'exam' }, 'آزمون زمان‌دار'));
     const minutes = h('input', { type: 'number', min: 1, max: 180, value: Math.max(5, Math.round(qs.length * 1.25)) });
     let shuffle = false;
     const sh = h('label', { class: 'chk' }, h('input', { type: 'checkbox', onchange: ev => { shuffle = ev.target.checked; } }), ' ترتیب سؤال‌ها تصادفی');
+    const resume = App.quizResumeCard && App.quizResumeCard(); if (resume) el.append(resume);
     el.append(h('div', { class: 'card' },
       h('p', null, h('b', null, fa(qs.length) + ' سؤال معتبر'), ' · از ' + fa(new Set(qs.map(q => q.day)).size) + ' روز'),
       h('label', { class: 'fld' }, 'نوع آزمون', modeSelect), h('label', { class: 'fld' }, 'مدت آزمون (دقیقه)', minutes), sh,
       h('button', { class: 'btn pri lg', onclick: () => {
         const pool = qs.slice(); if (shuffle) pool.sort(() => Math.random() - 0.5);
-        el.innerHTML = '';
         App.runQuiz(el, pool, { mode: modeSelect.value, minutes: Math.max(1, +minutes.value || 1), title: 'آزمون مبحث · ' + topic.title, topicId: id, kind: 'topic' });
       } }, 'شروع آزمون')));
   };

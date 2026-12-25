@@ -3,19 +3,19 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v63",
-    "cache": "ek-v63-core-thread-rewrite",
+    "app": "v64",
+    "cache": "ek-v64-nav-ux-all-days",
     "backupFormat": 1,
     "files": [
       {
         "url": "./",
-        "sha256": "c8476fc4d65119551e6bdddf684bfeb31b07f038d548c56ff1e036e22b27ecc7",
-        "size": 6761
+        "sha256": "ad7acdb2cbbb074b76cd111ee0afca45b876ab65e004ea31ef8f4aa1480dba05",
+        "size": 6922
       },
       {
         "url": "index.html",
-        "sha256": "c8476fc4d65119551e6bdddf684bfeb31b07f038d548c56ff1e036e22b27ecc7",
-        "size": 6761
+        "sha256": "ad7acdb2cbbb074b76cd111ee0afca45b876ab65e004ea31ef8f4aa1480dba05",
+        "size": 6922
       },
       {
         "url": "manifest.webmanifest",
@@ -39,18 +39,18 @@
       },
       {
         "url": "src/app.css",
-        "sha256": "cf8cd8a23cd202b2ffdd9adab4001e99bd0d4ce3f5fc13aa0d0f0cee202fa99c",
-        "size": 26699
+        "sha256": "8b090bf8298dbbb574e8a85c14c34173bfb63616a5842d5a734effa818dd6713",
+        "size": 28630
       },
       {
         "url": "src/version.js",
-        "sha256": "6b9c2a3678f1aae23ceb7893f7d732d609ffd2eb33a2af7b1c52fdfdc362c363",
-        "size": 660
+        "sha256": "772e57f2257a98f27401b9d1898da664f00d8aae907658fdf27677a6eb958f2b",
+        "size": 656
       },
       {
         "url": "src/sw-update.js",
-        "sha256": "60aa644b5cb88bf1ffa2cc2f79a73094d4a8fbae9227dead2915d2b053104c30",
-        "size": 18287
+        "sha256": "7cbf4e0e9900cef631947f9ed7c981971227a349313b3b04aed8b9d3086b5901",
+        "size": 20257
       },
       {
         "url": "src/vendor/marked.min.js",
@@ -64,8 +64,8 @@
       },
       {
         "url": "src/parser.js",
-        "sha256": "79b863592ed65a239b2328621cfadfc65e8bf64304ce15572b39e160d2f659d1",
-        "size": 24946
+        "sha256": "92e3263ea92139064d86c3fe67f84da72a48b83c08b58c587e21eac7127066c5",
+        "size": 24996
       },
       {
         "url": "src/topics-manifest.js",
@@ -79,8 +79,8 @@
       },
       {
         "url": "src/content/index.js",
-        "sha256": "8f35feae5a4d82a8cc8b83f14cc7fc9d5fa1199495aa857f8c1585fe0fb03db2",
-        "size": 215991
+        "sha256": "c4543df5d01448c8f9d492a5096938ccb5000341addc2741e69e07d733d064ed",
+        "size": 215922
       },
       {
         "url": "src/content/days-001-010.js",
@@ -184,8 +184,8 @@
       },
       {
         "url": "src/core.js",
-        "sha256": "2188d07dc9480ea9f8c9e83316b7248e4dcc0b14153b394ee061439b1f2768e0",
-        "size": 16798
+        "sha256": "9b6388b7574ee352bb9eebb07bb496dd0f15c76d2749257879a60af9cfcb95e3",
+        "size": 17881
       },
       {
         "url": "src/reference-index.js",
@@ -549,48 +549,48 @@
       },
       {
         "url": "src/references.js",
-        "sha256": "992a08ac5ac0ca337eebb975621a15fbb9db5d28af0adf85591c07810d131c17",
-        "size": 206797
+        "sha256": "2ee9f69ace860f6ef442a40627157a5e9b4aff70dc97acb97c3b42c585194be2",
+        "size": 207660
       },
       {
         "url": "src/reader.js",
-        "sha256": "6123f866cf308a077054c9cda5743504e7abf0005191d14b271df420e08a5aec",
-        "size": 27158
+        "sha256": "16ce21baa311e4526a52da7668812b89dd8aeebf586702ed7bd98344786055fa",
+        "size": 31280
       },
       {
         "url": "src/quiz-session.js",
-        "sha256": "ba67ec7b32a17d68bfd97f9dce8150588af977ae96aac2807308e4145632b9c0",
-        "size": 4745
+        "sha256": "c51befc2ec54dee24da96bb5da6ff24cec8b80f51fa82c437dcf0cf42b223519",
+        "size": 4731
       },
       {
         "url": "src/quiz.js",
-        "sha256": "fcadbb0e61b365cb72587d2a7c3fd3766fa5d7731774eb2b072029467077e440",
-        "size": 42838
+        "sha256": "62c5e30ba824191d2139987ff1361409b6ca65f124344ffcc6042de5734cbd40",
+        "size": 46465
       },
       {
         "url": "src/topic-ui.js",
-        "sha256": "370c2e83be358af1d34f48a56cfa110a63ad6741547bf1c6ae9798b889903f5d",
-        "size": 11139
+        "sha256": "00c8ca33f0294be223359ece2a850bfa69948ffc26b375d6df729dd0835db444",
+        "size": 11967
       },
       {
         "url": "src/study.js",
-        "sha256": "136b1ed74fc45a9e3abb653b6e92aa0afc72dbf3e75c6386aaedeeef6987d2a6",
-        "size": 21920
+        "sha256": "9ac96cfb348999c2b25b3923b5143429f9c3f6a9cd5a13e427b77406adb81a75",
+        "size": 26048
       },
       {
         "url": "src/study-plan.js",
-        "sha256": "bec7674de702d756bf2a9486826a01ea73c03700836c54b4706769c9cee4a841",
-        "size": 42624
+        "sha256": "6cd938fbad296f19db06990983a745aebe13e1debc98a7c20809fcba4a518046",
+        "size": 43568
       },
       {
         "url": "src/exam.js",
-        "sha256": "5cbf18659491f50ca7c0e8b514b7f7bbc7aa0ce234043fdfe1d98351cbeebe20",
-        "size": 73327
+        "sha256": "a4bcd0510ce02c10a683a832a0334491f8db6c33b796406fd37cc8ce15b33db0",
+        "size": 75125
       },
       {
         "url": "src/main.js",
-        "sha256": "3a2a91b81fb41cd03b409629f26780b326256025e5ede56eceb12b962743d9d4",
-        "size": 54654
+        "sha256": "5a0f972805beeedf65a3ba6f96cae7c9f14dac07cc6bb5ca9472d419875c368b",
+        "size": 67592
       }
     ]
   };
