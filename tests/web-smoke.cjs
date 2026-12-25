@@ -94,7 +94,7 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     await tabRef.click();
     await page.locator('.ref-sheet').waitFor();
     assert.match(await page.locator('.ref-sheet').innerText(), /روز ۱/);
-    assert.match(await page.locator('.ref-sheet').innerText(), /۱۲۰۷ تا ۱۲۱۰/);
+    assert.match(await page.locator('.ref-sheet').innerText(), /۱۲۰۷ تا ۱۲۱۷/);
     await page.locator('.ref-sheet').getByRole('button', { name: 'بستن' }).click();
     assert.ok(Math.abs(await waitScroll(originY, 3) - originY) < 3,
       'Closing reference sheet moved the page');
@@ -247,11 +247,11 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     // فهرست مطالب و هایلایت پس از تزئین ارجاع‌ها سالم‌اند
     await page.locator('.rbar .icon[aria-label="فهرست مطالب"]').click();
     await page.locator('.toc.on .toc-i').first().waitFor();
-    await page.locator('.toc.on .toc-i', { hasText: 'جدول تمایز اصلی' }).first().click();
+    await page.locator('.toc.on .toc-i', { hasText: 'جدول تمایز: شخص × نوع عمل' }).first().click();
     await page.waitForTimeout(400);
     const highlighted = await page.evaluate(() => {
       const p = Array.from(document.querySelectorAll('#view article.md p'))
-        .find(el => el.textContent.includes('بلوغ، رشد و عقل'));
+        .find(el => el.textContent.includes('این سه شرط هم‌معنا نیستند'));
       if (!p) return false;
       const node = Array.from(p.childNodes).find(n => n.nodeType === 3 && n.nodeValue.includes('بلوغ'));
       if (!node) return false;
