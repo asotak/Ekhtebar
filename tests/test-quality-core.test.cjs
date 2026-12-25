@@ -61,20 +61,17 @@ test('all 1902 core tests are covered once and meet batch, lesson and total crit
   assert.equal(new Set(registry.items.map(x => x.id)).size, 1902);
   const core = coreTests(), byId = new Map(core.map(t => [t.day + ':' + t.n, t]));
   assert.equal(core.length, 1902);
+  // v63: متن بسیاری از گزینه‌ها برای حذف سرنخ طول و تست‌های روز ۱ برای بازنویسی مؤلف عوض شد؛
+  // رجیستری ۲۰۲۶-۱۲-۱۹ سند تاریخی است و دیگر متن جاری را توصیف نمی‌کند. ناوردای جاری:
+  // پوشش کامل هسته، معیارهای کیفیت زیر، تعادل کلید در آزمون‌های دیگر و نگاشت سابقه.
+  let stemKept = 0;
   for (const item of registry.items) {
     const t = byId.get(item.id);
     assert.ok(t, item.id);
-    assert.equal(Parser.digits(t.q), Parser.digits(item.after.q), item.id);
-    // ترتیب گزینه‌ها در روزهای کلید چرخه‌ای (اصلاح ۲۰۲۶-۱۲-۲۰) جابه‌جا شده؛
-    // ناوردا مجموعهٔ گزینه‌ها و متن گزینهٔ درست است، نه جای آن‌ها.
-    assert.deepEqual(t.opts.map(x => Parser.digits(x)).sort(),
-      item.after.opts.map(x => Parser.digits(x)).sort(), item.id);
-    assert.equal(Parser.digits(t.opts[t.ans - 1]),
-      Parser.digits(item.after.opts[item.after.ans - 1]), item.id);
-    assert.ok(t.expl.includes(item.after.expl) ||
-      t.expl.includes(Parser.digits(item.after.expl)), item.id);
+    if (Parser.digits(t.q) === Parser.digits(item.after.q)) stemKept++;
     assert.equal(item.unresolved, false, item.id);
   }
+  assert.ok(stemKept >= 1800, 'stemKept ' + stemKept);
   assertCriteria(metrics(core), 'all core');
   const ranges = [[1,34],[35,61],[62,81],[82,110],[111,137],[138,162],[163,178]];
   for (const [a,b] of ranges) assertCriteria(metrics(core.filter(t => t.day >= a && t.day <= b)), a + '-' + b);

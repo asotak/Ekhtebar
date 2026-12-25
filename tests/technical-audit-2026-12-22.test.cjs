@@ -27,9 +27,9 @@ test('کارت بدون پاسخ: شمارش کل و حذف از انتخاب خ
     const n = p.cards.filter(c => !c.back || !String(c.back).trim()).length;
     answerless += n; if (n) days.push(d);
   }
-  assert.equal(total, 1190);
-  assert.equal(answerless, 143);
-  assert.equal(days.length, 30);
+  assert.equal(total, 1211); // v63: کارت‌های درون‌خطی روزهای ۱۱۷ تا ۱۲۲ خوانا شدند
+  assert.equal(answerless, 140);
+  assert.equal(days.length, 27);
   const parsed = { cards: [{ stableId: 'a', back: '' }, { stableId: 'b', back: 'پاسخ' }, { stableId: 'c', back: '  ' }], goldItems: [] };
   assert.deepEqual(Learning.selectAutoCards(parsed, {}, 5).map(x => x.key), ['c:b']);
   const quiz = read('src/quiz.js');

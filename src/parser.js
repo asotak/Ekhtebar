@@ -276,7 +276,7 @@
 
   /* ---------- نوشتن (پرونده، تحلیلی، سؤال واقعی) ---------- */
   const WR = /پرونده|کازوس|تمرین تحلیلی|تحلیل نمونه|سؤال.?های واقعی|سوال.?های واقعی|سؤالات واقعی|سوالات واقعی|آزمون جامع.*واقعی|سؤال.?های تشریحی|سوال.?های تشریحی/;
-  const ANS_SPLIT = /^\s*(?:>\s*)*\**\s*(?:پاسخ(?:\s*نمونه)?|راه\s*حل|پاسخ\s*پیشنهادی)[^:：\n]{0,70}[:：]/;
+  const ANS_SPLIT = /^\s*(?:>\s*)*\**\s*(?:پاسخ(?:\s*نمونه)?|راه\s*حل|پاسخ\s*پیشنهادی)(?:\s*[:：]|\s+[^:：\n]{0,40}[:：])/;
   const ANS_HEAD = /پاسخ|راهنما/;
   function parseWritten(lines, headings, day) {
     const items = [];
@@ -293,10 +293,11 @@
       const kind = /واقعی/.test(t) ? 'real' : /تحلیلی/.test(t) ? 'analytic' : 'case';
       const body = lines.slice(s.from, s.to);
       // زیرسرتیترها = آیتم جدا
-      const subs = segs.filter(x => x.h.level > s.h.level && x.h.line >= s.from && x.h.line < s.to && x.h.level === s.h.level + 1 && !/^(راهنما|پاسخ پرونده)/.test(headCore(x.h.text)));
+      const subs = segs.filter(x => x.h.level > s.h.level && x.h.line >= s.from && x.h.line < s.to && x.h.level === s.h.level + 1 && !/^(راهنما|پاسخ پرونده)/.test(headCore(x.h.text)) && !/مثال نیمه‌حل‌شده|مسئلهٔ تازه|مساله تازه/.test(x.h.text));
       const chunks = [];
       if (subs.length >= 1) {
-        subs.forEach((x, idx) => chunks.push({ title: x.h.text, lines: lines.slice(x.h.line + 1, idx + 1 < subs.length ? subs[idx + 1].h.line : s.to) }));
+        const bounds = segs.filter(x => x.h.level === s.h.level + 1 && x.h.line >= s.from && x.h.line < s.to).map(x => x.h.line);
+        subs.forEach((x, idx) => chunks.push({ title: x.h.text, number: (() => { const m = /(?:پرونده|کازوس|سؤال|سوال)[\u0647\u0654\u200c]*\s*([0-9۰-۹]+)/.exec(x.h.text); return m ? +digits(m[1]) : null; })(), lines: lines.slice(x.h.line + 1, Math.min(...bounds.filter(b => b > x.h.line), s.to)) }));
       } else {
         const starts = [];
         body.forEach((l, i) => {
@@ -307,7 +308,7 @@
           title: stripMd(a.title).slice(0, 60), number: a.number,
           lines: body.slice(a.i, idx + 1 < starts.length ? starts[idx + 1].i : body.length)
         }));
-        else chunks.push({ title: t, lines: body });
+        else { const m = /(?:پرونده|کازوس|سؤال|سوال)[\u0647\u0654\u200c]*\s*([0-9۰-۹]+)/.exec(t); chunks.push({ title: t, number: m ? +digits(m[1]) : null, lines: body }); }
       }
       // پاسخ پرونده‌ها در بخش مستقل «پاسخ پرونده‌ها» با شمارهٔ دقیق جفت می‌شود.
       const ansMap = {};
@@ -328,7 +329,7 @@
         const txt = c.lines.join('\n').trim();
         if (txt.length < 40) return;
         if (parseQuestionSets(c.lines).some(st => st.length >= 3)) return;
-        const ai = c.lines.findIndex(l => ANS_SPLIT.test(l));
+        const ai = c.lines.findIndex(l => ANS_SPLIT.test(l) && !/^\s*(?:>\s*)*\**\s*پاسخ را\b/.test(l));
         let prompt = txt, answer = '';
         if (ai > 0) { prompt = c.lines.slice(0, ai).join('\n').trim(); answer = c.lines.slice(ai).join('\n').trim(); }
         if (!answer && c.number && ansMap[c.number] && ansMap[c.number].trim()) answer = '**پاسخ:** ' + ansMap[c.number].trim();
@@ -347,7 +348,7 @@
       const score = x => (x.answer ? 2 : 0) + (x.kind === 'real' ? 1 : 0);
       if (score(it) > score(prev)) byKey.set(key, it);
     });
-    const deduped = Array.from(byKey.values());
+    const deduped = Array.from(byKey.values()).sort((a, b) => (a.kind === 'real') - (b.kind === 'real')); // v63: پرونده‌ها پیش از سؤال واقعی، شناسه موقعیتی حفظ شود
     deduped.forEach((it, i) => { it.id = day + ':w' + i; });
     return deduped;
   }
