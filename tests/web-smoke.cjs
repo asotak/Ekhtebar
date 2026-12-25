@@ -245,7 +245,7 @@ const EXPECTED_VERSION = (fs.readFileSync(path.join(__dirname, '..', 'src', 'ver
     assert.equal(fakeSessions.read36, false, 'Reference peek marked day 36 as read');
     checkpoint('toc and highlight');
     // فهرست مطالب و هایلایت پس از تزئین ارجاع‌ها سالم‌اند
-    await page.locator('.rbar .icon[aria-label="فهرست مطالب"]').click();
+    await page.locator('.rbar .icon[aria-label="فهرست مطالب همین روز"]').click();
     await page.locator('.toc.on .toc-i').first().waitFor();
     await page.locator('.toc.on .toc-i', { hasText: 'جدول تمایز: شخص × نوع عمل' }).first().click();
     await page.waitForTimeout(400);

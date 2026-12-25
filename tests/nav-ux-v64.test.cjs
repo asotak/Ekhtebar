@@ -62,6 +62,7 @@ test('v64: ارجاع احتمالی روی موبایل دیده می‌شود 
   assert.match(refs, /destDay/);
   assert.match(refs, /بازگشت به فهرست مقصدها/);
   assert.match(refs, /location\.replace\('#\/day\/' \+ entry\.day/);
+  assert.match(refs, /if \(target\.day !== day\) App\._overlayRouteClear = true;\s+App\.closeSheet\(\);/);
 });
 
 test('v64: پشتیبان خراب و فایل بیش‌ازحد بزرگ رد می‌شود', () => {

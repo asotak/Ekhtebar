@@ -1930,6 +1930,9 @@
           class: 'btn pri', type: 'button',
           onclick: () => {
             const s = loadStack(); s.push(Object.assign({}, origin, { destDay: target.day, ts: Date.now() })); saveStack(s);
+            // رفتن به روز دیگر ناوبری روبه‌جلوست؛ بستن برگه نباید history.back()
+            // بزند، وگرنه برگشتِ در صف، تغییر hash مقصد را خنثی می‌کند.
+            if (target.day !== day) App._overlayRouteClear = true;
             App.closeSheet();
             if (target.day === day) {
               scrollToTarget(body, target, ref, revealAll, isHidden);
