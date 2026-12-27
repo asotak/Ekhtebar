@@ -276,7 +276,7 @@
 
   /* ---------- نوشتن (پرونده، تحلیلی، سؤال واقعی) ---------- */
   const WR = /پرونده|کازوس|تمرین تحلیلی|تحلیل نمونه|سؤال.?های واقعی|سوال.?های واقعی|سؤالات واقعی|سوالات واقعی|آزمون جامع.*واقعی|سؤال.?های تشریحی|سوال.?های تشریحی/;
-  const ANS_SPLIT = /^\s*(?:>\s*)*\**\s*(?:پاسخ(?:\s*نمونه)?|راه\s*حل|پاسخ\s*پیشنهادی)(?:\s*[:：]|\s+[^:：\n]{0,40}[:：])/;
+  const ANS_SPLIT = /^\s*(?:>\s*)*\**\s*(?:پاسخ(?:‌چارچوب|\s*چارچوب|\s*نمونه|\s*تحلیلی|\s*پیشنهادی)?|تحلیل\s*نمونه|تحلیل(?=\s*[:：])|راه\s*حل)(?:\s*[:：]|\s+[^:：\n]{0,40}[:：])/;
   const ANS_HEAD = /پاسخ|راهنما/;
   function parseWritten(lines, headings, day) {
     const items = [];
@@ -312,13 +312,17 @@
       }
       // پاسخ پرونده‌ها در بخش مستقل «پاسخ پرونده‌ها» با شمارهٔ دقیق جفت می‌شود.
       const ansMap = {};
-      headings.filter(h => h.line >= s.to && /^پاسخ\s*پرونده/.test(headCore(h.text))).forEach(h => {
+      headings.filter(h => h.line >= s.to && /^(?:پاسخ|راهنمای)\s*(?:پرونده|کازوس|سؤال|سوال|تحلیلی|تمرین)/.test(headCore(h.text))).forEach(h => {
         let end = lines.length;
         for (const next of headings) if (next.line > h.line && next.level <= h.level) { end = next.line; break; }
-        let current = null;
+        let current = null, named = false;
         for (let i = h.line + 1; i < end; i++) {
           const line = lines[i];
-          const m = /^\s*\*\*\s*(?:پرونده|کازوس|سؤال|سوال)[\u0647\u0654\u200c]*\s*([0-9۰-۹]+)\s*[:：.\-—–]*\s*\*\*\s*[:：]?\s*(.*)$/.exec(line);
+          const namedM = /^\s*\*\*\s*(?:پرونده|کازوس|سؤال|سوال)[\u0647\u0654\u200c]*\s*([0-9۰-۹]+)\s*[:：.\-—–]*\s*\*\*\s*[:：]?\s*(.*)$/.exec(line);
+          // در راهنمای نام‌دار («**پرونده ۱:**») خط‌های شماره‌دار زیر هر پرونده بندهای همان پاسخ‌اند، نه پاسخ پروندهٔ هم‌شماره؛
+          // وگرنه بند ۱ پروندهٔ آخر، پاسخ پروندهٔ ۱ را بازنویسی می‌کند (روزهای ۶۲ و ۶۹). شمارهٔ ساده فقط وقتی مدخل تازه است که مدخل نام‌داری نیامده باشد.
+          const m = namedM || (!named && (/^\s*(?:\*\*)?([0-9۰-۹]+)[\.\)](?:\*\*)?\s+(.*)$/.exec(line) || /^\s*\*\*([0-9۰-۹]+)[\.\)]\*\*\s*(.*)$/.exec(line)));
+          if (namedM) named = true;
           if (m) { current = +digits(m[1]); ansMap[current] = m[2] || ''; }
           else if (current != null) ansMap[current] += (ansMap[current] ? '\n' : '') + line;
         }
