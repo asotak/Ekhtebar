@@ -29,7 +29,7 @@ test('entered real questions are indexed once, attributed, and outside core/rese
   assert.equal(registry.records.filter(r => r.entryStatus === 'held-needs-topic-review').length, 1);
   assert.equal(registry.records.filter(r => r.entryStatus === 'blocked-needs-transcription').length, 27);
   assert.ok(entered.every(r => r.textStatus === 'full' && r.answerStatus === 'official-answer-not-found'));
-  assert.ok(entered.every(r => r.analyticalAnswerStatus === 'not-added'));
+  assert.ok(entered.every(r => r.analyticalAnswerStatus === 'added-analytical-not-official'));
 
   const md = loadMarkdown();
   const seen = [];
@@ -47,8 +47,8 @@ test('entered real questions are indexed once, attributed, and outside core/rese
       if (m) seen.push([m[1], day, w]);
     }
   }
-  assert.equal(written, 1013);
-  assert.equal(real, 235); // 184 previously indexed + 51 entered in this stage
+  assert.equal(written, 1083); // v65: روز ۸۹ بخش ۱۱.۴ و روز ۹۰ سؤال ۳ از حواله/ادغام به آیتم واقعی جدا بدل شدند
+  assert.equal(real, 265); // 184 previously indexed + 51 entered + 2 v65 separated real items (days 89/90)
   assert.equal(seen.length, 51);
   assert.equal(new Set(seen.map(x => x[0])).size, 51);
   for (const r of entered) {
@@ -58,13 +58,13 @@ test('entered real questions are indexed once, attributed, and outside core/rese
     assert.match(hit[2].prompt, /انتساب:/);
     assert.match(hit[2].prompt, /منبع:/);
     assert.match(hit[2].prompt, /پاسخ رسمی مصحح پیدا نشده است/);
-    assert.equal(hit[2].answer, '');
+    assert.ok(hit[2].answer && hit[2].answer.length > 100, 'analytical answer missing for ' + r.id);
   }
 });
 
 test('app version is single-source and synced with cache and backup display', () => {
   const version = require('../src/version.js');
-  assert.deepEqual(version, { app: 'v64', cache: 'ek-v64-nav-ux-all-days', backupFormat: 1 });
+  assert.deepEqual(version, { app: 'v65', cache: 'ek-v65-real-question-answers', backupFormat: 1 });
   assert.match(version.cache, new RegExp('^ek-' + version.app + '-'));
   const sw = read('sw.js');
   assert.match(sw, /importScripts\('src\/version\.js', 'src\/precache-manifest\.js', 'src\/sw-update\.js'\)/);
@@ -88,7 +88,7 @@ test('backup format 1 is explicit and old backups still restore', () => {
     contentVersion: global.AppVersion.cache,
   }, 456);
   assert.equal(payload.backupFormat, 1);
-  assert.equal(payload.appVersion, 'v64');
+  assert.equal(payload.appVersion, 'v65');
   assert.equal(payload.v, 2); // legacy field retained for older readers
   const restored = Exam.restoreBackupData(JSON.parse(JSON.stringify(payload)));
   assert.equal(restored.backupFormat, 1);

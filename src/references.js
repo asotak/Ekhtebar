@@ -492,14 +492,17 @@
       const narrow = scored.filter(t => t.from === ref.article && t.to === ref.article && t.priority >= 85);
       if (narrow.length) scored = scored.filter(t => t === narrow[0] || !(narrow.some(n => n.day === t.day && n.from >= t.from && n.to <= t.to) && !(t.from === ref.article && t.to === ref.article && t.priority >= 85)));
     }
-    if (scored.some(t => (t.priority || 0) >= 80)) scored = scored.filter(t => (t.priority || 0) > 40 ||
-      ((ref.kind === 'precedent' || ref.kind === 'advisory') && t.day === ctx.sourceDay));
+    // ذکر بدنه‌ای کم‌اولویت (۴۰) کنار مقصد سرتیتری/رویه‌ای (≥۹۰) مقصد رقیب نیست؛
+    // اما اگر قوی‌ترین مقصد فقط خط بولد (۸۵) است، بخش آموزشی هم‌روز (مثل رأی ۵۳۶ روز ۷۲) می‌ماند.
+    const maxPriority = scored.reduce((a, t) => Math.max(a, t.priority || 0), 0);
+    if (maxPriority >= 80) scored = scored.filter(t => (t.priority || 0) > 40 ||
+      ((ref.kind === 'precedent' || ref.kind === 'advisory') && t.day === ctx.sourceDay && maxPriority < 90));
     if (ref.kind === 'article') {
       const exactStrong = scored.filter(t => (t.priority || 0) >= 85 && (t.to - t.from) <= (ref.to ? ref.to - ref.article + 4 : 12));
       if (exactStrong.length) scored = scored.filter(t => !((t.to - t.from) >= 20 && t.from <= ref.article && !exactStrong.includes(t)));
     }
     if ((ref.kind === 'precedent' || ref.kind === 'advisory') && scored.some(t => (t.priority || 0) >= 90)) {
-      scored = scored.filter(t => (t.priority || 0) >= 90 || t.day === ctx.sourceDay);
+      scored = scored.filter(t => (t.priority || 0) >= 90 || (t.day === ctx.sourceDay && (t.priority || 0) > 45));
     } else if ((ref.kind === 'precedent' || ref.kind === 'advisory') && scored.some(t => (t.priority || 0) >= 80)) {
       scored = scored.filter(t => (t.priority || 0) > 45 || t.day === ctx.sourceDay);
     }
@@ -1214,7 +1217,9 @@
         && !/دیه|قصاص|حدود|جنایت|ارش/.test((ctx.headingTrail || []).join(' ') + ' ' + paragraph.slice(Math.max(0, pStart - 80), pEnd + 80))) {
       law = 'tazirat'; lawSource = 'context-tazirat-number';
     }
-    if (law === 'comm' && lawSource !== 'context-comm-105' && ctx.sourceDay >= 65 && ctx.sourceDay <= 81 && /مدیران|سرمایه|شرکت سهامی|مسئولیت مدیران/.test((ctx.headingTrail || []).join(' ') + ' ' + paragraph.slice(Math.max(0, pStart - 80), pEnd + 80)) && ref.article <= 300) {
+    // «قانون تجارت» صریحِ چسبیده به ارجاع بر قرینهٔ بخش مدیران مقدم است.
+    if (law === 'comm' && lawSource !== 'context-comm-105' && ctx.sourceDay >= 65 && ctx.sourceDay <= 81 && /مدیران|سرمایه|شرکت سهامی|مسئولیت مدیران/.test((ctx.headingTrail || []).join(' ') + ' ' + paragraph.slice(Math.max(0, pStart - 80), pEnd + 80)) && ref.article <= 300 &&
+        !/قانون تجارت(?!\s*۱۳۴۷)|ق\.ت\./.test(paragraph.slice(Math.max(0, pStart - 40), pStart) + paragraph.slice(pEnd, pEnd + 40))) {
       law = 'eslahi-tejarat'; lawSource = 'context-eslahi-section';
     }
     if (ctx.sourceDay === 66 && ref.list && ref.list.length > 1 && ref.list[0] !== 51 && /قانون ۱۳۱۱|ردیف قانون تجارت|منسوخ/.test(paragraph) && law === 'eslahi-tejarat') {
@@ -1312,7 +1317,9 @@
       else if (ref.article === 1 && ref.tab === 4 && /قانون الزام/.test(around15)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-tab4-1'; }
       else if (/آیین‌نامهٔ مادهٔ ۳/.test(paragraph.slice(pEnd, pEnd + 40))) { law = 'elzam-ayinname-3'; explicitLaw = true; lawSource = 'explicit-elzam-ayin3'; }
       else if (ref.article === 1 && ref.tab === 4 && /قانون الزام/.test(around15)) { law = 'elzam-sabt'; explicitLaw = true; lawSource = 'context-elzam-tab4-1'; }
-      else if (courseOfDay(ctx.sourceDay) === 'cpp' && ref.article >= 200 && ref.article <= 400 && law === 'pen') { law = 'cpp'; explicitLaw = true; lawSource = 'context-cpp-article'; }
+      // قانون مجازات اسلامیِ صریحِ چسبیده به ارجاع (مثل بند ت مادهٔ ۲۲۴) بر پیش‌فرض آ.د.ک مقدم است.
+      else if (courseOfDay(ctx.sourceDay) === 'cpp' && ref.article >= 200 && ref.article <= 400 && law === 'pen' &&
+        !/قانون مجازات اسلامی|ق\.م\.ا/.test(paragraph.slice(Math.max(0, pStart - 40), pStart) + paragraph.slice(pEnd, pEnd + 40))) { law = 'cpp'; explicitLaw = true; lawSource = 'context-cpp-article'; }
       else if (ctx.sourceDay === 132 && ref.article === 6 && /مأمور مراقبتی|تعلیق اجرای مجازات/.test(around15)) { law = 'cpp-ayinname-557'; explicitLaw = true; lawSource = 'context-ayinname-557-6b'; }
       else if (ref.article === 1 && /۱۳۶۷/.test(before15.slice(-40))) { law = 'tashdid'; explicitLaw = true; lawSource = 'context-tashdid-1367-1'; }
       else if (ref.article === 547 && /ق\.ت\.|قانون تجارت|ورشکسته/.test(around15)) { law = 'comm'; explicitLaw = true; lawSource = 'context-comm-547'; }
