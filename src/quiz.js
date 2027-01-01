@@ -190,7 +190,8 @@
         card.append(h('div', { class: 'tag' }, 'تست اشتباه'), h('div', { class: 'front' }, t.q));
         let answered = false; const box = h('div', { class: 'opts' });
         const showAnswer = chosen => {
-          $$('.opt', box).forEach((b, j) => { b.disabled = true; if (j + 1 === t.ans) b.classList.add('ok'); if (j + 1 === chosen && chosen !== t.ans) b.classList.add('no'); });
+          $$('.opt', box).forEach((b, j) => { b.disabled = true; if (j + 1 === t.ans) { b.classList.add('ok'); b.setAttribute('aria-label', LETTER[j] + '، پاسخ درست'); } if (j + 1 === chosen && chosen !== t.ans) { b.classList.add('no'); b.setAttribute('aria-label', LETTER[j] + '، انتخاب تو، نادرست'); } });
+          card.append(h('div', { class: 'fb ' + (chosen === t.ans ? 'ok' : 'no'), role: 'status' }, chosen === t.ans ? 'درست ✓' : 'نادرست؛ پاسخ درست: ' + LETTER[t.ans - 1]));
           if (t.expl) card.append(h('p', { class: 'expl' }, t.expl));
           card.append(
             h('button', { class: 'btn sm', onclick: async () => App.copyVerdict(await App.makeWrongVerdict(it.day, t, chosen)) }, 'کپی برای محک در چت'),
@@ -550,7 +551,7 @@
       }
       area.append(ctx, card, qnav());
       if (exam) {
-        const pal = h('div', { class: 'pal' }); qs.forEach((_, k) => pal.append(h('button', { class: 'pb' + (ans[k] ? ' dn' : '') + (k === i ? ' cur' : ''), onclick: () => { i = k; persist(); draw(); } }, fa(k + 1))));
+        const pal = h('div', { class: 'pal', role: 'group', 'aria-label': 'پالت شماره سؤال‌ها' }); qs.forEach((_, k) => pal.append(h('button', { class: 'pb' + (ans[k] ? ' dn' : '') + (k === i ? ' cur' : ''), 'aria-label': 'سؤال ' + fa(k + 1) + (ans[k] ? '، پاسخ داده شده' : '، بی‌پاسخ') + (k === i ? '، سؤال جاری' : ''), 'aria-current': k === i ? 'true' : null, onclick: () => { i = k; persist(); draw(); } }, fa(k + 1))));
         area.append(pal);
       }
     }

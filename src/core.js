@@ -30,7 +30,8 @@
   App.esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   App.toast = function (msg, ms) {
     let t = App.$('#toast'); if (!t) { t = App.h('div', { id: 'toast', role: 'status', 'aria-live': 'polite' }); document.body.append(t); }
-    t.textContent = msg; t.classList.add('on'); clearTimeout(App._tt);
+    t.textContent = ''; t.classList.add('on'); clearTimeout(App._tt);
+    requestAnimationFrame(() => { t.textContent = msg; });
     App._tt = setTimeout(() => t.classList.remove('on'), ms || 2400);
   };
   App.uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
