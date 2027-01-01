@@ -3,8 +3,8 @@
 (function (root) {
   'use strict';
   const manifest = {
-    "app": "v65",
-    "cache": "ek-v65-real-question-answers",
+    "app": "v66",
+    "cache": "ek-v66-ui-accessibility",
     "backupFormat": 1,
     "files": [
       {
@@ -39,13 +39,13 @@
       },
       {
         "url": "src/app.css",
-        "sha256": "8b090bf8298dbbb574e8a85c14c34173bfb63616a5842d5a734effa818dd6713",
-        "size": 28630
+        "sha256": "b7f2f9d4f72c084023d452f23c900c8b8a86eeb63bc89d6c09bb4a688ea6afa4",
+        "size": 28986
       },
       {
         "url": "src/version.js",
-        "sha256": "7fe91b46c37f9933fafc4b4081b482e2fb96f043f27206a019e931f5c449481b",
-        "size": 662
+        "sha256": "26279837b6e610369e1004a167c9f7ed4da20e9d647b4d3e031768c46991ab67",
+        "size": 657
       },
       {
         "url": "src/sw-update.js",
@@ -184,8 +184,8 @@
       },
       {
         "url": "src/core.js",
-        "sha256": "9b6388b7574ee352bb9eebb07bb496dd0f15c76d2749257879a60af9cfcb95e3",
-        "size": 17881
+        "sha256": "3fcc73c8f2f95dfd21eb743a195f847452b3c42e6c4117651762938d42f8de67",
+        "size": 17939
       },
       {
         "url": "src/reference-index.js",
@@ -554,8 +554,8 @@
       },
       {
         "url": "src/reader.js",
-        "sha256": "16ce21baa311e4526a52da7668812b89dd8aeebf586702ed7bd98344786055fa",
-        "size": 31280
+        "sha256": "ba4410e4d35e75a7fd82dd0fb31af27bb874642894dc90203fa86864303d86fc",
+        "size": 32473
       },
       {
         "url": "src/quiz-session.js",
@@ -564,8 +564,8 @@
       },
       {
         "url": "src/quiz.js",
-        "sha256": "62c5e30ba824191d2139987ff1361409b6ca65f124344ffcc6042de5734cbd40",
-        "size": 46465
+        "sha256": "3f38e19cb5845d445b05592a693ce52abbccb8e47a3f0f4e10b377057f90688a",
+        "size": 47072
       },
       {
         "url": "src/topic-ui.js",
@@ -589,8 +589,8 @@
       },
       {
         "url": "src/main.js",
-        "sha256": "4530b77b7572388b9266cf49a6cc024d5b55bf935ed3534511a18cee324b99da",
-        "size": 67865
+        "sha256": "ffeae797c65fd6d8f5598eeccf33b588a0f68103ffbeac0806bc845b6b0d37e5",
+        "size": 68210
       }
     ]
   };

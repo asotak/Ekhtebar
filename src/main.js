@@ -246,6 +246,10 @@
     }
     if (version !== App.routeVersion) return;
     if (name !== 'day') scrollTo(0, keepScroll ? y : (restoreY != null ? restoreY : 0));
+    const head = el.querySelector('.rtitle .t, h1, .ph');
+    const pageName = head ? head.textContent.replace(/[☆★✎]/g, '').trim() : '';
+    document.title = (pageName ? pageName + ' | ' : '') + 'اختبار';
+    if (!keepScroll && restoreY == null && head) { head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true }); }
     updBadge();
   };
   function navOf(n) { return ({ home: 'home', lib: 'lib', topics: 'lib', topic: 'lib', 'topic-quiz': 'lib', day: 'lib', review: 'review', tests: 'tests', quiz: 'tests' })[n] || 'more'; }

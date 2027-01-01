@@ -60,7 +60,7 @@
       if (ne <= idx || ns >= end) continue;
       const r = document.createRange();
       r.setStart(nodes[i], Math.max(idx, ns) - ns); r.setEnd(nodes[i], Math.min(end, ne) - ns);
-      const mk = h('mark', { class: 'hl' + (ann.hl === false ? ' nt' : '') + (ann.note ? ' hasnote' : ''), dataset: { ann: ann.id } });
+      const mk = h('mark', { class: 'hl' + (ann.hl === false ? ' nt' : '') + (ann.note ? ' hasnote' : ''), dataset: { ann: ann.id }, tabindex: '0', role: 'button', 'aria-label': (ann.note ? 'هایلایت دارای یادداشت' : 'هایلایت') + '؛ باز کردن یادداشت' });
       try { r.surroundContents(mk); } catch (e) { return false; }
     }
     return true;
@@ -88,6 +88,14 @@
         h('div', { class: 'sheet-h' }, h('b', null, title), h('button', { class: 'x', onclick: closeSheet, 'aria-label': 'بستن' }, '×')),
         h('div', { class: 'sheet-b' }, content)));
     document.body.append(wrap); wrap._close = onClose;
+    wrap.addEventListener('keydown', ev => {
+      if (ev.key !== 'Tab') return;
+      const f = Array.from(wrap.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(e => !e.disabled && e.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    });
     const closeBtn = wrap.querySelector('.sheet-h .x'); if (closeBtn) closeBtn.focus();
     if (App.overlayOpened) { if (hadSheet) App._overlays.push(closeSheet); else App.overlayOpened(closeSheet); }
     return wrap;
@@ -198,7 +206,7 @@
         h('button', { class: 'ha', type: 'button', title: 'یادداشت', 'aria-label': 'یادداشت برای این بخش', dataset: { a: 'note' } }, '✎'));
       hd.append(act);
     });
-    $$('table', body).forEach(t => { const w = h('div', { class: 'tw' }); t.replaceWith(w); w.append(t); });
+    $$('table', body).forEach(t => { const w = h('div', { class: 'tw', tabindex: '0', role: 'region', 'aria-label': 'جدول؛ برای دیدن بقیه به طرفین بکش' }); t.replaceWith(w); w.append(t); });
     decorateTags(body);
     applyAnnotations(body, day);
 
@@ -221,6 +229,14 @@
       }
       const mk = ev.target.closest('mark.hl');
       if (mk) { const a = App.S.ann.find(x => x.id === mk.dataset.ann); if (a) editNote(a, body, day, () => App.view.day.refresh && App.view.day.refresh()); }
+    });
+    body.addEventListener('keydown', ev => {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      const mk = ev.target.closest && ev.target.closest('mark.hl');
+      if (!mk) return;
+      ev.preventDefault();
+      const a = App.S.ann.find(x => x.id === mk.dataset.ann);
+      if (a) editNote(a, body, day, () => App.view.day.refresh && App.view.day.refresh());
     });
 
     // هشدار پاسخ تحلیلی و بخش‌بندی نمایشی روز ۱۳۳ (واحد و برنامه‌ریز دست نمی‌خورد)
